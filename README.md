@@ -20,7 +20,7 @@ Universidade do Oeste de Santa Catarina (UNOESC) — Ciência da Computação �
 ---
 
 > [!IMPORTANT]
-> **Situação atual (20/10/2026):** **Banco de Dados II — 8 de 8 objetivos técnicos/documentais concluídos**, conforme testes locais informados pela equipe: modelo de 9 tabelas e 47 colunas validado em 9 testes físicos; JOINs e 3 views; índices e restrições; 2 triggers; 2 procedures; três usuários com login real e verificações de acesso; backup e restauração isolada; documentação atualizada. Na rubrica oficial são **8 de 9 critérios implementados/testados**; a apresentação oral individual segue pendente. Ainda é necessário reunir capturas/logs para entrega e obter a avaliação do professor. **A aplicação Java/web continua incompleta** (cadastro/login do aplicativo, carrinho, compras, biblioteca e administração). Os testes do PostgreSQL local foram executados pela equipe, não pelo assistente. Veja a [matriz](docs/matriz-avaliacao.md) e o [plano de testes](docs/plano-testes.md).
+> **Situação atual (20/10/2026):** **Banco de Dados II — 8 de 8 objetivos técnicos/documentais concluídos**, conforme testes locais informados pela equipe: modelo de 9 tabelas e 47 colunas validado em 9 testes físicos; JOINs e 3 views; índices e restrições; 2 triggers; 2 procedures; três usuários com login real e verificações de acesso; backup e restauração isolada; documentação atualizada. No **checklist de acompanhamento sem apresentação oral**, são **8 de 8 critérios técnicos/documentais concluídos (100%)**. Ainda é necessário reunir capturas/logs para entrega e obter a avaliação do professor. **A aplicação Java/web continua incompleta** (cadastro/login do aplicativo, carrinho, compras, biblioteca e administração). Os testes do PostgreSQL local foram executados pela equipe, não pelo assistente. Veja a [matriz](docs/matriz-avaliacao.md) e o [plano de testes](docs/plano-testes.md).
 
 ## 📖 Sobre o KODA
 
@@ -80,7 +80,7 @@ Como o sistema **deve ser construído e funcionar**:
 
 📑 [**Especificação completa com prioridades, atores, regras de negócio e critérios de aceite**](docs/requisitos.md)  
 🔀 [**Casos de uso do sistema**](docs/casos-de-uso.md)  
-🎯 [**Todos os 27 critérios de avaliação das três disciplinas, com pesos e evidências**](docs/matriz-avaliacao.md)  
+🎯 [**24 critérios acompanhados nas três disciplinas, sem apresentação oral, com pesos e evidências**](docs/matriz-avaliacao.md)  
 🧪 [**Plano de testes**](docs/plano-testes.md)
 
 **Legenda:** 🧱 existe base inicial ainda não validada; ⏳ pendente de implementar. Nenhum requisito foi declarado totalmente concluído.
@@ -280,11 +280,11 @@ O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo 
 | Telas e artigo ABNT | [Roteiro do artigo](docs/artigo/roteiro-artigo.md) | ⏳ Pendente |
 | JavaDoc e testes | [backend/](backend/) | ⏳ Em andamento |
 
-### 🎯 Checklist fiel aos critérios de avaliação
+### 🎯 Checklist de acompanhamento das três disciplinas — sem apresentação oral
 
-Os **27 critérios de nota**, com pesos, evidências e pendências, estão organizados em [**docs/matriz-avaliacao.md**](docs/matriz-avaliacao.md). Abaixo a lista de conferência do enunciado; itens não estão marcados como concluídos sem validação.
+Acompanhamos **24 critérios** nas três disciplinas (**9 de Programação II, 7 de Engenharia de Software I e 8 de Banco de Dados II**), com pesos originais, evidências e pendências na [**matriz de avaliação**](docs/matriz-avaliacao.md). A apresentação oral foi retirada dos três checklists a pedido da equipe; **isso não modifica as obrigações do enunciado oficial**. Os itens só são marcados como concluídos quando houver validação.
 
-<details><summary><b>Programação II — 10 critérios</b></summary>
+<details><summary><b>Programação II — 9 critérios acompanhados (sem apresentação)</b></summary>
 
 - [ ] **1,0** — Implementação do projeto proposto
 - [ ] **1,0** — Encapsulamento, herança e polimorfismo (POO)
@@ -293,13 +293,12 @@ Os **27 critérios de nota**, com pesos, evidências e pendências, estão organ
 - [ ] **1,0** — Persistência dos dados
 - [ ] **1,0** — Recursos e funcionalidades adicionais
 - [ ] **1,0** — Versionamento do código no GitHub
-- [ ] **1,0** — Apresentação oral (individual)
 - [ ] **1,0** — Autoavaliação (individual)
 - [ ] **1,0** — Avaliação dos colegas da equipe (individual)
 
 </details>
 
-<details><summary><b>Engenharia de Software I — 8 critérios</b></summary>
+<details><summary><b>Engenharia de Software I — 7 critérios acompanhados (sem apresentação)</b></summary>
 
 - [ ] **1,0** — Modelos de casos de uso conforme os requisitos
 - [ ] **1,0** — Diagramas de sequência
@@ -308,11 +307,10 @@ Os **27 critérios de nota**, com pesos, evidências e pendências, estão organ
 - [ ] **1,0** — Diagrama de classes
 - [ ] **1,5** — Metodologia de planejamento de atividades
 - [ ] **1,0** — Versionamento usando Git e GitHub
-- [ ] **1,0** — Apresentação oral (individual)
 
 </details>
 
-<details><summary><b>Banco de Dados II — checklist técnico: 100% concluído (8/8 ✅)</b></summary>
+<details><summary><b>Banco de Dados II — 8 critérios acompanhados: 100% concluído (8/8 ✅)</b></summary>
 
 - [x] **1,0** — Modelo lógico relacional e normalização: ✅ revisão documental e 9 testes físicos concluídos
 - [x] **1,0** — Relatórios com JOINs e VIEWs: ✅ implementados e testados
@@ -325,7 +323,7 @@ Os **27 critérios de nota**, com pesos, evidências e pendências, estão organ
 
 **Status do checklist técnico de BDII: 100% (8 de 8 itens marcados).** Testes locais informados pela equipe; capturas/logs para entrega e avaliação docente continuam pendentes.
 
-**Nota sobre a rubrica oficial:** a apresentação oral individual (1,5 ponto) é um **nono critério** e **não entra neste checklist técnico**, pois ainda não foi realizada. Está registrada separadamente na [matriz de avaliação](docs/matriz-avaliacao.md). Portanto, 100% aqui não significa que todos os critérios oficiais ou a entrega acadêmica estejam concluídos.
+**Escopo:** 100% refere-se aos oito critérios de BDII acompanhados, sem apresentação oral. Capturas/logs e avaliação docente ainda podem ser exigidos na entrega.
 
 </details>
 
