@@ -1,5 +1,6 @@
 -- KODA | Verificação somente de leitura do modelo relacional no banco koda.
--- Cada consulta lista divergências; resultado vazio indica correspondência com o esperado.
+-- Testes 1-3 e 5-8: resultado vazio significa sem divergências; teste 4 exibe totais.
+-- Teste 9 exibe as expressões CHECK para comparação com 01_tabelas.sql.
 
 -- Teste 1: conferir as nove tabelas esperadas.
 WITH esperado(tabela) AS (
@@ -179,3 +180,140 @@ SELECT e.tipo,
 FROM esperado e
 LEFT JOIN atual a USING (tipo)
 ORDER BY e.tipo;
+
+-- Teste 5: comparar as colunas das 9 PRIMARY KEY e 7 UNIQUE.
+WITH esperado(tabela, tipo, colunas) AS (
+    VALUES
+    ('usuario', 'p', ARRAY['id']::TEXT[]),
+    ('jogo', 'p', ARRAY['id']::TEXT[]),
+    ('categoria', 'p', ARRAY['id']::TEXT[]),
+    ('jogo_categoria', 'p', ARRAY['jogo_id', 'categoria_id']::TEXT[]),
+    ('pedido', 'p', ARRAY['id']::TEXT[]),
+    ('item_pedido', 'p', ARRAY['id']::TEXT[]),
+    ('pagamento', 'p', ARRAY['id']::TEXT[]),
+    ('biblioteca', 'p', ARRAY['id']::TEXT[]),
+    ('auditoria_pagamento', 'p', ARRAY['id']::TEXT[]),
+    ('usuario', 'u', ARRAY['email']::TEXT[]),
+    ('jogo', 'u', ARRAY['slug']::TEXT[]),
+    ('categoria', 'u', ARRAY['nome']::TEXT[]),
+    ('categoria', 'u', ARRAY['slug']::TEXT[]),
+    ('item_pedido', 'u', ARRAY['pedido_id', 'jogo_id']::TEXT[]),
+    ('pagamento', 'u', ARRAY['pedido_id']::TEXT[]),
+    ('biblioteca', 'u', ARRAY['usuario_id', 'jogo_id']::TEXT[])
+),
+atual AS (
+    SELECT rel.relname::TEXT AS tabela,
+           con.contype::TEXT AS tipo,
+           ARRAY(
+               SELECT att.attname::TEXT
+               FROM unnest(con.conkey) WITH ORDINALITY AS campo(numero, ordem)
+               JOIN pg_attribute att
+                 ON att.attrelid = con.conrelid
+                AND att.attnum = campo.numero
+               ORDER BY campo.ordem
+           ) AS colunas
+    FROM pg_constraint con
+    JOIN pg_class rel ON rel.oid = con.conrelid
+    JOIN pg_namespace ns ON ns.oid = rel.relnamespace
+    WHERE ns.nspname = 'public'
+      AND rel.relname IN ('usuario', 'jogo', 'categoria', 'jogo_categoria',
+                          'pedido', 'item_pedido', 'pagamento', 'biblioteca',
+                          'auditoria_pagamento')
+      AND con.contype IN ('p', 'u')
+)
+SELECT 'CHAVE AUSENTE' AS situacao, tabela, tipo, colunas
+FROM (SELECT * FROM esperado EXCEPT SELECT * FROM atual) faltantes
+UNION ALL
+SELECT 'CHAVE EXTRA', tabela, tipo, colunas
+FROM (SELECT * FROM atual EXCEPT SELECT * FROM esperado) excedentes
+ORDER BY tabela, tipo, situacao;
+
+-- Teste 6: conferir ON DELETE RESTRICT, ON UPDATE NO ACTION e validação das FKs.
+SELECT rel.relname::TEXT AS tabela,
+       con.conname::TEXT AS chave,
+       pg_get_constraintdef(con.oid) AS definicao
+FROM pg_constraint con
+JOIN pg_class rel ON rel.oid = con.conrelid
+JOIN pg_namespace ns ON ns.oid = rel.relnamespace
+WHERE ns.nspname = 'public'
+  AND rel.relname IN ('usuario', 'jogo', 'categoria', 'jogo_categoria',
+                      'pedido', 'item_pedido', 'pagamento', 'biblioteca',
+                      'auditoria_pagamento')
+  AND con.contype = 'f'
+  AND (con.confdeltype <> 'r' OR con.confupdtype <> 'a'
+       OR NOT con.convalidated)
+ORDER BY tabela, chave;
+
+-- Teste 7: conferir a quantidade de CHECK por tabela.
+WITH esperado(tabela, quantidade) AS (
+    VALUES ('usuario', 2), ('jogo', 1), ('categoria', 0),
+           ('jogo_categoria', 0), ('pedido', 2), ('item_pedido', 1),
+           ('pagamento', 3), ('biblioteca', 0),
+           ('auditoria_pagamento', 1)
+),
+atual AS (
+    SELECT rel.relname::TEXT AS tabela, COUNT(*)::INT AS quantidade
+    FROM pg_constraint con
+    JOIN pg_class rel ON rel.oid = con.conrelid
+    JOIN pg_namespace ns ON ns.oid = rel.relnamespace
+    WHERE ns.nspname = 'public' AND con.contype = 'c'
+    GROUP BY rel.relname
+)
+SELECT e.tabela,
+       e.quantidade AS esperado,
+       COALESCE(a.quantidade, 0) AS encontrado
+FROM esperado e
+LEFT JOIN atual a USING (tabela)
+WHERE e.quantidade <> COALESCE(a.quantidade, 0)
+ORDER BY e.tabela;
+
+-- Teste 8: conferir quais colunas possuem DEFAULT no esquema.
+WITH esperado(tabela, coluna) AS (
+    VALUES
+    ('usuario', 'perfil'),
+    ('usuario', 'criado_em'),
+    ('jogo', 'ativo'),
+    ('jogo', 'criado_em'),
+    ('pedido', 'status'),
+    ('pedido', 'valor_total'),
+    ('pedido', 'criado_em'),
+    ('pedido', 'atualizado_em'),
+    ('pagamento', 'forma_pagamento'),
+    ('pagamento', 'status'),
+    ('pagamento', 'criado_em'),
+    ('pagamento', 'atualizado_em'),
+    ('biblioteca', 'adquirido_em'),
+    ('auditoria_pagamento', 'alterado_em')
+),
+atual AS (
+    SELECT rel.relname::TEXT AS tabela, att.attname::TEXT AS coluna
+    FROM pg_attrdef def
+    JOIN pg_attribute att
+      ON att.attrelid = def.adrelid AND att.attnum = def.adnum
+    JOIN pg_class rel ON rel.oid = def.adrelid
+    JOIN pg_namespace ns ON ns.oid = rel.relnamespace
+    WHERE ns.nspname = 'public'
+      AND rel.relname IN ('usuario', 'jogo', 'categoria', 'jogo_categoria',
+                          'pedido', 'item_pedido', 'pagamento', 'biblioteca',
+                          'auditoria_pagamento')
+)
+SELECT 'DEFAULT AUSENTE' AS situacao, tabela, coluna
+FROM (SELECT * FROM esperado EXCEPT SELECT * FROM atual) faltantes
+UNION ALL
+SELECT 'DEFAULT EXTRA', tabela, coluna
+FROM (SELECT * FROM atual EXCEPT SELECT * FROM esperado) excedentes
+ORDER BY tabela, coluna, situacao;
+
+-- Teste 9: listar as expressões CHECK para revisão do conteúdo.
+SELECT rel.relname::TEXT AS tabela,
+       con.conname::TEXT AS restricao,
+       pg_get_constraintdef(con.oid) AS expressao
+FROM pg_constraint con
+JOIN pg_class rel ON rel.oid = con.conrelid
+JOIN pg_namespace ns ON ns.oid = rel.relnamespace
+WHERE ns.nspname = 'public'
+  AND rel.relname IN ('usuario', 'jogo', 'categoria', 'jogo_categoria',
+                      'pedido', 'item_pedido', 'pagamento', 'biblioteca',
+                      'auditoria_pagamento')
+  AND con.contype = 'c'
+ORDER BY tabela, restricao;

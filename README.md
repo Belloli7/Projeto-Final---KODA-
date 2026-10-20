@@ -112,7 +112,7 @@ flowchart LR
 ```mermaid
 erDiagram
     USUARIO ||--o{ PEDIDO : realiza
-    PEDIDO ||--|{ ITEM_PEDIDO : contem
+    PEDIDO ||--o{ ITEM_PEDIDO : contem
     JOGO ||--o{ ITEM_PEDIDO : vendido_em
     PEDIDO ||--o| PAGAMENTO : recebe
     USUARIO ||--o{ BIBLIOTECA : possui
@@ -122,7 +122,7 @@ erDiagram
     PAGAMENTO ||--o{ AUDITORIA_PAGAMENTO : gera
 ```
 
-Modelo completo e dicionário: [modelo relacional](docs/modelo-relacional.md) · [dicionário de dados](docs/dicionario-de-dados.md).
+Modelo completo, normalização e verificação: [modelo relacional](docs/modelo-relacional.md) · [dicionário de dados](docs/dicionario-de-dados.md) · [SQL para validar o modelo instalado](sql/10_validar_modelo.sql). O pedido pode existir inicialmente sem itens; a regra de não confirmar pedido vazio é implementada na procedure.
 
 ## 📁 Estrutura do repositório
 
@@ -259,10 +259,10 @@ O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo 
 | Requisitos funcionais e não funcionais | [Especificação](docs/requisitos.md) | 🧱 Documentados; implementar e testar |
 | Critérios de avaliação das três disciplinas | [Matriz](docs/matriz-avaliacao.md) | 🧱 Mapeados |
 | Descrição dos casos de uso | [Casos de uso](docs/casos-de-uso.md) | 🧱 Primeira versão |
-| Plano de testes e evidências | [Plano](docs/plano-testes.md) | ⏳ Execução pendente |
+| Plano de testes e evidências | [Plano](docs/plano-testes.md) | 🟡 Testes de BD executados parcialmente; outras disciplinas pendentes |
 | Planejamento de atividades | [Planejamento](docs/planejamento.md) | 🧱 Inicial |
-| Modelo lógico normalizado | [Modelo relacional](docs/modelo-relacional.md) | 🧱 Proposta |
-| Dicionário de dados | [Dicionário](docs/dicionario-de-dados.md) | 🧱 Inicial |
+| Modelo lógico normalizado | [Modelo relacional](docs/modelo-relacional.md) | 🟡 Revisado contra SQL; contagens físicas conferidas; validação detalhada pendente |
+| Dicionário de dados | [Dicionário](docs/dicionario-de-dados.md) | ✅ 47 colunas, tipos, nulidade e restrições documentados |
 | Diagrama de casos de uso | [PlantUML](docs/uml/casos-de-uso.puml) | 🧱 Inicial |
 | Diagrama de classes | [PlantUML](docs/uml/classes.puml) | 🧱 Inicial |
 | Diagrama de sequência | [PlantUML](docs/uml/sequencia.puml) | 🧱 Inicial |

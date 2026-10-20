@@ -139,8 +139,12 @@ Todas as FKs acima são `NOT NULL` e utilizam `ON DELETE RESTRICT`, conforme `sq
 
 ## Resultado da conferência
 
-Na revisão estática de **20/10/2026**, as **9 entidades e 47 colunas** do desenho foram comparadas com [01_tabelas.sql](../sql/01_tabelas.sql): **nenhuma coluna faltante ou excedente**. O mapeamento contempla as **9 FKs** e a lista das restrições `PK`, `UNIQUE` e `CHECK` do script. Não foram alterados os dados nem a estrutura do banco.
+Na revisão estática de **20/10/2026**, foi feita uma comparação cruzada entre **[01_tabelas.sql](../sql/01_tabelas.sql), este diagrama e o [dicionário de dados](dicionario-de-dados.md)**. As três representações possuem as mesmas **9 tabelas e 47 colunas**, e os **47 campos do dicionário correspondem em nome, tipo e nulidade aos campos do SQL**. Conferidos também as **9 FKs, 9 PKs, 7 UNIQUE, 10 CHECKs**, as cardinalidades e a justificativa da normalização.
 
-Para **confirmar a instalação física no DBeaver**, execute o script de leitura [10_validar_modelo.sql](../sql/10_validar_modelo.sql) na conexão do banco `koda`. O script lista eventuais divergências de tabelas, colunas, FKs e totais de restrições. Nenhuma execução desse verificador foi presumida nesta documentação.
+**Resultados efetivamente informados pela equipe no DBeaver, em 20/10/2026:** 9 tabelas, 47 colunas, 9 FKs, 9 PKs, 7 UNIQUE e 10 CHECKs. Essas contagens conferem com o script, mas **não verificam individualmente os nomes e os tipos de cada coluna, os destinos das FKs nem o conteúdo de cada CHECK no banco instalado**.
+
+**Conclusão desta auditoria:** o modelo lógico, o dicionário e o script de criação estão alinhados na revisão documental/estática. Não foi alterada a estrutura nem foram alterados os dados. A garantia de correspondência integral com a instalação local depende de executar a verificação detalhada e registrar eventuais diferenças.
+
+Para **confirmar a instalação física no DBeaver**, foi preparado o verificador somente de leitura [10_validar_modelo.sql](../sql/10_validar_modelo.sql): ele compara tabelas, tipos, nulidade, identidade, relacionamentos, definições de PK/UNIQUE, ações de FKs, CHECKs por tabela e presença de DEFAULTs, além de listar as expressões CHECK para inspeção. **O verificador detalhado ainda não foi executado pela equipe; seus resultados não foram presumidos**.
 
 **Outras referências:** [Dicionário de dados](dicionario-de-dados.md) · [Índices](../sql/02_indices.sql) · [Procedures](../sql/06_procedures.sql) · [Triggers](../sql/05_triggers.sql) · [Plano de testes](plano-testes.md).
