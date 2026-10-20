@@ -35,23 +35,23 @@
 
 ## Banco de Dados II
 
-**Progresso atualizado em 20/10/2026:** **5 critérios com implementação e testes acadêmicos confirmados**, **3 parcialmente validados** e **1 pendente** (apresentação oral). Este é um acompanhamento de trabalho, **não uma previsão de nota**. A confirmação final dos critérios depende das evidências e da avaliação do professor.
+**Progresso atualizado em 20/10/2026:** **8 critérios técnicos e documentais implementados/testados e 1 pendente (apresentação oral individual)**. No acompanhamento técnico da equipe, sem a apresentação, são **8/8 objetivos concluídos**. Ainda é necessário guardar capturas/logs e submeter os artefatos à avaliação docente; isto **não garante nota**.
 
 **Legenda específica de BDII:** ✅ = requisito implementado e cenário relevante testado pela equipe; 🟡 = existe implementação/documentação, mas ainda falta validação ou acabamento; ⏳ = não realizado.
 
 | Nº | Peso | Critério oficial | Evidências já disponíveis | Status |
 |:--:|:--:|---|---|---|
-| 1 | 1,0 | Modelo lógico relacional desenhado e **normalizado** | [Modelo de 9 tabelas](modelo-relacional.md), [dicionário de 47 colunas](dicionario-de-dados.md), justificativa 1FN/2FN/3FN; equipe confirmou no DBeaver 9 tabelas, 47 colunas, 9 PK, 9 FK, 7 UNIQUE e 10 CHECK | 🟡 Documentação revisada; [conferência individual do modelo instalado](../sql/10_validar_modelo.sql) ainda não executada |
+| 1 | 1,0 | Modelo lógico relacional desenhado e **normalizado** | [Modelo de 9 tabelas](modelo-relacional.md), [dicionário](dicionario-de-dados.md), justificativa 1FN/2FN/3FN e [9 testes detalhados](../sql/10_validar_modelo.sql) concluídos no DBeaver sem divergências; 9 tabelas, 47 colunas, 9 PK, 9 FK, 7 UNIQUE, 10 CHECK | ✅ Validado no cenário local |
 | 2 | 1,0 | SQLs de relatórios usando **junções e views** | [JOINs/relatórios](../sql/08_relatorios.sql) e [3 views](../sql/04_views.sql); vendas/faturamento conferidos após compra paga e cancelada | ✅ Implementado e testado |
 | 3 | 1,0 | Scripts de banco/tabelas, **índices, views, constraints** | [Criação do banco](../sql/00_criar_banco.sql), [9 tabelas](../sql/01_tabelas.sql), [índices](../sql/02_indices.sql), [3 views](../sql/04_views.sql); FK/UNIQUE/CHECK testadas com erros esperados | ✅ Implementado e testado no cenário local |
-| 4 | 1,0 | Políticas de acesso: **usuários, grupos e privilégios** | [3 grupos e 3 usuários](../sql/07_permissoes.sql), [políticas](politicas-de-acesso.md), verificações de privilégios; autenticação real de `koda_leitor` via psql | 🟡 Falta testar operações permitidas/negadas em sessão autenticada e demais logins |
+| 4 | 1,0 | Políticas de acesso: **usuários, grupos e privilégios** | [3 grupos e 3 usuários](../sql/07_permissoes.sql), [políticas](politicas-de-acesso.md); logins reais via psql; `koda_leitor` SELECT jogo permitido/pedido negado; `koda_api` SELECT pedido permitido/UPDATE negado; `koda_auditor` SELECT auditoria e VIEW permitido/SELECT pedido e UPDATE pagamento negados | ✅ Testes autenticados concluídos |
 | 5 | 1,0 | **2+ triggers** para integridade ou auditoria | [Auditoria de pagamento e liberação de biblioteca](../sql/05_triggers.sql); eventos INSERT/UPDATE e biblioteca conferidos nos cenários | ✅ Implementado e testado |
 | 6 | 1,0 | **2 stored procedures** para regras do sistema | [Confirmar pagamento e cancelar pedido](../sql/06_procedures.sql); sucesso e erros esperados para IDs inexistentes, confirmação repetida e cancelamento de pago | ✅ Implementado e testado |
 | 7 | 1,0 | Políticas e configuração de **backup e restore** | [Política e instruções](backup-restore.md); backup Custom e restauração confirmados no banco separado `koda_restauracao` com dados, 3 views, 2 triggers e 2 procedures | ✅ Backup e restore testados; guardar evidências e conferir log integral |
-| 8 | 1,0 | Escrita, formatação e organização do **README GitHub** | [README](../README.md), links para SQL, modelo, dicionário e [plano de testes](plano-testes.md) | 🟡 README estruturado; acabamento e coerência com entrega final pendentes |
+| 8 | 1,0 | Escrita, formatação e organização do **README GitHub** | [README](../README.md) atualizado com situação de BDII, links de reprodução, [modelo](modelo-relacional.md), [plano de testes](plano-testes.md) e [políticas](politicas-de-acesso.md) | ✅ Documentação de BDII atualizada; capturas/logs ainda a anexar |
 | 9 | 1,5 | Apresentação oral (**individual**) | Preparar demonstração de consultas, procedimentos, permissões e restauração | ⏳ A preparar |
 
-**Próximos passos de BDII:** (1) executar e revisar a conferência detalhada de [`10_validar_modelo.sql`](../sql/10_validar_modelo.sql), sem modificar dados; (2) concluir os testes autenticados de perfis de acesso; (3) guardar capturas/logs e revisar o README da entrega; (4) ensaiar a apresentação. **Os testes locais informados pela equipe não são execuções feitas pelo assistente.**
+**Próximos passos para entrega:** (1) guardar capturas/logs dos testes físicos e autenticados, sem credenciais; (2) conferir log completo da restauração; (3) preparar artigo no modelo UNOESC/ABNT e integrar demais artefatos; (4) preparar apresentação exigida pela rubrica oficial. **Os testes locais foram informados pela equipe, não executados pelo assistente.**
 
 ## Artigo e entrega no README — exigências transversais
 
@@ -61,7 +61,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 |---|---|---|
 | Telas do sistema | [Frontend](../frontend/), [capturas](imagens/) | Capturar telas reais da versão funcionando |
 | Scripts de criação do banco | [SQL](../sql/) | Testes locais realizados; consolidar registros/prints para a entrega |
-| Diagrama do modelo relacional | [Modelo](modelo-relacional.md) | Conferência estática concluída; validação detalhada local e apreciação docente pendentes |
+| Diagrama do modelo relacional | [Modelo](modelo-relacional.md) | Conferência estática e 9 testes físicos detalhados concluídos; apreciação docente pendente |
 | Diagramas UML | [UML](uml/) | Revisar equivalência com requisitos e código |
 | Scripts SELECT dos relatórios | [Consultas](../sql/08_relatorios.sql) | Valores testados no cenário simulado; anexar evidências |
 | Dicionário de dados | [Dicionário](dicionario-de-dados.md) | 47 colunas, tipos e nulidade documentados; revisão final com professor |
@@ -75,10 +75,10 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 
 - [ ] JavaDoc gerado, classes POO e testes executados.
 - [ ] Cadastro, autenticação, venda simulada, biblioteca e administração funcionando.
-- [ ] SQLs executados e resultados dos relatórios registrados.
-- [ ] Duas triggers e duas procedures demonstradas com testes.
-- [ ] Usuários, grupos, GRANTs e tentativas de acesso indevido testados.
-- [ ] Backup e restore demonstrados em banco isolado.
+- [x] SQLs executados e resultados dos relatórios registrados (capturas a reunir).
+- [x] Duas triggers e duas procedures demonstradas com testes locais.
+- [x] Usuários, grupos, GRANTs e tentativas de acesso indevido testados via psql.
+- [x] Backup e restore demonstrados em banco isolado (revisar log integral).
 - [ ] Cinco tipos de diagramas consistentes com código e requisitos.
 - [ ] Quadro de planejamento em uso e commits de todos os integrantes.
 - [ ] Artigo no modelo UNOESC/ABNT, com telas e conclusões.
