@@ -146,6 +146,34 @@ SELECT
 -- IMPORTANTE: testes de catalogo de privilegios nao substituem login real.
 -- As views e os JOINs de relatorio executaveis estao em 08_relatorios.sql.
 
+-- T04-D: procedure deve recusar identificador de pagamento inexistente.
+-- Teste confirmado pela equipe em 20/10/2026: NOTICE de aprovacao.
+-- A tentativa gera erro esperado, que e capturado sem modificar os dados.
+DO $
+DECLARE
+    mensagem TEXT;
+BEGIN
+    BEGIN
+        CALL sp_confirmar_pagamento(-9999);
+
+        RAISE EXCEPTION
+            'FALHA: pagamento inexistente foi aceito!';
+
+    EXCEPTION
+        WHEN OTHERS THEN
+            GET STACKED DIAGNOSTICS
+                mensagem = MESSAGE_TEXT;
+
+            IF mensagem = 'Pagamento -9999 nao existe.' THEN
+                RAISE NOTICE
+                    'TESTE APROVADO: pagamento inexistente bloqueado!';
+            ELSE
+                RAISE;
+            END IF;
+    END;
+END;
+$;
+
 -- ================================================================
 -- HISTORICO DOS TESTES COM ESCRITA - NAO REEXECUTAR
 -- ================================================================

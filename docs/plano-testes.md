@@ -10,7 +10,7 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | T01 | Cadastro/login e controle de acesso | Cadastro válido, e-mail repetido rejeitado e área admin protegida | PII-01, RNF05/06 | ⏳ |
 | T02 | Catálogo, busca e detalhes | Consultas GET válidas e erro para jogo inexistente | PII-01/05 | ⏳ |
 | T03 | Carrinho e pedido | Um ou mais itens, total consistente, preço histórico preservado | PII-01, BDII-03 | 🟡 Parcial: pedido 1 e Nebula Drift inseridos por SQL por R$ 79,90; carrinho Java não testado |
-| T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | 🟡 Parcial: pagamento 1 APROVADO, pedido 1 PAGO e biblioteca liberada; procedure de cancelamento alterou pedido 2 e pagamento 2 para CANCELADO; erros/duplicidade pendentes |
+| T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | 🟡 Parcial: pedido 1 PAGO/pagamento APROVADO e biblioteca liberada; pedido 2/pagamento CANCELADO; procedure de confirmar rejeitou pagamento inexistente (-9999) em teste DO; demais cenários de erro pendentes |
 | T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | 🟡 Parcial: INSERT e UPDATE confirmados para pagamentos 1 (APROVADO) e 2 (CANCELADO); falta verificar adulteração por operador |
 | T06 | Relatórios | JOINs e VIEWs refletem totais dos pedidos pagos | BDII-02 | ✅ Cenário simples confirmado pela equipe: JOIN de categorias (7 linhas), 3 VIEWs após compra e faturamento preservado em 1 pedido/R$ 79,90 após cancelamento |
 | T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Parcial: 9 tabelas, índices e restrições da tabela `pedido` confirmados; CHECK de `pedido.valor_total >= 0` bloqueou valor negativo; UNIQUE de pagamento por pedido bloqueou duplicidade; FK impediu item com pedido inexistente |
@@ -71,6 +71,8 @@ SELECT jogo, unidades_vendidas, receita
 FROM vw_jogos_mais_vendidos
 ORDER BY unidades_vendidas DESC;
 ```
+
+**Teste de erro da Stored Procedure de confirmação (20/10/2026):** a equipe executou no PostgreSQL `DO $` com `CALL sp_confirmar_pagamento(-9999)` e conferência da mensagem de erro `Pagamento -9999 nao existe.`. Foi confirmado o NOTICE `TESTE APROVADO: pagamento inexistente bloqueado!`. Teste negativo não alterou pedidos/pagamentos existentes e foi acrescentado a `sql/09_testes.sql`.
 
 **Cenário de cancelamento fictício:**
 - Criado pedido **ID 2**, com **Pixel Valley** (jogo ID 5) e valor **R$ 49,90**.
