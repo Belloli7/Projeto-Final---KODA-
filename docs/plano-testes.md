@@ -1,6 +1,6 @@
 # Plano de testes e evidências — KODA
 
-**Status:** execução local parcial informada pela equipe em 20/10/2026; resultados ainda precisam de capturas de tela/logs para evidência de entrega. O assistente não executou PostgreSQL localmente.
+**Status (20/10/2026):** validação acadêmica de BDII concluída nos cenários relatados pela equipe; capturas de tela/logs ainda precisam ser preservados para a entrega. O assistente não executou o PostgreSQL localmente.
 
 ## Resumo do progresso de Banco de Dados II — 20/10/2026
 
@@ -52,13 +52,13 @@ O texto recebido tinha fragmento solto de `AND p.status = 'ABERTO'` sem inicio d
 
 ## Revisão documental do modelo relacional — 20/10/2026
 
-Revisados os arquivos `docs/modelo-relacional.md` e `docs/dicionario-de-dados.md` de acordo com `sql/01_tabelas.sql`. O diagrama agora descreve **9 tabelas**, seus campos e relacionamentos; corrigida a cardinalidade `pedido`–`item_pedido` para refletir que a tabela pode inicialmente não ter itens. O dicionário detalha **47 colunas** com tipos, nulidade, chaves, padrões e regras. Acrescentada justificativa de 1FN, 2FN e 3FN, explicitando os totais armazenados e o preço histórico. **Revisão documental apenas:** nenhuma alteração ou novo teste foi executado no PostgreSQL. A validação acadêmica final da normalização permanece sujeita à avaliação do professor.
+Revisados os arquivos `docs/modelo-relacional.md` e `docs/dicionario-de-dados.md` de acordo com `sql/01_tabelas.sql`. O diagrama agora descreve **9 tabelas**, seus campos e relacionamentos; corrigida a cardinalidade `pedido`–`item_pedido` para refletir que a tabela pode inicialmente não ter itens. O dicionário detalha **47 colunas** com tipos, nulidade, chaves, padrões e regras. Acrescentada justificativa de 1FN, 2FN e 3FN, explicitando os totais armazenados e o preço histórico. **Revisão documental apenas:** nenhuma alteração ou novo teste foi executado no PostgreSQL. A validação acadêmica final da normalização permanece sujeita à avaliação do professor; posteriormente os nove testes físicos foram concluídos, como registrado abaixo.
 
 **Testes físicos de contagem no DBeaver (20/10/2026):** a equipe confirmou no banco `koda` **9 tabelas, 47 colunas, 9 chaves estrangeiras** e os seguintes totais de restrições no esquema `public`: **9 PRIMARY KEY, 9 FOREIGN KEY, 7 UNIQUE e 10 CHECK**. Os SELECTs efetivamente executados foram registrados como testes 19 a 22 no `sql/09_testes.sql`. Esses resultados validam quantidades, não necessariamente o nome/tipo/destino de cada campo ou FK; a execução do verificador detalhado `sql/10_validar_modelo.sql` segue pendente.
 
-**Validação de contagens do modelo no DBeaver (20/10/2026):** a equipe confirmou **9 tabelas, 47 colunas, 9 PKs, 9 FKs, 7 UNIQUE e 10 CHECKs** no esquema `public` do banco `koda`. São contagens de objetos, não inspeção individual das definições. Ainda falta executar as consultas detalhadas de `sql/10_validar_modelo.sql`.
+**Validação de contagens do modelo no DBeaver (20/10/2026):** a equipe confirmou **9 tabelas, 47 colunas, 9 PKs, 9 FKs, 7 UNIQUE e 10 CHECKs** no esquema `public` do banco `koda`. São contagens de objetos, não inspeção individual das definições. As nove consultas detalhadas de `sql/10_validar_modelo.sql` foram executadas pela equipe posteriormente, em 20/10/2026, com resultados registrados na seção de complemento de validação física abaixo.
 
-**Auditoria estática complementar do modelo (20/10/2026):** conferidos por comparação automática os 47 nomes das colunas do diagrama e do dicionário em relação ao SQL, inclusive tipos e nulidade, sem divergências encontradas. Revisadas as 9 FKs, cardinalidades, 7 UNIQUE adicionais, 9 PKs e 10 CHECKs esperados. Ampliado `sql/10_validar_modelo.sql` com testes somente de leitura de tabelas, colunas, tipos, NOT NULL, identidade, PK/UNIQUE por coluna, FK, ações de exclusão/atualização, CHECK por tabela e presença de DEFAULTs. **Ainda não executado pela equipe no DBeaver**; nenhuma conclusão sobre resultado físico foi registrada.
+**Auditoria estática complementar do modelo (20/10/2026):** conferidos por comparação automática os 47 nomes das colunas do diagrama e do dicionário em relação ao SQL, inclusive tipos e nulidade, sem divergências encontradas. Revisadas as 9 FKs, cardinalidades, 7 UNIQUE adicionais, 9 PKs e 10 CHECKs esperados. Ampliado `sql/10_validar_modelo.sql` com testes somente de leitura de tabelas, colunas, tipos, NOT NULL, identidade, PK/UNIQUE por coluna, FK, ações de exclusão/atualização, CHECK por tabela e presença de DEFAULTs. **Situação histórica do momento da revisão estática:** ainda não havia sido executado no DBeaver. **Atualização de 20/10/2026:** a equipe executou todos os nove testes e informou resultados satisfatórios, registrados abaixo.
 
 ## Registro de execução informado pela equipe — 20/10/2026
 
@@ -127,7 +127,7 @@ ORDER BY unidades_vendidas DESC;
 
 **Teste de conexão dos roles (20/10/2026):** a equipe confirmou que os usuários `koda_leitor`, `koda_api` e `koda_auditor` aparecem com `rolcanlogin = true` e `has_database_privilege(..., 'CONNECT') = true` no banco `koda`. O teste foi incluído no `sql/09_testes.sql` como teste 18. É conferência das permissões no catálogo, **não** prova de autenticação efetiva nem de senha configurada.
 
-**Login real do usuário de leitura (20/10/2026):** a equipe abriu o SQL Shell (`psql`), conectou-se como administrador, definiu senha privada do usuário `koda_leitor` via `\\password koda_leitor` e informou conexão autenticada bem-sucedida ao banco `koda` usando `\\c koda koda_leitor localhost 5432`, exibindo o prompt `koda=>`. A senha não foi coletada ou versionada. Ainda falta confirmar `SELECT` permitido na tabela `jogo`, `SELECT` negado na tabela `pedido` e autenticação com as demais roles.
+**Login real do usuário de leitura (20/10/2026):** a equipe abriu o SQL Shell (`psql`), conectou-se como administrador, definiu senha privada do usuário `koda_leitor` via `\\password koda_leitor` e informou conexão autenticada bem-sucedida ao banco `koda` usando `\\c koda koda_leitor localhost 5432`, exibindo o prompt `koda=>`. A senha não foi coletada ou versionada. **Atualização posterior em 20/10/2026:** a equipe confirmou SELECT permitido em `jogo`, SELECT negado em `pedido` e autenticação de `koda_api` e `koda_auditor`, conforme tabela de testes autenticados abaixo.
 
 **Backup informado como concluído (20/10/2026 às 15:38:15, GMT-03:00):**
 - No DBeaver, a equipe selecionou backup completo e formato **Custom** (`pg_dump`), com extensão sugerida `.backup` para o arquivo.
@@ -140,7 +140,7 @@ ORDER BY unidades_vendidas DESC;
 - O requisito de demonstração do fluxo de **backup e restore** tem evidência de recuperação dos dados e principais objetos. Ainda convém inspecionar o log completo de `pg_restore` para eventuais avisos e guardar os prints para a apresentação; as permissões de login globais não fazem parte do backup do banco.
 - O `pg_dump` de um banco não faz backup dos usuários/grupos globais do cluster PostgreSQL. Os comandos de criação de roles estão documentados separadamente em `sql/07_permissoes.sql`.
 
-**Próximos testes:** preservar o arquivo `.backup`; executar as consultas detalhadas do modelo no banco `koda`, testar permissões reais das roles e casos negativos adicionais das procedures, revisar o log de restauração e reunir capturas/logs como evidência. O banco original `koda` permanece como ambiente de trabalho.
+**Próximas ações de entrega:** preservar o arquivo `.backup`; revisar log integral de restauração e reunir capturas/logs dos testes já concluídos como evidência. O banco original `koda` permanece como ambiente de trabalho. Casos negativos adicionais das procedures são recomendáveis para ampliar cobertura, mas não foram exigidos para considerar o cenário acadêmico testado.
 
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 
