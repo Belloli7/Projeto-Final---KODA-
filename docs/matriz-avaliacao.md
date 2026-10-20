@@ -1,11 +1,11 @@
 # 🎯 Matriz de Avaliação — Trabalho Final Integrado KODA
 
 **Fonte:** Enunciado UNOESC, semestre **2026/02**, disciplinas **Programação II, Engenharia de Software I e Banco de Dados II**.  
-**Propósito:** mostrar todos os critérios de nota, com **peso, evidência e situação** para não esquecer nenhum na entrega.
+**Propósito:** acompanhar os **24 critérios sem apresentação oral** das três disciplinas (Programação II: 9; Engenharia de Software I: 7; Banco de Dados II: 8), com seus pesos originais, evidências e situações. **Este recorte não substitui o enunciado oficial da UNOESC**.
 
 **Legenda:** 🧱 = arquivos/bases já criados, mas sem validação integral; ⏳ = tarefa a concluir. **Nenhuma nota está sendo afirmada.**
 
-## Programação II
+## Programação II — 9 critérios acompanhados
 
 | Nº | Peso | Critério oficial | Onde demonstrar / tarefa | Status |
 |:--:|:--:|---|---|:--:|
@@ -16,11 +16,10 @@
 | 5 | 1,0 | Persistência dos dados | [JDBC](../backend/src/main/java/br/edu/unoesc/koda/repository/JogoRepository.java) + [SQL](../sql/), teste real | 🧱 |
 | 6 | 1,0 | Outros recursos/funcionalidades ao sistema | Escolher recurso extra, implementar e demonstrar | ⏳ |
 | 7 | 1,0 | Versionamento de código usando GitHub | Histórico de commits, participação da equipe | 🧱 |
-| 8 | 1,0 | Apresentação oral (**individual**) | Cada integrante explica parte do funcionamento | ⏳ |
 | 9 | 1,0 | Autoavaliação (**individual**) | Cada integrante realiza avaliação solicitada | ⏳ |
 | 10 | 1,0 | Média da avaliação dos colegas de equipe (**individual**) | Avaliação dos pares conforme docente | ⏳ |
 
-## Engenharia de Software I
+## Engenharia de Software I — 7 critérios acompanhados
 
 | Nº | Peso | Critério oficial | Onde demonstrar / tarefa | Status |
 |:--:|:--:|---|---|:--:|
@@ -31,11 +30,9 @@
 | 5 | 1,0 | Diagrama de classes | [UML classes](uml/classes.puml) alinhado ao Java | 🧱 |
 | 6 | 1,5 | **Metodologia de planejamento de atividades** | [Planejamento](planejamento.md) e quadro de tarefas com responsáveis | 🧱 |
 | 7 | 1,0 | Versionamento Git e GitHub | Commits/branches/PRs da equipe | 🧱 |
-| 8 | 1,0 | Apresentação oral (**individual**) | Preparar explicação dos diagramas | ⏳ |
+## Banco de Dados II — 8 critérios acompanhados
 
-## Banco de Dados II
-
-**Progresso atualizado em 20/10/2026:** **8 critérios técnicos e documentais implementados/testados e 1 pendente (apresentação oral individual)**. No acompanhamento técnico da equipe, sem a apresentação, são **8/8 objetivos concluídos**. Ainda é necessário guardar capturas/logs e submeter os artefatos à avaliação docente; isto **não garante nota**.
+**Progresso atualizado em 20/10/2026:** **8/8 critérios de BDII acompanhados concluídos (100%)**, sem apresentação oral no acompanhamento. Ainda é necessário guardar capturas/logs e submeter os artefatos à avaliação docente; isto **não garante nota**.
 
 **Legenda específica de BDII:** ✅ = requisito implementado e cenário relevante testado pela equipe; 🟡 = existe implementação/documentação, mas ainda falta validação ou acabamento; ⏳ = não realizado.
 
@@ -49,9 +46,7 @@
 | 6 | 1,0 | **2 stored procedures** para regras do sistema | [Confirmar pagamento e cancelar pedido](../sql/06_procedures.sql); sucesso e erros esperados para IDs inexistentes, confirmação repetida e cancelamento de pago | ✅ Implementado e testado |
 | 7 | 1,0 | Políticas e configuração de **backup e restore** | [Política e instruções](backup-restore.md); backup Custom e restauração confirmados no banco separado `koda_restauracao` com dados, 3 views, 2 triggers e 2 procedures | ✅ Backup e restore testados; guardar evidências e conferir log integral |
 | 8 | 1,0 | Escrita, formatação e organização do **README GitHub** | [README](../README.md) atualizado com situação de BDII, links de reprodução, [modelo](modelo-relacional.md), [plano de testes](plano-testes.md) e [políticas](politicas-de-acesso.md) | ✅ Documentação de BDII atualizada; capturas/logs ainda a anexar |
-| 9 | 1,5 | Apresentação oral (**individual**) | Preparar demonstração de consultas, procedimentos, permissões e restauração | ⏳ A preparar |
-
-**Próximos passos para entrega:** (1) guardar capturas/logs dos testes físicos e autenticados, sem credenciais; (2) conferir log completo da restauração; (3) preparar artigo no modelo UNOESC/ABNT e integrar demais artefatos; (4) preparar apresentação exigida pela rubrica oficial. **Os testes locais foram informados pela equipe, não executados pelo assistente.**
+**Próximos passos para entrega:** (1) guardar capturas/logs dos testes físicos e autenticados, sem credenciais; (2) conferir log completo da restauração; (3) preparar artigo no modelo UNOESC/ABNT e integrar demais artefatos; (4) verificar os demais requisitos formais da entrega conforme o enunciado. **Os testes locais foram informados pela equipe, não executados pelo assistente.**
 
 ## Artigo e entrega no README — exigências transversais
 
@@ -69,7 +64,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 | Conclusões do projeto | [Roteiro de artigo](artigo/roteiro-artigo.md) | Redigir após implementação e resultados |
 
 **Pendente:** aplicar o modelo de artigo oficial da trilha UNOESC e confirmar sua conformidade ABNT.  
-**Observação:** pesos transcritos do enunciado sem redistribuição; em caso de dúvida, confirmar com professores.
+**Observação:** pesos originais dos critérios acompanhados, sem redistribuição. O critério de apresentação oral foi omitido deste acompanhamento por solicitação da equipe; as exigências oficiais permanecem conforme o enunciado e devem ser confirmadas com os professores.
 
 ## Checklist final de validação
 
@@ -82,4 +77,4 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 - [ ] Cinco tipos de diagramas consistentes com código e requisitos.
 - [ ] Quadro de planejamento em uso e commits de todos os integrantes.
 - [ ] Artigo no modelo UNOESC/ABNT, com telas e conclusões.
-- [ ] Apresentações e avaliações individuais preparadas.
+- [ ] Autoavaliação e avaliações de colegas da equipe preparadas.
