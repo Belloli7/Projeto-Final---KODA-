@@ -15,7 +15,7 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | T06 | Relatórios | JOINs e VIEWs refletem totais dos pedidos pagos | BDII-02 | ✅ Cenário simples confirmado pela equipe: JOIN de categorias (7 linhas), 3 VIEWs após compra e faturamento preservado em 1 pedido/R$ 79,90 após cancelamento |
 | T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Parcial: 9 tabelas, índices e restrições da tabela `pedido` confirmados; CHECK de `pedido.valor_total >= 0` bloqueou valor negativo; UNIQUE de pagamento por pedido bloqueou duplicidade; FK impediu item com pedido inexistente |
 | T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | 🟡 Parcial: 3 grupos e 3 logins; `has_table_privilege` confirmou `koda_leitor` SELECT jogo=true/pedido=false e `koda_auditor` SELECT auditoria=true/UPDATE=false; `has_function_privilege` confirmou EXECUTE das 2 procedures para `koda_api` e bloqueio ao `koda_leitor`; faltam sessões reais |
-| T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | 🟡 Parcial: arquivo Custom restaurado em `koda_restauracao`; SELECT confirmou nome do banco, 6 jogos, 2 pedidos e 2 pagamentos; objetos e log completo ainda pendentes |
+| T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ✅ Validação acadêmica do cenário: backup Custom restaurado em `koda_restauracao`; 6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 procedures confirmados por consultas; revisar log completo antes de declarar ausência de avisos |
 | T10 | Testes Java e JavaDoc | `mvn test` e `mvn javadoc:javadoc` executados | PII-02/03/04 | ⏳ |
 | T11 | Responsividade/acessibilidade | Interfaces usam teclado, funcionam em desktop/mobile | RNF07 | ⏳ |
 | T12 | Coerência documental | RF, UML, banco, artigo e README correspondentes à entrega | ESI-01–07, BDII-08 | ⏳ |
@@ -93,10 +93,11 @@ ORDER BY unidades_vendidas DESC;
 - A equipe criou o banco separado `koda_restauracao` e confirmou que iniciou o assistente de restauração sobre ele, sem opções `DROP` ou `CREATE DATABASE` e com o arquivo indicado.
 - Captura do log de `pg_restore` mostra restauração de ACLs (inclusive para as três views) e a mensagem **"Tarefa 'Restauração do PostgreSQL' completa" em 20/10/2026 às 15:55:46 GMT-03:00**.
 - **Verificação dos dados concluída pela equipe:** SELECT executado no banco `koda_restauracao` confirmou `current_database() = 'koda_restauracao'`, 6 linhas em `jogo`, 2 em `pedido` e 2 em `pagamento`.
-- **Pendente:** verificar 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures na base restaurada, além de revisar o log completo para eventuais erros/avisos. A mensagem de conclusão sozinha não garante ausência de falhas anteriores.
+- **Verificação de objetos concluída pela equipe:** no banco `koda_restauracao`, consulta ao catálogo confirmou **3 VIEWs**, **2 TRIGGERs não internas** e **2 Stored Procedures** com os nomes esperados.
+- O requisito de demonstração do fluxo de **backup e restore** tem evidência de recuperação dos dados e principais objetos. Ainda convém inspecionar o log completo de `pg_restore` para eventuais avisos e guardar os prints para a apresentação; as permissões de login globais não fazem parte do backup do banco.
 - O `pg_dump` de um banco não faz backup dos usuários/grupos globais do cluster PostgreSQL. Os comandos de criação de roles estão documentados separadamente em `sql/07_permissoes.sql`.
 
-**Próximos testes:** conferir objetos restaurados, testar login com roles e casos negativos das procedures. Ainda são necessárias capturas de tela e/ou logs de evidência.
+**Próximos testes:** preservar o arquivo `.backup`, retornar ao banco `koda` original para novas atividades; verificar log completo, testar login com roles e casos negativos das procedures. Ainda são necessárias capturas de tela e/ou logs de evidência.
 
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 
