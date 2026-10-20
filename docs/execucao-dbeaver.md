@@ -58,7 +58,7 @@ A equipe executou separadamente, com **Ctrl+Enter**, as funções `fn_auditar_pa
 
 O script [05_triggers.sql](../sql/05_triggers.sql) agora reúne exatamente esses comandos, com `DROP TRIGGER IF EXISTS` para permitir reexecução sem duplicidade, além das consultas de conferência.
 
-**Pendente:** testar de ponta a ponta se alterações em `pagamento` geram linhas na `auditoria_pagamento` e se um `pedido` que passa para `PAGO` libera os jogos na `biblioteca`. A simples presença das triggers não garante ainda o comportamento.
+**Atualização 20/10/2026:** a equipe confirmou auditoria de INSERT com status PENDENTE e liberação automática de Nebula Drift na biblioteca após pagamento aprovado. Falta conferir o registro de UPDATE na auditoria.
 
 ## Procedures criadas no DBeaver
 
@@ -68,7 +68,7 @@ A equipe executou individualmente as Stored Procedures `sp_confirmar_pagamento(b
 - `sp_cancelar_pedido`: permite cancelar somente pedidos abertos e cancela pagamentos pendentes vinculados.
 - As consultas `to_regprocedure(...)` e `information_schema.routines` estão incluídas no [script 06](../sql/06_procedures.sql), que contém o código informado como funcional pela equipe.
 
-**Pendente:** executar `CALL` com pedidos e pagamentos fictícios para validar o efeito real das duas procedures e das duas triggers. A criação dos objetos não é prova de funcionamento das regras de negócio.
+**Atualização 20/10/2026:** a equipe executou `CALL sp_confirmar_pagamento(1)` com pagamento fictício de R$ 79,90; confirmou pedido PAGO, pagamento APROVADO e jogo liberado na biblioteca. Ainda faltam `sp_cancelar_pedido`, testes de erros e duplicidade.
 
 ## Permissões criadas no DBeaver
 
@@ -87,8 +87,14 @@ A equipe confirmou as seguintes verificações em 07, agora registradas em [07_p
 ## Relatórios com JOIN e VIEW
 
 - A equipe executou no DBeaver a consulta de catálogo com `JOIN` entre `jogo`, `jogo_categoria` e `categoria`, retornando **7 linhas** (incluindo o jogo com duas categorias). Essa consulta foi incluída em [08_relatorios.sql](../sql/08_relatorios.sql).
-- **Pendente:** testar os quatro relatórios de vendas, faturamento, jogos mais vendidos e biblioteca com pedidos pagos fictícios. As views desses relatórios já foram criadas, mas os resultados ainda não foram validados.
-- Próximo passo sugerido: executar leitura simples de uma view; depois cadastrar cenário controlado e testar as procedures/triggers com segurança.
+- A equipe confirmou Nebula Drift na biblioteca após o pedido 1 ser pago. **Pendente:** testar os relatórios de vendas, faturamento e jogos mais vendidos após a compra.
+- Próximo passo sugerido: consultar UPDATE na auditoria do pagamento 1 e conferir as views de vendas e faturamento.
+
+## Cenário de compra fictícia informado como validado (20/10/2026)
+
+Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drift**, valor **R$ 79,90**; pagamento **1** inserido como PENDENTE, com auditoria de INSERT confirmada. `CALL sp_confirmar_pagamento(1)` foi executado e o pedido ficou **PAGO**, com pagamento **APROVADO**. Consulta à biblioteca confirmou a liberação do jogo.
+
+**Pendências:** consultar auditoria de UPDATE da aprovação, validar views de faturamento/vendas, testar `sp_cancelar_pedido` e cenários de falha; guardar capturas para apresentação. Mais detalhes em [plano-testes.md](plano-testes.md).
 
 ## Próximas verificações do professor
 
