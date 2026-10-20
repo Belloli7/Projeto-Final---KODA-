@@ -20,7 +20,7 @@ Universidade do Oeste de Santa Catarina (UNOESC) — Ciência da Computação �
 ---
 
 > [!IMPORTANT]
-> **Situação atual:** repositório inicial organizado, com modelo relacional e scripts SQL propostos, API Java inicial de consulta de jogos e interface de catálogo. **Não é uma loja completa**: cadastro/login, carrinho, compra, biblioteca, administração e demais fluxos ainda precisam ser implementados e testados. As funcionalidades não foram validadas em execução neste ambiente.
+> **Situação atual (20/10/2026):** **Banco de Dados II avançado**, com 9 tabelas, 47 colunas, índices, 3 views, 2 triggers, 2 procedures, 3 grupos/3 usuários PostgreSQL e backup/restauração testados localmente pela equipe. Critérios de BDII: **5 implementados/testados, 3 em validação e 1 pendente (apresentação)**; veja a [matriz de avaliação](docs/matriz-avaliacao.md). **O sistema Java/web ainda não é uma loja completa:** cadastro/login do aplicativo, carrinho, integração das compras, biblioteca e administração continuam pendentes. O assistente não executou o PostgreSQL localmente.
 
 ## 📖 Sobre o KODA
 
@@ -268,11 +268,11 @@ O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo 
 | Diagrama de sequência | [PlantUML](docs/uml/sequencia.puml) | 🧱 Inicial |
 | Diagrama de atividades | [PlantUML](docs/uml/atividades.puml) | 🧱 Inicial |
 | Diagrama de estados | [PlantUML](docs/uml/estados.puml) | 🧱 Inicial |
-| SQL de tabelas, índices e views | [sql/](sql/) | 🧱 Versão inicial |
-| Triggers e stored procedures | [sql/](sql/) | 🧱 Versão inicial, testes pendentes |
-| Perfis e privilégios | [Políticas de acesso](docs/politicas-de-acesso.md) | 🧱 Versão inicial |
-| Relatórios com JOINs e views | [Relatórios](docs/relatorios.md) | 🧱 Versão inicial |
-| Backup e restore | [Guia](docs/backup-restore.md) | 🧱 Scripts iniciais |
+| SQL de tabelas, índices e views | [sql/](sql/) | ✅ Scripts de BDII executados e verificados em cenário local |
+| Triggers e stored procedures | [sql/](sql/) | ✅ 2 triggers e 2 procedures com testes de sucesso e erro |
+| Perfis e privilégios | [Políticas de acesso](docs/politicas-de-acesso.md) | 🟡 Roles e GRANTs conferidos; testes autenticados restantes pendentes |
+| Relatórios com JOINs e views | [Relatórios](docs/relatorios.md) | ✅ JOINs e 3 views conferidos em compra/cancelamento |
+| Backup e restore | [Guia](docs/backup-restore.md) | ✅ Backup e restauração em banco separado confirmados; guardar evidências |
 | Telas e artigo ABNT | [Roteiro do artigo](docs/artigo/roteiro-artigo.md) | ⏳ Pendente |
 | JavaDoc e testes | [backend/](backend/) | ⏳ Em andamento |
 
@@ -308,17 +308,19 @@ Os **27 critérios de nota**, com pesos, evidências e pendências, estão organ
 
 </details>
 
-<details><summary><b>Banco de Dados II — 9 critérios</b></summary>
+<details><summary><b>Banco de Dados II — 9 critérios (5 ✅ / 3 🟡 / 1 ⏳)</b></summary>
 
-- [ ] **1,0** — Modelo lógico relacional desenhado e normalizado
-- [ ] **1,0** — SQLs dos relatórios usando JOINs e VIEWs
-- [ ] **1,0** — Scripts de base/tabelas, índices, views e constraints
-- [ ] **1,0** — Acesso: usuários, grupos e privilégios
-- [ ] **1,0** — Duas ou mais triggers para integridade/auditoria
-- [ ] **1,0** — Duas stored procedures para regras do negócio
-- [ ] **1,0** — Políticas e configuração de backup e restore
-- [ ] **1,0** — Escrita, formatação e organização do README GitHub
-- [ ] **1,5** — Apresentação oral (individual)
+- [ ] **1,0** — Modelo lógico relacional e normalização: 🟡 documentação revisada; validação detalhada pendente
+- [x] **1,0** — Relatórios usando JOINs e VIEWs: ✅ implementados e testados
+- [x] **1,0** — Tabelas, índices, views e constraints: ✅ implementados e testados
+- [ ] **1,0** — Usuários, grupos e privilégios: 🟡 resta validar sessões autenticadas
+- [x] **1,0** — Duas triggers: ✅ testadas
+- [x] **1,0** — Duas stored procedures: ✅ testadas
+- [x] **1,0** — Backup e restore: ✅ restauração separada verificada
+- [ ] **1,0** — Organização final do README: 🟡 documentação existente, acabamento pendente
+- [ ] **1,5** — Apresentação oral individual: ⏳ pendente
+
+Status de implementação/testes acadêmicos, **não pontuação garantida**. Ver [detalhamento de BDII](docs/matriz-avaliacao.md).
 
 </details>
 

@@ -2,6 +2,17 @@
 
 **Status:** execução local parcial informada pela equipe em 20/10/2026; resultados ainda precisam de capturas de tela/logs para evidência de entrega. O assistente não executou PostgreSQL localmente.
 
+## Resumo do progresso de Banco de Dados II — 20/10/2026
+
+**Critérios da [matriz de avaliação](matriz-avaliacao.md): 5 ✅, 3 🟡 e 1 ⏳.** A classificação ✅ significa implementação e teste de um cenário acadêmico, não pontuação atribuída pelo docente.
+
+- **✅ Implementados e testados:** relatórios com JOINs e 3 VIEWs; estrutura com 9 tabelas, índices e constraints; 2 TRIGGERs; 2 Stored Procedures; backup Custom restaurado em banco separado.
+- **🟡 Em validação/ajuste:** modelo lógico e normalização (9 tabelas, 47 colunas, 9 PKs, 9 FKs, 7 UNIQUE e 10 CHECK confirmados; verificador detalhado ainda não executado); roles e privilégios (testes de catálogo e login real de `koda_leitor`, faltam negativas/positivas autenticadas); README (organizado, mas faltam evidências e revisão da entrega final).
+- **⏳ Pendente:** apresentação oral individual.
+- **Evidências faltantes:** execução das consultas detalhadas em [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql), testes reais restantes das roles, revisão do log completo de restauração, prints/capturas e roteiro da apresentação.
+
+**Origem dos resultados:** observações e respostas fornecidas pela equipe ao executar no DBeaver/psql. Não houve acesso ou execução remota do PostgreSQL local pelo assistente.
+
 ## Como registrar uma execução
 Para cada caso anotar: identificação, data, responsável, pré-condições, dados fictícios usados, comandos/passos, resultado esperado, observado e captura/log. Nunca incluir senhas nem dados pessoais reais.
 
@@ -13,7 +24,7 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | 🟡 Parcial: pedido 1 PAGO/pagamento APROVADO e biblioteca liberada; pedido 2/pagamento CANCELADO; procedures rejeitaram IDs inexistentes (-9999), cancelamento do pedido pago (1) e confirmação repetida do pagamento aprovado (1); demais cenários de erro pendentes |
 | T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | 🟡 Parcial: INSERT e UPDATE confirmados para pagamentos 1 (APROVADO) e 2 (CANCELADO); falta verificar adulteração por operador |
 | T06 | Relatórios | JOINs e VIEWs refletem totais dos pedidos pagos | BDII-02 | ✅ Cenário simples confirmado pela equipe: JOIN de categorias (7 linhas), 3 VIEWs após compra e faturamento preservado em 1 pedido/R$ 79,90 após cancelamento |
-| T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Parcial: 9 tabelas, índices e restrições da tabela `pedido` confirmados; CHECK de `pedido.valor_total >= 0` bloqueou valor negativo; UNIQUE de pagamento por pedido bloqueou duplicidade; FK impediu item com pedido inexistente |
+| T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Parcial: 9 tabelas, 47 colunas, 9 PKs, 9 FKs, 7 UNIQUE e 10 CHECKs confirmados; índices informados como criados; CHECK de `pedido.valor_total >= 0` bloqueou valor negativo, UNIQUE de pagamento impediu duplicidade e FK rejeitou item com pedido inexistente; falta conferir definições individualmente |
 | T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | 🟡 Parcial: 3 grupos e 3 logins; `has_table_privilege` confirmou `koda_leitor` SELECT jogo=true/pedido=false e `koda_auditor` SELECT auditoria=true/UPDATE=false; `has_function_privilege` confirmou EXECUTE das 2 procedures para `koda_api` e bloqueio ao `koda_leitor`; teste de `koda_api` confirmou INSERT pedido=true, UPDATE pedido=false, UPDATE pagamento=false; `rolcanlogin` e `has_database_privilege(..., CONNECT)` retornaram true/true para os 3 logins; login real via psql com `koda_leitor` confirmado; faltam testes de leitura negada/permitida e login dos demais |
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ✅ Validação acadêmica do cenário: backup Custom restaurado em `koda_restauracao`; 6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 procedures confirmados por consultas; revisar log completo antes de declarar ausência de avisos |
 | T10 | Testes Java e JavaDoc | `mvn test` e `mvn javadoc:javadoc` executados | PII-02/03/04 | ⏳ |
@@ -128,7 +139,7 @@ ORDER BY unidades_vendidas DESC;
 - O requisito de demonstração do fluxo de **backup e restore** tem evidência de recuperação dos dados e principais objetos. Ainda convém inspecionar o log completo de `pg_restore` para eventuais avisos e guardar os prints para a apresentação; as permissões de login globais não fazem parte do backup do banco.
 - O `pg_dump` de um banco não faz backup dos usuários/grupos globais do cluster PostgreSQL. Os comandos de criação de roles estão documentados separadamente em `sql/07_permissoes.sql`.
 
-**Próximos testes:** preservar o arquivo `.backup`, retornar ao banco `koda` original para novas atividades; verificar log completo, testar login com roles e casos negativos das procedures. Ainda são necessárias capturas de tela e/ou logs de evidência.
+**Próximos testes:** preservar o arquivo `.backup`; executar as consultas detalhadas do modelo no banco `koda`, testar permissões reais das roles e casos negativos adicionais das procedures, revisar o log de restauração e reunir capturas/logs como evidência. O banco original `koda` permanece como ambiente de trabalho.
 
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 

@@ -35,17 +35,23 @@
 
 ## Banco de Dados II
 
-| Nº | Peso | Critério oficial | Onde demonstrar / tarefa | Status |
-|:--:|:--:|---|---|:--:|
-| 1 | 1,0 | Modelo lógico relacional desenhado e **normalizado** | [Modelo](modelo-relacional.md), [dicionário](dicionario-de-dados.md), justificativa, [verificador SQL](../sql/10_validar_modelo.sql) | 🟡 Auditoria documental concluída e contagens físicas confirmadas; conferência detalhada pendente |
-| 2 | 1,0 | SQLs de relatórios usando **junções e views** | [JOINs](../sql/08_relatorios.sql) e [views](../sql/04_views.sql) | 🧱 |
-| 3 | 1,0 | Scripts de banco/tabelas, **índices, views, constraints** | [Banco](../sql/00_criar_banco.sql), [tabelas](../sql/01_tabelas.sql), [índices](../sql/02_indices.sql), [views](../sql/04_views.sql) | 🧱 |
-| 4 | 1,0 | Políticas de acesso: **usuários, grupos e privilégios** | [SQL permissões](../sql/07_permissoes.sql), [políticas](politicas-de-acesso.md) | 🧱 |
-| 5 | 1,0 | **2+ triggers** para integridade ou auditoria | [Triggers](../sql/05_triggers.sql), testes de comportamento | 🧱 |
-| 6 | 1,0 | **2 stored procedures** para regras do sistema | [Procedures](../sql/06_procedures.sql), testes e demonstração | 🧱 |
-| 7 | 1,0 | Políticas e configuração de **backup e restore** | [Guia](backup-restore.md) e [scripts](../scripts/), restore de teste | 🧱 |
-| 8 | 1,0 | Escrita, formatação e organização do **README GitHub** | [README](../README.md), documentação em Markdown | 🧱 |
-| 9 | 1,5 | Apresentação oral (**individual**) | Demonstrar SQL, permissões e recuperação | ⏳ |
+**Progresso atualizado em 20/10/2026:** **5 critérios com implementação e testes acadêmicos confirmados**, **3 parcialmente validados** e **1 pendente** (apresentação oral). Este é um acompanhamento de trabalho, **não uma previsão de nota**. A confirmação final dos critérios depende das evidências e da avaliação do professor.
+
+**Legenda específica de BDII:** ✅ = requisito implementado e cenário relevante testado pela equipe; 🟡 = existe implementação/documentação, mas ainda falta validação ou acabamento; ⏳ = não realizado.
+
+| Nº | Peso | Critério oficial | Evidências já disponíveis | Status |
+|:--:|:--:|---|---|---|
+| 1 | 1,0 | Modelo lógico relacional desenhado e **normalizado** | [Modelo de 9 tabelas](modelo-relacional.md), [dicionário de 47 colunas](dicionario-de-dados.md), justificativa 1FN/2FN/3FN; equipe confirmou no DBeaver 9 tabelas, 47 colunas, 9 PK, 9 FK, 7 UNIQUE e 10 CHECK | 🟡 Documentação revisada; [conferência individual do modelo instalado](../sql/10_validar_modelo.sql) ainda não executada |
+| 2 | 1,0 | SQLs de relatórios usando **junções e views** | [JOINs/relatórios](../sql/08_relatorios.sql) e [3 views](../sql/04_views.sql); vendas/faturamento conferidos após compra paga e cancelada | ✅ Implementado e testado |
+| 3 | 1,0 | Scripts de banco/tabelas, **índices, views, constraints** | [Criação do banco](../sql/00_criar_banco.sql), [9 tabelas](../sql/01_tabelas.sql), [índices](../sql/02_indices.sql), [3 views](../sql/04_views.sql); FK/UNIQUE/CHECK testadas com erros esperados | ✅ Implementado e testado no cenário local |
+| 4 | 1,0 | Políticas de acesso: **usuários, grupos e privilégios** | [3 grupos e 3 usuários](../sql/07_permissoes.sql), [políticas](politicas-de-acesso.md), verificações de privilégios; autenticação real de `koda_leitor` via psql | 🟡 Falta testar operações permitidas/negadas em sessão autenticada e demais logins |
+| 5 | 1,0 | **2+ triggers** para integridade ou auditoria | [Auditoria de pagamento e liberação de biblioteca](../sql/05_triggers.sql); eventos INSERT/UPDATE e biblioteca conferidos nos cenários | ✅ Implementado e testado |
+| 6 | 1,0 | **2 stored procedures** para regras do sistema | [Confirmar pagamento e cancelar pedido](../sql/06_procedures.sql); sucesso e erros esperados para IDs inexistentes, confirmação repetida e cancelamento de pago | ✅ Implementado e testado |
+| 7 | 1,0 | Políticas e configuração de **backup e restore** | [Política e instruções](backup-restore.md); backup Custom e restauração confirmados no banco separado `koda_restauracao` com dados, 3 views, 2 triggers e 2 procedures | ✅ Backup e restore testados; guardar evidências e conferir log integral |
+| 8 | 1,0 | Escrita, formatação e organização do **README GitHub** | [README](../README.md), links para SQL, modelo, dicionário e [plano de testes](plano-testes.md) | 🟡 README estruturado; acabamento e coerência com entrega final pendentes |
+| 9 | 1,5 | Apresentação oral (**individual**) | Preparar demonstração de consultas, procedimentos, permissões e restauração | ⏳ A preparar |
+
+**Próximos passos de BDII:** (1) executar e revisar a conferência detalhada de [`10_validar_modelo.sql`](../sql/10_validar_modelo.sql), sem modificar dados; (2) concluir os testes autenticados de perfis de acesso; (3) guardar capturas/logs e revisar o README da entrega; (4) ensaiar a apresentação. **Os testes locais informados pela equipe não são execuções feitas pelo assistente.**
 
 ## Artigo e entrega no README — exigências transversais
 
@@ -54,11 +60,11 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 | Item obrigatório | Arquivo associado | O que falta |
 |---|---|---|
 | Telas do sistema | [Frontend](../frontend/), [capturas](imagens/) | Capturar telas reais da versão funcionando |
-| Scripts de criação do banco | [SQL](../sql/) | Testar sequência e registrar resultados |
-| Diagrama do modelo relacional | [Modelo](modelo-relacional.md) | Validar normalização com professores |
+| Scripts de criação do banco | [SQL](../sql/) | Testes locais realizados; consolidar registros/prints para a entrega |
+| Diagrama do modelo relacional | [Modelo](modelo-relacional.md) | Conferência estática concluída; validação detalhada local e apreciação docente pendentes |
 | Diagramas UML | [UML](uml/) | Revisar equivalência com requisitos e código |
-| Scripts SELECT dos relatórios | [Consultas](../sql/08_relatorios.sql) | Validar valores com dados simulados |
-| Dicionário de dados | [Dicionário](dicionario-de-dados.md) | Detalhar todas as colunas, tipos e nulidade |
+| Scripts SELECT dos relatórios | [Consultas](../sql/08_relatorios.sql) | Valores testados no cenário simulado; anexar evidências |
+| Dicionário de dados | [Dicionário](dicionario-de-dados.md) | 47 colunas, tipos e nulidade documentados; revisão final com professor |
 | Descrição do modelo de negócio | [Requisitos](requisitos.md) | Revisar com equipe |
 | Conclusões do projeto | [Roteiro de artigo](artigo/roteiro-artigo.md) | Redigir após implementação e resultados |
 
