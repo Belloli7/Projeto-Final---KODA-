@@ -312,19 +312,20 @@ Os **27 critérios de nota**, com pesos, evidências e pendências, estão organ
 
 </details>
 
-<details><summary><b>Banco de Dados II — 9 critérios oficiais (8 ✅ / 1 ⏳)</b></summary>
+<details><summary><b>Banco de Dados II — checklist técnico: 100% concluído (8/8 ✅)</b></summary>
 
 - [x] **1,0** — Modelo lógico relacional e normalização: ✅ revisão documental e 9 testes físicos concluídos
 - [x] **1,0** — Relatórios com JOINs e VIEWs: ✅ implementados e testados
 - [x] **1,0** — Tabelas, índices, views e constraints: ✅ implementados e testados
 - [x] **1,0** — Usuários, grupos e privilégios: ✅ 3 logins reais, leituras permitidas e operações negadas conferidas
 - [x] **1,0** — Duas triggers: ✅ testadas
-- [x] **1,0** — Duas stored procedures: ✅ testadas em sucesso e erros esperados
-- [x] **1,0** — Backup e restore: ✅ restauração separada verificada
-- [x] **1,0** — README GitHub: ✅ revisado e organizado com evidências descritas
-- [ ] **1,5** — Apresentação oral individual: ⏳ pendente na rubrica oficial
+- [x] **1,0** — Duas stored procedures: ✅ testadas em cenários de sucesso e erro
+- [x] **1,0** — Backup e restore: ✅ restauração em banco separado verificada
+- [x] **1,0** — README GitHub: ✅ documentação dos resultados de BDII organizada e atualizada
 
-**Acompanhamento técnico (sem apresentação): 8/8 objetivos concluídos.** Capturas/logs e avaliação docente ainda pendentes; o checklist não equivale a nota garantida. Veja [matriz](docs/matriz-avaliacao.md).
+**Status do checklist técnico de BDII: 100% (8 de 8 itens marcados).** Testes locais informados pela equipe; capturas/logs para entrega e avaliação docente continuam pendentes.
+
+**Nota sobre a rubrica oficial:** a apresentação oral individual (1,5 ponto) é um **nono critério** e **não entra neste checklist técnico**, pois ainda não foi realizada. Está registrada separadamente na [matriz de avaliação](docs/matriz-avaliacao.md). Portanto, 100% aqui não significa que todos os critérios oficiais ou a entrega acadêmica estejam concluídos.
 
 </details>
 
