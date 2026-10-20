@@ -207,3 +207,29 @@ BEGIN
     END;
 END;
 $$;
+
+-- Teste 16: Impedir confirmacao repetida de pagamento aprovado.
+DO $$
+DECLARE
+    mensagem TEXT;
+BEGIN
+    BEGIN
+        CALL sp_confirmar_pagamento(1);
+
+        RAISE EXCEPTION
+            'FALHA: pagamento duplicado foi aprovado!';
+
+    EXCEPTION
+        WHEN OTHERS THEN
+            GET STACKED DIAGNOSTICS
+                mensagem = MESSAGE_TEXT;
+
+            IF mensagem = 'Pagamento e pedido precisam estar pendente e aberto.' THEN
+                RAISE NOTICE
+                    'TESTE APROVADO: confirmação repetida bloqueada!';
+            ELSE
+                RAISE;
+            END IF;
+    END;
+END;
+$$;
