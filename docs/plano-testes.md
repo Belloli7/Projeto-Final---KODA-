@@ -4,14 +4,15 @@
 
 ## Resumo do progresso de Banco de Dados II — 20/10/2026
 
-**Critérios da [matriz de avaliação](matriz-avaliacao.md): 5 ✅, 3 🟡 e 1 ⏳.** A classificação ✅ significa implementação e teste de um cenário acadêmico, não pontuação atribuída pelo docente.
+**Acompanhamento técnico sem apresentação: 8/8 objetivos concluídos.** Na [rubrica oficial](matriz-avaliacao.md), **8 critérios implementados/testados e 1 pendente (apresentação oral individual)**. Nenhum checklist equivale a nota atribuída pelo professor.
 
-- **✅ Implementados e testados:** relatórios com JOINs e 3 VIEWs; estrutura com 9 tabelas, índices e constraints; 2 TRIGGERs; 2 Stored Procedures; backup Custom restaurado em banco separado.
-- **🟡 Em validação/ajuste:** modelo lógico e normalização (9 tabelas, 47 colunas, 9 PKs, 9 FKs, 7 UNIQUE e 10 CHECK confirmados; verificador detalhado ainda não executado); roles e privilégios (testes de catálogo e login real de `koda_leitor`, faltam negativas/positivas autenticadas); README (organizado, mas faltam evidências e revisão da entrega final).
-- **⏳ Pendente:** apresentação oral individual.
-- **Evidências faltantes:** execução das consultas detalhadas em [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql), testes reais restantes das roles, revisão do log completo de restauração, prints/capturas e roteiro da apresentação.
+- **Modelo relacional:** os 9 testes somente de leitura do [verificador físico](../sql/10_validar_modelo.sql) foram executados no DBeaver, banco `koda`, com resultados esperados. Testes 1, 2, 3, 5, 6, 7 e 8 retornaram **zero divergências**; teste 4 retornou **OK** para 9 PK, 9 FK, 7 UNIQUE e 10 CHECK; teste 9 apresentou 10 expressões CHECK, revisadas contra [`sql/01_tabelas.sql`](../sql/01_tabelas.sql) sem diferenças identificadas. Esquema: 9 tabelas e 47 colunas.
+- **Relatórios, triggers, procedures e constraints:** JOINs e 3 VIEWs, 2 triggers, 2 procedures e testes positivos/negativos de regras de integridade confirmados no cenário de compra simulada.
+- **Usuários e grupos:** os três perfis PostgreSQL (`koda_leitor`, `koda_api` e `koda_auditor`) autenticaram via SQL Shell (`psql`) e realizaram consultas permitidas e tentativas negadas conforme a matriz de privilégios, detalhadas abaixo.
+- **Backup/restore:** backup Custom do banco `koda` restaurado em `koda_restauracao`, com conferência de 6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 triggers e 2 procedures.
+- **README e documentação:** histórico local, limitações e referências aos arquivos SQL registrados no GitHub.
 
-**Origem dos resultados:** observações e respostas fornecidas pela equipe ao executar no DBeaver/psql. Não houve acesso ou execução remota do PostgreSQL local pelo assistente.
+**Evidência pendente para a entrega:** preservar capturas/logs dos resultados locais (sem senhas ou dados pessoais), revisar o log integral de restauração e obter avaliação docente. **O assistente não teve acesso nem executou o PostgreSQL local.** As confirmações vieram das saídas e respostas da equipe na conversa.
 
 ## Como registrar uma execução
 Para cada caso anotar: identificação, data, responsável, pré-condições, dados fictícios usados, comandos/passos, resultado esperado, observado e captura/log. Nunca incluir senhas nem dados pessoais reais.
@@ -22,14 +23,14 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | T02 | Catálogo, busca e detalhes | Consultas GET válidas e erro para jogo inexistente | PII-01/05 | ⏳ |
 | T03 | Carrinho e pedido | Um ou mais itens, total consistente, preço histórico preservado | PII-01, BDII-03 | 🟡 Parcial: pedido 1 e Nebula Drift inseridos por SQL por R$ 79,90; carrinho Java não testado |
 | T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | 🟡 Parcial: pedido 1 PAGO/pagamento APROVADO e biblioteca liberada; pedido 2/pagamento CANCELADO; procedures rejeitaram IDs inexistentes (-9999), cancelamento do pedido pago (1) e confirmação repetida do pagamento aprovado (1); demais cenários de erro pendentes |
-| T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | 🟡 Parcial: INSERT e UPDATE confirmados para pagamentos 1 (APROVADO) e 2 (CANCELADO); falta verificar adulteração por operador |
+| T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | ✅ INSERT/UPDATE de pagamentos 1 e 2 confirmados; acesso direto do auditor a UPDATE pagamento negado no psql; não é teste de todos os caminhos da API |
 | T06 | Relatórios | JOINs e VIEWs refletem totais dos pedidos pagos | BDII-02 | ✅ Cenário simples confirmado pela equipe: JOIN de categorias (7 linhas), 3 VIEWs após compra e faturamento preservado em 1 pedido/R$ 79,90 após cancelamento |
-| T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Parcial: 9 tabelas, 47 colunas, 9 PKs, 9 FKs, 7 UNIQUE e 10 CHECKs confirmados; índices informados como criados; CHECK de `pedido.valor_total >= 0` bloqueou valor negativo, UNIQUE de pagamento impediu duplicidade e FK rejeitou item com pedido inexistente; falta conferir definições individualmente |
-| T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | 🟡 Parcial: 3 grupos e 3 logins; `has_table_privilege` confirmou `koda_leitor` SELECT jogo=true/pedido=false e `koda_auditor` SELECT auditoria=true/UPDATE=false; `has_function_privilege` confirmou EXECUTE das 2 procedures para `koda_api` e bloqueio ao `koda_leitor`; teste de `koda_api` confirmou INSERT pedido=true, UPDATE pedido=false, UPDATE pagamento=false; `rolcanlogin` e `has_database_privilege(..., CONNECT)` retornaram true/true para os 3 logins; login real via psql com `koda_leitor` confirmado; faltam testes de leitura negada/permitida e login dos demais |
+| T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | ✅ 9/9 verificações detalhadas do modelo aprovadas pela equipe no DBeaver, incluindo PK/FK/UNIQUE/CHECK e DEFAULT; testes negativos de CHECK, UNIQUE e FK aprovados; índices informados como criados |
+| T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | ✅ 3 grupos/3 logins e verificações de catálogo; autenticação real dos três via psql, `SELECT current_user, current_database()` confirmado; leituras permitidas e ações negadas testadas com cada perfil (detalhes abaixo) |
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ✅ Validação acadêmica do cenário: backup Custom restaurado em `koda_restauracao`; 6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 procedures confirmados por consultas; revisar log completo antes de declarar ausência de avisos |
 | T10 | Testes Java e JavaDoc | `mvn test` e `mvn javadoc:javadoc` executados | PII-02/03/04 | ⏳ |
 | T11 | Responsividade/acessibilidade | Interfaces usam teclado, funcionam em desktop/mobile | RNF07 | ⏳ |
-| T12 | Coerência documental | RF, UML, banco, artigo e README correspondentes à entrega | ESI-01–07, BDII-08 | ⏳ |
+| T12 | Coerência documental | RF, UML, banco, artigo e README correspondentes à entrega | ESI-01–07, BDII-08 | 🟡 README e documentos de BDII atualizados; coerência final do sistema, UML e artigo ainda pendente |
 
 Comandos sugeridos, **não executados nem validados aqui**:
 
@@ -144,3 +145,43 @@ ORDER BY unidades_vendidas DESC;
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 
 Antes da entrega, registrar resultados observados e incluir evidências verificáveis.
+
+## Complemento de validação física do modelo — 20/10/2026
+
+**Ambiente:** banco `koda`, PostgreSQL acessado pelo DBeaver. Equipe executou sequencialmente os nove testes do [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql) e confirmou os resultados:
+
+| Teste | Validação | Resultado informado |
+|---|---|---|
+| 1 | Existência das 9 tabelas | 0 divergências |
+| 2 | 47 nomes de colunas, tipos, NOT NULL e identidade | 0 divergências |
+| 3 | 9 relacionamentos de chaves estrangeiras | 0 divergências |
+| 4 | Contagem de restrições | OK: 9 PK, 9 FK, 7 UNIQUE, 10 CHECK |
+| 5 | Colunas integrantes das PK e UNIQUE | 0 divergências |
+| 6 | Ações e validação das FKs | 0 divergências |
+| 7 | Quantidade de CHECK por tabela | 0 divergências |
+| 8 | Presença de DEFAULTs por coluna | 0 divergências |
+| 9 | Conteúdo das expressões CHECK | 10 expressões listadas; confronto com o SQL sem diferença identificada |
+
+**Limite:** isso confirma a correspondência do modelo instalado com o esquema esperado nos nove testes realizados, mas não substitui a análise de normalização pelo professor. Esses testes não alteraram dados.
+
+## Complemento de testes autenticados de acesso — 20/10/2026
+
+**Ambiente:** SQL Shell (`psql`), banco `koda`, logins reais com senhas definidas privadamente via `\password` pelo administrador `postgres`. **Nenhuma senha foi compartilhada ou versionada.** As saídas e confirmações abaixo foram fornecidas pela equipe.
+
+| Usuário autenticado | Comando / ação | Resultado observado |
+|---|---|---|
+| `koda_leitor` | `SELECT current_user, current_database();` | `koda_leitor / koda` |
+| `koda_leitor` | `SELECT id, titulo, preco FROM jogo;` | Permitido; 6 jogos |
+| `koda_leitor` | `SELECT * FROM pedido;` | Negado: permissão negada para `pedido` |
+| `koda_api` | `SELECT current_user, current_database();` | `koda_api / koda` |
+| `koda_api` | `SELECT id, status, valor_total FROM pedido;` | Permitido; pedido 1 PAGO/R$ 79,90 e pedido 2 CANCELADO/R$ 49,90 |
+| `koda_api` | `UPDATE pedido SET status = 'ABERTO' WHERE id = -9999;` | Negado: permissão negada para `pedido` |
+| `koda_auditor` | `SELECT current_user, current_database();` | `koda_auditor / koda` |
+| `koda_auditor` | `SELECT * FROM auditoria_pagamento;` | Permitido; 4 linhas de auditoria (INSERT/UPDATE dos pagamentos 1 e 2) |
+| `koda_auditor` | `SELECT * FROM pedido;` | Negado: permissão negada para `pedido` |
+| `koda_auditor` | `SELECT * FROM vw_faturamento_mensal;` | Permitido; outubro/2026: 1 pedido pago, faturamento R$ 79,90 |
+| `koda_auditor` | `UPDATE pagamento SET status = 'PENDENTE' WHERE id = -9999;` | Negado: permissão negada para `pagamento` |
+
+Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os registros reais; ambos foram bloqueados pelo controle de privilégios. Os testes positivos comprovam o acesso consultivo; não foi realizada operação de INSERT real com a identidade `koda_api` nem execução das procedures sob esse login — os respectivos privilégios foram conferidos por consultas ao catálogo.
+
+**Conclusão:** os três perfis autenticados respeitaram a política acadêmica de acesso nos cenários positivos e negativos testados. A separação de acesso **não constitui endurecimento de segurança suficiente para produção**; consultar [políticas de acesso](politicas-de-acesso.md).
