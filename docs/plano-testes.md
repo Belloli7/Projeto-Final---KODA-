@@ -10,9 +10,9 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | T01 | Cadastro/login e controle de acesso | Cadastro válido, e-mail repetido rejeitado e área admin protegida | PII-01, RNF05/06 | ⏳ |
 | T02 | Catálogo, busca e detalhes | Consultas GET válidas e erro para jogo inexistente | PII-01/05 | ⏳ |
 | T03 | Carrinho e pedido | Um ou mais itens, total consistente, preço histórico preservado | PII-01, BDII-03 | 🟡 Parcial: pedido 1 e Nebula Drift inseridos por SQL por R$ 79,90; carrinho Java não testado |
-| T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | 🟡 Parcial: CALL confirmou pagamento 1, pedido 1 PAGO e jogo na biblioteca; faltam casos de erro/duplicidade |
-| T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | 🟡 Parcial: auditoria de INSERT com status PENDENTE confirmada; UPDATE ainda precisa de consulta |
-| T06 | Relatórios | JOINs e VIEWs refletem totais dos pedidos pagos | BDII-02 | 🟡 Parcial: JOIN jogos/categorias retornou 7 linhas; view de vendas consultada vazia antes da compra; relatórios pós-pagamento pendentes |
+| T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | 🟡 Parcial: pagamento 1 APROVADO, pedido 1 PAGO e biblioteca liberada; procedure de cancelamento alterou pedido 2 e pagamento 2 para CANCELADO; erros/duplicidade pendentes |
+| T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | 🟡 Parcial: INSERT e UPDATE confirmados para pagamentos 1 (APROVADO) e 2 (CANCELADO); falta verificar adulteração por operador |
+| T06 | Relatórios | JOINs e VIEWs refletem totais dos pedidos pagos | BDII-02 | ✅ Cenário simples confirmado pela equipe: JOIN de categorias (7 linhas), 3 VIEWs após compra e faturamento preservado em 1 pedido/R$ 79,90 após cancelamento |
 | T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Parcial: 9 tabelas e índices informados como criados; faltam testes de constraints |
 | T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | 🟡 Parcial: 3 grupos, 3 logins e consultas de ACL confirmados; faltam testes de sessão real por perfil |
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ⏳ |
@@ -40,11 +40,12 @@ psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/08_relatorios.sql
 - Criado pedido **ID 1**, status `ABERTO`, valor total **79,90**.
 - Adicionado jogo **Nebula Drift** (ID 1) como item por **79,90**.
 - Criado pagamento fictício **ID 1**, status `PENDENTE`.
-- Trigger `tg_auditar_pagamento`: equipe confirmou `INSERT` na auditoria com novo status `PENDENTE`.
+- Trigger `tg_auditar_pagamento`: equipe confirmou os eventos `INSERT` (NULL → PENDENTE) e `UPDATE` (PENDENTE → APROVADO) para o pagamento 1.
 - `CALL sp_confirmar_pagamento(1)`: equipe confirmou pedido `PAGO` e pagamento `APROVADO`.
 - Trigger `tg_liberar_biblioteca`: equipe confirmou **Nebula Drift na biblioteca** do cliente fictício via JOIN.
+- Views `vw_faturamento_mensal`, `vw_jogos_mais_vendidos` e `vw_vendas_detalhadas`: equipe confirmou um pedido pago, o jogo Nebula Drift e a receita de R$ 79,90.
 
-**Próximos passos (consultas somente leitura, ainda não executadas):**
+**Consultas executadas para o pedido 1 (resultados confirmados pela equipe):**
 
 ```sql
 -- Confirmar o evento UPDATE que aprovou o pagamento.
@@ -64,6 +65,15 @@ FROM vw_jogos_mais_vendidos
 ORDER BY unidades_vendidas DESC;
 ```
 
-**Não repetir** `CALL sp_confirmar_pagamento(1)`: o pagamento fictício já foi aprovado.
+**Cenário de cancelamento fictício:**
+- Criado pedido **ID 2**, com **Pixel Valley** (jogo ID 5) e valor **R$ 49,90**.
+- Inserido pagamento pendente vinculado ao pedido 2.
+- Executado `CALL sp_cancelar_pedido(2)`; equipe confirmou pedido e pagamento no status `CANCELADO`.
+- Consulta à auditoria do pagamento do pedido 2 mostrou `INSERT` (NULL → PENDENTE) e `UPDATE` (PENDENTE → CANCELADO).
+- Após o cancelamento, a equipe consultou `vw_faturamento_mensal` e confirmou **1 pedido pago** e **faturamento R$ 79,90**: o pedido cancelado não foi somado.
+
+**Próximos testes:** conferir se Pixel Valley não foi liberado na biblioteca; testar constraints e acessos; backup e restauração. Ainda são necessárias capturas de tela e/ou logs de evidência.
+
+**Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 
 Antes da entrega, registrar resultados observados e incluir evidências verificáveis.

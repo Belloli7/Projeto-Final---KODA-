@@ -58,7 +58,7 @@ A equipe executou separadamente, com **Ctrl+Enter**, as funções `fn_auditar_pa
 
 O script [05_triggers.sql](../sql/05_triggers.sql) agora reúne exatamente esses comandos, com `DROP TRIGGER IF EXISTS` para permitir reexecução sem duplicidade, além das consultas de conferência.
 
-**Atualização 20/10/2026:** a equipe confirmou auditoria de INSERT com status PENDENTE e liberação automática de Nebula Drift na biblioteca após pagamento aprovado. Falta conferir o registro de UPDATE na auditoria.
+**Atualização 20/10/2026:** auditoria de INSERT/UPDATE confirmada para a aprovação do pagamento 1 e para o cancelamento do pagamento vinculado ao pedido 2; liberação de Nebula Drift na biblioteca também confirmada. Faltam testes de proteção contra alterações não autorizadas.
 
 ## Procedures criadas no DBeaver
 
@@ -68,7 +68,7 @@ A equipe executou individualmente as Stored Procedures `sp_confirmar_pagamento(b
 - `sp_cancelar_pedido`: permite cancelar somente pedidos abertos e cancela pagamentos pendentes vinculados.
 - As consultas `to_regprocedure(...)` e `information_schema.routines` estão incluídas no [script 06](../sql/06_procedures.sql), que contém o código informado como funcional pela equipe.
 
-**Atualização 20/10/2026:** a equipe executou `CALL sp_confirmar_pagamento(1)` com pagamento fictício de R$ 79,90; confirmou pedido PAGO, pagamento APROVADO e jogo liberado na biblioteca. Ainda faltam `sp_cancelar_pedido`, testes de erros e duplicidade.
+**Atualização 20/10/2026:** `CALL sp_confirmar_pagamento(1)` foi confirmado: pedido PAGO, pagamento APROVADO e Nebula Drift liberado. `CALL sp_cancelar_pedido(2)` também foi confirmado: pedido 2 e pagamento vinculado CANCELADOS. Faltam cenários de erro, duplicidade e verificação de privilégios em sessões reais.
 
 ## Permissões criadas no DBeaver
 
@@ -87,14 +87,16 @@ A equipe confirmou as seguintes verificações em 07, agora registradas em [07_p
 ## Relatórios com JOIN e VIEW
 
 - A equipe executou no DBeaver a consulta de catálogo com `JOIN` entre `jogo`, `jogo_categoria` e `categoria`, retornando **7 linhas** (incluindo o jogo com duas categorias). Essa consulta foi incluída em [08_relatorios.sql](../sql/08_relatorios.sql).
-- A equipe confirmou Nebula Drift na biblioteca após o pedido 1 ser pago. **Pendente:** testar os relatórios de vendas, faturamento e jogos mais vendidos após a compra.
-- Próximo passo sugerido: consultar UPDATE na auditoria do pagamento 1 e conferir as views de vendas e faturamento.
+- A equipe confirmou as três views após a compra de Nebula Drift: faturamento mensal (1 pedido/R$ 79,90), jogos mais vendidos (1 unidade/R$ 79,90) e vendas detalhadas (cliente e jogo). Após o cancelamento do pedido 2 de Pixel Valley, o faturamento **permaneceu em 1 pedido e R$ 79,90**.
+- Próximo passo sugerido: confirmar que Pixel Valley não consta da biblioteca após cancelamento; depois testar constraints, controles de acesso e backup/restore.
 
 ## Cenário de compra fictícia informado como validado (20/10/2026)
 
 Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drift**, valor **R$ 79,90**; pagamento **1** inserido como PENDENTE, com auditoria de INSERT confirmada. `CALL sp_confirmar_pagamento(1)` foi executado e o pedido ficou **PAGO**, com pagamento **APROVADO**. Consulta à biblioteca confirmou a liberação do jogo.
 
-**Pendências:** consultar auditoria de UPDATE da aprovação, validar views de faturamento/vendas, testar `sp_cancelar_pedido` e cenários de falha; guardar capturas para apresentação. Mais detalhes em [plano-testes.md](plano-testes.md).
+**Segundo cenário informado como validado (20/10/2026):** pedido 2 de Pixel Valley, R$ 49,90, com item e pagamento pendente. A equipe executou `CALL sp_cancelar_pedido(2)` e confirmou os status CANCELADO tanto no pedido quanto no pagamento. A auditoria exibiu INSERT (PENDENTE) e UPDATE (PENDENTE → CANCELADO). Nova consulta à view de faturamento manteve **1 pedido pago, R$ 79,90**.
+
+**Pendências:** consulta à biblioteca após cancelamento, cenários de erro, testes de constraints e permissões, backup e restore. Guardar capturas para apresentação. Mais detalhes em [plano-testes.md](plano-testes.md).
 
 ## Próximas verificações do professor
 
