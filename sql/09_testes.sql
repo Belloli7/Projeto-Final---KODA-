@@ -233,3 +233,15 @@ BEGIN
     END;
 END;
 $$;
+
+-- Teste 17: Verificar permissoes de escrita do usuario da aplicacao.
+SELECT
+    has_table_privilege(
+        'koda_api', 'public.pedido', 'INSERT'
+    ) AS pode_criar_pedido,
+    has_table_privilege(
+        'koda_api', 'public.pedido', 'UPDATE'
+    ) AS pode_alterar_pedido,
+    has_table_privilege(
+        'koda_api', 'public.pagamento', 'UPDATE'
+    ) AS pode_alterar_pagamento;
