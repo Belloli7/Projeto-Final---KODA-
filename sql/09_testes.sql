@@ -181,3 +181,29 @@ BEGIN
     END;
 END;
 $$;
+
+-- Teste 15: Impedir cancelamento de pedido ja pago.
+DO $$
+DECLARE
+    mensagem TEXT;
+BEGIN
+    BEGIN
+        CALL sp_cancelar_pedido(1);
+
+        RAISE EXCEPTION
+            'FALHA: pedido pago foi cancelado!';
+
+    EXCEPTION
+        WHEN OTHERS THEN
+            GET STACKED DIAGNOSTICS
+                mensagem = MESSAGE_TEXT;
+
+            IF mensagem = 'Apenas pedidos abertos podem ser cancelados.' THEN
+                RAISE NOTICE
+                    'TESTE APROVADO: cancelamento de pedido pago bloqueado!';
+            ELSE
+                RAISE;
+            END IF;
+    END;
+END;
+$$;
