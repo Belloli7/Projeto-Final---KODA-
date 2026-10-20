@@ -245,3 +245,18 @@ SELECT
     has_table_privilege(
         'koda_api', 'public.pagamento', 'UPDATE'
     ) AS pode_alterar_pagamento;
+
+-- Teste 18: Conferir login habilitado e permissão CONNECT dos usuários.
+SELECT
+    rolname AS usuario,
+    rolcanlogin AS permite_login,
+    has_database_privilege(
+        rolname, 'koda', 'CONNECT'
+    ) AS pode_conectar
+FROM pg_roles
+WHERE rolname IN (
+    'koda_leitor',
+    'koda_api',
+    'koda_auditor'
+)
+ORDER BY rolname;
