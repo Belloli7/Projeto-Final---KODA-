@@ -71,8 +71,9 @@ ORDER BY unidades_vendidas DESC;
 - Executado `CALL sp_cancelar_pedido(2)`; equipe confirmou pedido e pagamento no status `CANCELADO`.
 - Consulta à auditoria do pagamento do pedido 2 mostrou `INSERT` (NULL → PENDENTE) e `UPDATE` (PENDENTE → CANCELADO).
 - Após o cancelamento, a equipe consultou `vw_faturamento_mensal` e confirmou **1 pedido pago** e **faturamento R$ 79,90**: o pedido cancelado não foi somado.
+- Consulta à biblioteca do cliente após o cancelamento: apareceu **somente Nebula Drift**; **Pixel Valley não apareceu**, conforme confirmação da equipe.
 
-**Próximos testes:** conferir se Pixel Valley não foi liberado na biblioteca; testar constraints e acessos; backup e restauração. Ainda são necessárias capturas de tela e/ou logs de evidência.
+**Próximos testes:** testar constraints e acessos; realizar backup e restauração. Ainda são necessárias capturas de tela e/ou logs de evidência.
 
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 
