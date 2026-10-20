@@ -14,7 +14,7 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | 🟡 Parcial: INSERT e UPDATE confirmados para pagamentos 1 (APROVADO) e 2 (CANCELADO); falta verificar adulteração por operador |
 | T06 | Relatórios | JOINs e VIEWs refletem totais dos pedidos pagos | BDII-02 | ✅ Cenário simples confirmado pela equipe: JOIN de categorias (7 linhas), 3 VIEWs após compra e faturamento preservado em 1 pedido/R$ 79,90 após cancelamento |
 | T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Parcial: 9 tabelas, índices e restrições da tabela `pedido` confirmados; CHECK de `pedido.valor_total >= 0` bloqueou valor negativo; UNIQUE de pagamento por pedido bloqueou duplicidade; FK impediu item com pedido inexistente |
-| T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | 🟡 Parcial: 3 grupos, 3 logins e consultas de ACL confirmados; faltam testes de sessão real por perfil |
+| T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | 🟡 Parcial: 3 grupos e 3 logins; `has_table_privilege` confirmou `koda_leitor` SELECT em jogo=true, pedido=false; faltam testes de sessão real por perfil |
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ⏳ |
 | T10 | Testes Java e JavaDoc | `mvn test` e `mvn javadoc:javadoc` executados | PII-02/03/04 | ⏳ |
 | T11 | Responsividade/acessibilidade | Interfaces usam teclado, funcionam em desktop/mobile | RNF07 | ⏳ |
@@ -80,7 +80,9 @@ ORDER BY unidades_vendidas DESC;
 - Teste de `UNIQUE` em `pagamento(pedido_id)`: a equipe confirmou a mensagem `TESTE APROVADO: pagamento duplicado bloqueado!` ao tentar cadastrar outro pagamento para o pedido 1 usando bloco `DO` e captura `unique_violation`. Nenhum pagamento duplicado foi persistido.
 - Teste de `FOREIGN KEY` em `item_pedido(pedido_id)`: a equipe confirmou a mensagem `TESTE APROVADO: chave estrangeira bloqueou o pedido inexistente!` ao tentar inserir item apontando para pedido `-9999` em um bloco `DO` com tratamento `foreign_key_violation`. Nenhum item inválido foi persistido.
 
-**Próximos testes:** permissões (controle de acesso real/ACLs) e backup e restauração. Ainda são necessárias capturas de tela e/ou logs de evidência.
+**Permissão de leitura validada em 20/10/2026:** a equipe confirmou a consulta `has_table_privilege('koda_leitor','public.jogo','SELECT') = true` e `has_table_privilege('koda_leitor','public.pedido','SELECT') = false`. Esta consulta verifica privilégios cadastrados, **não** autenticação numa sessão real com esse usuário.
+
+**Próximos testes:** demais permissões e backup/restauração. Ainda são necessárias capturas de tela e/ou logs de evidência.
 
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 
