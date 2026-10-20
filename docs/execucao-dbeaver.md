@@ -18,7 +18,7 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 | 00 | [00_criar_banco.sql](../sql/00_criar_banco.sql) | Cria database `koda` (executar no database `postgres`) | ✅ Equipe informou criação |
 | 01 | [01_tabelas.sql](../sql/01_tabelas.sql) | Cria as 9 tabelas e constraints | ✅ Consulta mostrou 9 tabelas, segundo execução local |
 | 02 | [02_indices.sql](../sql/02_indices.sql) | Cria índices adicionais | ✅ Equipe informou sucesso |
-| 03 | [03_dados_exemplo.sql](../sql/03_dados_exemplo.sql) | Insere 6 jogos fictícios, categorias e vínculos | 🧱 Equipe confirmou inserção individual de jogos; categorias/vínculos ainda não verificados |
+| 03 | [03_dados_exemplo.sql](../sql/03_dados_exemplo.sql) | Insere 6 jogos fictícios, categorias e vínculos | ✅ Equipe informou 6 jogos, 6 categorias e 7 vínculos exibidos no DBeaver |
 | 04 | [04_views.sql](../sql/04_views.sql) | Cria views de relatórios | ⏳ Pendente |
 | 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ⏳ Pendente |
 | 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ⏳ Pendente |
@@ -27,7 +27,7 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 
 **Status não equivale a teste feito pelo assistente:** os resultados marcados como sucesso foram **informados pela equipe** ao executar no próprio DBeaver. Ainda faltam testes reprodutíveis e evidências para a entrega.
 
-## Próxima conferência: jogos e categorias
+## Conferência de jogos e categorias
 
 Após executar **todos os três INSERTs** do arquivo 03, rode:
 
@@ -38,6 +38,19 @@ SELECT COUNT(*) AS total_vinculos FROM jogo_categoria;
 ```
 
 Em uma instalação nova, o esperado é **6 jogos, 6 categorias e 7 vínculos**. Se os jogos já foram inseridos anteriormente, `ON CONFLICT` evita duplicações. Se os números não conferirem, verifique se o cursor executou apenas um bloco, e se havia transação não confirmada.
+
+## Próxima etapa: criar views
+
+Executar [04_views.sql](../sql/04_views.sql) no banco `koda` e conferir:
+
+```sql
+SELECT table_name
+FROM information_schema.views
+WHERE table_schema = 'public'
+ORDER BY table_name;
+```
+
+Esperado: `vw_faturamento_mensal`, `vw_jogos_mais_vendidos` e `vw_vendas_detalhadas`. Ainda **não testado pela equipe**.
 
 ## Próximas verificações do professor
 

@@ -1,16 +1,21 @@
 -- KODA | 03_dados_exemplo.sql
--- PostgreSQL / DBeaver: conectado ao banco "koda".
--- Para executar TUDO no DBeaver: Alt+X (executar script SQL).
--- Para executar UM bloco por vez: posicione o cursor no INSERT e pressione Ctrl+Enter.
--- Cada comando termina em ponto e virgula (;).
--- ON CONFLICT evita duplicar registros quando o script for repetido.
--- Os seis jogos sao ficticios; Nenhum dado pessoal ou senha e inserido.
+-- Execute no PostgreSQL pelo DBeaver, conectado ao banco "koda".
+-- Ctrl+Enter executa o comando do cursor; Alt+X executa o script inteiro.
+-- Cada comando termina com ponto e virgula (;).
+-- ON CONFLICT evita inserir registros duplicados.
+-- Jogos e categorias sao ficticios; nao contem dados pessoais ou senhas.
 
--- BLOCO 1: cadastrar os jogos (o primeiro ja pode existir no seu banco).
+-- PASSO 1: jogo inicial, inserido separadamente e confirmado pela equipe.
+INSERT INTO jogo (titulo, slug, descricao, preco)
+VALUES (
+    'Nebula Drift', 'nebula-drift',
+    'Jogo de aventura espacial.', 79.90
+)
+ON CONFLICT (slug) DO NOTHING;
+
+-- PASSO 2: os outros cinco jogos (comando confirmado pela equipe).
 INSERT INTO jogo (titulo, slug, descricao, preco)
 VALUES
-    ('Nebula Drift', 'nebula-drift',
-     'Jogo de aventura espacial.', 79.90),
     ('Forja do Norte', 'forja-do-norte',
      'Jogo de RPG em um reino de gelo.', 119.90),
     ('Chrono Circuit', 'chrono-circuit',
@@ -23,7 +28,7 @@ VALUES
      'Jogo de RPG e aventura.', 99.90)
 ON CONFLICT (slug) DO NOTHING;
 
--- BLOCO 2: cadastrar categorias (nao duplica se ja existirem).
+-- PASSO 3: as seis categorias (confirmadas pela equipe).
 INSERT INTO categoria (nome, slug)
 VALUES
     ('Aventura', 'aventura'),
@@ -34,33 +39,32 @@ VALUES
     ('Simulação', 'simulacao')
 ON CONFLICT (slug) DO NOTHING;
 
--- BLOCO 3: vincular jogos e categorias.
+SELECT * FROM categoria ORDER BY id;
+
+-- PASSO 4: sete relacionamentos entre jogos e categorias (confirmados).
 INSERT INTO jogo_categoria (jogo_id, categoria_id)
 SELECT j.id, c.id
-FROM (
-    VALUES
-        ('nebula-drift', 'aventura'),
-        ('forja-do-norte', 'rpg'),
-        ('chrono-circuit', 'acao'),
-        ('noite-no-farol', 'terror'),
-        ('pixel-valley', 'simulacao'),
-        ('lendas-do-eclipse', 'rpg'),
-        ('lendas-do-eclipse', 'aventura')
+FROM (VALUES
+    ('nebula-drift', 'aventura'),
+    ('forja-do-norte', 'rpg'),
+    ('chrono-circuit', 'acao'),
+    ('noite-no-farol', 'terror'),
+    ('pixel-valley', 'simulacao'),
+    ('lendas-do-eclipse', 'rpg'),
+    ('lendas-do-eclipse', 'aventura')
 ) AS rel(jogo_slug, categoria_slug)
 JOIN jogo j ON j.slug = rel.jogo_slug
 JOIN categoria c ON c.slug = rel.categoria_slug
-ON CONFLICT (jogo_id, categoria_id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
--- BLOCO 4: conferência (executar apos os tres INSERTs).
-SELECT id, titulo, preco, ativo
-FROM jogo
-ORDER BY id;
-
-SELECT j.titulo, c.nome AS categoria
+-- PASSO 5: conferir os jogos e as categorias associadas (JOIN).
+SELECT j.titulo AS jogo, c.nome AS categoria
 FROM jogo_categoria jc
 JOIN jogo j ON j.id = jc.jogo_id
 JOIN categoria c ON c.id = jc.categoria_id
-ORDER BY j.titulo, c.nome;
+ORDER BY j.titulo;
 
--- No cadastro inicial esperado: 6 jogos, 6 categorias e 7 vinculos.
--- Se o resultado for diferente, verificar erros no painel de execucao.
+-- Em um banco novo, espera-se 6 jogos, 6 categorias e 7 relacionamentos.
+SELECT (SELECT COUNT(*) FROM jogo) AS total_jogos,
+       (SELECT COUNT(*) FROM categoria) AS total_categorias,
+       (SELECT COUNT(*) FROM jogo_categoria) AS total_vinculos;
