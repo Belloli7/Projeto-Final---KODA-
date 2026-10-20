@@ -82,6 +82,7 @@ A equipe confirmou as seguintes verificações em 07, agora registradas em [07_p
 - Grupo auditoria: leitura do histórico e das views, sem `UPDATE` em pagamentos no teste.
 - Em 20/10/2026, `has_table_privilege` confirmou `SELECT` na tabela `auditoria_pagamento` para `koda_auditor` (true) e `UPDATE` na mesma tabela (false). É conferência da ACL, não substitui um login real.
 - Privilégio `EXECUTE` das duas procedures concedido ao grupo de operação e negado ao leitor no teste de catálogo.
+- Em 20/10/2026, a equipe confirmou via `has_function_privilege` o resultado `true, true, false` para `koda_api` confirmar, `koda_api` cancelar e `koda_leitor` confirmar, respectivamente. Não equivale a um teste de sessão autenticada.
 
 **Faltam:** configuração privada de senhas, teste real de login com as três contas (além da checagem das ACLs), revisão da segurança da aplicação e execução funcional de pagamentos para validar procedures e triggers.
 

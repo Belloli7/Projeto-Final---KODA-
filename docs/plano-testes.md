@@ -14,7 +14,7 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | 🟡 Parcial: INSERT e UPDATE confirmados para pagamentos 1 (APROVADO) e 2 (CANCELADO); falta verificar adulteração por operador |
 | T06 | Relatórios | JOINs e VIEWs refletem totais dos pedidos pagos | BDII-02 | ✅ Cenário simples confirmado pela equipe: JOIN de categorias (7 linhas), 3 VIEWs após compra e faturamento preservado em 1 pedido/R$ 79,90 após cancelamento |
 | T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Parcial: 9 tabelas, índices e restrições da tabela `pedido` confirmados; CHECK de `pedido.valor_total >= 0` bloqueou valor negativo; UNIQUE de pagamento por pedido bloqueou duplicidade; FK impediu item com pedido inexistente |
-| T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | 🟡 Parcial: 3 grupos e 3 logins; `has_table_privilege` confirmou `koda_leitor` SELECT jogo=true, pedido=false, e `koda_auditor` SELECT auditoria=true, UPDATE auditoria=false; faltam sessões reais |
+| T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | 🟡 Parcial: 3 grupos e 3 logins; `has_table_privilege` confirmou `koda_leitor` SELECT jogo=true/pedido=false e `koda_auditor` SELECT auditoria=true/UPDATE=false; `has_function_privilege` confirmou EXECUTE das 2 procedures para `koda_api` e bloqueio ao `koda_leitor`; faltam sessões reais |
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ⏳ |
 | T10 | Testes Java e JavaDoc | `mvn test` e `mvn javadoc:javadoc` executados | PII-02/03/04 | ⏳ |
 | T11 | Responsividade/acessibilidade | Interfaces usam teclado, funcionam em desktop/mobile | RNF07 | ⏳ |
@@ -84,7 +84,9 @@ ORDER BY unidades_vendidas DESC;
 
 **Permissão de auditoria validada em 20/10/2026:** a equipe confirmou `has_table_privilege('koda_auditor', 'public.auditoria_pagamento', 'SELECT') = true` e `has_table_privilege('koda_auditor', 'public.auditoria_pagamento', 'UPDATE') = false`. É teste de privilégios cadastrados; não é teste de login efetivo.
 
-**Próximos testes:** permissão de EXECUTE das procedures para `koda_api` e restrição ao `koda_leitor`; depois, backup/restauração. Ainda são necessárias capturas de tela e/ou logs de evidência.
+**EXECUTE das Stored Procedures validado em 20/10/2026:** a equipe confirmou via `has_function_privilege` o resultado `true, true, false` para: `koda_api` executar `sp_confirmar_pagamento(bigint)`, `koda_api` executar `sp_cancelar_pedido(bigint)` e `koda_leitor` executar `sp_confirmar_pagamento(bigint)`, respectivamente. Este teste verifica as ACLs, não autenticação/login real nem execução com a identidade da aplicação.
+
+**Próximos testes:** backup e restauração em banco **separado**, sem afetar o `koda` original; depois testar login com roles e casos negativos das procedures. Ainda são necessárias capturas de tela e/ou logs de evidência.
 
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 
