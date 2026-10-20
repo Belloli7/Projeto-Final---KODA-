@@ -23,7 +23,7 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 | 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ✅ Equipe confirmou as duas funções e as duas triggers no DBeaver; falta testar comportamento |
 | 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ✅ Equipe confirmou a criação das 2 procedures; testes funcionais pendentes |
 | 07 | [07_permissoes.sql](../sql/07_permissoes.sql) | Cria roles e concede privilégios (requer administrador do banco) | ✅ Equipe confirmou criação de 3 grupos, 3 usuários, vínculos e GRANT/REVOKE no DBeaver; login real ainda não testado |
-| 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Executa SELECTs de relatórios | ⏳ Pendente |
+| 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Executa SELECTs de relatórios | 🧪 Parcial: JOIN de jogos/categorias confirmado com 7 linhas; relatórios de vendas ainda sem testes com pedidos pagos |
 
 **Status não equivale a teste feito pelo assistente:** os resultados marcados como sucesso foram **informados pela equipe** ao executar no próprio DBeaver. Ainda faltam testes reprodutíveis e evidências para a entrega.
 
@@ -83,6 +83,12 @@ A equipe confirmou as seguintes verificações em 07, agora registradas em [07_p
 - Privilégio `EXECUTE` das duas procedures concedido ao grupo de operação e negado ao leitor no teste de catálogo.
 
 **Faltam:** configuração privada de senhas, teste real de login com as três contas (além da checagem das ACLs), revisão da segurança da aplicação e execução funcional de pagamentos para validar procedures e triggers.
+
+## Relatórios com JOIN e VIEW
+
+- A equipe executou no DBeaver a consulta de catálogo com `JOIN` entre `jogo`, `jogo_categoria` e `categoria`, retornando **7 linhas** (incluindo o jogo com duas categorias). Essa consulta foi incluída em [08_relatorios.sql](../sql/08_relatorios.sql).
+- **Pendente:** testar os quatro relatórios de vendas, faturamento, jogos mais vendidos e biblioteca com pedidos pagos fictícios. As views desses relatórios já foram criadas, mas os resultados ainda não foram validados.
+- Próximo passo sugerido: executar leitura simples de uma view; depois cadastrar cenário controlado e testar as procedures/triggers com segurança.
 
 ## Próximas verificações do professor
 

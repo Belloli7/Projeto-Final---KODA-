@@ -1,6 +1,19 @@
 -- SQLs de relatorio exigidos: exemplos com JOINs e VIEWs.
 -- Os resultados de vendas estarao vazios ate existirem pedidos pagos.
 
+-- Relatorio de catalogo: jogos e categorias (JOIN entre 3 tabelas).
+-- Equipe confirmou retorno de 7 linhas no DBeaver com 6 jogos e 7 vinculos.
+SELECT
+    j.titulo AS jogo,
+    c.nome AS categoria,
+    j.preco AS preco
+FROM jogo j
+JOIN jogo_categoria jc
+    ON jc.jogo_id = j.id
+JOIN categoria c
+    ON c.id = jc.categoria_id
+ORDER BY j.titulo, c.nome;
+
 -- Relatorio 1: vendas por cliente (JOIN com view).
 SELECT v.cliente, COUNT(DISTINCT v.pedido_id) AS pedidos,
        SUM(v.valor_venda) AS total_em_jogos
