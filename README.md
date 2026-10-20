@@ -20,7 +20,7 @@ Universidade do Oeste de Santa Catarina (UNOESC) — Ciência da Computação �
 ---
 
 > [!IMPORTANT]
-> **Situação atual (20/10/2026):** **Banco de Dados II avançado**, com 9 tabelas, 47 colunas, índices, 3 views, 2 triggers, 2 procedures, 3 grupos/3 usuários PostgreSQL e backup/restauração testados localmente pela equipe. Critérios de BDII: **5 implementados/testados, 3 em validação e 1 pendente (apresentação)**; veja a [matriz de avaliação](docs/matriz-avaliacao.md). **O sistema Java/web ainda não é uma loja completa:** cadastro/login do aplicativo, carrinho, integração das compras, biblioteca e administração continuam pendentes. O assistente não executou o PostgreSQL localmente.
+> **Situação atual (20/10/2026):** **Banco de Dados II — 8 de 8 objetivos técnicos/documentais concluídos**, conforme testes locais informados pela equipe: modelo de 9 tabelas e 47 colunas validado em 9 testes físicos; JOINs e 3 views; índices e restrições; 2 triggers; 2 procedures; três usuários com login real e verificações de acesso; backup e restauração isolada; documentação atualizada. Na rubrica oficial são **8 de 9 critérios implementados/testados**; a apresentação oral individual segue pendente. Ainda é necessário reunir capturas/logs para entrega e obter a avaliação do professor. **A aplicação Java/web continua incompleta** (cadastro/login do aplicativo, carrinho, compras, biblioteca e administração). Os testes do PostgreSQL local foram executados pela equipe, não pelo assistente. Veja a [matriz](docs/matriz-avaliacao.md) e o [plano de testes](docs/plano-testes.md).
 
 ## 📖 Sobre o KODA
 
@@ -156,7 +156,9 @@ KODA/
 │   ├── 05_triggers.sql
 │   ├── 06_procedures.sql
 │   ├── 07_permissoes.sql
-│   └── 08_relatorios.sql
+│   ├── 08_relatorios.sql
+│   ├── 09_testes.sql
+│   └── 10_validar_modelo.sql
 ├── scripts/
 │   ├── backup.sh
 │   └── restore.sh
@@ -216,7 +218,9 @@ psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/07_permissoes.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/08_relatorios.sql
 ```
 
-**Atenção:** `07_permissoes.sql` requer um usuário com privilégios para criar roles. Após executá-lo, definir senhas individuais no `psql` usando `\password koda_api` e `\password koda_auditor`. **Não colocar senhas no Git.**
+**Atenção:** `07_permissoes.sql` requer um usuário com privilégios para criar roles. Após executá-lo, configurar senhas individuais no `psql` como administrador com `\password koda_leitor`, `\password koda_api` e `\password koda_auditor`. Não executar `\password` como SQL no DBeaver. **Não colocar senhas no Git.**
+
+Para conferir a instalação, executar os 9 testes apenas de leitura de [`sql/10_validar_modelo.sql`](sql/10_validar_modelo.sql) com conexão ao banco `koda`. Os resultados locais confirmados em 20/10/2026 estão no [plano de testes](docs/plano-testes.md).
 
 ### 3 — Iniciar a API Java
 
@@ -259,9 +263,9 @@ O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo 
 | Requisitos funcionais e não funcionais | [Especificação](docs/requisitos.md) | 🧱 Documentados; implementar e testar |
 | Critérios de avaliação das três disciplinas | [Matriz](docs/matriz-avaliacao.md) | 🧱 Mapeados |
 | Descrição dos casos de uso | [Casos de uso](docs/casos-de-uso.md) | 🧱 Primeira versão |
-| Plano de testes e evidências | [Plano](docs/plano-testes.md) | 🟡 Testes de BD executados parcialmente; outras disciplinas pendentes |
+| Plano de testes e evidências | [Plano](docs/plano-testes.md) | ✅ Testes BDII registrados; 🟡 faltam capturas/logs para entrega; outras disciplinas pendentes |
 | Planejamento de atividades | [Planejamento](docs/planejamento.md) | 🧱 Inicial |
-| Modelo lógico normalizado | [Modelo relacional](docs/modelo-relacional.md) | 🟡 Revisado contra SQL; contagens físicas conferidas; validação detalhada pendente |
+| Modelo lógico normalizado | [Modelo relacional](docs/modelo-relacional.md) | ✅ Revisão documental e 9/9 testes físicos detalhados sem divergência |
 | Dicionário de dados | [Dicionário](docs/dicionario-de-dados.md) | ✅ 47 colunas, tipos, nulidade e restrições documentados |
 | Diagrama de casos de uso | [PlantUML](docs/uml/casos-de-uso.puml) | 🧱 Inicial |
 | Diagrama de classes | [PlantUML](docs/uml/classes.puml) | 🧱 Inicial |
@@ -270,7 +274,7 @@ O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo 
 | Diagrama de estados | [PlantUML](docs/uml/estados.puml) | 🧱 Inicial |
 | SQL de tabelas, índices e views | [sql/](sql/) | ✅ Scripts de BDII executados e verificados em cenário local |
 | Triggers e stored procedures | [sql/](sql/) | ✅ 2 triggers e 2 procedures com testes de sucesso e erro |
-| Perfis e privilégios | [Políticas de acesso](docs/politicas-de-acesso.md) | 🟡 Roles e GRANTs conferidos; testes autenticados restantes pendentes |
+| Perfis e privilégios | [Políticas de acesso](docs/politicas-de-acesso.md) | ✅ Três logins reais e testes positivos/negativos de privilégios concluídos |
 | Relatórios com JOINs e views | [Relatórios](docs/relatorios.md) | ✅ JOINs e 3 views conferidos em compra/cancelamento |
 | Backup e restore | [Guia](docs/backup-restore.md) | ✅ Backup e restauração em banco separado confirmados; guardar evidências |
 | Telas e artigo ABNT | [Roteiro do artigo](docs/artigo/roteiro-artigo.md) | ⏳ Pendente |
@@ -308,19 +312,19 @@ Os **27 critérios de nota**, com pesos, evidências e pendências, estão organ
 
 </details>
 
-<details><summary><b>Banco de Dados II — 9 critérios (5 ✅ / 3 🟡 / 1 ⏳)</b></summary>
+<details><summary><b>Banco de Dados II — 9 critérios oficiais (8 ✅ / 1 ⏳)</b></summary>
 
-- [ ] **1,0** — Modelo lógico relacional e normalização: 🟡 documentação revisada; validação detalhada pendente
-- [x] **1,0** — Relatórios usando JOINs e VIEWs: ✅ implementados e testados
+- [x] **1,0** — Modelo lógico relacional e normalização: ✅ revisão documental e 9 testes físicos concluídos
+- [x] **1,0** — Relatórios com JOINs e VIEWs: ✅ implementados e testados
 - [x] **1,0** — Tabelas, índices, views e constraints: ✅ implementados e testados
-- [ ] **1,0** — Usuários, grupos e privilégios: 🟡 resta validar sessões autenticadas
+- [x] **1,0** — Usuários, grupos e privilégios: ✅ 3 logins reais, leituras permitidas e operações negadas conferidas
 - [x] **1,0** — Duas triggers: ✅ testadas
-- [x] **1,0** — Duas stored procedures: ✅ testadas
+- [x] **1,0** — Duas stored procedures: ✅ testadas em sucesso e erros esperados
 - [x] **1,0** — Backup e restore: ✅ restauração separada verificada
-- [ ] **1,0** — Organização final do README: 🟡 documentação existente, acabamento pendente
-- [ ] **1,5** — Apresentação oral individual: ⏳ pendente
+- [x] **1,0** — README GitHub: ✅ revisado e organizado com evidências descritas
+- [ ] **1,5** — Apresentação oral individual: ⏳ pendente na rubrica oficial
 
-Status de implementação/testes acadêmicos, **não pontuação garantida**. Ver [detalhamento de BDII](docs/matriz-avaliacao.md).
+**Acompanhamento técnico (sem apresentação): 8/8 objetivos concluídos.** Capturas/logs e avaliação docente ainda pendentes; o checklist não equivale a nota garantida. Veja [matriz](docs/matriz-avaliacao.md).
 
 </details>
 
