@@ -1,0 +1,20 @@
+@startuml
+start
+:Cliente seleciona jogos;
+:Servidor valida sessão e itens;
+if (Pedido válido?) then (Sim)
+ :Registrar pedido e valores;
+ :Criar pagamento simulado;
+ if (Simulação aprovada?) then (Sim)
+  :Confirmar pagamento por procedure;
+  :Auditar transição;
+  :Adicionar jogos à biblioteca;
+  :Exibir confirmação;
+ else (Não)
+  :Exibir pagamento recusado;
+ endif
+else (Não)
+ :Exibir erros do pedido;
+endif
+stop
+@enduml

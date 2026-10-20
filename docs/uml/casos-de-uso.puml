@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor Visitante
+actor Cliente
+actor Administrador
+rectangle "KODA - proposta de casos de uso" {
+ usecase "Consultar catálogo" as U1
+ usecase "Cadastrar conta" as U2
+ usecase "Autenticar" as U3
+ usecase "Comprar jogos" as U4
+ usecase "Visualizar biblioteca" as U5
+ usecase "Consultar histórico" as U6
+ usecase "Gerenciar catálogo" as U7
+ usecase "Consultar relatórios" as U8
+ usecase "Simular pagamento" as U9
+}
+Visitante --> U1
+Visitante --> U2
+Cliente --> U1
+Cliente --> U3
+Cliente --> U4
+Cliente --> U5
+Cliente --> U6
+Administrador --> U3
+Administrador --> U7
+Administrador --> U8
+U4 ..> U9 : <<include>>
+@enduml

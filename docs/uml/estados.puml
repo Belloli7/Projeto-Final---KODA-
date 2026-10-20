@@ -1,0 +1,9 @@
+@startuml
+title Ciclo de vida do pedido (planejado)
+[*] --> ABERTO : Criar pedido
+ABERTO --> PAGO : Pagamento simulado aprovado
+ABERTO --> CANCELADO : Cancelar pedido
+PAGO --> [*]
+CANCELADO --> [*]
+note right of PAGO : Trigger adiciona jogos na biblioteca.
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+title KODA - compra simulada (fluxo planejado)
+actor Cliente
+participant "Frontend" as F
+participant "API Java" as API
+participant "Serviço de pedido" as S
+database "PostgreSQL" as DB
+Cliente -> F: Seleciona jogos e confirma pedido
+F -> API: Solicitar compra
+API -> S: Validar sessão e carrinho
+S -> DB: Criar pedido e itens
+DB --> S: Pedido aberto
+S -> DB: Criar pagamento simulado pendente
+S -> DB: CALL sp_confirmar_pagamento(id)
+DB -> DB: Trigger auditoria
+DB -> DB: Trigger liberar biblioteca
+DB --> S: Pedido pago
+S --> API: Confirmação
+API --> F: Resposta da compra
+F --> Cliente: Atualizar biblioteca
+note over API,DB: Fluxo ainda não conectado na aplicação Java.
+@enduml

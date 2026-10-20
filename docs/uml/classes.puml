@@ -1,0 +1,33 @@
+@startuml
+skinparam classAttributeIconSize 0
+abstract class Usuario {
+ -id: Long
+ -nome: String
+ -email: String
+ +getPerfil(): String
+}
+class Cliente { +getPerfil(): String }
+class Administrador { +getPerfil(): String }
+class Jogo {
+ -id: Long
+ -titulo: String
+ -preco: BigDecimal
+ +getTitulo(): String
+}
+class JogoService { +listar(): List<Jogo> }
+class JogoRepository { +listarAtivos(): List<Jogo> }
+class JogoController { +listarJogos(): List<Jogo> }
+class Pedido
+class Pagamento
+class Biblioteca
+Usuario <|-- Cliente
+Usuario <|-- Administrador
+Cliente "1" -- "0..*" Pedido
+Pedido "1" -- "0..1" Pagamento
+Cliente "1" -- "0..*" Biblioteca
+Biblioteca "*" -- "1" Jogo
+JogoController --> JogoService
+JogoService --> JogoRepository
+JogoRepository --> Jogo
+note right of Pedido : Entidade futura; ainda não implementada em Java.
+@enduml
