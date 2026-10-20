@@ -102,7 +102,9 @@ Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drif
 
 **Teste de UNIQUE (20/10/2026):** a equipe confirmou a mensagem `TESTE APROVADO: pagamento duplicado bloqueado!` ao tentar `INSERT INTO pagamento (pedido_id, valor) VALUES (1, 79.90)` em bloco `DO` com tratamento de `unique_violation`. Nenhum pagamento duplicado foi gravado.
 
-**Pendências:** FK, cenários de erro, testes de permissões e backup/restore. Guardar capturas para apresentação. Mais detalhes em [plano-testes.md](plano-testes.md).
+**Teste de FOREIGN KEY (20/10/2026):** a equipe confirmou a mensagem `TESTE APROVADO: chave estrangeira bloqueou o pedido inexistente!` ao tentar inserir item com `pedido_id = -9999`; o erro `foreign_key_violation` foi tratado no bloco `DO` e o registro inválido não persistiu.
+
+**Pendências:** cenários de erro, testes de permissões e backup/restore. Guardar capturas para apresentação. Mais detalhes em [plano-testes.md](plano-testes.md).
 
 ## Próximas verificações do professor
 
