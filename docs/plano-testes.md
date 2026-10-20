@@ -38,6 +38,10 @@ A equipe encaminhou o SQL do editor usado durante os testes para separacao dos a
 
 O texto recebido tinha fragmento solto de `AND p.status = 'ABERTO'` sem inicio de instrucao; o fragmento nao foi incluido como codigo executavel. A reorganizacao em GitHub nao significa nova execucao dos testes. 
 
+## Revisão documental do modelo relacional — 20/10/2026
+
+Revisados os arquivos `docs/modelo-relacional.md` e `docs/dicionario-de-dados.md` de acordo com `sql/01_tabelas.sql`. O diagrama agora descreve **9 tabelas**, seus campos e relacionamentos; corrigida a cardinalidade `pedido`–`item_pedido` para refletir que a tabela pode inicialmente não ter itens. O dicionário detalha **47 colunas** com tipos, nulidade, chaves, padrões e regras. Acrescentada justificativa de 1FN, 2FN e 3FN, explicitando os totais armazenados e o preço histórico. **Revisão documental apenas:** nenhuma alteração ou novo teste foi executado no PostgreSQL. A validação acadêmica final da normalização permanece sujeita à avaliação do professor.
+
 ## Registro de execução informado pela equipe — 20/10/2026
 
 **Ambiente:** DBeaver, PostgreSQL `koda`. Registro fundamentado nas respostas e capturas da equipe; não representa execução do banco local pelo assistente.
