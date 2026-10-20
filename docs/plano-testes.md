@@ -4,7 +4,7 @@
 
 ## Resumo do progresso de Banco de Dados II — 20/10/2026
 
-**Acompanhamento técnico sem apresentação: 8/8 objetivos concluídos.** Na [rubrica oficial](matriz-avaliacao.md), **8 critérios implementados/testados e 1 pendente (apresentação oral individual)**. Nenhum checklist equivale a nota atribuída pelo professor.
+**Checklist de BDII sem apresentação oral: 8/8 objetivos concluídos (100%).** A [matriz de acompanhamento](matriz-avaliacao.md) considera apenas os critérios técnicos/documentais das três disciplinas, sem apresentação oral. O acompanhamento não substitui a avaliação oficial nem equivale a nota atribuída pelo professor.
 
 - **Modelo relacional:** os 9 testes somente de leitura do [verificador físico](../sql/10_validar_modelo.sql) foram executados no DBeaver, banco `koda`, com resultados esperados. Testes 1, 2, 3, 5, 6, 7 e 8 retornaram **zero divergências**; teste 4 retornou **OK** para 9 PK, 9 FK, 7 UNIQUE e 10 CHECK; teste 9 apresentou 10 expressões CHECK, revisadas contra [`sql/01_tabelas.sql`](../sql/01_tabelas.sql) sem diferenças identificadas. Esquema: 9 tabelas e 47 colunas.
 - **Relatórios, triggers, procedures e constraints:** JOINs e 3 VIEWs, 2 triggers, 2 procedures e testes positivos/negativos de regras de integridade confirmados no cenário de compra simulada.
