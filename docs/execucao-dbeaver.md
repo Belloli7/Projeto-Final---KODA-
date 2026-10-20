@@ -22,7 +22,7 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 | 04 | [04_views.sql](../sql/04_views.sql) | Cria views de relatórios | ✅ Equipe confirmou que as 3 views foram criadas no DBeaver |
 | 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ✅ Equipe confirmou as duas funções e as duas triggers no DBeaver; falta testar comportamento |
 | 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ✅ Equipe confirmou a criação das 2 procedures; testes funcionais pendentes |
-| 07 | [07_permissoes.sql](../sql/07_permissoes.sql) | Cria roles e concede privilégios (requer administrador do banco) | ⏳ Pendente |
+| 07 | [07_permissoes.sql](../sql/07_permissoes.sql) | Cria roles e concede privilégios (requer administrador do banco) | ✅ Equipe confirmou criação de 3 grupos, 3 usuários, vínculos e GRANT/REVOKE no DBeaver; login real ainda não testado |
 | 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Executa SELECTs de relatórios | ⏳ Pendente |
 
 **Status não equivale a teste feito pelo assistente:** os resultados marcados como sucesso foram **informados pela equipe** ao executar no próprio DBeaver. Ainda faltam testes reprodutíveis e evidências para a entrega.
@@ -69,6 +69,20 @@ A equipe executou individualmente as Stored Procedures `sp_confirmar_pagamento(b
 - As consultas `to_regprocedure(...)` e `information_schema.routines` estão incluídas no [script 06](../sql/06_procedures.sql), que contém o código informado como funcional pela equipe.
 
 **Pendente:** executar `CALL` com pedidos e pagamentos fictícios para validar o efeito real das duas procedures e das duas triggers. A criação dos objetos não é prova de funcionamento das regras de negócio.
+
+## Permissões criadas no DBeaver
+
+A equipe confirmou as seguintes verificações em 07, agora registradas em [07_permissoes.sql](../sql/07_permissoes.sql):
+
+- Usuário conectado com `rolsuper` e `rolcreaterole` verdadeiros.
+- Três grupos `NOLOGIN`: `koda_consulta`, `koda_operacao`, `koda_auditoria`.
+- Três usuários `LOGIN`: `koda_leitor`, `koda_api`, `koda_auditor`, associados respectivamente aos três grupos.
+- Grupo consulta: acesso `SELECT` em jogos e categorias, sem leitura de pedidos no teste.
+- Grupo operação: leitura e inserção nas tabelas autorizadas, sem `UPDATE` direto em pedidos no teste.
+- Grupo auditoria: leitura do histórico e das views, sem `UPDATE` em pagamentos no teste.
+- Privilégio `EXECUTE` das duas procedures concedido ao grupo de operação e negado ao leitor no teste de catálogo.
+
+**Faltam:** configuração privada de senhas, teste real de login com as três contas (além da checagem das ACLs), revisão da segurança da aplicação e execução funcional de pagamentos para validar procedures e triggers.
 
 ## Próximas verificações do professor
 
