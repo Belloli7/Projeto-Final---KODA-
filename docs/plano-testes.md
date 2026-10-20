@@ -15,7 +15,7 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | T06 | Relatórios | JOINs e VIEWs refletem totais dos pedidos pagos | BDII-02 | ✅ Cenário simples confirmado pela equipe: JOIN de categorias (7 linhas), 3 VIEWs após compra e faturamento preservado em 1 pedido/R$ 79,90 após cancelamento |
 | T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Parcial: 9 tabelas, índices e restrições da tabela `pedido` confirmados; CHECK de `pedido.valor_total >= 0` bloqueou valor negativo; UNIQUE de pagamento por pedido bloqueou duplicidade; FK impediu item com pedido inexistente |
 | T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | 🟡 Parcial: 3 grupos e 3 logins; `has_table_privilege` confirmou `koda_leitor` SELECT jogo=true/pedido=false e `koda_auditor` SELECT auditoria=true/UPDATE=false; `has_function_privilege` confirmou EXECUTE das 2 procedures para `koda_api` e bloqueio ao `koda_leitor`; faltam sessões reais |
-| T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | 🟡 Parcial: log do `pg_dump` no DBeaver indica conclusão às 15:38:15 em 20/10/2026 e exportação das 9 tabelas; ainda falta conferir arquivo e restaurar em base separada |
+| T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | 🟡 Parcial: arquivo Custom `.backup` encontrado e `pg_restore` concluído no `koda_restauracao` às 15:55:46 em 20/10/2026; falta validar tabelas, dados e objetos restaurados |
 | T10 | Testes Java e JavaDoc | `mvn test` e `mvn javadoc:javadoc` executados | PII-02/03/04 | ⏳ |
 | T11 | Responsividade/acessibilidade | Interfaces usam teclado, funcionam em desktop/mobile | RNF07 | ⏳ |
 | T12 | Coerência documental | RF, UML, banco, artigo e README correspondentes à entrega | ESI-01–07, BDII-08 | ⏳ |
@@ -89,11 +89,13 @@ ORDER BY unidades_vendidas DESC;
 **Backup informado como concluído (20/10/2026 às 15:38:15, GMT-03:00):**
 - No DBeaver, a equipe selecionou backup completo e formato **Custom** (`pg_dump`), com extensão sugerida `.backup` para o arquivo.
 - Captura de tela do progresso mostra `pg_dump: saving database definition`, operações `dumping contents` nas nove tabelas (`auditoria_pagamento`, `biblioteca`, `categoria`, `item_pedido`, `jogo`, `jogo_categoria`, `pagamento`, `pedido` e `usuario`) e a mensagem de conclusão da tarefa.
-- **Pendente conferir no Windows a existência do arquivo `.backup` e o tamanho não zero; o print não mostra caminho ou nome final.**
-- **Pendente restaurar** em um banco diferente do `koda`, comparar tabelas/linhas e registrar logs. Nenhuma restauração foi informada ainda.
+- A equipe confirmou que localizou o arquivo `C:\\Users\\USUARIO\\dump-koda-202610201538.backup` no Windows. O formato selecionado foi **Custom**. O tamanho do arquivo não foi conferido.
+- A equipe criou o banco separado `koda_restauracao` e confirmou que iniciou o assistente de restauração sobre ele, sem opções `DROP` ou `CREATE DATABASE` e com o arquivo indicado.
+- Captura do log de `pg_restore` mostra restauração de ACLs (inclusive para as três views) e a mensagem **"Tarefa 'Restauração do PostgreSQL' completa" em 20/10/2026 às 15:55:46 GMT-03:00**.
+- **Pendente:** validar com SELECT no banco de destino o nome `koda_restauracao`, número de jogos, pedidos e pagamentos; depois conferir views, triggers e procedures. A captura de conclusão não garante ausência de todas as falhas no log.
 - O `pg_dump` de um banco não faz backup dos usuários/grupos globais do cluster PostgreSQL. Os comandos de criação de roles estão documentados separadamente em `sql/07_permissoes.sql`.
 
-**Próximos testes:** conferir arquivo de backup, restaurar em banco separado sem afetar `koda` e verificar resultados; depois testar login com roles e casos negativos das procedures. Ainda são necessárias capturas de tela e/ou logs de evidência.
+**Próximos testes:** validar dados no `koda_restauracao` por SELECT, depois conferir objetos restaurados; testar login com roles e casos negativos das procedures. Ainda são necessárias capturas de tela e/ou logs de evidência.
 
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 

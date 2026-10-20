@@ -112,7 +112,9 @@ Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drif
 
 A equipe realizou a exportação pelo assistente **Dump do PostgreSQL** do DBeaver, com opção de **backup completo** e formato **Custom**. Captura do log mostrou as nove tabelas exportadas e `Tarefa 'Dump do PostgreSQL' completa` às **15:38:15 (GMT-03:00)**.
 
-**Situação:** execução do `pg_dump` informada como concluída. **Ainda não foi confirmado** o arquivo físico `.backup` no Windows nem foi feita restauração de teste. A equipe foi orientada a procurar o arquivo na pasta configurada, sem executar restore sobre o banco original.
+**Atualização:** arquivo `C:\\Users\\USUARIO\\dump-koda-202610201538.backup` encontrado pela equipe no Windows. O banco `koda_restauracao` foi criado como destino separado. A restauração foi iniciada nele com formato **Custom**, sem `DROP` e sem `CREATE DATABASE`. O print da conclusão mostra `pg_restore` criando ACLs e **"Tarefa 'Restauração do PostgreSQL' completa" às 15:55:46 (GMT-03:00)**.
+
+**Pendente:** abrir SQL Editor conectado ao `koda_restauracao` e executar `SELECT current_database()` junto com contagens de `jogo`, `pedido` e `pagamento`. Em seguida, conferir views, procedures e triggers. Não declarar o restore completamente validado somente pelo texto final de conclusão; o log completo pode conter avisos/erros anteriores.
 
 **Restauração segura:** criar base diferente, por exemplo `koda_restauracao`, e executar a restauração do formato Custom **somente nela**. Conferir tabelas, dados, views, triggers e procedures após concluir. O backup de um banco não inclui automaticamente os roles globais; o script `07_permissoes.sql` documenta sua criação.
 
