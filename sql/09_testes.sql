@@ -149,7 +149,7 @@ SELECT
 -- T04-D: procedure deve recusar identificador de pagamento inexistente.
 -- Teste confirmado pela equipe em 20/10/2026: NOTICE de aprovacao.
 -- A tentativa gera erro esperado, que e capturado sem modificar os dados.
-DO $
+DO $$
 DECLARE
     mensagem TEXT;
 BEGIN
@@ -172,7 +172,34 @@ BEGIN
             END IF;
     END;
 END;
-$;
+$$;
+
+-- T04-E: cancelar pedido que nao existe deve falhar.
+-- Confirmado pela equipe em 20/10/2026 com NOTICE de aprovacao.
+DO $$
+DECLARE
+    mensagem TEXT;
+BEGIN
+    BEGIN
+        CALL sp_cancelar_pedido(-9999);
+
+        RAISE EXCEPTION
+            'FALHA: pedido inexistente foi aceito!';
+
+    EXCEPTION
+        WHEN OTHERS THEN
+            GET STACKED DIAGNOSTICS
+                mensagem = MESSAGE_TEXT;
+
+            IF mensagem = 'Pedido -9999 nao existe.' THEN
+                RAISE NOTICE
+                    'TESTE APROVADO: pedido inexistente bloqueado!';
+            ELSE
+                RAISE;
+            END IF;
+    END;
+END;
+$$;
 
 -- ================================================================
 -- HISTORICO DOS TESTES COM ESCRITA - NAO REEXECUTAR
