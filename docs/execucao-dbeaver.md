@@ -114,7 +114,7 @@ A equipe realizou a exportação pelo assistente **Dump do PostgreSQL** do DBeav
 
 **Atualização:** arquivo `C:\\Users\\USUARIO\\dump-koda-202610201538.backup` encontrado pela equipe no Windows. O banco `koda_restauracao` foi criado como destino separado. A restauração foi iniciada nele com formato **Custom**, sem `DROP` e sem `CREATE DATABASE`. O print da conclusão mostra `pg_restore` criando ACLs e **"Tarefa 'Restauração do PostgreSQL' completa" às 15:55:46 (GMT-03:00)**.
 
-**Pendente:** abrir SQL Editor conectado ao `koda_restauracao` e executar `SELECT current_database()` junto com contagens de `jogo`, `pedido` e `pagamento`. Em seguida, conferir views, procedures e triggers. Não declarar o restore completamente validado somente pelo texto final de conclusão; o log completo pode conter avisos/erros anteriores.
+**Dados restaurados validados:** a equipe executou um SELECT no `koda_restauracao` e confirmou `current_database()` com esse nome, **6 jogos, 2 pedidos e 2 pagamentos**. **Pendente:** conferir as 3 VIEWs, 2 TRIGGERs e 2 procedures restauradas e inspecionar o log completo para eventuais avisos/erros; não declarar o restore integralmente validado apenas pela conclusão da tarefa.
 
 **Restauração segura:** criar base diferente, por exemplo `koda_restauracao`, e executar a restauração do formato Custom **somente nela**. Conferir tabelas, dados, views, triggers e procedures após concluir. O backup de um banco não inclui automaticamente os roles globais; o script `07_permissoes.sql` documenta sua criação.
 
