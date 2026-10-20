@@ -23,7 +23,8 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 | 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ✅ Equipe confirmou as duas funções e as duas triggers no DBeaver; falta testar comportamento |
 | 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ✅ Equipe confirmou a criação das 2 procedures; testes funcionais pendentes |
 | 07 | [07_permissoes.sql](../sql/07_permissoes.sql) | Cria roles e concede privilégios (requer administrador do banco) | ✅ Equipe confirmou criação de 3 grupos, 3 usuários, vínculos e GRANT/REVOKE no DBeaver; login real ainda não testado |
-| 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Executa SELECTs de relatórios | 🧪 Parcial: JOIN de jogos/categorias confirmado com 7 linhas; relatórios de vendas ainda sem testes com pedidos pagos |
+| 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Executa SELECTs de relatórios com JOINs e VIEWs | ✅ Equipe confirmou JOIN de jogos/categorias (7 linhas), relatórios das 3 VIEWs após compra e faturamento após cancelamento |
+| 09 | [09_testes.sql](../sql/09_testes.sql) | Consulta resultados dos cenários, testa constraints com DO e confere privilégios | ✅ Testes SQL informados pela equipe em 20/10/2026; histórico de INSERT/CALL apenas comentado; login real ainda não testado |
 
 **Status não equivale a teste feito pelo assistente:** os resultados marcados como sucesso foram **informados pela equipe** ao executar no próprio DBeaver. Ainda faltam testes reprodutíveis e evidências para a entrega.
 
@@ -121,3 +122,12 @@ A equipe realizou a exportação pelo assistente **Dump do PostgreSQL** do DBeav
 ## Próximas verificações do professor
 
 Para Banco de Dados II será necessário testar **JOINs e VIEWs**, **índices e constraints**, **usuários/grupos e privilégios**, **pelo menos 2 triggers**, **2 stored procedures**, **backup e restore**. Consulte a [matriz de avaliação](matriz-avaliacao.md).
+
+## Separacao dos scripts 08 e 09 (20/10/2026)
+
+O codigo colado pela equipe no chat reunia relatorios e testes no mesmo editor do DBeaver, com marcacao de texto e alguns trechos truncados.
+
+- [08_relatorios.sql](../sql/08_relatorios.sql): mantidas as cinco consultas anteriores e acrescentada a consulta de `vw_vendas_detalhadas` para cliente, jogo, valor e data da venda. Nao modifica registros.
+- [09_testes.sql](../sql/09_testes.sql): consultas de conferência dos pedidos 1/2, pagamentos, auditoria, biblioteca, restricoes CHECK/UNIQUE/FK e privilegios de roles/procedures. A equipe relatou resultados positivos no DBeaver, antes da reorganizacao.
+- Comandos historicos de `INSERT` e `CALL` ficaram dentro de comentario `/* ... */`, **nao executam automaticamente**. O trecho isolado iniciado em `AND p.status = 'ABERTO'` estava incompleto e nao foi inventado como instrucao executavel.
+- **Nenhuma execucao nova desses arquivos foi feita pelo assistente.** Para novos testes, conferir `SELECT current_database()` e preservar o banco original. Guardar evidencias dos resultados.

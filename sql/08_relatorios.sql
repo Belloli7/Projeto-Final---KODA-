@@ -39,3 +39,13 @@ FROM biblioteca b
 JOIN usuario u ON u.id = b.usuario_id
 JOIN jogo j ON j.id = b.jogo_id
 ORDER BY u.nome, b.adquirido_em DESC;
+
+-- Relatorio 5: vendas detalhadas por pedido, cliente e jogo.
+-- Consulta informada pela equipe apos a confirmacao do pedido 1.
+SELECT
+    cliente,
+    jogo,
+    valor_venda,
+    data_pedido
+FROM vw_vendas_detalhadas
+ORDER BY data_pedido DESC;

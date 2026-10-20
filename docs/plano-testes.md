@@ -31,6 +31,13 @@ mvn javadoc:javadoc
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/08_relatorios.sql
 ```
 
+
+## Scripts organizados a partir do editor do DBeaver — 20/10/2026
+
+A equipe encaminhou o SQL do editor usado durante os testes para separacao dos arquivos `08_relatorios.sql` e `09_testes.sql`. O arquivo 08 preserva os relatorios anteriores e acrescenta a consulta de vendas detalhadas; o arquivo 09 contem SELECTs de verificacao, blocos DO de CHECK/UNIQUE/FK e inspecao de privilegios. As insercoes de pedidos/pagamentos e as chamadas `CALL sp_confirmar_pagamento(1)` e `CALL sp_cancelar_pedido(2)` estao documentadas **somente como comentario**, porque ja foram executadas no banco.
+
+O texto recebido tinha fragmento solto de `AND p.status = 'ABERTO'` sem inicio de instrucao; o fragmento nao foi incluido como codigo executavel. A reorganizacao em GitHub nao significa nova execucao dos testes. 
+
 ## Registro de execução informado pela equipe — 20/10/2026
 
 **Ambiente:** DBeaver, PostgreSQL `koda`. Registro fundamentado nas respostas e capturas da equipe; não representa execução do banco local pelo assistente.
