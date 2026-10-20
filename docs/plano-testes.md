@@ -34,7 +34,7 @@ psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/08_relatorios.sql
 
 ## Scripts organizados a partir do editor do DBeaver — 20/10/2026
 
-A equipe encaminhou o SQL do editor usado durante os testes para separacao dos arquivos `08_relatorios.sql` e `09_testes.sql`. O arquivo 08 preserva os relatorios anteriores e acrescenta a consulta de vendas detalhadas; o arquivo 09 contem SELECTs de verificacao, blocos DO de CHECK/UNIQUE/FK e inspecao de privilegios. As insercoes de pedidos/pagamentos e as chamadas `CALL sp_confirmar_pagamento(1)` e `CALL sp_cancelar_pedido(2)` estao documentadas **somente como comentario**, porque ja foram executadas no banco.
+A equipe encaminhou o SQL do editor usado durante os testes para separacao dos arquivos `08_relatorios.sql` e `09_testes.sql`. O arquivo 08 preserva os relatorios anteriores e acrescenta a consulta de vendas detalhadas; o arquivo 09 contem SELECTs de verificacao, blocos DO de CHECK/UNIQUE/FK e inspecao de privilegios. As inserções de pedidos/pagamentos e as chamadas `CALL sp_confirmar_pagamento(1)` e `CALL sp_cancelar_pedido(2)` já executadas estão documentadas no histórico de resultados desta página, **não como comandos reexecutáveis no arquivo 09**. Os scripts 08 e 09 agora usam um comentário breve antes de cada consulta ou teste.
 
 O texto recebido tinha fragmento solto de `AND p.status = 'ABERTO'` sem inicio de instrucao; o fragmento nao foi incluido como codigo executavel. A reorganizacao em GitHub nao significa nova execucao dos testes. 
 

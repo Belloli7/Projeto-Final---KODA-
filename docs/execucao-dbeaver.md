@@ -129,5 +129,5 @@ O codigo colado pela equipe no chat reunia relatorios e testes no mesmo editor d
 
 - [08_relatorios.sql](../sql/08_relatorios.sql): mantidas as cinco consultas anteriores e acrescentada a consulta de `vw_vendas_detalhadas` para cliente, jogo, valor e data da venda. Nao modifica registros.
 - [09_testes.sql](../sql/09_testes.sql): consultas de conferência dos pedidos 1/2, pagamentos, auditoria, biblioteca, restricoes CHECK/UNIQUE/FK e privilegios de roles/procedures. A equipe relatou resultados positivos no DBeaver, antes da reorganizacao.
-- Comandos historicos de `INSERT` e `CALL` ficaram dentro de comentario `/* ... */`, **nao executam automaticamente**. O trecho isolado iniciado em `AND p.status = 'ABERTO'` estava incompleto e nao foi inventado como instrucao executavel.
+- Scripts 08 e 09 revisados para ter um comentário breve antes de cada consulta ou teste. Removido o bloco longo de `INSERT`/`CALL` históricos do arquivo 09 para evitar reexecução de compras; os cenários e os resultados continuam em [plano-testes.md](plano-testes.md). O trecho incompleto do editor original não foi transformado em comando.
 - **Nenhuma execucao nova desses arquivos foi feita pelo assistente.** Para novos testes, conferir `SELECT current_database()` e preservar o banco original. Guardar evidencias dos resultados.
