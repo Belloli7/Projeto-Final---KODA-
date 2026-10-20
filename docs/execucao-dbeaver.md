@@ -100,7 +100,9 @@ Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drif
 
 **Teste de constraints (20/10/2026):** consulta às restrições da tabela `pedido` retornou linhas; a equipe executou um bloco `DO` para tentar inserir pedido com `valor_total = -10.00` e recebeu `TESTE APROVADO: valor negativo bloqueado!`, confirmando o funcionamento do `CHECK`. O teste não deixa dados inválidos persistidos.
 
-**Pendências:** FK, UNIQUE, cenários de erro, testes de permissões e backup/restore. Guardar capturas para apresentação. Guardar capturas para apresentação. Mais detalhes em [plano-testes.md](plano-testes.md).
+**Teste de UNIQUE (20/10/2026):** a equipe confirmou a mensagem `TESTE APROVADO: pagamento duplicado bloqueado!` ao tentar `INSERT INTO pagamento (pedido_id, valor) VALUES (1, 79.90)` em bloco `DO` com tratamento de `unique_violation`. Nenhum pagamento duplicado foi gravado.
+
+**Pendências:** FK, cenários de erro, testes de permissões e backup/restore. Guardar capturas para apresentação. Mais detalhes em [plano-testes.md](plano-testes.md).
 
 ## Próximas verificações do professor
 
