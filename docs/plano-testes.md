@@ -42,6 +42,8 @@ O texto recebido tinha fragmento solto de `AND p.status = 'ABERTO'` sem inicio d
 
 Revisados os arquivos `docs/modelo-relacional.md` e `docs/dicionario-de-dados.md` de acordo com `sql/01_tabelas.sql`. O diagrama agora descreve **9 tabelas**, seus campos e relacionamentos; corrigida a cardinalidade `pedido`–`item_pedido` para refletir que a tabela pode inicialmente não ter itens. O dicionário detalha **47 colunas** com tipos, nulidade, chaves, padrões e regras. Acrescentada justificativa de 1FN, 2FN e 3FN, explicitando os totais armazenados e o preço histórico. **Revisão documental apenas:** nenhuma alteração ou novo teste foi executado no PostgreSQL. A validação acadêmica final da normalização permanece sujeita à avaliação do professor.
 
+**Auditoria estática complementar do modelo (20/10/2026):** feita comparação automatizada dos nomes de colunas do diagrama com as 9 tabelas/47 colunas de `sql/01_tabelas.sql`, sem campos faltando/sobrando. Revisadas as 9 FKs, cardinalidades, 7 UNIQUE adicionais, 9 PKs e 10 CHECKs esperados. Adicionado `sql/10_validar_modelo.sql`, um verificador somente de leitura de tabelas, colunas, tipos, NOT NULL, identidade e chaves/contagens de restrições. **Ainda não executado pela equipe no DBeaver**; nenhuma conclusão sobre resultado físico foi registrada.
+
 ## Registro de execução informado pela equipe — 20/10/2026
 
 **Ambiente:** DBeaver, PostgreSQL `koda`. Registro fundamentado nas respostas e capturas da equipe; não representa execução do banco local pelo assistente.

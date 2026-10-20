@@ -37,7 +37,7 @@
 
 | Nº | Peso | Critério oficial | Onde demonstrar / tarefa | Status |
 |:--:|:--:|---|---|:--:|
-| 1 | 1,0 | Modelo lógico relacional desenhado e **normalizado** | [Modelo](modelo-relacional.md), [dicionário](dicionario-de-dados.md), justificativa | 🧱 |
+| 1 | 1,0 | Modelo lógico relacional desenhado e **normalizado** | [Modelo](modelo-relacional.md), [dicionário](dicionario-de-dados.md), justificativa, [verificador SQL](../sql/10_validar_modelo.sql) | 🟡 Documentação revisada; validação física pendente |
 | 2 | 1,0 | SQLs de relatórios usando **junções e views** | [JOINs](../sql/08_relatorios.sql) e [views](../sql/04_views.sql) | 🧱 |
 | 3 | 1,0 | Scripts de banco/tabelas, **índices, views, constraints** | [Banco](../sql/00_criar_banco.sql), [tabelas](../sql/01_tabelas.sql), [índices](../sql/02_indices.sql), [views](../sql/04_views.sql) | 🧱 |
 | 4 | 1,0 | Políticas de acesso: **usuários, grupos e privilégios** | [SQL permissões](../sql/07_permissoes.sql), [políticas](politicas-de-acesso.md) | 🧱 |

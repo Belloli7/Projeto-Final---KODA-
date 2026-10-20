@@ -108,4 +108,6 @@ Referência do esquema PostgreSQL definido em [sql/01_tabelas.sql](../sql/01_tab
 - Campos `atualizado_em` recebem `now()` **por padrão na inserção**. Suas alterações posteriores são feitas pelos comandos que implementam a regra de negócio; o padrão sozinho não atualiza a coluna automaticamente.
 - O arquivo de criação usa `BIGINT GENERATED ALWAYS AS IDENTITY` em todos os IDs simples. A associação `jogo_categoria` usa PK composta.
 
+**Conferência da estrutura no PostgreSQL:** [10_validar_modelo.sql](../sql/10_validar_modelo.sql) (somente consultas, sem alterar dados).
+
 **Modelo relacional:** [diagrama e justificativa de normalização](modelo-relacional.md). **SQL de referência:** [01_tabelas.sql](../sql/01_tabelas.sql).

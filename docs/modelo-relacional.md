@@ -1,6 +1,6 @@
 # Modelo lógico relacional — KODA
 
-Modelo do banco PostgreSQL usado no projeto acadêmico. O diagrama abaixo representa as **9 tabelas** de `sql/01_tabelas.sql`; tipos detalhados, nulidade e valores padrão estão no [dicionário de dados](dicionario-de-dados.md).
+**Modelo lógico do PostgreSQL, revisado contra o SQL de criação.** O diagrama apresenta as 9 relações e suas 47 colunas. Para ver tamanhos, nulidade, padrões e regras por campo, consulte o [dicionário de dados](dicionario-de-dados.md).
 
 ```mermaid
 erDiagram
@@ -81,30 +81,66 @@ erDiagram
     }
 ```
 
-**Legenda:** PK = chave primária; FK = chave estrangeira; UK = valor único. `||` significa um registro obrigatório no lado indicado; `o{` indica zero ou muitos; `o|` indica zero ou um.
 
-## Relacionamentos e integridade
+**Legenda do diagrama:** `PK` = chave primária; `FK` = chave estrangeira; `UK` = atributo único. `||` significa exatamente um no lado indicado; `o{` significa zero ou muitos; `o|` significa zero ou um. O diagrama indica a cardinalidade efetivamente imposta pelo esquema (não a cardinalidade ideal de uma compra concluída).
 
-- Cada `pedido` pertence a um `usuario`, e cada `item_pedido` associa um pedido a um jogo. `UNIQUE (pedido_id, jogo_id)` evita repetir o mesmo jogo no pedido.
-- `jogo_categoria` implementa o relacionamento muitos-para-muitos entre jogos e categorias usando **chave primária composta**.
-- Um pedido possui no máximo um `pagamento` no modelo atual, graças ao `UNIQUE` de `pagamento.pedido_id`.
-- A tabela `biblioteca` registra quais jogos estão disponíveis para cada usuário. `UNIQUE (usuario_id, jogo_id)` impede duplicar a mesma aquisição.
-- `auditoria_pagamento` guarda os registros de inserção/alteração do status de cada pagamento.
+## Mapeamento das 9 chaves estrangeiras
 
-**Observação importante:** a cardinalidade entre `pedido` e `item_pedido` no diagrama permite inicialmente **zero itens**, pois o esquema não impõe um mínimo por FK. A procedure de confirmação impede pagar um pedido sem itens; isso é uma **regra de negócio**, não uma restrição da tabela.
+| Coluna FK (origem) | Coluna referenciada (destino) |
+|---|---|
+| `jogo_categoria.jogo_id` | `jogo.id` |
+| `jogo_categoria.categoria_id` | `categoria.id` |
+| `pedido.usuario_id` | `usuario.id` |
+| `item_pedido.pedido_id` | `pedido.id` |
+| `item_pedido.jogo_id` | `jogo.id` |
+| `pagamento.pedido_id` | `pedido.id` |
+| `biblioteca.usuario_id` | `usuario.id` |
+| `biblioteca.jogo_id` | `jogo.id` |
+| `auditoria_pagamento.pagamento_id` | `pagamento.id` |
 
-## Justificativa de normalização
+Todas as FKs acima são `NOT NULL` e utilizam `ON DELETE RESTRICT`, conforme `sql/01_tabelas.sql`. Assim, cada linha filha precisa referenciar uma linha pai, e a exclusão do pai é impedida enquanto houver filhos.
 
-- **1ª Forma Normal (1FN):** cada coluna mantém um valor simples; as categorias não são armazenadas como lista em `jogo`, e os itens do pedido ocupam linhas separadas.
-- **2ª Forma Normal (2FN):** a tabela de associação `jogo_categoria` possui PK composta e nenhum atributo não chave dependente de apenas uma parte da chave. As demais tabelas utilizam identificadores como chave primária.
-- **3ª Forma Normal (3FN):** os dados descritivos de usuários, jogos e categorias ficam nas suas respectivas tabelas, e os demais registros os referenciam por FK. Por exemplo, `pedido` guarda `usuario_id`, e não uma cópia de nome e e-mail; `item_pedido` guarda `jogo_id`, e não o título.
+## Cardinalidades e chaves alternativas
 
-### Valores mantidos por regra de negócio
+| Associação | Cardinalidade implementada | Observação |
+|---|---|---|
+| `usuario` → `pedido` | 1 para 0..N | Pedido possui um usuário obrigatório |
+| `usuario` → `biblioteca` | 1 para 0..N | A aquisição aponta para um usuário |
+| `jogo` → `biblioteca` | 1 para 0..N | Um jogo pode estar na biblioteca de vários usuários |
+| `pedido` → `item_pedido` | 1 para 0..N | Pedido **aberto pode ter zero itens**; a confirmação impede pagar sem itens |
+| `jogo` → `item_pedido` | 1 para 0..N | Um jogo pode constar de vários pedidos |
+| `pedido` → `pagamento` | 1 para 0..1 | `pagamento.pedido_id` é obrigatório e `UNIQUE` |
+| `pagamento` → `auditoria_pagamento` | 1 para 0..N | Cada auditoria pertence a um pagamento |
+| `jogo` → `jogo_categoria` | 1 para 0..N | Associação N:N com `categoria` |
+| `categoria` → `jogo_categoria` | 1 para 0..N | Associação N:N com `jogo` |
 
-- `item_pedido.preco_unitario` registra o **preço histórico da venda**, mesmo que `jogo.preco` mude depois.
-- `pedido.valor_total` e `pagamento.valor` guardam valores consolidados da operação. Há uma **redundância controlada**: os valores precisam corresponder à soma dos itens, e a procedure `sp_confirmar_pagamento` valida essa igualdade antes de aprovar.
-- `biblioteca` materializa o direito de acesso após a compra; a trigger `tg_liberar_biblioteca` realiza a liberação quando o pedido muda para `PAGO`.
+**Chaves primárias:** as 9 tabelas têm PK. O relacionamento `jogo_categoria` usa a **PK composta** `(jogo_id, categoria_id)`; as outras oito tabelas usam `id BIGINT GENERATED ALWAYS AS IDENTITY`.
 
-A estrutura segue uma organização relacional normalizada, com dados operacionais derivados armazenados intencionalmente. A revisão documental não substitui a validação do professor nem um teste completo de todas as invariantes.
+**Sete restrições UNIQUE além das PKs:** `usuario(email)`, `jogo(slug)`, `categoria(nome)`, `categoria(slug)`, `item_pedido(pedido_id, jogo_id)`, `pagamento(pedido_id)` e `biblioteca(usuario_id, jogo_id)`. Quando uma unicidade envolve duas colunas, a combinação é única, **não cada coluna individualmente**. Por isso, as unicidades compostas são detalhadas aqui em vez de marcar cada coluna como `UK` no desenho.
 
-**Fontes do projeto:** [criação das tabelas](../sql/01_tabelas.sql) · [Stored Procedures](../sql/06_procedures.sql) · [Triggers](../sql/05_triggers.sql) · [Dicionário completo](dicionario-de-dados.md).
+**Dez restrições CHECK:** validam nome/perfil de usuário, preço de jogo, status/total de pedido, preço de item, modalidade/valor/status de pagamento e operação de auditoria. Veja as expressões integrais em [01_tabelas.sql](../sql/01_tabelas.sql).
+
+## Justificativa da normalização
+
+**Primeira Forma Normal (1FN):** os atributos armazenam valores únicos por coluna; listas de categorias e de itens não ficam dentro da tabela `jogo` ou `pedido`. Cada combinação jogo/categoria e cada item de pedido é uma linha específica.
+
+**Segunda Forma Normal (2FN):** `jogo_categoria`, que tem PK composta, não possui atributos não-chave que dependam somente de `jogo_id` ou somente de `categoria_id`. As outras tabelas têm PK simples; nas tabelas com unicidade composta alternativa, `preco_unitario` descreve a combinação de pedido e jogo, e `adquirido_em` descreve a aquisição de um jogo por usuário.
+
+**Terceira Forma Normal (3FN):** informações descritivas de `usuario`, `jogo` e `categoria` ficam em suas próprias relações. O pedido armazena a FK `usuario_id`, sem copiar nome e e-mail; os itens referenciam jogos sem copiar títulos; pagamentos e auditorias ficam em relações separadas. Essas separações evitam dependências transitivas usuais e reduzem anomalias de atualização.
+
+### Dados históricos, derivados e decisões explícitas
+
+- `item_pedido.preco_unitario` **não é cópia indevida** de `jogo.preco`: representa o preço praticado na transação, que deve permanecer histórico.
+- `pedido.valor_total` e `pagamento.valor` são valores consolidados armazenados por conveniência de operação e auditoria. Há redundância **entre tabelas**; a procedure `sp_confirmar_pagamento` compara os dois valores com a soma dos itens antes da aprovação. As restrições de coluna isoladas não garantem essa igualdade em todas as alterações possíveis.
+- `biblioteca` materializa os direitos de acesso; a trigger `tg_liberar_biblioteca` inclui os jogos quando o pedido passa para `PAGO`.
+- A separação entre `pedido` e `pagamento` preserva o fluxo de estados do pagamento simulado e permite auditoria de suas alterações.
+
+**Limites das garantias atuais:** a modelagem e os CHECKs não impõem sozinhos todas as regras do aplicativo. Por exemplo, a proibição de vender jogo inativo, a consulta apenas dos próprios pedidos e a consistência entre totais durante a criação do pedido dependem da lógica da aplicação/fluxo de operações e dos privilégios. Isso é distinto do requisito acadêmico de desenhar e justificar a estrutura relacional.
+
+## Resultado da conferência
+
+Na revisão estática de **20/10/2026**, as **9 entidades e 47 colunas** do desenho foram comparadas com [01_tabelas.sql](../sql/01_tabelas.sql): **nenhuma coluna faltante ou excedente**. O mapeamento contempla as **9 FKs** e a lista das restrições `PK`, `UNIQUE` e `CHECK` do script. Não foram alterados os dados nem a estrutura do banco.
+
+Para **confirmar a instalação física no DBeaver**, execute o script de leitura [10_validar_modelo.sql](../sql/10_validar_modelo.sql) na conexão do banco `koda`. O script lista eventuais divergências de tabelas, colunas, FKs e totais de restrições. Nenhuma execução desse verificador foi presumida nesta documentação.
+
+**Outras referências:** [Dicionário de dados](dicionario-de-dados.md) · [Índices](../sql/02_indices.sql) · [Procedures](../sql/06_procedures.sql) · [Triggers](../sql/05_triggers.sql) · [Plano de testes](plano-testes.md).
