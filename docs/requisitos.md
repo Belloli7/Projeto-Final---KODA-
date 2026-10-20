@@ -1,42 +1,69 @@
-# Requisitos e modelo de negócio — KODA
+# 📋 Requisitos do Sistema — KODA
 
-**Status: especificação inicial (sujeita à validação com a equipe e os professores).**
+> **Versão inicial (2026/02).** Estes requisitos foram propostos a partir da descrição do KODA feita pela equipe. **Não são uma transcrição do enunciado dos professores**, que define os critérios das disciplinas. As funcionalidades precisam ser implementadas, testadas e revistas durante o desenvolvimento.
 
-## Negócio
-Plataforma acadêmica para comercialização simulada de jogos digitais. O visitante visualiza o catálogo; o cliente autenticado poderá realizar pedidos, ter pagamento simulado e consultar sua biblioteca; o administrador gerencia catálogo e relatórios.
+## 1. Visão do sistema e modelo de negócio
 
-## Requisitos funcionais
-| ID | Regra/funcionalidade |
-|---|---|
-| RF01 | Cadastrar conta com e-mail único e senha armazenada como hash seguro. |
-| RF02 | Autenticar cliente e administrador e proteger rotas por perfil. |
-| RF03 | Listar jogos ativos e filtrar por título/categoria. |
-| RF04 | Exibir preço, descrição, categorias e dados de um jogo. |
-| RF05 | Criar pedido com jogos escolhidos e preço congelado por item. |
-| RF06 | Simular pagamento: aprovar ou recusar sem transação bancária real. |
-| RF07 | Liberar biblioteca após pedido pago, sem duplicar licenças. |
-| RF08 | Exibir histórico de pedidos do usuário autenticado. |
-| RF09 | Permitir CRUD controlado de catálogo ao administrador. |
-| RF10 | Consultar faturamento, vendas e jogos mais vendidos com views/joins. |
-| RF11 | Registrar auditoria de alterações de pagamento. |
-| RF12 | Produzir backup, testar restauração e documentar recuperação. |
+O **KODA** é uma plataforma web acadêmica para venda **simulada** de jogos digitais e gerenciamento de biblioteca pessoal. Não há pagamento real, armazenamento de dados de cartão nem distribuição de licenças reais.
 
-## Requisitos não funcionais
-- RNF01 — Backend em Java com POO e JavaDoc.
-- RNF02 — PostgreSQL com PK, FK, UNIQUE, CHECK, índices, views, duas triggers e duas procedures.
-- RNF03 — Dados pessoais e senhas não devem ser expostos em respostas ou commits.
-- RNF04 — Interface responsiva e textos acessíveis.
-- RNF05 — Uso de commits Git e documentação rastreável no README.
-- RNF06 — Validação da autorização no servidor; não confiar em controles de UI.
+**Atores:** Visitante (pesquisa produtos/cadastra conta); Cliente (consulta, compra e acessa biblioteca); Administrador (mantém catálogo e consulta relatórios); Operador técnico (backup/restore e auditoria do banco).
 
-## Regras de negócio
-1. Um usuário possui e-mail único; a senha é armazenada apenas como hash.
-2. Cada pedido possui ao menos um jogo antes de ser pago.
-3. O preço do pedido é preservado no item_pedido.
-4. Somente pagamento simulado pendente correspondente a pedido aberto pode ser confirmado.
-5. Confirmar pagamento marca pedido como pago e libera jogos na biblioteca.
-6. Uma biblioteca não pode conter o mesmo jogo duplicado para um usuário.
-7. Um pedido pago não pode ser cancelado pelo fluxo simples.
-8. Apenas perfis administrativos gerenciam catálogo; cliente acessa apenas seus próprios dados.
+## 2. Requisitos funcionais (RF)
 
-**Situação:** as regras 1–7 possuem elementos estruturais SQL iniciais; a validação completa, sobretudo autorização e fluxos de API, permanece pendente.
+Os RFs especificam **o que o sistema deve fazer**. Estado: 🧱 = há implementação inicial não validada; ⏳ = pendente. **Nenhum RF está considerado concluído nesta versão.**
+
+| Código | Requisito | Ator | Prioridade | Critério de aceite | Estado |
+|:--:|---|---|:--:|---|---|
+| RF01 | Cadastrar cliente com nome, e-mail e senha. | Visitante | Alta | Cadastro válido persiste; e-mail duplicado é recusado; senha armazenada apenas como hash. | ⏳ |
+| RF02 | Autenticar e encerrar sessões conforme perfil. | Cliente/Admin | Alta | Login válido permite acesso; senha inválida é recusada; usuário comum não acessa área admin. | ⏳ |
+| RF03 | Listar jogos ativos e pesquisar por título/categoria. | Todos | Alta | Listagem e busca retornam jogos esperados; jogos desativados não aparecem. | 🧱 Parcial |
+| RF04 | Mostrar página de detalhes do jogo. | Todos | Alta | Título, preço, descrição, categorias e imagem são mostrados; ID inválido retorna erro adequado. | 🧱 API inicial |
+| RF05 | Montar carrinho e registrar pedido com seus itens. | Cliente | Alta | Pedido tem ao menos 1 item e total calculado; preço histórico preservado. | ⏳ |
+| RF06 | Simular aprovação ou recusa do pagamento. | Cliente | Alta | Aprovação altera pedido para PAGO; aprovação duplicada/inválida é recusada; sem cobrança real. | 🧱 SQL inicial |
+| RF07 | Disponibilizar jogos comprados na biblioteca pessoal. | Cliente | Alta | Após pedido pago, jogos aparecem para o dono sem duplicar. | 🧱 SQL inicial |
+| RF08 | Consultar histórico de pedidos com valores e status. | Cliente | Média | Cliente visualiza apenas seus próprios pedidos. | ⏳ |
+| RF09 | Cadastrar, editar e desativar jogos no painel. | Administrador | Alta | Apenas administradores alteram catálogo; dados e preços são validados. | ⏳ |
+| RF10 | Consultar relatórios de vendas, faturamento e jogos mais vendidos. | Administrador | Alta | Resultados coerentes com vendas pagas, usando **JOINs e VIEWs**. | 🧱 SQL inicial |
+| RF11 | Registrar auditoria de inserção/alteração de pagamentos. | Auditor técnico | Média | Cada evento registra operação, status anterior/novo, data e usuário do banco. | 🧱 Trigger inicial |
+| RF12 | Gerar backup e restaurar banco de teste. | Operador técnico | Alta | Backup criado e restauração verificada em base separada. | 🧱 Scripts iniciais |
+
+## 3. Requisitos não funcionais (RNF)
+
+RNFs definem **qualidade, tecnologia, segurança, manutenção e evidências** do projeto.
+
+| Código | Categoria | Requisito não funcional | Como verificar | Estado |
+|:--:|---|---|---|---|
+| RNF01 | Linguagem / POO | Backend em Java 17+, usando encapsulamento, herança e polimorfismo. | Revisão de classes, testes POO. | 🧱 |
+| RNF02 | Manutenibilidade | Padrão de nomes Java, separação de camadas e documentação **JavaDoc**. | Análise do código e JavaDoc gerado. | 🧱 Parcial |
+| RNF03 | Persistência | PostgreSQL, modelo normalizado, PK/FK, UNIQUE, CHECK, índices e VIEWs. | Execução e testes dos scripts. | 🧱 |
+| RNF04 | Consistência | Duas ou mais triggers e duas procedures para regras de integridade/transações. | Testes de sucesso e erro. | 🧱 |
+| RNF05 | Segurança | Senhas protegidas, nenhuma credencial no Git e dados sensíveis não expostos. | Testar autenticação, acesso e revisão. | ⏳ Parcial |
+| RNF06 | Autorização | Acesso controlado na API e no banco por usuários, roles/grupos e privilégios. | Casos de acesso permitido/negado. | 🧱 Parcial |
+| RNF07 | Interface | Interface responsiva, navegável por teclado, com mensagens claras. | Teste em desktop/mobile e acessibilidade básica. | 🧱 Parcial |
+| RNF08 | Recuperação | Procedimento de backup e restore documentado e reproduzível. | Restore verificado em banco de teste. | 🧱 |
+| RNF09 | Versionamento | GitHub com commits compreensíveis, README organizado e documentação rastreável. | Inspeção de histórico e arquivos. | 🧱 |
+| RNF10 | Testabilidade | Testes de POO, banco, API e fluxos de compra com resultados documentados. | Evidências no [plano de testes](plano-testes.md). | ⏳ |
+| RNF11 | Documentação | Casos de uso, sequência, atividades, estado, classes, artigo UNOESC/ABNT e anexos. | Inspeção dos artefatos e [rubrica](matriz-avaliacao.md). | 🧱 Parcial |
+
+## 4. Regras de negócio
+
+- **RN01:** e-mail de conta deve ser único, com senha armazenada como hash adequado.
+- **RN02:** apenas jogos ativos podem ser vendidos; jogos inativos não aparecem no catálogo.
+- **RN03:** pedido só pode ser confirmado se possuir um ou mais itens.
+- **RN04:** o valor total deve coincidir com a soma dos preços registrados nos itens.
+- **RN05:** apenas pagamento PENDENTE de pedido ABERTO pode ser aprovado.
+- **RN06:** aprovação deve marcar o pedido PAGO e liberar jogos na biblioteca sem duplicatas.
+- **RN07:** pedido PAGO não pode ser cancelado pela procedure de cancelamento simples.
+- **RN08:** o cliente acessa apenas os próprios pedidos/biblioteca, e só o administrador altera o catálogo.
+
+> As restrições SQL já fornecem **parte** dessas garantias. As regras de autorização, cadastro e compra ainda precisam ser implementadas na API.
+
+## 5. Rastreabilidade
+
+- [Casos de uso textuais](casos-de-uso.md) e [diagrama UML](uml/casos-de-uso.puml).
+- [Diagrama relacional](modelo-relacional.md), [dicionário](dicionario-de-dados.md), [tabelas](../sql/01_tabelas.sql).
+- [Relatórios com JOIN e VIEW](relatorios.md), [triggers](../sql/05_triggers.sql), [procedures](../sql/06_procedures.sql).
+- [Matriz de avaliação de **todas as disciplinas**](matriz-avaliacao.md).
+- [Plano de testes e evidências](plano-testes.md).
+
+A especificação será atualizada conforme o código realmente implementado. Não declarar itens concluídos sem teste.

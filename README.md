@@ -13,7 +13,7 @@
 **Trabalho Final Integrado — Programação II • Engenharia de Software I • Banco de Dados II**  
 Universidade do Oeste de Santa Catarina (UNOESC) — Ciência da Computação — São Miguel do Oeste
 
-[Sobre](#-sobre-o-koda) · [Funcionalidades](#-funcionalidades) · [Tecnologias](#-tecnologias) · [Estrutura](#-estrutura-do-repositório) · [Executar](#-como-executar) · [Documentação](#-documentação-e-entregas)
+[Sobre](#-sobre-o-koda) · [Requisitos](#-requisitos-funcionais-e-não-funcionais) · [Tecnologias](#-tecnologias) · [Estrutura](#-estrutura-do-repositório) · [Executar](#-como-executar) · [Documentação](#-documentação-e-entregas)
 
 </div>
 
@@ -37,24 +37,53 @@ O **KODA** é uma aplicação web pensada para **comprar e gerenciar jogos digit
 | Guilherme Bertol | Desenvolvimento e documentação (divisão de tarefas a definir) |
 | Pedro Belloli | Desenvolvimento e documentação (divisão de tarefas a definir) |
 
-## ✨ Funcionalidades
+## 📋 Requisitos funcionais e não funcionais
 
-| Código | Funcionalidade | Estado |
+Os requisitos do **KODA** foram especificados a partir da descrição do negócio. Eles são diferentes dos **critérios oficiais de nota das disciplinas**, detalhados separadamente na [matriz de avaliação](docs/matriz-avaliacao.md).
+
+### ✅ Requisitos funcionais (RF)
+
+O que o sistema **deve fazer**:
+
+| Código | Descrição | Estado |
 |:--:|---|---|
-| RF01 | Cadastro e autenticação de clientes | ⏳ Planejado |
-| RF02 | Catálogo de jogos com informações e preços | 🧱 Base inicial |
-| RF03 | Pesquisa de jogos por título no navegador | 🧱 Base inicial |
-| RF04 | Página de detalhes de um jogo | ⏳ Planejado |
-| RF05 | Carrinho e fechamento de pedido | ⏳ Planejado |
-| RF06 | Pagamento simulado e atualização do pedido | 🧱 SQL inicial |
-| RF07 | Biblioteca pessoal de jogos adquiridos | 🧱 SQL inicial |
-| RF08 | Histórico de compras | ⏳ Planejado |
-| RF09 | Gestão de catálogo por administradores | ⏳ Planejado |
-| RF10 | Relatórios gerenciais de vendas | 🧱 SQL inicial |
-| RF11 | Perfis de acesso e auditoria | 🧱 SQL inicial |
-| RF12 | Rotina de backup e recuperação | 🧱 Scripts iniciais |
+| **RF01** | Cadastrar clientes, com e-mail único e senha protegida | ⏳ Pendente |
+| **RF02** | Autenticar usuários e restringir acesso conforme perfil | ⏳ Pendente |
+| **RF03** | Listar jogos ativos e permitir pesquisa/filtros | 🧱 Parcial |
+| **RF04** | Apresentar detalhes completos dos jogos | 🧱 API inicial |
+| **RF05** | Criar carrinho/pedido com jogos e valores registrados | ⏳ Pendente |
+| **RF06** | Simular pagamento e atualizar o estado do pedido | 🧱 SQL inicial |
+| **RF07** | Disponibilizar biblioteca pessoal com jogos adquiridos | 🧱 SQL inicial |
+| **RF08** | Consultar histórico de pedidos | ⏳ Pendente |
+| **RF09** | Gerenciar jogos no painel administrativo | ⏳ Pendente |
+| **RF10** | Emitir relatórios com JOINs e VIEWs | 🧱 SQL inicial |
+| **RF11** | Auditar alterações em pagamentos | 🧱 Trigger inicial |
+| **RF12** | Gerar backup e restaurar dados de maneira controlada | 🧱 Scripts iniciais |
 
-**Legenda:** 🧱 base criada (não significa requisito validado); ⏳ implementação pendente. Requisitos e regras detalhados em [docs/requisitos.md](docs/requisitos.md).
+### 🔒 Requisitos não funcionais (RNF)
+
+Como o sistema **deve ser construído e funcionar**:
+
+| Código | Descrição |
+|:--:|---|
+| **RNF01** | Java 17+ com encapsulamento, herança e polimorfismo |
+| **RNF02** | Código organizado, seguindo convenções Java e JavaDoc |
+| **RNF03** | PostgreSQL, normalização, constraints, índices, views e persistência |
+| **RNF04** | Transações íntegras com triggers e stored procedures |
+| **RNF05** | Senhas protegidas e credenciais fora do repositório |
+| **RNF06** | Controle de permissões na API e por roles/grupos no banco |
+| **RNF07** | Interface responsiva, acessível e com mensagens claras |
+| **RNF08** | Backup e restore reproduzíveis, com testes |
+| **RNF09** | Versionamento no GitHub e documentação em Markdown |
+| **RNF10** | Testes com evidências para funcionalidades, SQL e POO |
+| **RNF11** | Diagramas UML e artigo conforme modelo UNOESC/ABNT |
+
+📑 [**Especificação completa com prioridades, atores, regras de negócio e critérios de aceite**](docs/requisitos.md)  
+🔀 [**Casos de uso do sistema**](docs/casos-de-uso.md)  
+🎯 [**Todos os 27 critérios de avaliação das três disciplinas, com pesos e evidências**](docs/matriz-avaliacao.md)  
+🧪 [**Plano de testes**](docs/plano-testes.md)
+
+**Legenda:** 🧱 existe base inicial ainda não validada; ⏳ pendente de implementar. Nenhum requisito foi declarado totalmente concluído.
 
 ## 🛠 Tecnologias
 
@@ -133,6 +162,9 @@ KODA/
 │   └── restore.sh
 └── docs/
     ├── requisitos.md
+    ├── matriz-avaliacao.md
+    ├── casos-de-uso.md
+    ├── plano-testes.md
     ├── planejamento.md
     ├── modelo-relacional.md
     ├── dicionario-de-dados.md
@@ -219,7 +251,10 @@ O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo 
 
 | Entrega | Local | Situação |
 |---|---|---|
-| Requisitos e modelo de negócio | [Requisitos](docs/requisitos.md) | 🧱 Inicial |
+| Requisitos funcionais e não funcionais | [Especificação](docs/requisitos.md) | 🧱 Documentados; implementar e testar |
+| Critérios de avaliação das três disciplinas | [Matriz](docs/matriz-avaliacao.md) | 🧱 Mapeados |
+| Descrição dos casos de uso | [Casos de uso](docs/casos-de-uso.md) | 🧱 Primeira versão |
+| Plano de testes e evidências | [Plano](docs/plano-testes.md) | ⏳ Execução pendente |
 | Planejamento de atividades | [Planejamento](docs/planejamento.md) | 🧱 Inicial |
 | Modelo lógico normalizado | [Modelo relacional](docs/modelo-relacional.md) | 🧱 Proposta |
 | Dicionário de dados | [Dicionário](docs/dicionario-de-dados.md) | 🧱 Inicial |
@@ -236,46 +271,53 @@ O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo 
 | Telas e artigo ABNT | [Roteiro do artigo](docs/artigo/roteiro-artigo.md) | ⏳ Pendente |
 | JavaDoc e testes | [backend/](backend/) | ⏳ Em andamento |
 
-### ✅ Checklist de avaliação por disciplina
+### 🎯 Checklist fiel aos critérios de avaliação
 
-<details><summary><b>Programação II</b></summary>
+Os **27 critérios de nota**, com pesos, evidências e pendências, estão organizados em [**docs/matriz-avaliacao.md**](docs/matriz-avaliacao.md). Abaixo a lista de conferência do enunciado; itens não estão marcados como concluídos sem validação.
 
-- [ ] Sistema integralmente implementado
-- [ ] Encapsulamento, herança e polimorfismo aplicados e demonstrados
-- [ ] JavaDoc completo e código legível conforme convenções Java
-- [ ] Persistência dos dados
-- [ ] Funcionalidades adicionais
-- [ ] Versionamento no GitHub
-- [ ] Apresentação oral e avaliações individuais
+<details><summary><b>Programação II — 10 critérios</b></summary>
 
-</details>
-
-<details><summary><b>Engenharia de Software I</b></summary>
-
-- [ ] Modelos de casos de uso
-- [ ] Diagramas de sequência
-- [ ] Diagramas de atividades
-- [ ] Diagramas de estados
-- [ ] Diagrama de classes
-- [ ] Planejamento e gestão das atividades
-- [ ] Git e GitHub
-- [ ] Apresentação oral
+- [ ] **1,0** — Implementação do projeto proposto
+- [ ] **1,0** — Encapsulamento, herança e polimorfismo (POO)
+- [ ] **1,0** — Documentação do código-fonte com JavaDoc
+- [ ] **1,0** — Legibilidade, organização e convenções Java
+- [ ] **1,0** — Persistência dos dados
+- [ ] **1,0** — Recursos e funcionalidades adicionais
+- [ ] **1,0** — Versionamento do código no GitHub
+- [ ] **1,0** — Apresentação oral (individual)
+- [ ] **1,0** — Autoavaliação (individual)
+- [ ] **1,0** — Avaliação dos colegas da equipe (individual)
 
 </details>
 
-<details><summary><b>Banco de Dados II</b></summary>
+<details><summary><b>Engenharia de Software I — 8 critérios</b></summary>
 
-- [ ] Modelo lógico relacional desenhado e normalizado
-- [ ] Relatórios implementados com JOINs e views
-- [ ] Scripts de criação, índices, views e constraints
-- [ ] Usuários, grupos/papéis e concessões de privilégios
-- [ ] Dois ou mais triggers implementados e testados
-- [ ] Duas ou mais stored procedures implementadas e testadas
-- [ ] Políticas de backup e restore implementadas e testadas
-- [ ] README organizado
-- [ ] Apresentação oral
+- [ ] **1,0** — Modelos de casos de uso conforme os requisitos
+- [ ] **1,0** — Diagramas de sequência
+- [ ] **1,0** — Diagramas de atividades
+- [ ] **1,0** — Diagramas de estado
+- [ ] **1,0** — Diagrama de classes
+- [ ] **1,5** — Metodologia de planejamento de atividades
+- [ ] **1,0** — Versionamento usando Git e GitHub
+- [ ] **1,0** — Apresentação oral (individual)
 
 </details>
+
+<details><summary><b>Banco de Dados II — 9 critérios</b></summary>
+
+- [ ] **1,0** — Modelo lógico relacional desenhado e normalizado
+- [ ] **1,0** — SQLs dos relatórios usando JOINs e VIEWs
+- [ ] **1,0** — Scripts de base/tabelas, índices, views e constraints
+- [ ] **1,0** — Acesso: usuários, grupos e privilégios
+- [ ] **1,0** — Duas ou mais triggers para integridade/auditoria
+- [ ] **1,0** — Duas stored procedures para regras do negócio
+- [ ] **1,0** — Políticas e configuração de backup e restore
+- [ ] **1,0** — Escrita, formatação e organização do README GitHub
+- [ ] **1,5** — Apresentação oral (individual)
+
+</details>
+
+**O artigo também é exigido:** modelo UNOESC/ABNT, contendo telas do sistema, scripts de criação, diagrama relacional, diagramas UML, SELECTs dos relatórios, dicionário de dados, descrição do modelo de negócio e conclusões. Esses itens são controlados na [matriz](docs/matriz-avaliacao.md).
 
 ## 🗺 Planejamento
 
