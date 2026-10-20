@@ -108,6 +108,14 @@ Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drif
 
 **Pendências:** cenários de erro, testes de permissões e backup/restore. Guardar capturas para apresentação. Mais detalhes em [plano-testes.md](plano-testes.md).
 
+## Backup do banco `koda` (20/10/2026)
+
+A equipe realizou a exportação pelo assistente **Dump do PostgreSQL** do DBeaver, com opção de **backup completo** e formato **Custom**. Captura do log mostrou as nove tabelas exportadas e `Tarefa 'Dump do PostgreSQL' completa` às **15:38:15 (GMT-03:00)**.
+
+**Situação:** execução do `pg_dump` informada como concluída. **Ainda não foi confirmado** o arquivo físico `.backup` no Windows nem foi feita restauração de teste. A equipe foi orientada a procurar o arquivo na pasta configurada, sem executar restore sobre o banco original.
+
+**Restauração segura:** criar base diferente, por exemplo `koda_restauracao`, e executar a restauração do formato Custom **somente nela**. Conferir tabelas, dados, views, triggers e procedures após concluir. O backup de um banco não inclui automaticamente os roles globais; o script `07_permissoes.sql` documenta sua criação.
+
 ## Próximas verificações do professor
 
 Para Banco de Dados II será necessário testar **JOINs e VIEWs**, **índices e constraints**, **usuários/grupos e privilégios**, **pelo menos 2 triggers**, **2 stored procedures**, **backup e restore**. Consulte a [matriz de avaliação](matriz-avaliacao.md).

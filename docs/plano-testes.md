@@ -15,7 +15,7 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | T06 | Relatórios | JOINs e VIEWs refletem totais dos pedidos pagos | BDII-02 | ✅ Cenário simples confirmado pela equipe: JOIN de categorias (7 linhas), 3 VIEWs após compra e faturamento preservado em 1 pedido/R$ 79,90 após cancelamento |
 | T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Parcial: 9 tabelas, índices e restrições da tabela `pedido` confirmados; CHECK de `pedido.valor_total >= 0` bloqueou valor negativo; UNIQUE de pagamento por pedido bloqueou duplicidade; FK impediu item com pedido inexistente |
 | T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | 🟡 Parcial: 3 grupos e 3 logins; `has_table_privilege` confirmou `koda_leitor` SELECT jogo=true/pedido=false e `koda_auditor` SELECT auditoria=true/UPDATE=false; `has_function_privilege` confirmou EXECUTE das 2 procedures para `koda_api` e bloqueio ao `koda_leitor`; faltam sessões reais |
-| T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ⏳ |
+| T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | 🟡 Parcial: log do `pg_dump` no DBeaver indica conclusão às 15:38:15 em 20/10/2026 e exportação das 9 tabelas; ainda falta conferir arquivo e restaurar em base separada |
 | T10 | Testes Java e JavaDoc | `mvn test` e `mvn javadoc:javadoc` executados | PII-02/03/04 | ⏳ |
 | T11 | Responsividade/acessibilidade | Interfaces usam teclado, funcionam em desktop/mobile | RNF07 | ⏳ |
 | T12 | Coerência documental | RF, UML, banco, artigo e README correspondentes à entrega | ESI-01–07, BDII-08 | ⏳ |
@@ -86,7 +86,14 @@ ORDER BY unidades_vendidas DESC;
 
 **EXECUTE das Stored Procedures validado em 20/10/2026:** a equipe confirmou via `has_function_privilege` o resultado `true, true, false` para: `koda_api` executar `sp_confirmar_pagamento(bigint)`, `koda_api` executar `sp_cancelar_pedido(bigint)` e `koda_leitor` executar `sp_confirmar_pagamento(bigint)`, respectivamente. Este teste verifica as ACLs, não autenticação/login real nem execução com a identidade da aplicação.
 
-**Próximos testes:** backup e restauração em banco **separado**, sem afetar o `koda` original; depois testar login com roles e casos negativos das procedures. Ainda são necessárias capturas de tela e/ou logs de evidência.
+**Backup informado como concluído (20/10/2026 às 15:38:15, GMT-03:00):**
+- No DBeaver, a equipe selecionou backup completo e formato **Custom** (`pg_dump`), com extensão sugerida `.backup` para o arquivo.
+- Captura de tela do progresso mostra `pg_dump: saving database definition`, operações `dumping contents` nas nove tabelas (`auditoria_pagamento`, `biblioteca`, `categoria`, `item_pedido`, `jogo`, `jogo_categoria`, `pagamento`, `pedido` e `usuario`) e a mensagem de conclusão da tarefa.
+- **Pendente conferir no Windows a existência do arquivo `.backup` e o tamanho não zero; o print não mostra caminho ou nome final.**
+- **Pendente restaurar** em um banco diferente do `koda`, comparar tabelas/linhas e registrar logs. Nenhuma restauração foi informada ainda.
+- O `pg_dump` de um banco não faz backup dos usuários/grupos globais do cluster PostgreSQL. Os comandos de criação de roles estão documentados separadamente em `sql/07_permissoes.sql`.
+
+**Próximos testes:** conferir arquivo de backup, restaurar em banco separado sem afetar `koda` e verificar resultados; depois testar login com roles e casos negativos das procedures. Ainda são necessárias capturas de tela e/ou logs de evidência.
 
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 
