@@ -21,7 +21,7 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 | 03 | [03_dados_exemplo.sql](../sql/03_dados_exemplo.sql) | Insere 6 jogos fictícios, categorias e vínculos | ✅ Equipe informou 6 jogos, 6 categorias e 7 vínculos exibidos no DBeaver |
 | 04 | [04_views.sql](../sql/04_views.sql) | Cria views de relatórios | ✅ Equipe confirmou que as 3 views foram criadas no DBeaver |
 | 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ✅ Equipe confirmou as duas funções e as duas triggers no DBeaver; falta testar comportamento |
-| 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ⏳ Pendente |
+| 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ✅ Equipe confirmou a criação das 2 procedures; testes funcionais pendentes |
 | 07 | [07_permissoes.sql](../sql/07_permissoes.sql) | Cria roles e concede privilégios (requer administrador do banco) | ⏳ Pendente |
 | 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Executa SELECTs de relatórios | ⏳ Pendente |
 
@@ -59,6 +59,16 @@ A equipe executou separadamente, com **Ctrl+Enter**, as funções `fn_auditar_pa
 O script [05_triggers.sql](../sql/05_triggers.sql) agora reúne exatamente esses comandos, com `DROP TRIGGER IF EXISTS` para permitir reexecução sem duplicidade, além das consultas de conferência.
 
 **Pendente:** testar de ponta a ponta se alterações em `pagamento` geram linhas na `auditoria_pagamento` e se um `pedido` que passa para `PAGO` libera os jogos na `biblioteca`. A simples presença das triggers não garante ainda o comportamento.
+
+## Procedures criadas no DBeaver
+
+A equipe executou individualmente as Stored Procedures `sp_confirmar_pagamento(bigint)` e `sp_cancelar_pedido(bigint)` e confirmou seus nomes com consultas ao catálogo PostgreSQL.
+
+- `sp_confirmar_pagamento`: valida situação e valores do pedido/pagamento; aprova o pagamento e atualiza o pedido para pago.
+- `sp_cancelar_pedido`: permite cancelar somente pedidos abertos e cancela pagamentos pendentes vinculados.
+- As consultas `to_regprocedure(...)` e `information_schema.routines` estão incluídas no [script 06](../sql/06_procedures.sql), que contém o código informado como funcional pela equipe.
+
+**Pendente:** executar `CALL` com pedidos e pagamentos fictícios para validar o efeito real das duas procedures e das duas triggers. A criação dos objetos não é prova de funcionamento das regras de negócio.
 
 ## Próximas verificações do professor
 
