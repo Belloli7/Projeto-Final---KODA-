@@ -260,3 +260,40 @@ WHERE rolname IN (
     'koda_auditor'
 )
 ORDER BY rolname;
+
+-- Teste 19: Conferir a quantidade de tabelas do modelo.
+SELECT current_database() AS banco,
+       COUNT(*) AS total_tabelas
+FROM information_schema.tables
+WHERE table_schema = 'public'
+  AND table_type = 'BASE TABLE';
+
+-- Teste 20: Conferir a quantidade de colunas do modelo.
+SELECT COUNT(*) AS total_colunas
+FROM information_schema.columns c
+JOIN information_schema.tables t
+  ON t.table_schema = c.table_schema
+ AND t.table_name = c.table_name
+WHERE t.table_schema = 'public'
+  AND t.table_type = 'BASE TABLE';
+
+-- Teste 21: Conferir a quantidade de chaves estrangeiras.
+SELECT COUNT(*) AS total_fks
+FROM pg_constraint
+WHERE contype = 'f'
+  AND connamespace = 'public'::regnamespace;
+
+-- Teste 22: Conferir totais de PK, FK, UNIQUE e CHECK.
+SELECT
+    CASE contype
+        WHEN 'p' THEN 'PRIMARY KEY'
+        WHEN 'f' THEN 'FOREIGN KEY'
+        WHEN 'u' THEN 'UNIQUE'
+        WHEN 'c' THEN 'CHECK'
+    END AS tipo,
+    COUNT(*) AS quantidade
+FROM pg_constraint
+WHERE connamespace = 'public'::regnamespace
+  AND contype IN ('p', 'f', 'u', 'c')
+GROUP BY contype
+ORDER BY tipo;
