@@ -96,7 +96,11 @@ Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drif
 
 **Segundo cenário informado como validado (20/10/2026):** pedido 2 de Pixel Valley, R$ 49,90, com item e pagamento pendente. A equipe executou `CALL sp_cancelar_pedido(2)` e confirmou os status CANCELADO tanto no pedido quanto no pagamento. A auditoria exibiu INSERT (PENDENTE) e UPDATE (PENDENTE → CANCELADO). Nova consulta à view de faturamento manteve **1 pedido pago, R$ 79,90**.
 
-**Consulta à biblioteca após o cancelamento:** equipe confirmou que apenas **Nebula Drift** foi exibido e que **Pixel Valley** não foi liberado. **Pendências:** cenários de erro, testes de constraints e permissões, backup e restore. Guardar capturas para apresentação. Mais detalhes em [plano-testes.md](plano-testes.md).
+**Consulta à biblioteca após o cancelamento:** equipe confirmou que apenas **Nebula Drift** foi exibido e que **Pixel Valley** não foi liberado.
+
+**Teste de constraints (20/10/2026):** consulta às restrições da tabela `pedido` retornou linhas; a equipe executou um bloco `DO` para tentar inserir pedido com `valor_total = -10.00` e recebeu `TESTE APROVADO: valor negativo bloqueado!`, confirmando o funcionamento do `CHECK`. O teste não deixa dados inválidos persistidos.
+
+**Pendências:** FK, UNIQUE, cenários de erro, testes de permissões e backup/restore. Guardar capturas para apresentação. Guardar capturas para apresentação. Mais detalhes em [plano-testes.md](plano-testes.md).
 
 ## Próximas verificações do professor
 

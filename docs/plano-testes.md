@@ -13,7 +13,7 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | 🟡 Parcial: pagamento 1 APROVADO, pedido 1 PAGO e biblioteca liberada; procedure de cancelamento alterou pedido 2 e pagamento 2 para CANCELADO; erros/duplicidade pendentes |
 | T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | 🟡 Parcial: INSERT e UPDATE confirmados para pagamentos 1 (APROVADO) e 2 (CANCELADO); falta verificar adulteração por operador |
 | T06 | Relatórios | JOINs e VIEWs refletem totais dos pedidos pagos | BDII-02 | ✅ Cenário simples confirmado pela equipe: JOIN de categorias (7 linhas), 3 VIEWs após compra e faturamento preservado em 1 pedido/R$ 79,90 após cancelamento |
-| T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Parcial: 9 tabelas e índices informados como criados; faltam testes de constraints |
+| T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Parcial: 9 tabelas, índices e restrições da tabela `pedido` confirmados; CHECK de `pedido.valor_total >= 0` bloqueou valor negativo; faltam testes de FK e UNIQUE |
 | T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | 🟡 Parcial: 3 grupos, 3 logins e consultas de ACL confirmados; faltam testes de sessão real por perfil |
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ⏳ |
 | T10 | Testes Java e JavaDoc | `mvn test` e `mvn javadoc:javadoc` executados | PII-02/03/04 | ⏳ |
@@ -73,7 +73,12 @@ ORDER BY unidades_vendidas DESC;
 - Após o cancelamento, a equipe consultou `vw_faturamento_mensal` e confirmou **1 pedido pago** e **faturamento R$ 79,90**: o pedido cancelado não foi somado.
 - Consulta à biblioteca do cliente após o cancelamento: apareceu **somente Nebula Drift**; **Pixel Valley não apareceu**, conforme confirmação da equipe.
 
-**Próximos testes:** testar constraints e acessos; realizar backup e restauração. Ainda são necessárias capturas de tela e/ou logs de evidência.
+**Teste de restrições do pedido confirmado em 20/10/2026:**
+- Consulta `pg_constraint` para a tabela `pedido` retornou restrições cadastradas.
+- Execução do bloco `DO` com `INSERT INTO pedido (usuario_id, valor_total)` usando valor negativo `-10.00` foi bloqueada pela restrição `CHECK`; a equipe confirmou a mensagem `TESTE APROVADO: valor negativo bloqueado!`.
+- O bloco possui captura de exceção `check_violation` e erro explícito caso o banco aceitasse o valor; não há inserção inválida persistida no cenário de sucesso.
+
+**Próximos testes:** restrição `UNIQUE`, chave estrangeira (FK) e permissões; realizar backup e restauração. Ainda são necessárias capturas de tela e/ou logs de evidência.
 
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 
