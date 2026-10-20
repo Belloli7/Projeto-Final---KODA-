@@ -80,6 +80,7 @@ A equipe confirmou as seguintes verificações em 07, agora registradas em [07_p
 - Grupo consulta: acesso `SELECT` em jogos e categorias, sem leitura de pedidos no teste.
 - Grupo operação: leitura e inserção nas tabelas autorizadas, sem `UPDATE` direto em pedidos no teste.
 - Grupo auditoria: leitura do histórico e das views, sem `UPDATE` em pagamentos no teste.
+- Em 20/10/2026, `has_table_privilege` confirmou `SELECT` na tabela `auditoria_pagamento` para `koda_auditor` (true) e `UPDATE` na mesma tabela (false). É conferência da ACL, não substitui um login real.
 - Privilégio `EXECUTE` das duas procedures concedido ao grupo de operação e negado ao leitor no teste de catálogo.
 
 **Faltam:** configuração privada de senhas, teste real de login com as três contas (além da checagem das ACLs), revisão da segurança da aplicação e execução funcional de pagamentos para validar procedures e triggers.
