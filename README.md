@@ -165,6 +165,7 @@ KODA/
     ├── matriz-avaliacao.md
     ├── casos-de-uso.md
     ├── plano-testes.md
+    ├── execucao-dbeaver.md
     ├── planejamento.md
     ├── modelo-relacional.md
     ├── dicionario-de-dados.md
@@ -193,6 +194,10 @@ cd Projeto-Final---KODA-
 ```
 
 > O repositório é privado: quem clonar precisa ter acesso autorizado.
+
+### Guia de execução pelo DBeaver
+
+Se a equipe estiver usando o **DBeaver** em vez do terminal, seguir as instruções de [execução SQL passo a passo](docs/execucao-dbeaver.md), conferindo o banco selecionado e os comandos executados. A inserção de jogos e categorias usa comandos separados por `;`, para permitir tanto **Alt+X** (tudo) quanto **Ctrl+Enter** (um bloco).
 
 ### 2 — Preparar o PostgreSQL
 

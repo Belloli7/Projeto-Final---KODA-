@@ -1,0 +1,44 @@
+# Execução dos scripts SQL no DBeaver — KODA
+
+Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **PostgreSQL**, pelo DBeaver.
+
+## Banco correto e comandos
+
+1. Expanda a conexão PostgreSQL e abra um editor SQL no banco **koda**.
+2. Execute `SELECT current_database();` e confira se a resposta é `koda`.
+3. Para executar **todos os comandos de um arquivo** use **Alt+X** (*Executar script SQL*).
+4. Para executar **apenas um comando** coloque o cursor nele e use **Ctrl+Enter** (*Executar instrução SQL*).
+5. Ao copiar um arquivo, preserve **todos os pontos e vírgulas** entre os comandos. Se Auto-commit estiver desativado, confirme com **Commit**.
+6. Se uma execução falhar, guarde a mensagem de erro e não avance para os próximos scripts.
+
+## Ordem para banco novo
+
+| Ordem | Arquivo | O que faz | Situação informada pela equipe |
+|---|---|---|---|
+| 00 | [00_criar_banco.sql](../sql/00_criar_banco.sql) | Cria database `koda` (executar no database `postgres`) | ✅ Equipe informou criação |
+| 01 | [01_tabelas.sql](../sql/01_tabelas.sql) | Cria as 9 tabelas e constraints | ✅ Consulta mostrou 9 tabelas, segundo execução local |
+| 02 | [02_indices.sql](../sql/02_indices.sql) | Cria índices adicionais | ✅ Equipe informou sucesso |
+| 03 | [03_dados_exemplo.sql](../sql/03_dados_exemplo.sql) | Insere 6 jogos fictícios, categorias e vínculos | 🧱 Equipe confirmou inserção individual de jogos; categorias/vínculos ainda não verificados |
+| 04 | [04_views.sql](../sql/04_views.sql) | Cria views de relatórios | ⏳ Pendente |
+| 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ⏳ Pendente |
+| 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ⏳ Pendente |
+| 07 | [07_permissoes.sql](../sql/07_permissoes.sql) | Cria roles e concede privilégios (requer administrador do banco) | ⏳ Pendente |
+| 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Executa SELECTs de relatórios | ⏳ Pendente |
+
+**Status não equivale a teste feito pelo assistente:** os resultados marcados como sucesso foram **informados pela equipe** ao executar no próprio DBeaver. Ainda faltam testes reprodutíveis e evidências para a entrega.
+
+## Próxima conferência: jogos e categorias
+
+Após executar **todos os três INSERTs** do arquivo 03, rode:
+
+```sql
+SELECT COUNT(*) AS total_jogos FROM jogo;
+SELECT COUNT(*) AS total_categorias FROM categoria;
+SELECT COUNT(*) AS total_vinculos FROM jogo_categoria;
+```
+
+Em uma instalação nova, o esperado é **6 jogos, 6 categorias e 7 vínculos**. Se os jogos já foram inseridos anteriormente, `ON CONFLICT` evita duplicações. Se os números não conferirem, verifique se o cursor executou apenas um bloco, e se havia transação não confirmada.
+
+## Próximas verificações do professor
+
+Para Banco de Dados II será necessário testar **JOINs e VIEWs**, **índices e constraints**, **usuários/grupos e privilégios**, **pelo menos 2 triggers**, **2 stored procedures**, **backup e restore**. Consulte a [matriz de avaliação](matriz-avaliacao.md).
