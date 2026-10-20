@@ -20,7 +20,7 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 | 02 | [02_indices.sql](../sql/02_indices.sql) | Cria índices adicionais | ✅ Equipe informou sucesso |
 | 03 | [03_dados_exemplo.sql](../sql/03_dados_exemplo.sql) | Insere 6 jogos fictícios, categorias e vínculos | ✅ Equipe informou 6 jogos, 6 categorias e 7 vínculos exibidos no DBeaver |
 | 04 | [04_views.sql](../sql/04_views.sql) | Cria views de relatórios | ✅ Equipe confirmou que as 3 views foram criadas no DBeaver |
-| 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ⏳ Pendente |
+| 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ✅ Equipe confirmou as duas funções e as duas triggers no DBeaver; falta testar comportamento |
 | 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ⏳ Pendente |
 | 07 | [07_permissoes.sql](../sql/07_permissoes.sql) | Cria roles e concede privilégios (requer administrador do banco) | ⏳ Pendente |
 | 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Executa SELECTs de relatórios | ⏳ Pendente |
@@ -51,6 +51,14 @@ ORDER BY table_name;
 ```
 
 Resultado relatado pela equipe: criação das três views com êxito no DBeaver. A verificação de conteúdo dos relatórios com pedidos pagos **ainda não foi executada**.
+
+## Triggers criadas no DBeaver
+
+A equipe executou separadamente, com **Ctrl+Enter**, as funções `fn_auditar_pagamento()` e `fn_liberar_jogos_biblioteca()`, e criou as triggers `tg_auditar_pagamento` e `tg_liberar_biblioteca`. A consulta a `pg_trigger` retornou **os dois nomes**.
+
+O script [05_triggers.sql](../sql/05_triggers.sql) agora reúne exatamente esses comandos, com `DROP TRIGGER IF EXISTS` para permitir reexecução sem duplicidade, além das consultas de conferência.
+
+**Pendente:** testar de ponta a ponta se alterações em `pagamento` geram linhas na `auditoria_pagamento` e se um `pedido` que passa para `PAGO` libera os jogos na `biblioteca`. A simples presença das triggers não garante ainda o comportamento.
 
 ## Próximas verificações do professor
 

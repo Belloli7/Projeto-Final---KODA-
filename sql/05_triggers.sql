@@ -1,41 +1,91 @@
--- Trigger 1: trilha de auditoria de pagamentos.
+-- KODA | 05_triggers.sql
+-- Codigo das duas funcoes e triggers confirmado pela equipe no DBeaver.
+-- Para executar individualmente: selecione UM comando completo e pressione Ctrl+Enter.
+-- Para executar todo o arquivo: Alt+X.
+-- Os DROP TRIGGER IF EXISTS permitem executar este script novamente sem erro de duplicidade.
+
+-- TRIGGER 1: historico de INSERT/UPDATE do pagamento.
 CREATE OR REPLACE FUNCTION fn_auditar_pagamento()
-RETURNS TRIGGER LANGUAGE plpgsql AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
 BEGIN
     INSERT INTO auditoria_pagamento
-        (pagamento_id, operacao, status_anterior, status_novo, usuario_banco)
+        (pagamento_id, operacao,
+         status_anterior, status_novo, usuario_banco)
     VALUES
         (NEW.id, TG_OP,
-         CASE WHEN TG_OP = 'UPDATE' THEN OLD.status ELSE NULL END,
+         CASE
+             WHEN TG_OP = 'UPDATE'
+             THEN OLD.status
+             ELSE NULL
+         END,
          NEW.status, session_user);
+
     RETURN NEW;
 END;
 $$;
 
 DROP TRIGGER IF EXISTS tg_auditar_pagamento ON pagamento;
-CREATE TRIGGER tg_auditar_pagamento
-AFTER INSERT OR UPDATE OF status ON pagamento
-FOR EACH ROW EXECUTE FUNCTION fn_auditar_pagamento();
 
--- Trigger 2: registra jogos na biblioteca quando o pedido passa a PAGO.
+CREATE TRIGGER tg_auditar_pagamento
+AFTER INSERT OR UPDATE OF status
+ON pagamento
+FOR EACH ROW
+EXECUTE FUNCTION fn_auditar_pagamento();
+
+-- Conferir a primeira trigger.
+SELECT
+    tgname AS nome_trigger
+FROM pg_trigger
+WHERE tgname = 'tg_auditar_pagamento'
+  AND NOT tgisinternal;
+
+-- TRIGGER 2: liberar jogos quando pedido mudar para PAGO.
 CREATE OR REPLACE FUNCTION fn_liberar_jogos_biblioteca()
-RETURNS TRIGGER LANGUAGE plpgsql AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
 BEGIN
-    IF NEW.status = 'PAGO' AND OLD.status IS DISTINCT FROM 'PAGO' THEN
+    IF NEW.status = 'PAGO'
+       AND OLD.status IS DISTINCT FROM 'PAGO' THEN
+
         INSERT INTO biblioteca (usuario_id, jogo_id)
         SELECT NEW.usuario_id, ip.jogo_id
         FROM item_pedido ip
         WHERE ip.pedido_id = NEW.id
         ON CONFLICT (usuario_id, jogo_id) DO NOTHING;
+
     END IF;
+
     RETURN NEW;
 END;
 $$;
 
-DROP TRIGGER IF EXISTS tg_liberar_biblioteca ON pedido;
-CREATE TRIGGER tg_liberar_biblioteca
-AFTER UPDATE OF status ON pedido
-FOR EACH ROW EXECUTE FUNCTION fn_liberar_jogos_biblioteca();
+-- Conferir a segunda funcao.
+SELECT to_regprocedure(
+    'public.fn_liberar_jogos_biblioteca()'
+) AS funcao;
 
--- As transicoes de estado devem ocorrer pelas procedures autorizadas,
+DROP TRIGGER IF EXISTS tg_liberar_biblioteca ON pedido;
+
+CREATE TRIGGER tg_liberar_biblioteca
+AFTER UPDATE OF status
+ON pedido
+FOR EACH ROW
+EXECUTE FUNCTION fn_liberar_jogos_biblioteca();
+
+-- Conferir as duas triggers.
+SELECT
+    tgname AS nome_trigger
+FROM pg_trigger
+WHERE tgname IN (
+    'tg_auditar_pagamento',
+    'tg_liberar_biblioteca'
+)
+AND NOT tgisinternal
+ORDER BY tgname;
+
+-- Criacao confirmada pela equipe; testes de comportamento ainda pendentes.
+-- Alteracoes de estado devem ocorrer por procedures autorizadas,
 -- nao por UPDATE direto de perfis operacionais.
