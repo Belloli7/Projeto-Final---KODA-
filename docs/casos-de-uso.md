@@ -1,6 +1,10 @@
 # Casos de uso — KODA
 
-**Modelo proposto, não implementação concluída.** A referência gráfica inicial está em [UML](uml/casos-de-uso.puml).
+**Modelo de requisitos propostos; não significa que as funcionalidades já estejam implementadas.** O diagrama de casos de uso foi elaborado e conferido pela equipe em 20/10/2026.
+
+![Diagrama de casos de uso do KODA](imagens/casos-de-uso-koda.svg)
+
+**Arquivos:** [diagrama SVG para visualização](imagens/casos-de-uso-koda.svg) · [código PlantUML editável](uml/casos-de-uso.puml) · [requisitos RF01–RF12](requisitos.md).
 
 | Caso | Requisitos | Ator | Pré-condição | Fluxo principal resumido | Alternativa / pós-condição |
 |---|---|---|---|---|---|
@@ -17,4 +21,4 @@
 
 **Rastreabilidade:** RF01–RF12 em [especificação](requisitos.md); avaliação ESI-01 em [matriz](matriz-avaliacao.md).
 
-O desenho atual de casos de uso é uma **versão resumida**. Deve ser revisado para refletir todos os atores/casos, incluindo cadastro, login, relatório e fluxos técnicos.
+**Validação do critério de Engenharia de Software I — casos de uso:** a imagem exportada do PlantUML e o código-fonte representam os cinco atores (*Visitante*, *Cliente*, *Administrador*, *Auditor Técnico* e *Operador Técnico*) e os dez casos de uso documentados acima (UC01–UC10), além de **Encerrar sessão** e **Simular pagamento** (incluído em **Comprar jogos**). O caso UC02 contempla realizar login e encerrar sessão; UC03 agrupa navegação, filtros e detalhes do catálogo; UC04 compreende a compra e o pagamento fictício; UC10 cobre backup e restauração. O artefato UML está produzido e vinculado à especificação. Isso **não** constitui teste das funcionalidades da aplicação nem substitui a avaliação do professor.
