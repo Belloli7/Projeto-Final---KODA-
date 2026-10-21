@@ -1,0 +1,29 @@
+# Diagrama de atividades — KODA
+
+**Cenário modelado:** UC04 — Comprar jogo, associado aos requisitos RF05 (pedido e carrinho), RF06 (pagamento simulado) e RF07 (biblioteca). Este diagrama representa o **fluxo planejado de integração da aplicação**; não afirma que a compra já funciona integralmente em Java.
+
+![KODA — Diagrama de Atividades: Compra Simulada de Jogo](imagens/koda-diagrama-de-atividades.svg)
+
+**Arquivos:** [SVG exportado pela equipe](imagens/koda-diagrama-de-atividades.svg) · [fonte PlantUML editável](uml/atividades.puml) · [diagrama de sequência](diagrama-sequencia.md) · [casos de uso](casos-de-uso.md) · [requisitos](requisitos.md).
+
+## Responsabilidades (raias)
+
+- **Cliente:** escolhe jogos, adiciona ao carrinho, solicita a finalização e recebe o resultado.
+- **Sistema KODA:** verifica a autenticação, valida carrinho e jogos ativos, calcula o total, solicita a confirmação e apresenta mensagens de sucesso ou erro.
+- **PostgreSQL:** registra pedido e itens, cria pagamento pendente, executa `sp_confirmar_pagamento` e aciona as triggers de auditoria e liberação da biblioteca.
+
+## Fluxo e decisões
+
+1. O cliente seleciona jogos e solicita a compra.
+2. O sistema verifica autenticação, carrinho e jogos ativos.
+3. **Dados da compra inválidos:** o sistema informa o erro, e o cliente visualiza a mensagem.
+4. **Dados válidos:** o sistema calcula o total e o PostgreSQL cria pedido **ABERTO**, itens e pagamento **PENDENTE**, registrando o INSERT na auditoria.
+5. O sistema solicita a confirmação de pagamento; a procedure valida os estados e a coerência dos itens/valores.
+6. **Confirmação aprovada:** o pagamento passa a **APROVADO** e o pedido a **PAGO**, com triggers de auditoria e liberação dos jogos na biblioteca. A interface apresenta a compra concluída.
+7. **Confirmação rejeitada:** o sistema informa a falha e o cliente visualiza a mensagem.
+
+O diagrama usa **raias de responsabilidade, início/fim de fluxo e decisões condicionais**, mantendo os caminhos válidos e inválidos separados. Foi revisada a posição da atividade **“Informar dados inválidos”** para a raia *Sistema KODA*, conforme a versão final conferida.
+
+## Estado do artefato
+
+**Critério 3 de Engenharia de Software I — diagrama de atividades:** elaborado, revisado visualmente e publicado em SVG e PlantUML editável. O modelo documenta uma funcionalidade planejada; o backend Java ainda precisa ser integrado. A validação acadêmica final é responsabilidade do professor.
