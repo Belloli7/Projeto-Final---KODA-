@@ -1,33 +1,138 @@
 @startuml
+
+title KODA - Diagrama de Classes
+
+left to right direction
+
+skinparam shadowing false
 skinparam classAttributeIconSize 0
-abstract class Usuario {
- -id: Long
- -nome: String
- -email: String
- +getPerfil(): String
+skinparam packageStyle rectangle
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 60
+
+hide empty members
+
+' MODELO JAVA IMPLEMENTADO
+package "Modelo Java - Implementado" {
+
+  abstract class Usuario {
+    - id: Long
+    - nome: String
+    - email: String
+    --
+    + getId(): Long
+    + getNome(): String
+    + getEmail(): String
+    + setNome(nome: String): void
+    + setEmail(email: String): void
+    {abstract} + getPerfil(): String
+  }
+
+  class Cliente {
+    + getPerfil(): String
+  }
+
+  class Administrador {
+    + getPerfil(): String
+  }
+
+  class Jogo {
+    - id: Long
+    - titulo: String
+    - descricao: String
+    - preco: BigDecimal
+    - imagemUrl: String
+    - categorias: String
+    --
+    + getId(): Long
+    + getTitulo(): String
+    + getDescricao(): String
+    + getPreco(): BigDecimal
+    + getImagemUrl(): String
+    + getCategorias(): String
+  }
+
+  Usuario <|-- Cliente
+  Usuario <|-- Administrador
+
+  Cliente -[hidden]down- Administrador
 }
-class Cliente { +getPerfil(): String }
-class Administrador { +getPerfil(): String }
-class Jogo {
- -id: Long
- -titulo: String
- -preco: BigDecimal
- +getTitulo(): String
+
+' CAMADAS JAVA IMPLEMENTADAS
+package "Camadas do Catalogo - Implementadas" {
+
+  class JogoController {
+    - service: JogoService
+    --
+    + health(): Map
+    + listarJogos(): List
+    + buscarJogo(id: long): ResponseEntity
+  }
+
+  class JogoService {
+    - repository: JogoRepository
+    --
+    + listar(): List
+    + buscarPorId(id: long): Optional
+  }
+
+  class JogoRepository {
+    - jdbc: JdbcTemplate
+    --
+    + listarAtivos(): List
+    + buscarAtivoPorId(id: long): Optional
+  }
+
+  JogoController -down-> JogoService : utiliza
+  JogoService -down-> JogoRepository : utiliza
 }
-class JogoService { +listar(): List<Jogo> }
-class JogoRepository { +listarAtivos(): List<Jogo> }
-class JogoController { +listarJogos(): List<Jogo> }
-class Pedido
-class Pagamento
-class Biblioteca
-Usuario <|-- Cliente
-Usuario <|-- Administrador
-Cliente "1" -- "0..*" Pedido
-Pedido "1" -- "0..1" Pagamento
-Cliente "1" -- "0..*" Biblioteca
-Biblioteca "*" -- "1" Jogo
-JogoController --> JogoService
-JogoService --> JogoRepository
-JogoRepository --> Jogo
-note right of Pedido : Entidade futura; ainda não implementada em Java.
+
+' DOMINIO DE COMPRA PLANEJADO EM JAVA
+package "Dominio de Compra - Planejado em Java" {
+
+  class Pedido <<planejado>> {
+    - id: Long
+    - status: String
+    - valorTotal: BigDecimal
+  }
+
+  class ItemPedido <<planejado>> {
+    - id: Long
+    - precoUnitario: BigDecimal
+  }
+
+  class Pagamento <<planejado>> {
+    - id: Long
+    - status: String
+    - valor: BigDecimal
+  }
+
+  class Biblioteca <<planejado>> {
+    - id: Long
+  }
+
+  Pedido "1" -- "0..*" ItemPedido : contem
+  Pedido "1" -- "0..1" Pagamento : possui
+
+  ItemPedido -[hidden]down- Pagamento
+  Pagamento -[hidden]down- Biblioteca
+}
+
+Cliente "1" -- "0..*" Pedido : realiza
+Cliente "1" -- "0..*" Biblioteca : possui
+ItemPedido "0..*" --> "1" Jogo : referencia
+Biblioteca "0..*" --> "1" Jogo : disponibiliza
+JogoRepository ..> Jogo : consulta
+
+legend bottom
+  |= Elemento |= Significado |
+  | Usuario | Classe abstrata |
+  | Cliente e Administrador | Heranca e polimorfismo |
+  | + | Metodo publico |
+  | - | Atributo privado |
+  | <<planejado>> | Classe Java ainda nao implementada |
+  | Linhas e setas | Associacoes e dependencias |
+endlegend
+
 @enduml
