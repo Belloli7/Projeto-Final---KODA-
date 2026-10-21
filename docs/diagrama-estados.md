@@ -1,0 +1,25 @@
+# Diagrama de estados — KODA
+
+**Objeto modelado:** ciclo de vida do pedido de compra simulada, de acordo com os estados da tabela `pedido`, as regras de negócio RN03–RN07 e as procedures PostgreSQL `sp_confirmar_pagamento` e `sp_cancelar_pedido`.
+
+![KODA — Diagrama de Estados: Ciclo de Vida do Pedido](imagens/koda-diagrama-de-estados.svg)
+
+**Arquivos:** [SVG exportado pela equipe](imagens/koda-diagrama-de-estados.svg) · [PlantUML editável](uml/estados.puml) · [requisitos](requisitos.md) · [procedures](../sql/06_procedures.sql) · [triggers](../sql/05_triggers.sql).
+
+## Estados e transições
+
+| Estado | Significado | Transições previstas |
+|---|---|---|
+| `ABERTO` | Pedido criado, ainda não pago nem cancelado; permite cadastrar itens | Para `PAGO` após confirmação válida; para `CANCELADO` pela procedure de cancelamento |
+| `PAGO` | Pagamento aprovado e pedido confirmado; a trigger libera os jogos na biblioteca | Nenhuma transição adicional no fluxo modelado |
+| `CANCELADO` | Pedido cancelado; eventual pagamento pendente também é cancelado | Nenhuma transição adicional no fluxo modelado |
+
+O nó inicial UML indica a criação do pedido com estado `ABERTO`. As transições para `PAGO` e `CANCELADO` partem de `ABERTO`, e os dois estados seguem para o nó final do fluxo do diagrama. **O nó final não apaga registros** e não representa um status adicional armazenado no banco.
+
+**Regras:** `sp_confirmar_pagamento` exige pedido `ABERTO`, pagamento `PENDENTE`, pelo menos um item e coerência entre valores. `sp_cancelar_pedido` exige pedido `ABERTO` e cancela também eventual pagamento pendente. Tentativas inválidas geram erro e não causam uma transição válida. A trigger de biblioteca executa quando o pedido passa a `PAGO`.
+
+**Limite do desenho:** trata-se do fluxo controlado pelas procedures autorizadas na configuração acadêmica. A coluna `pedido.status` tem CHECK para `ABERTO`, `PAGO` e `CANCELADO`; o CHECK sozinho não impõe todas as transições — também dependem das procedures, permissões e da aplicação.
+
+## Situação documental
+
+**Critério 4 de Engenharia de Software I — diagrama de estados:** elaborado, conferido visualmente pela equipe e salvo em SVG e PlantUML editável. O teste de regras de estado via procedures foi informado pela equipe no contexto de BDII. A avaliação final do artefato compete ao professor.
