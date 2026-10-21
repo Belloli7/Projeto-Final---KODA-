@@ -27,7 +27,7 @@
 | 2 | 1,0 | Diagramas de sequência | [SVG](imagens/koda-diagrama-de-sequencia.svg), [PlantUML](uml/sequencia.puml) e [documentação](diagrama-sequencia.md) do fluxo planejado de compra simulada, com blocos alt para sucesso e falha | ✅ Diagrama produzido e conferido; integração Java pendente |
 | 3 | 1,0 | Diagramas de atividades | [SVG exportado](imagens/koda-diagrama-de-atividades.svg), [código PlantUML](uml/atividades.puml) e [descrição](diagrama-atividades.md): fluxo de compra com raias Cliente/Sistema KODA/PostgreSQL e caminhos de sucesso/erro | ✅ Modelo concluído e conferido; integração Java planejada |
 | 4 | 1,0 | Diagramas de estado | [SVG do ciclo de vida do pedido](imagens/koda-diagrama-de-estados.svg), [PlantUML](uml/estados.puml), [documentação](diagrama-estados.md) e vínculo com procedures e regras RN03–RN07 | ✅ Diagrama produzido e conferido; avaliação docente pendente |
-| 5 | 1,0 | Diagrama de classes | [UML classes](uml/classes.puml) alinhado ao Java | 🧱 |
+| 5 | 1,0 | Diagrama de classes | [SVG](imagens/koda-diagrama-de-classes.svg), [PlantUML](uml/classes.puml) e [documentação](diagrama-classes.md); classes reais conferidas no Java e classes de compra explicitamente marcadas como planejadas | ✅ Artefato produzido e revisado; avaliação docente pendente |
 | 6 | 1,5 | **Metodologia de planejamento de atividades** | [Planejamento](planejamento.md) e quadro de tarefas com responsáveis | 🧱 |
 | 7 | 1,0 | Versionamento Git e GitHub | Commits/branches/PRs da equipe | 🧱 |
 ## Banco de Dados II — 8 critérios acompanhados
