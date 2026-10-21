@@ -300,7 +300,7 @@ Acompanhamos **24 critérios** nas três disciplinas (**9 de Programação II, 7
 
 <details><summary><b>Engenharia de Software I — 7 critérios acompanhados (sem apresentação)</b></summary>
 
-- [ ] **1,0** — Modelos de casos de uso conforme os requisitos
+- [x] **1,0** — Modelos de casos de uso conforme os requisitos: ✅ [diagrama SVG](docs/imagens/casos-de-uso-koda.svg), [PlantUML](docs/uml/casos-de-uso.puml) e [descrições UC01–UC10](docs/casos-de-uso.md) revisados
 - [ ] **1,0** — Diagramas de sequência
 - [ ] **1,0** — Diagramas de atividades
 - [ ] **1,0** — Diagramas de estado
