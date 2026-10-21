@@ -25,7 +25,7 @@
 |:--:|:--:|---|---|:--:|
 | 1 | 1,0 | Modelos de casos de uso conforme requisitos | [Casos de uso UC01–UC10](casos-de-uso.md), [fonte PlantUML](uml/casos-de-uso.puml), [diagrama SVG](imagens/casos-de-uso-koda.svg), rastreabilidade RF01–RF12 e cinco atores; artefato produzido e conferido pela equipe | ✅ Diagrama e documentação concluídos; avaliação docente pendente |
 | 2 | 1,0 | Diagramas de sequência | [SVG](imagens/koda-diagrama-de-sequencia.svg), [PlantUML](uml/sequencia.puml) e [documentação](diagrama-sequencia.md) do fluxo planejado de compra simulada, com blocos alt para sucesso e falha | ✅ Diagrama produzido e conferido; integração Java pendente |
-| 3 | 1,0 | Diagramas de atividades | [UML atividades](uml/atividades.puml) | 🧱 |
+| 3 | 1,0 | Diagramas de atividades | [SVG exportado](imagens/koda-diagrama-de-atividades.svg), [código PlantUML](uml/atividades.puml) e [descrição](diagrama-atividades.md): fluxo de compra com raias Cliente/Sistema KODA/PostgreSQL e caminhos de sucesso/erro | ✅ Modelo concluído e conferido; integração Java planejada |
 | 4 | 1,0 | Diagramas de estado | [UML estados](uml/estados.puml) | 🧱 |
 | 5 | 1,0 | Diagrama de classes | [UML classes](uml/classes.puml) alinhado ao Java | 🧱 |
 | 6 | 1,5 | **Metodologia de planejamento de atividades** | [Planejamento](planejamento.md) e quadro de tarefas com responsáveis | 🧱 |
