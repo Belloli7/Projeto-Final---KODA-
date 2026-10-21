@@ -271,7 +271,7 @@ O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo 
 | Diagrama de classes | [PlantUML](docs/uml/classes.puml) | 🧱 Inicial |
 | Diagrama de sequência | [PlantUML](docs/uml/sequencia.puml) · [SVG](docs/imagens/koda-diagrama-de-sequencia.svg) | ✅ Fluxo de compra simulada modelado e documentado |
 | Diagrama de atividades | [PlantUML](docs/uml/atividades.puml) · [SVG](docs/imagens/koda-diagrama-de-atividades.svg) | ✅ Fluxo de compra modelado, revisado e documentado |
-| Diagrama de estados | [PlantUML](docs/uml/estados.puml) | 🧱 Inicial |
+| Diagrama de estados | [PlantUML](docs/uml/estados.puml) · [SVG](docs/imagens/koda-diagrama-de-estados.svg) | ✅ Ciclo de vida do pedido modelado, revisado e documentado |
 | SQL de tabelas, índices e views | [sql/](sql/) | ✅ Scripts de BDII executados e verificados em cenário local |
 | Triggers e stored procedures | [sql/](sql/) | ✅ 2 triggers e 2 procedures com testes de sucesso e erro |
 | Perfis e privilégios | [Políticas de acesso](docs/politicas-de-acesso.md) | ✅ Três logins reais e testes positivos/negativos de privilégios concluídos |
@@ -303,7 +303,7 @@ Acompanhamos **24 critérios** nas três disciplinas (**9 de Programação II, 7
 - [x] **1,0** — Modelos de casos de uso conforme os requisitos: ✅ [diagrama SVG](docs/imagens/casos-de-uso-koda.svg), [PlantUML](docs/uml/casos-de-uso.puml) e [descrições UC01–UC10](docs/casos-de-uso.md) revisados
 - [x] **1,0** — Diagramas de sequência: ✅ [SVG](docs/imagens/koda-diagrama-de-sequencia.svg), [PlantUML](docs/uml/sequencia.puml) e [descrição do fluxo de compra](docs/diagrama-sequencia.md) concluídos
 - [x] **1,0** — Diagramas de atividades: ✅ [SVG](docs/imagens/koda-diagrama-de-atividades.svg), [PlantUML](docs/uml/atividades.puml) e [documentação](docs/diagrama-atividades.md) concluídos
-- [ ] **1,0** — Diagramas de estado
+- [x] **1,0** — Diagramas de estado: ✅ [SVG](docs/imagens/koda-diagrama-de-estados.svg), [PlantUML](docs/uml/estados.puml) e [documentação](docs/diagrama-estados.md) concluídos
 - [ ] **1,0** — Diagrama de classes
 - [ ] **1,5** — Metodologia de planejamento de atividades
 - [ ] **1,0** — Versionamento usando Git e GitHub
