@@ -268,7 +268,7 @@ O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo 
 | Modelo lógico normalizado | [Modelo relacional](docs/modelo-relacional.md) | ✅ Revisão documental e 9/9 testes físicos detalhados sem divergência |
 | Dicionário de dados | [Dicionário](docs/dicionario-de-dados.md) | ✅ 47 colunas, tipos, nulidade e restrições documentados |
 | Diagrama de casos de uso | [PlantUML](docs/uml/casos-de-uso.puml) | 🧱 Inicial |
-| Diagrama de classes | [PlantUML](docs/uml/classes.puml) | 🧱 Inicial |
+| Diagrama de classes | [PlantUML](docs/uml/classes.puml) · [SVG](docs/imagens/koda-diagrama-de-classes.svg) | ✅ Modelo Java existente e domínio de compra planejado documentados |
 | Diagrama de sequência | [PlantUML](docs/uml/sequencia.puml) · [SVG](docs/imagens/koda-diagrama-de-sequencia.svg) | ✅ Fluxo de compra simulada modelado e documentado |
 | Diagrama de atividades | [PlantUML](docs/uml/atividades.puml) · [SVG](docs/imagens/koda-diagrama-de-atividades.svg) | ✅ Fluxo de compra modelado, revisado e documentado |
 | Diagrama de estados | [PlantUML](docs/uml/estados.puml) · [SVG](docs/imagens/koda-diagrama-de-estados.svg) | ✅ Ciclo de vida do pedido modelado, revisado e documentado |
@@ -304,7 +304,7 @@ Acompanhamos **24 critérios** nas três disciplinas (**9 de Programação II, 7
 - [x] **1,0** — Diagramas de sequência: ✅ [SVG](docs/imagens/koda-diagrama-de-sequencia.svg), [PlantUML](docs/uml/sequencia.puml) e [descrição do fluxo de compra](docs/diagrama-sequencia.md) concluídos
 - [x] **1,0** — Diagramas de atividades: ✅ [SVG](docs/imagens/koda-diagrama-de-atividades.svg), [PlantUML](docs/uml/atividades.puml) e [documentação](docs/diagrama-atividades.md) concluídos
 - [x] **1,0** — Diagramas de estado: ✅ [SVG](docs/imagens/koda-diagrama-de-estados.svg), [PlantUML](docs/uml/estados.puml) e [documentação](docs/diagrama-estados.md) concluídos
-- [ ] **1,0** — Diagrama de classes
+- [x] **1,0** — Diagrama de classes: ✅ [SVG](docs/imagens/koda-diagrama-de-classes.svg), [PlantUML](docs/uml/classes.puml) e [documentação](docs/diagrama-classes.md) concluídos
 - [ ] **1,5** — Metodologia de planejamento de atividades
 - [ ] **1,0** — Versionamento usando Git e GitHub
 
