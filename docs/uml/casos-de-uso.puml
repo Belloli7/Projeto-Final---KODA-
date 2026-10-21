@@ -1,29 +1,51 @@
 @startuml
 left to right direction
+
 skinparam packageStyle rectangle
-actor Visitante
-actor Cliente
-actor Administrador
-rectangle "KODA - proposta de casos de uso" {
- usecase "Consultar catálogo" as U1
- usecase "Cadastrar conta" as U2
- usecase "Autenticar" as U3
- usecase "Comprar jogos" as U4
- usecase "Visualizar biblioteca" as U5
- usecase "Consultar histórico" as U6
- usecase "Gerenciar catálogo" as U7
- usecase "Consultar relatórios" as U8
- usecase "Simular pagamento" as U9
+skinparam shadowing false
+
+title KODA - Diagrama de Casos de Uso
+
+actor "Visitante" as Visitante
+actor "Cliente" as Cliente
+actor "Administrador" as Admin
+actor "Auditor Técnico" as Auditor
+actor "Operador Técnico" as Operador
+
+rectangle "Sistema KODA" {
+
+  usecase "Cadastrar conta" as UC01
+  usecase "Realizar login" as UC02
+  usecase "Encerrar sessão" as Logout
+  usecase "Consultar catálogo\ne detalhes dos jogos" as UC03
+  usecase "Comprar jogos" as UC04
+  usecase "Consultar biblioteca" as UC05
+  usecase "Consultar histórico\nde pedidos" as UC06
+  usecase "Gerenciar catálogo" as UC07
+  usecase "Consultar relatórios" as UC08
+  usecase "Consultar auditoria\nde pagamentos" as UC09
+  usecase "Realizar backup\ne restauração" as UC10
+  usecase "Simular pagamento" as Pagamento
 }
-Visitante --> U1
-Visitante --> U2
-Cliente --> U1
-Cliente --> U3
-Cliente --> U4
-Cliente --> U5
-Cliente --> U6
-Administrador --> U3
-Administrador --> U7
-Administrador --> U8
-U4 ..> U9 : <<include>>
+
+Visitante --> UC01
+Visitante --> UC03
+
+Cliente --> UC02
+Cliente --> Logout
+Cliente --> UC03
+Cliente --> UC04
+Cliente --> UC05
+Cliente --> UC06
+
+Admin --> UC02
+Admin --> Logout
+Admin --> UC07
+Admin --> UC08
+
+Auditor --> UC09
+Operador --> UC10
+
+UC04 ..> Pagamento : <<include>>
+
 @enduml
