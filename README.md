@@ -269,7 +269,7 @@ O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo 
 | Dicionário de dados | [Dicionário](docs/dicionario-de-dados.md) | ✅ 47 colunas, tipos, nulidade e restrições documentados |
 | Diagrama de casos de uso | [PlantUML](docs/uml/casos-de-uso.puml) | 🧱 Inicial |
 | Diagrama de classes | [PlantUML](docs/uml/classes.puml) | 🧱 Inicial |
-| Diagrama de sequência | [PlantUML](docs/uml/sequencia.puml) | 🧱 Inicial |
+| Diagrama de sequência | [PlantUML](docs/uml/sequencia.puml) · [SVG](docs/imagens/koda-diagrama-de-sequencia.svg) | ✅ Fluxo de compra simulada modelado e documentado |
 | Diagrama de atividades | [PlantUML](docs/uml/atividades.puml) | 🧱 Inicial |
 | Diagrama de estados | [PlantUML](docs/uml/estados.puml) | 🧱 Inicial |
 | SQL de tabelas, índices e views | [sql/](sql/) | ✅ Scripts de BDII executados e verificados em cenário local |
@@ -301,7 +301,7 @@ Acompanhamos **24 critérios** nas três disciplinas (**9 de Programação II, 7
 <details><summary><b>Engenharia de Software I — 7 critérios acompanhados (sem apresentação)</b></summary>
 
 - [x] **1,0** — Modelos de casos de uso conforme os requisitos: ✅ [diagrama SVG](docs/imagens/casos-de-uso-koda.svg), [PlantUML](docs/uml/casos-de-uso.puml) e [descrições UC01–UC10](docs/casos-de-uso.md) revisados
-- [ ] **1,0** — Diagramas de sequência
+- [x] **1,0** — Diagramas de sequência: ✅ [SVG](docs/imagens/koda-diagrama-de-sequencia.svg), [PlantUML](docs/uml/sequencia.puml) e [descrição do fluxo de compra](docs/diagrama-sequencia.md) concluídos
 - [ ] **1,0** — Diagramas de atividades
 - [ ] **1,0** — Diagramas de estado
 - [ ] **1,0** — Diagrama de classes
