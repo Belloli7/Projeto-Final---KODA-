@@ -23,7 +23,7 @@
 
 | Nº | Peso | Critério oficial | Onde demonstrar / tarefa | Status |
 |:--:|:--:|---|---|:--:|
-| 1 | 1,0 | Modelos de casos de uso conforme requisitos | [Casos de uso](casos-de-uso.md), [UML](uml/casos-de-uso.puml), RF01–RF12 | 🧱 |
+| 1 | 1,0 | Modelos de casos de uso conforme requisitos | [Casos de uso UC01–UC10](casos-de-uso.md), [fonte PlantUML](uml/casos-de-uso.puml), [diagrama SVG](imagens/casos-de-uso-koda.svg), rastreabilidade RF01–RF12 e cinco atores; artefato produzido e conferido pela equipe | ✅ Diagrama e documentação concluídos; avaliação docente pendente |
 | 2 | 1,0 | Diagramas de sequência | [UML sequência](uml/sequencia.puml), revisar com API | 🧱 |
 | 3 | 1,0 | Diagramas de atividades | [UML atividades](uml/atividades.puml) | 🧱 |
 | 4 | 1,0 | Diagramas de estado | [UML estados](uml/estados.puml) | 🧱 |
