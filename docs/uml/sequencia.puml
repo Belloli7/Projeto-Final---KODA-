@@ -1,22 +1,60 @@
 @startuml
-title KODA - compra simulada (fluxo planejado)
+title KODA - Diagrama de Sequência: Compra Simulada de Jogo
+
+autonumber
+
 actor Cliente
-participant "Frontend" as F
+participant "Interface Web" as Tela
 participant "API Java" as API
-participant "Serviço de pedido" as S
-database "PostgreSQL" as DB
-Cliente -> F: Seleciona jogos e confirma pedido
-F -> API: Solicitar compra
-API -> S: Validar sessão e carrinho
-S -> DB: Criar pedido e itens
-DB --> S: Pedido aberto
-S -> DB: Criar pagamento simulado pendente
-S -> DB: CALL sp_confirmar_pagamento(id)
-DB -> DB: Trigger auditoria
-DB -> DB: Trigger liberar biblioteca
-DB --> S: Pedido pago
-S --> API: Confirmação
-API --> F: Resposta da compra
-F --> Cliente: Atualizar biblioteca
-note over API,DB: Fluxo ainda não conectado na aplicação Java.
+participant "Serviço de Pedidos" as Servico
+database "PostgreSQL" as BD
+
+Cliente -> Tela: Selecionar jogo e finalizar compra
+Tela -> API: Solicitar compra
+API -> Servico: Validar cliente e carrinho
+
+alt Cliente ou carrinho inválido
+    Servico --> API: Retornar erro
+    API --> Tela: Informar erro
+    Tela --> Cliente: Exibir mensagem
+else Dados válidos
+    Servico -> BD: Criar pedido ABERTO e itens
+    BD --> Servico: ID do pedido
+
+    Servico -> BD: Criar pagamento PENDENTE
+    BD -> BD: Trigger registra INSERT na auditoria
+    BD --> Servico: ID do pagamento
+
+    Servico -> BD: CALL sp_confirmar_pagamento(id)
+
+    BD -> BD: Validar pedido ABERTO
+    BD -> BD: Validar pagamento PENDENTE
+    BD -> BD: Conferir itens e valores
+
+    alt Validações aprovadas
+        BD -> BD: Atualizar pagamento para APROVADO
+        BD -> BD: Trigger registra UPDATE na auditoria
+
+        BD -> BD: Atualizar pedido para PAGO
+        BD -> BD: Trigger libera jogos na biblioteca
+
+        BD --> Servico: Compra confirmada
+        Servico --> API: Retornar sucesso
+        API --> Tela: Confirmação da compra
+        Tela --> Cliente: Exibir compra concluída
+
+    else Validação rejeitada
+        BD --> Servico: Erro de confirmação
+        Servico --> API: Retornar falha
+        API --> Tela: Informar falha
+        Tela --> Cliente: Exibir mensagem de erro
+    end
+end
+
+note over API,BD
+Fluxo planejado para integração Java.
+As procedures e triggers já foram
+testadas diretamente no PostgreSQL.
+end note
+
 @enduml
