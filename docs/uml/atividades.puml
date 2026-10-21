@@ -1,20 +1,75 @@
 @startuml
+
+title KODA - Diagrama de Atividades: Compra Simulada de Jogo
+
+skinparam shadowing false
+
+|Cliente|
 start
-:Cliente seleciona jogos;
-:Servidor valida sessão e itens;
-if (Pedido válido?) then (Sim)
- :Registrar pedido e valores;
- :Criar pagamento simulado;
- if (Simulação aprovada?) then (Sim)
-  :Confirmar pagamento por procedure;
-  :Auditar transição;
-  :Adicionar jogos à biblioteca;
-  :Exibir confirmação;
- else (Não)
-  :Exibir pagamento recusado;
- endif
+:Selecionar jogos do catálogo;
+:Adicionar jogos ao carrinho;
+:Solicitar finalização da compra;
+
+|Sistema KODA|
+:Verificar autenticação do cliente;
+:Validar carrinho e jogos ativos;
+
+if (Dados da compra válidos?) then (Sim)
+
+  :Calcular valor total;
+
+  |PostgreSQL|
+  :Criar pedido com status ABERTO;
+  :Registrar itens e preços;
+  :Criar pagamento PENDENTE;
+  :Trigger registra INSERT na auditoria;
+
+  |Sistema KODA|
+  :Solicitar confirmação do pagamento;
+
+  |PostgreSQL|
+  :Executar sp_confirmar_pagamento;
+  :Validar estados, itens e valores;
+
+  if (Pagamento pode ser confirmado?) then (Sim)
+
+    :Atualizar pagamento para APROVADO;
+    :Trigger registra UPDATE na auditoria;
+    :Atualizar pedido para PAGO;
+    :Trigger libera jogos na biblioteca;
+
+    |Sistema KODA|
+    :Exibir confirmação da compra;
+
+    |Cliente|
+    :Visualizar compra concluída;
+
+  else (Não)
+
+    |Sistema KODA|
+    :Informar falha na confirmação;
+
+    |Cliente|
+    :Visualizar mensagem de erro;
+
+  endif
+
 else (Não)
- :Exibir erros do pedido;
+
+  |Sistema KODA|
+  :Informar dados inválidos;
+
+  |Cliente|
+  :Visualizar mensagem de erro;
+
 endif
+
 stop
+
+note right
+Fluxo planejado para integração Java.
+Procedures e triggers já foram
+testadas diretamente no PostgreSQL.
+end note
+
 @enduml
