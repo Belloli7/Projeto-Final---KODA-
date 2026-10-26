@@ -31,3 +31,11 @@ Foram conferidos no banco restaurado: **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEW
 **Ainda pendente:** revisar o log completo do `pg_restore` para possíveis avisos e preservar capturas e evidências para a apresentação. Não enviar o arquivo de backup ao GitHub; o dump de um único banco também não inclui senhas e roles globais do cluster PostgreSQL.
 
 **Atenção:** o procedimento acima ocorreu pela interface do DBeaver. Os scripts de terminal `backup.sh` e `restore.sh` continuam como alternativa documentada; **não há confirmação de execução local desses dois arquivos**.
+
+## Evidências disponíveis (26/10/2026)
+
+- [BD08 — dados encontrados no banco restaurado](evidencias/BDII/BD08-restauracao-koda.png): seis jogos, dois pedidos e dois pagamentos.
+- [BD09 — objetos encontrados no banco restaurado](evidencias/BDII/BD09-objetos-restaurados-koda.png): três VIEWs, duas triggers e duas procedures.
+- [BD10 — propriedades do arquivo de backup](evidencias/BDII/BD10-arquivo-backup-koda.png): arquivo criado em 20/10/2026 às 15:38, com 36,0 KB.
+
+As capturas documentam o arquivo e o conteúdo restaurado, mas não substituem o log integral de execução do `pg_restore`, não localizado. O arquivo `.backup` permanece fora do repositório.

@@ -20,7 +20,7 @@ Universidade do Oeste de Santa Catarina (UNOESC) — Ciência da Computação �
 ---
 
 > [!IMPORTANT]
-> **Situação atual (20/10/2026):** **Banco de Dados II — 8 de 8 objetivos técnicos/documentais concluídos**, conforme testes locais informados pela equipe: modelo de 9 tabelas e 47 colunas validado em 9 testes físicos; JOINs e 3 views; índices e restrições; 2 triggers; 2 procedures; três usuários com login real e verificações de acesso; backup e restauração isolada; documentação atualizada. No **checklist de acompanhamento sem apresentação oral**, são **8 de 8 critérios técnicos/documentais concluídos (100%)**. Ainda é necessário reunir capturas/logs para entrega e obter a avaliação do professor. **A aplicação Java/web continua incompleta** (cadastro/login do aplicativo, carrinho, compras, biblioteca e administração). Os testes do PostgreSQL local foram executados pela equipe, não pelo assistente. Veja a [matriz](docs/matriz-avaliacao.md) e o [plano de testes](docs/plano-testes.md).
+> **Situação atual (20/10/2026):** **Banco de Dados II — 8 de 8 objetivos técnicos/documentais concluídos**, conforme testes locais informados pela equipe: modelo de 9 tabelas e 47 colunas validado em 9 testes físicos; JOINs e 3 views; índices e restrições; 2 triggers; 2 procedures; três usuários com login real e verificações de acesso; backup e restauração isolada; documentação atualizada. No **checklist de acompanhamento sem apresentação oral**, são **8 de 8 critérios técnicos/documentais concluídos (100%)**. Dez capturas de evidências foram publicadas em 26/10/2026; o log integral da restauração ainda não foi localizado e a avaliação do professor continua pendente. **A aplicação Java/web continua incompleta** (cadastro/login do aplicativo, carrinho, compras, biblioteca e administração). Os testes do PostgreSQL local foram executados pela equipe, não pelo assistente. Veja a [matriz](docs/matriz-avaliacao.md) e o [plano de testes](docs/plano-testes.md).
 
 ## 📖 Sobre o KODA
 
@@ -263,7 +263,7 @@ O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo 
 | Requisitos funcionais e não funcionais | [Especificação](docs/requisitos.md) | 🧱 Documentados; implementar e testar |
 | Critérios de avaliação das três disciplinas | [Matriz](docs/matriz-avaliacao.md) | 🧱 Mapeados |
 | Descrição dos casos de uso | [Casos de uso](docs/casos-de-uso.md) | 🧱 Primeira versão |
-| Plano de testes e evidências | [Plano](docs/plano-testes.md) · [Índice das evidências BDII](docs/evidencias/bdii/README.md) | ✅ Testes BDII registrados; 🟡 pasta das dez capturas preparada, imagens ainda a enviar; log de restauração indisponível |
+| Plano de testes e evidências | [Plano](docs/plano-testes.md) · [Índice das evidências BDII](docs/evidencias/BDII/README.md) | ✅ Dez capturas reais de BDII publicadas e indexadas; log integral de restauração ainda não localizado |
 | Planejamento de atividades | [Planejamento](docs/planejamento.md) | 🧱 Inicial |
 | Modelo lógico normalizado | [Modelo relacional](docs/modelo-relacional.md) | ✅ Revisão documental e 9/9 testes físicos detalhados sem divergência |
 | Dicionário de dados | [Dicionário](docs/dicionario-de-dados.md) | ✅ 47 colunas, tipos, nulidade e restrições documentados |
@@ -321,9 +321,9 @@ Acompanhamos **24 critérios** nas três disciplinas (**9 de Programação II, 7
 - [x] **1,0** — Backup e restore: ✅ restauração em banco separado verificada
 - [x] **1,0** — README GitHub: ✅ documentação dos resultados de BDII organizada e atualizada
 
-**Status do checklist técnico de BDII: 100% (8 de 8 itens marcados).** Testes locais informados pela equipe; capturas/logs para entrega e avaliação docente continuam pendentes.
+**Status do checklist técnico de BDII: 100% (8 de 8 itens marcados).** Testes locais informados pela equipe; dez capturas publicadas para a entrega. O log integral da restauração e a avaliação docente continuam pendentes.
 
-**Escopo:** 100% refere-se aos oito critérios de BDII acompanhados, sem apresentação oral. Capturas/logs e avaliação docente ainda podem ser exigidos na entrega.
+**Escopo:** 100% refere-se aos oito critérios de BDII acompanhados, sem apresentação oral. Embora dez capturas estejam publicadas, outros logs/evidências e a avaliação docente ainda podem ser exigidos na entrega.
 
 </details>
 

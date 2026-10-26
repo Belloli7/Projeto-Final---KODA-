@@ -1,6 +1,6 @@
 # Plano de testes e evidências — KODA
 
-**Status (20/10/2026):** validação acadêmica de BDII concluída nos cenários relatados pela equipe; capturas de tela/logs ainda precisam ser preservados para a entrega. O assistente não executou o PostgreSQL localmente.
+**Status (20/10/2026):** validação acadêmica de BDII concluída nos cenários relatados pela equipe; dez capturas dos resultados locais foram publicadas em 26/10/2026 na [pasta BDII](evidencias/BDII/README.md); o log integral da restauração ainda não foi localizado. O assistente não executou o PostgreSQL localmente.
 
 ## Resumo do progresso de Banco de Dados II — 20/10/2026
 
@@ -12,7 +12,7 @@
 - **Backup/restore:** backup Custom do banco `koda` restaurado em `koda_restauracao`, com conferência de 6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 triggers e 2 procedures.
 - **README e documentação:** histórico local, limitações e referências aos arquivos SQL registrados no GitHub.
 
-**Evidência pendente para a entrega:** preservar capturas/logs dos resultados locais (sem senhas ou dados pessoais), revisar o log integral de restauração e obter avaliação docente. **O assistente não teve acesso nem executou o PostgreSQL local.** As confirmações vieram das saídas e respostas da equipe na conversa.
+**Evidência de entrega:** dez capturas reais dos testes estão em [evidências BDII](evidencias/BDII/README.md), sem publicar o arquivo de backup. Ainda é necessário conferir o log integral da restauração, se disponível, e obter avaliação docente. **O assistente não teve acesso nem executou o PostgreSQL local.** As confirmações vieram das saídas e respostas da equipe na conversa.
 
 ## Como registrar uma execução
 Para cada caso anotar: identificação, data, responsável, pré-condições, dados fictícios usados, comandos/passos, resultado esperado, observado e captura/log. Nunca incluir senhas nem dados pessoais reais.
@@ -132,7 +132,7 @@ ORDER BY unidades_vendidas DESC;
 **Backup informado como concluído (20/10/2026 às 15:38:15, GMT-03:00):**
 - No DBeaver, a equipe selecionou backup completo e formato **Custom** (`pg_dump`), com extensão sugerida `.backup` para o arquivo.
 - Captura de tela do progresso mostra `pg_dump: saving database definition`, operações `dumping contents` nas nove tabelas (`auditoria_pagamento`, `biblioteca`, `categoria`, `item_pedido`, `jogo`, `jogo_categoria`, `pagamento`, `pedido` e `usuario`) e a mensagem de conclusão da tarefa.
-- A equipe confirmou que localizou o arquivo `C:\\Users\\USUARIO\\dump-koda-202610201538.backup` no Windows. O formato selecionado foi **Custom**. O tamanho do arquivo não foi conferido.
+- A equipe confirmou que localizou o arquivo `C:\\Users\\USUARIO\\dump-koda-202610201538.backup` no Windows. O formato selecionado foi **Custom**. Em 26/10/2026, a equipe conferiu nas propriedades do arquivo tamanho de 36,0 KB (36.914 bytes), evidenciado no print BD10.
 - A equipe criou o banco separado `koda_restauracao` e confirmou que iniciou o assistente de restauração sobre ele, sem opções `DROP` ou `CREATE DATABASE` e com o arquivo indicado.
 - Captura do log de `pg_restore` mostra restauração de ACLs (inclusive para as três views) e a mensagem **"Tarefa 'Restauração do PostgreSQL' completa" em 20/10/2026 às 15:55:46 GMT-03:00**.
 - **Verificação dos dados concluída pela equipe:** SELECT executado no banco `koda_restauracao` confirmou `current_database() = 'koda_restauracao'`, 6 linhas em `jogo`, 2 em `pedido` e 2 em `pagamento`.
@@ -140,7 +140,7 @@ ORDER BY unidades_vendidas DESC;
 - O requisito de demonstração do fluxo de **backup e restore** tem evidência de recuperação dos dados e principais objetos. Ainda convém inspecionar o log completo de `pg_restore` para eventuais avisos e guardar os prints para a apresentação; as permissões de login globais não fazem parte do backup do banco.
 - O `pg_dump` de um banco não faz backup dos usuários/grupos globais do cluster PostgreSQL. Os comandos de criação de roles estão documentados separadamente em `sql/07_permissoes.sql`.
 
-**Próximas ações de entrega:** preservar o arquivo `.backup`; revisar log integral de restauração e reunir capturas/logs dos testes já concluídos como evidência. O banco original `koda` permanece como ambiente de trabalho. Casos negativos adicionais das procedures são recomendáveis para ampliar cobertura, mas não foram exigidos para considerar o cenário acadêmico testado.
+**Próximas ações de entrega:** preservar o arquivo `.backup` fora do GitHub; revisar, se recuperável, o log integral da restauração e complementar os dez prints já publicados com outras evidências que o professor solicitar. O banco original `koda` permanece como ambiente de trabalho. Casos negativos adicionais das procedures são recomendáveis para ampliar cobertura, mas não foram exigidos para considerar o cenário acadêmico testado.
 
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 

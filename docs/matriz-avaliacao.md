@@ -32,7 +32,7 @@
 | 7 | 1,0 | Versionamento Git e GitHub | Commits/branches/PRs da equipe | 🧱 |
 ## Banco de Dados II — 8 critérios acompanhados
 
-**Progresso atualizado em 20/10/2026:** **8/8 critérios de BDII acompanhados concluídos (100%)**, sem apresentação oral no acompanhamento. Ainda é necessário guardar capturas/logs e submeter os artefatos à avaliação docente; isto **não garante nota**.
+**Progresso atualizado em 20/10/2026:** **8/8 critérios de BDII acompanhados concluídos (100%)**, sem apresentação oral no acompanhamento. Dez capturas já foram publicadas em [evidências BDII](evidencias/BDII/README.md); o log integral da restauração e a avaliação docente permanecem pendentes. Isto **não garante nota**.
 
 **Legenda específica de BDII:** ✅ = requisito implementado e cenário relevante testado pela equipe; 🟡 = existe implementação/documentação, mas ainda falta validação ou acabamento; ⏳ = não realizado.
 
@@ -44,9 +44,9 @@
 | 4 | 1,0 | Políticas de acesso: **usuários, grupos e privilégios** | [3 grupos e 3 usuários](../sql/07_permissoes.sql), [políticas](politicas-de-acesso.md); logins reais via psql; `koda_leitor` SELECT jogo permitido/pedido negado; `koda_api` SELECT pedido permitido/UPDATE negado; `koda_auditor` SELECT auditoria e VIEW permitido/SELECT pedido e UPDATE pagamento negados | ✅ Testes autenticados concluídos |
 | 5 | 1,0 | **2+ triggers** para integridade ou auditoria | [Auditoria de pagamento e liberação de biblioteca](../sql/05_triggers.sql); eventos INSERT/UPDATE e biblioteca conferidos nos cenários | ✅ Implementado e testado |
 | 6 | 1,0 | **2 stored procedures** para regras do sistema | [Confirmar pagamento e cancelar pedido](../sql/06_procedures.sql); sucesso e erros esperados para IDs inexistentes, confirmação repetida e cancelamento de pago | ✅ Implementado e testado |
-| 7 | 1,0 | Políticas e configuração de **backup e restore** | [Política e instruções](backup-restore.md); backup Custom e restauração confirmados no banco separado `koda_restauracao` com dados, 3 views, 2 triggers e 2 procedures | ✅ Backup e restore testados; guardar evidências e conferir log integral |
-| 8 | 1,0 | Escrita, formatação e organização do **README GitHub** | [README](../README.md) atualizado com situação de BDII, links de reprodução, [modelo](modelo-relacional.md), [plano de testes](plano-testes.md) e [políticas](politicas-de-acesso.md) | ✅ Documentação de BDII atualizada; capturas/logs ainda a anexar |
-**Próximos passos para entrega:** (1) guardar capturas/logs dos testes físicos e autenticados, sem credenciais; (2) conferir log completo da restauração; (3) preparar artigo no modelo UNOESC/ABNT e integrar demais artefatos; (4) verificar os demais requisitos formais da entrega conforme o enunciado. **Os testes locais foram informados pela equipe, não executados pelo assistente.**
+| 7 | 1,0 | Políticas e configuração de **backup e restore** | [Política e instruções](backup-restore.md); backup Custom e restauração confirmados no banco separado `koda_restauracao` com dados, 3 views, 2 triggers e 2 procedures | ✅ Backup e restore testados; [prints BD08–BD10](evidencias/BDII/README.md) publicados; conferir log integral |
+| 8 | 1,0 | Escrita, formatação e organização do **README GitHub** | [README](../README.md) atualizado com situação de BDII, links de reprodução, [modelo](modelo-relacional.md), [plano de testes](plano-testes.md) e [políticas](politicas-de-acesso.md) | ✅ Documentação de BDII atualizada; [dez capturas](evidencias/BDII/README.md) anexadas; log integral pendente |
+**Próximos passos para entrega:** (1) manter [os dez prints já publicados](evidencias/BDII/README.md) e acrescentar outras evidências solicitadas, sem credenciais; (2) conferir o log completo da restauração, caso recuperável; (3) preparar artigo no modelo UNOESC/ABNT e integrar demais artefatos; (4) verificar os demais requisitos formais da entrega conforme o enunciado. **Os testes locais foram informados pela equipe, não executados pelo assistente.**
 
 ## Artigo e entrega no README — exigências transversais
 
