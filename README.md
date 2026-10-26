@@ -263,7 +263,7 @@ O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo 
 | Requisitos funcionais e não funcionais | [Especificação](docs/requisitos.md) | 🧱 Documentados; implementar e testar |
 | Critérios de avaliação das três disciplinas | [Matriz](docs/matriz-avaliacao.md) | 🧱 Mapeados |
 | Descrição dos casos de uso | [Casos de uso](docs/casos-de-uso.md) | 🧱 Primeira versão |
-| Plano de testes e evidências | [Plano](docs/plano-testes.md) | ✅ Testes BDII registrados; 🟡 faltam capturas/logs para entrega; outras disciplinas pendentes |
+| Plano de testes e evidências | [Plano](docs/plano-testes.md) · [Índice das evidências BDII](docs/evidencias/bdii/README.md) | ✅ Testes BDII registrados; 🟡 pasta das dez capturas preparada, imagens ainda a enviar; log de restauração indisponível |
 | Planejamento de atividades | [Planejamento](docs/planejamento.md) | 🧱 Inicial |
 | Modelo lógico normalizado | [Modelo relacional](docs/modelo-relacional.md) | ✅ Revisão documental e 9/9 testes físicos detalhados sem divergência |
 | Dicionário de dados | [Dicionário](docs/dicionario-de-dados.md) | ✅ 47 colunas, tipos, nulidade e restrições documentados |
