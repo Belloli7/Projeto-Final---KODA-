@@ -30,6 +30,8 @@
 | 5 | 1,0 | Diagrama de classes | [SVG](imagens/koda-diagrama-de-classes.svg), [PlantUML](uml/classes.puml) e [documentação](diagrama-classes.md); classes reais conferidas no Java e classes de compra explicitamente marcadas como planejadas | ✅ Artefato produzido e revisado; avaliação docente pendente |
 | 6 | 1,5 | **Metodologia de planejamento de atividades** | [Planejamento](planejamento.md) e quadro de tarefas com responsáveis | 🧱 |
 | 7 | 1,0 | Versionamento Git e GitHub | Commits/branches/PRs da equipe | 🧱 |
+
+**Apresentação oral:** o enunciado também prevê 1,0 ponto individual para Engenharia de Software I. Preparação e roteiro constam em [planejamento](planejamento.md); a apresentação ainda deve ser realizada. Os oito itens de ESI listados no enunciado somam 8,5 pontos; confirmar com a professora como se compõe a nota total. Este item permanece fora dos 24 critérios técnicos/documentais contados nesta matriz.
 ## Banco de Dados II — 8 critérios acompanhados
 
 **Progresso atualizado em 20/10/2026:** **8/8 critérios de BDII acompanhados concluídos (100%)**, sem apresentação oral no acompanhamento. Dez capturas já foram publicadas em [evidências BDII](evidencias/BDII/README.md); o log integral da restauração e a avaliação docente permanecem pendentes. Isto **não garante nota**.
