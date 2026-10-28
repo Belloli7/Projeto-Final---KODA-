@@ -14,6 +14,12 @@
 
 **Evidência de entrega:** dez capturas reais dos testes estão em [evidências BDII](evidencias/BDII/README.md), sem publicar o arquivo de backup. Ainda é necessário conferir o log integral da restauração, se disponível, e obter avaliação docente. **O assistente não teve acesso nem executou o PostgreSQL local.** As confirmações vieram das saídas e respostas da equipe na conversa.
 
+## Complemento de Programação II — 28/10/2026
+
+**Critérios 2 a 7:** registrados como concluídos no acompanhamento interno. POO demonstrada em `Usuario`, `Cliente`, `Administrador` e nos testes `UsuarioPooTest` e `UsuarioTest`; JavaDoc gerado; código Java organizado por responsabilidades; persistência demonstrada em PostgreSQL; e os **dez prints reais do critério 6** publicados em [evidências das funcionalidades extras](evidencias/evidencias%20-%20funcionalidades%20extras/README.md), incluindo respostas HTTP 401, 403, pagamento aprovado e negado, biblioteca e auditoria. O histórico Git encontra-se disponível.
+
+**Critério 1:** integração das telas do frontend com os fluxos do backend pendente. **Critério 8:** apresentação oral individual pendente. Critérios 9 e 10 excluídos temporariamente do checklist operacional por solicitação da equipe, sem eliminação das exigências oficiais. Os testes aqui descritos são execuções anteriores relatadas e fotografadas pela equipe; nenhuma nova execução ocorreu nesta atualização documental.
+
 ## Como registrar uma execução
 Para cada caso anotar: identificação, data, responsável, pré-condições, dados fictícios usados, comandos/passos, resultado esperado, observado e captura/log. Nunca incluir senhas nem dados pessoais reais.
 
@@ -28,7 +34,7 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | ✅ 9/9 verificações detalhadas do modelo aprovadas pela equipe no DBeaver, incluindo PK/FK/UNIQUE/CHECK e DEFAULT; testes negativos de CHECK, UNIQUE e FK aprovados; índices informados como criados |
 | T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | ✅ 3 grupos/3 logins e verificações de catálogo; autenticação real dos três via psql, `SELECT current_user, current_database()` confirmado; leituras permitidas e ações negadas testadas com cada perfil (detalhes abaixo) |
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ✅ Validação acadêmica do cenário: backup Custom restaurado em `koda_restauracao`; 6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 procedures confirmados por consultas; revisar log completo antes de declarar ausência de avisos |
-| T10 | Testes Java e JavaDoc | `mvn test` e `mvn javadoc:javadoc` executados | PII-02/03/04 | ⏳ |
+| T10 | Testes Java e JavaDoc | `mvn test` e geração de JavaDoc | PII-02/03/04 | ✅ Saída local de 27/10/2026: 5 testes JUnit, 0 falhas, 0 erros, `BUILD SUCCESS`; JavaDoc publicado em `backend/docs/javadoc/` (registro da equipe, sem nova execução nesta revisão) |
 | T11 | Responsividade/acessibilidade | Interfaces usam teclado, funcionam em desktop/mobile | RNF07 | ⏳ |
 | T12 | Coerência documental | RF, UML, banco, artigo e README correspondentes à entrega | ESI-01–07, BDII-08 | 🟡 README e documentos de BDII atualizados; coerência final do sistema, UML e artigo ainda pendente |
 
