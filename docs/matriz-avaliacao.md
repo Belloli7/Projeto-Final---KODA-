@@ -5,19 +5,23 @@
 
 **Legenda:** 🧱 = arquivos/bases já criados, mas sem validação integral; ⏳ = tarefa a concluir. **Nenhuma nota está sendo afirmada.**
 
-## Programação II — 9 critérios acompanhados
+## Programação II — 9 critérios acompanhados (sem apresentação oral)
 
-| Nº | Peso | Critério oficial | Onde demonstrar / tarefa | Status |
+**Conferência de 28/10/2026:** 6 dos 7 critérios técnicos (1–7) estão concluídos no acompanhamento interno da equipe. O critério 1 segue parcialmente atendido, pois a integração do frontend não foi finalizada e está fora desta revisão. A classificação não representa nota da professora.
+
+| Nº | Peso | Critério oficial | Implementação e evidência no GitHub | Status |
 |:--:|:--:|---|---|:--:|
-| 1 | 1,0 | Implementação do projeto proposto | [Frontend](../frontend/) + [backend](../backend/): integrar cadastro, carrinho, biblioteca | 🧱 |
-| 2 | 1,0 | Encapsulamento, herança e polimorfismo | [Modelos Java](../backend/src/main/java/br/edu/unoesc/koda/model/) e teste POO | 🧱 |
-| 3 | 1,0 | Documentação do código com **JavaDoc** | [Backend](../backend/): gerar e revisar documentação | 🧱 |
-| 4 | 1,0 | Clareza, legibilidade, organização e convenções Java | [Revisão estática do backend e oportunidades de melhoria](programacao-ii-criterios-4-e-6.md) | ✅ Organização revisada; validação Maven limpa pendente |
-| 5 | 1,0 | Persistência dos dados | [JDBC](../backend/src/main/java/br/edu/unoesc/koda/repository/JogoRepository.java) + [SQL](../sql/), teste real | 🧱 |
-| 6 | 1,0 | Outros recursos/funcionalidades ao sistema | [JWT, perfis, BCrypt, pagamento simulado e biblioteca](programacao-ii-criterios-4-e-6.md) · [10 capturas publicadas](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) | ✅ **Concluído**: implementação e evidências verificadas no GitHub |
-| 7 | 1,0 | Versionamento de código usando GitHub | [Histórico da branch main](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) | ✅ Concluído no acompanhamento da equipe: repositório e histórico de commits disponíveis |
-| 9 | 1,0 | Autoavaliação (**individual**) | Cada integrante realiza avaliação solicitada | ⏳ |
-| 10 | 1,0 | Média da avaliação dos colegas de equipe (**individual**) | Avaliação dos pares conforme docente | ⏳ |
+| 1 | 1,0 | Implementação do projeto proposto | [Backend Java](../backend/) desenvolvido; [frontend](../frontend/) ainda precisa ser integrado aos fluxos do sistema | 🟡 Parcial: integração do frontend pendente |
+| 2 | 1,0 | Encapsulamento, herança e polimorfismo | [Usuario, Cliente e Administrador](../backend/src/main/java/br/edu/unoesc/koda/model/) + [UsuarioPooTest](../backend/src/test/java/br/edu/unoesc/koda/model/UsuarioPooTest.java) e [UsuarioTest](../backend/src/test/java/br/edu/unoesc/koda/model/UsuarioTest.java); execução local registrada com 5 testes JUnit aprovados, 0 falhas e 0 erros | ✅ Concluído |
+| 3 | 1,0 | Documentação do código com **JavaDoc** | [JavaDoc gerado e versionado](../backend/docs/javadoc/index.html); geração registrada no Eclipse | ✅ Concluído |
+| 4 | 1,0 | Clareza, legibilidade, organização e convenções Java | [Revisão estática](programacao-ii-criterios-4-e-6.md): pacotes model, repository, service, controller e config; uso de construtores, nomenclatura e SQL parametrizado | ✅ Revisão concluída |
+| 5 | 1,0 | Persistência dos dados | [Spring JDBC e repositórios](../backend/src/main/java/br/edu/unoesc/koda/repository/), [SQL](../sql/), [testes BDII](evidencias/BDII/README.md) e [capturas de pedido/biblioteca](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) demonstram leitura e escrita no PostgreSQL | ✅ Concluído no acompanhamento |
+| 6 | 1,0 | Acréscimo de outros recursos/funcionalidades | [JWT, CLIENTE/ADMIN, BCrypt, pagamento simulado e biblioteca](programacao-ii-criterios-4-e-6.md) · [10 capturas PNG publicadas](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) | ✅ Concluído e evidenciado |
+| 7 | 1,0 | Versionamento do código utilizando GitHub | [Histórico de commits da main](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) | ✅ Concluído no acompanhamento da equipe |
+| 9 | 1,0 | Autoavaliação (**individual**) | Obrigação individual do enunciado; **não acompanhada nesta etapa**, por decisão da equipe | — Temporariamente desconsiderado |
+| 10 | 1,0 | Média da avaliação dos colegas (**individual**) | Obrigação individual do enunciado; **não acompanhada nesta etapa**, por decisão da equipe | — Temporariamente desconsiderado |
+
+**Critério 8 — apresentação oral (1,0; individual):** exigência oficial ainda pendente, acompanhada separadamente dos nove itens acima. Os critérios 9 e 10 permanecem no enunciado original; apenas foram retirados do checklist operacional temporariamente. A conclusão técnica dos critérios 2–7 não elimina a necessidade de apresentação e integração do projeto.
 
 ## Engenharia de Software I — 7 critérios acompanhados
 
@@ -68,15 +72,41 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 **Pendente:** aplicar o modelo de artigo oficial da trilha UNOESC e confirmar sua conformidade ABNT.  
 **Observação:** pesos originais dos critérios acompanhados, sem redistribuição. O critério de apresentação oral foi omitido deste acompanhamento por solicitação da equipe; as exigências oficiais permanecem conforme o enunciado e devem ser confirmadas com os professores.
 
-## Checklist final de validação
+## Checklist final de validação — atualizado em 28/10/2026
 
-- [ ] JavaDoc gerado, classes POO e testes executados.
-- [ ] Cadastro, autenticação, venda simulada, biblioteca e administração funcionando.
-- [x] SQLs executados e resultados dos relatórios registrados (capturas a reunir).
-- [x] Duas triggers e duas procedures demonstradas com testes locais.
-- [x] Usuários, grupos, GRANTs e tentativas de acesso indevido testados via psql.
-- [x] Backup e restore demonstrados em banco isolado (revisar log integral).
-- [ ] Cinco tipos de diagramas consistentes com código e requisitos.
-- [ ] Quadro de planejamento em uso e commits de todos os integrantes.
-- [ ] Artigo no modelo UNOESC/ABNT, com telas e conclusões.
-- [ ] Autoavaliação e avaliações de colegas da equipe preparadas.
+**Legenda:** [x] = entregue, implementado ou demonstrado conforme o escopo e as evidências registrados; [ ] = pendente de conclusão ou conferência. Não corresponde à atribuição de nota pelos docentes.
+
+### Programação II — sem considerar o frontend na revisão técnica
+
+- [x] **Critério 2 — POO:** encapsulamento, herança e polimorfismo nas classes de usuário, com 5 testes JUnit aprovados no registro local de 27/10/2026.
+- [x] **Critério 3 — JavaDoc:** documentação das classes Java gerada, revisada e publicada em [backend/docs/javadoc](../backend/docs/javadoc/index.html).
+- [x] **Critério 4 — Legibilidade:** organização em camadas e convenções revisadas; melhorias futuras não bloqueantes registradas.
+- [x] **Critério 5 — Persistência:** repositórios Spring JDBC e PostgreSQL; escrita e leitura demonstradas nos testes e prints publicados.
+- [x] **Critério 6 — Funcionalidades extras:** JWT, CLIENTE/ADMIN, BCrypt, pagamento e biblioteca documentados com [10 evidências PNG](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) publicadas.
+- [x] **Critério 7 — Versionamento:** código e documentação versionados no GitHub; histórico de commits acessível.
+- [ ] **Critério 1 — Implementação completa do projeto:** concluir a integração do frontend aos fluxos já existentes no backend.
+- [ ] **Critério 8 — Apresentação oral individual:** preparar e realizar quando solicitado pela professora.
+
+**Critérios 9 e 10 de Programação II:** temporariamente desconsiderados neste checklist, a pedido da equipe; seguem como obrigações individuais do enunciado oficial. **Não houve uma nova execução de testes nesta revisão documental**; os resultados acima se baseiam nos arquivos publicados e nas capturas de execuções locais anteriores.
+
+### Banco de Dados II — oito critérios técnicos concluídos
+
+- [x] Modelo lógico normalizado, dicionário de dados e nove verificações físicas documentadas.
+- [x] Scripts de criação, índices, restrições, consultas com JOINs e três VIEWs conferidos.
+- [x] Duas triggers, duas stored procedures e verificações das regras do banco demonstradas.
+- [x] Usuários, grupos, GRANTs e testes reais de acesso permitido/negado via psql.
+- [x] Backup e restore testados em base separada, com conferência dos objetos restaurados.
+- [x] README de BDII organizado e [dez prints publicados](evidencias/BDII/README.md).
+
+**BDII:** 8/8 critérios técnicos concluídos no acompanhamento interno; a apresentação oral individual e a avaliação do professor são etapas distintas. O log integral da restauração pode ser conferido como documentação complementar, sem reabrir os oito critérios.
+
+### Engenharia de Software I e entrega integrada
+
+- [x] Cinco tipos de diagramas UML produzidos e publicados com documentação: casos de uso, sequência, atividades, estados e classes.
+- [ ] Conferir a consistência final entre UML, requisitos e a integração real do sistema antes da entrega.
+- [ ] Concluir/verificar o registro do planejamento de atividades e o versionamento exigido especificamente para Engenharia de Software I.
+- [ ] Finalizar a integração de telas e fluxos do frontend com o backend.
+- [ ] Preparar o artigo no modelo UNOESC/ABNT, com telas, scripts, diagramas, dicionário de dados, modelo de negócio e conclusões.
+- [ ] Realizar as apresentações orais exigidas no enunciado, conforme orientação dos professores.
+
+**Limites do checklist:** as partes assinaladas como concluídas foram verificadas por artefatos do repositório e registros de testes da equipe, não por nova execução ponta a ponta no ambiente local nesta atualização. A integração visual, o artigo e as apresentações permanecem pendentes.
