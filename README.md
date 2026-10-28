@@ -386,6 +386,7 @@ O enunciado da UNOESC determina a entrega disponibilizada pelo **README do repos
 | JavaDoc e testes automatizados | [Backend](backend/) — trabalho pendente/em andamento |
 | Interface e telas do sistema | [Front-end](frontend/) — catálogo inicial |
 | Critérios e evidências por disciplina | [Matriz de avaliação](docs/matriz-avaliacao.md) |
+| Funcionalidades extras de Programação II — critério 6 | [JWT, permissões, pagamento e biblioteca: dez prints reais](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) — ✅ concluído |
 | Modelo de negócio | [Sobre o KODA](#visão-geral) · [Requisitos](docs/requisitos.md) |
 | Artigo em formato UNOESC/ABNT e conclusões | [Roteiro do artigo](docs/artigo/roteiro-artigo.md) — pendente |
 
@@ -405,8 +406,8 @@ A equipe mantém uma [matriz com 24 critérios técnicos/documentais acompanhado
 | Documentação com JavaDoc | Em desenvolvimento |
 | Organização e convenções do código Java | Em revisão |
 | Persistência de dados | Inicial |
-| Funcionalidades adicionais | Pendente |
-| Versionamento pelo GitHub | Em andamento |
+| Funcionalidades adicionais (critério 6) | ✅ Concluído — [10 evidências publicadas](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
+| Versionamento pelo GitHub | ✅ Concluído no acompanhamento da equipe; histórico de commits disponível |
 | Autoavaliação individual | Pendente |
 | Avaliação dos colegas | Pendente |
 
