@@ -1,21 +1,17 @@
 @startuml
-
-title KODA - Diagrama de Classes
+title KODA - Diagrama de Classes (backend implementado)
 
 left to right direction
-
 skinparam shadowing false
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 skinparam linetype polyline
-skinparam nodesep 40
-skinparam ranksep 60
-
+skinparam nodesep 35
+skinparam ranksep 50
 hide empty members
 
-' MODELO JAVA IMPLEMENTADO
+' Modelo Java realmente presente no backend em 28/10/2026
 package "Modelo Java - Implementado" {
-
   abstract class Usuario {
     - id: Long
     - nome: String
@@ -44,95 +40,106 @@ package "Modelo Java - Implementado" {
     - preco: BigDecimal
     - imagemUrl: String
     - categorias: String
+  }
+
+  class Pedido {
+    - id: Long
+    - usuarioId: Long
+    - status: String
+    - valorTotal: BigDecimal
     --
     + getId(): Long
-    + getTitulo(): String
-    + getDescricao(): String
-    + getPreco(): BigDecimal
-    + getImagemUrl(): String
-    + getCategorias(): String
+    + getUsuarioId(): Long
+    + getStatus(): String
+    + getValorTotal(): BigDecimal
+  }
+
+  class ItemPedido {
+    - id: Long
+    - pedidoId: Long
+    - jogoId: Long
+    - precoUnitario: BigDecimal
+    --
+    + getPedidoId(): Long
+    + getJogoId(): Long
+    + getPrecoUnitario(): BigDecimal
+  }
+
+  class Pagamento {
+    - id: Long
+    - pedidoId: Long
+    - formaPagamento: String
+    - valor: BigDecimal
+    - status: String
+    --
+    + getPedidoId(): Long
+    + getValor(): BigDecimal
+    + getStatus(): String
   }
 
   Usuario <|-- Cliente
   Usuario <|-- Administrador
-
-  Cliente -[hidden]down- Administrador
 }
 
-' CAMADAS JAVA IMPLEMENTADAS
-package "Camadas do Catalogo - Implementadas" {
-
-  class JogoController {
-    - service: JogoService
-    --
-    + health(): Map
-    + listarJogos(): List
-    + buscarJogo(id: long): ResponseEntity
+' Camadas implementadas; Biblioteca NAO e uma classe de model Java.
+package "Servicos e Repositorios - Implementados" {
+  class PedidoService {
+    - repository: PedidoRepository
+    + criarPedido(...): Pedido
+    + listarPedidos(usuarioId: Long): List<Pedido>
   }
-
-  class JogoService {
-    - repository: JogoRepository
-    --
-    + listar(): List
-    + buscarPorId(id: long): Optional
-  }
-
-  class JogoRepository {
+  class PedidoRepository {
     - jdbc: JdbcTemplate
-    --
-    + listarAtivos(): List
-    + buscarAtivoPorId(id: long): Optional
   }
 
-  JogoController -down-> JogoService : utiliza
-  JogoService -down-> JogoRepository : utiliza
+  class PagamentoService {
+    - pagamentoRepository: PagamentoRepository
+    - pedidoRepository: PedidoRepository
+    + realizarPagamento(...): Long
+  }
+  class PagamentoRepository {
+    - jdbc: JdbcTemplate
+  }
+
+  class BibliotecaService {
+    - repository: BibliotecaRepository
+    + listarJogos(usuarioId: Long): List<Jogo>
+  }
+  class BibliotecaRepository {
+    - jdbc: JdbcTemplate
+    + listarPorUsuario(usuarioId: Long): List<Jogo>
+  }
 }
 
-' DOMINIO DE COMPRA PLANEJADO EM JAVA
-package "Dominio de Compra - Planejado em Java" {
+' Vinculos conceituais implementados por campos de ID e pelo banco;
+' NAO sao referencias a outros objetos Java.
+Cliente ..> Pedido : usuarioId (no banco)
+Pedido ..> ItemPedido : pedidoId
+Pedido ..> Pagamento : pedidoId
+ItemPedido ..> Jogo : jogoId
 
-  class Pedido <<planejado>> {
-    - id: Long
-    - status: String
-    - valorTotal: BigDecimal
-  }
+PedidoService --> PedidoRepository : usa
+PagamentoService --> PagamentoRepository : usa
+PagamentoService --> PedidoRepository : consulta
+BibliotecaService --> BibliotecaRepository : usa
 
-  class ItemPedido <<planejado>> {
-    - id: Long
-    - precoUnitario: BigDecimal
-  }
+PedidoRepository ..> Pedido : mapeia
+PagamentoRepository ..> Pagamento : mapeia
+BibliotecaRepository ..> Jogo : retorna
 
-  class Pagamento <<planejado>> {
-    - id: Long
-    - status: String
-    - valor: BigDecimal
-  }
-
-  class Biblioteca <<planejado>> {
-    - id: Long
-  }
-
-  Pedido "1" -- "0..*" ItemPedido : contem
-  Pedido "1" -- "0..1" Pagamento : possui
-
-  ItemPedido -[hidden]down- Pagamento
-  Pagamento -[hidden]down- Biblioteca
-}
-
-Cliente "1" -- "0..*" Pedido : realiza
-Cliente "1" -- "0..*" Biblioteca : possui
-ItemPedido "0..*" --> "1" Jogo : referencia
-Biblioteca "0..*" --> "1" Jogo : disponibiliza
-JogoRepository ..> Jogo : consulta
+note bottom of BibliotecaRepository
+  Biblioteca e uma TABELA no PostgreSQL.
+  No backend Java, a consulta utiliza
+  BibliotecaService e BibliotecaRepository.
+  Nao existe classe model Biblioteca.
+end note
 
 legend bottom
-  |= Elemento |= Significado |
-  | Usuario | Classe abstrata |
-  | Cliente e Administrador | Heranca e polimorfismo |
-  | + | Metodo publico |
-  | - | Atributo privado |
-  | <<planejado>> | Classe Java ainda nao implementada |
-  | Linhas e setas | Associacoes e dependencias |
+  |= Notacao |= Leitura |
+  | + / - | Metodo publico / atributo privado |
+  | Generalizacao | Heranca de Usuario |
+  | Dependencia pontilhada | Relacao por ID ou mapeamento |
+  | Seta continua | Uso de repository por service |
+  | Todas as classes exibidas | Presentes no backend Java |
 endlegend
-
 @enduml
