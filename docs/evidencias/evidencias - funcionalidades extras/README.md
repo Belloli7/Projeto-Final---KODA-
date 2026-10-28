@@ -21,38 +21,36 @@
 | Proteção da biblioteca | Consulta sem token / com perfil ADMIN | Respectivamente HTTP **401** / **403**, conforme testes manuais relatados | `config/SecurityConfig.java`, `controller/BibliotecaController.java` |
 | Regra de negócio do pagamento | Repetir `POST /api/pedidos/4/pagamento` depois da aprovação | HTTP **400 Bad Request**; pagamento duplicado recusado | `service/PagamentoService.java` |
 
-## 2. Capturas antigas localizadas no histórico da conversa
+## 2. Seleção final das capturas reais
 
-A tabela identifica os **nomes originais** e o que está visível nos prints. A coluna de tratamento indica quais imagens contêm comandos com senhas de contas de teste e **não devem ser publicadas integralmente**. A identificação desses arquivos não significa que já estejam anexados ao repositório.
+Em 28/10/2026, foi recebido o arquivo `Screenshots.rar`, com **141 capturas**. Após conferir as imagens, foram selecionadas **10 evidências reais** relacionadas a este critério. O pacote separado foi disponibilizado à equipe pela conversa com o assistente, com as imagens recortadas para não divulgar as senhas de teste e sem modificar os resultados observados.
 
-| Captura original | Conteúdo observado | Tratamento antes de anexar |
+**Situação dos arquivos:** os 10 PNGs já foram preparados, mas **ainda não foram enviados a este diretório no GitHub**. A tabela abaixo registra os nomes exatos a enviar. Não interpretar o registro textual como evidência de que os arquivos já estão anexados.
+
+| Nome do arquivo selecionado | Evidência comprovada | Captura original |
 |---|---|---|
-| `image(20261027-192004).png` | `/api/usuarios/me` sem token, HTTP 401 no navegador | Pode ser anexada |
-| `image(20261027-193554).png` | CLIENTE em `/api/admin/status`: HTTP 403 | **Ocultar senha de teste exibida no comando** |
-| `image(20261027-194625).png` | ADMIN em `/api/admin/status`: acesso autorizado | **Ocultar senha de teste exibida no comando** |
-| `image(20261027-202647).png` | `POST /api/pedidos/4/pagamento`: resposta APROVADO | **Ocultar senha de teste exibida no comando** |
-| `image(20261027-202727).png` | PostgreSQL: pedido 4 PAGO, R$ 129,80 | Pode ser anexada |
-| `image(20261027-202814).png` | PostgreSQL: biblioteca do cliente 2 com Nebula Drift e Pixel Valley | Pode ser anexada |
-| `image(20261027-202856).png` | PostgreSQL: auditoria do pagamento 4, INSERT e UPDATE | Pode ser anexada |
-| `image(20261027-202955).png` | Nova tentativa de pagar o pedido 4: HTTP 400 | **Ocultar senha de teste exibida no comando** |
-| `image(20261027-222614).png` | `GET /api/pedidos` sem token: HTTP 401 | Pode ser anexada como evidência adicional de proteção |
+| `PII06-01-jwt-sem-token-401.png` | `GET /api/usuarios/me` sem token: HTTP **401** | `Captura de tela 2026-10-27 161951.png` |
+| `PII06-02-cliente-admin-403.png` | CLIENTE tenta `GET /api/admin/status`: HTTP **403** | `Captura de tela 2026-10-27 163545.png` |
+| `PII06-03-admin-acesso-autorizado.png` | ADMIN autenticado recebe mensagem de acesso administrativo autorizado | `Captura de tela 2026-10-27 164616.png` |
+| `PII06-04-pagamento-aprovado.png` | API aprova o pagamento simulado do pedido 4 | `Captura de tela 2026-10-27 172638.png` |
+| `PII06-05-pedido-pago-postgresql.png` | Consulta SQL mostra pedido 4 `PAGO` e total R$ 129,80 | `Captura de tela 2026-10-27 172719.png` |
+| `PII06-06-biblioteca-digital-postgresql.png` | Consulta SQL mostra Nebula Drift e Pixel Valley na biblioteca do cliente 2 | `Captura de tela 2026-10-27 172800.png` |
+| `PII06-07-auditoria-pagamento.png` | Auditoria SQL mostra INSERT PENDENTE e UPDATE APROVADO do pagamento 4 | `Captura de tela 2026-10-27 172847.png` |
+| `PII06-08-pagamento-duplicado-400.png` | Segunda tentativa de pagar o pedido 4: HTTP **400** | `Captura de tela 2026-10-27 172947.png` |
+| `PII06-09-pedido-sem-token-401.png` | `GET /api/pedidos` sem token: HTTP **401** | `Captura de tela 2026-10-27 192605.png` |
+| `PII06-10-pedido-pago-api.png` | `GET /api/pedidos` autenticado mostra pedido 4 com status `PAGO` | `Captura de tela 2026-10-27 192439.png` |
 
-**Outros resultados registrados na conversa, sem arquivo específico identificado nesta seleção:** login JWT do cliente com acesso autenticado a `/api/usuarios/me`; `GET /api/biblioteca` respondendo com dois jogos; HTTP 401 sem token e HTTP 403 para ADMIN nesse endpoint. As capturas correspondentes deverão ser conferidas antes de publicar, sem supor que um print de SQL comprova por si só o retorno do endpoint REST.
+**Observações sobre a interpretação:** as capturas SQL demonstram persistência e biblioteca no banco, e não substituem isoladamente uma resposta HTTP de `GET /api/biblioteca`. A autorização JWT é evidenciada pelos resultados HTTP 401/403 e pelo acesso autorizado com o token armazenado em variável no PowerShell; o token em si não foi publicado.
 
-## 3. Organização sugerida para publicação dos PNGs sanitizados
+## 3. Passo restante para publicar as imagens
 
-Quando os arquivos originais estiverem disponíveis, anexá-los aqui com nomes descritivos, preservando apenas as partes relevantes da saída:
+1. Obter o arquivo `koda_criterio6_evidencias_selecionadas.zip` disponibilizado na conversa e extrair os PNGs.
+2. Abrir [esta pasta no GitHub](https://github.com/Belloli7/Projeto-Final---KODA-/tree/main/docs/evidencias/evidencias%20-%20funcionalidades%20extras).
+3. Selecionar **Add file → Upload files** e arrastar **apenas os dez PNGs selecionados** para a pasta.
+4. Confirmar o commit na branch `main` e verificar a visualização das dez imagens.
+5. Depois do upload confirmado, alterar o status desta seção para evidências publicadas.
 
-- `PII06-01-jwt-sem-token-401.png`
-- `PII06-02-cliente-admin-403.png`
-- `PII06-03-admin-acesso-autorizado.png`
-- `PII06-04-pagamento-aprovado.png`
-- `PII06-05-pedido-pago-postgresql.png`
-- `PII06-06-biblioteca-digital-postgresql.png`
-- `PII06-07-auditoria-pagamento.png`
-- `PII06-08-pagamento-duplicado-400.png`
-
-**Cuidados obrigatórios:** não publicar tokens JWT, senhas (mesmo de teste), valores de `JWT_SECRET`, credenciais de banco ou dados pessoais reais. Nenhum print deverá ser recriado artificialmente como se fosse evidência de uma execução.
+As imagens foram derivadas das capturas enviadas pela equipe; foram realizados apenas recortes e quantização de cores para ocultar as linhas de login e reduzir tamanho. **Não** houve criação artificial de telas ou execução de testes novos.
 
 ## 4. Referências de implementação
 
