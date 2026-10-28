@@ -1,147 +1,194 @@
 <div align="center">
 
-# 🎮 KODA
-### Sua próxima aventura começa aqui.
+<img src="docs/imagens/koda-readme-banner.svg" alt="KODA — Sua próxima aventura começa aqui" width="100%" />
 
-**Plataforma web de venda e gerenciamento de jogos digitais**
+<br />
 
-![Status](https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-7c3aed?style=for-the-badge)
-![Java](https://img.shields.io/badge/JAVA-17-ef4444?style=for-the-badge)
-![PostgreSQL](https://img.shields.io/badge/POSTGRESQL-BDII-2563eb?style=for-the-badge)
-![UNOESC](https://img.shields.io/badge/UNOESC-2026%2F02-111827?style=for-the-badge)
+**Plataforma acadêmica de venda e gerenciamento de jogos digitais**
 
-**Trabalho Final Integrado — Programação II • Engenharia de Software I • Banco de Dados II**  
-Universidade do Oeste de Santa Catarina (UNOESC) — Ciência da Computação — São Miguel do Oeste
+[![Estado](https://img.shields.io/badge/ESTADO-EM%20DESENVOLVIMENTO-a98aff?style=for-the-badge&labelColor=171529)](docs/planejamento.md)
+[![Semestre](https://img.shields.io/badge/UNOESC-2026%2F02-e57bc7?style=for-the-badge&labelColor=171529)](docs/matriz-avaliacao.md)
+[![Java](https://img.shields.io/badge/JAVA-17-a98aff?style=flat-square&labelColor=171529)](backend/)
+[![Spring Boot](https://img.shields.io/badge/SPRING%20BOOT-3.5.6-a98aff?style=flat-square&labelColor=171529)](backend/pom.xml)
+[![PostgreSQL](https://img.shields.io/badge/POSTGRESQL-14%2B-e57bc7?style=flat-square&labelColor=171529)](sql/)
 
-[Sobre](#-sobre-o-koda) · [Requisitos](#-requisitos-funcionais-e-não-funcionais) · [Tecnologias](#-tecnologias) · [Estrutura](#-estrutura-do-repositório) · [Executar](#-como-executar) · [Documentação](#-documentação-e-entregas)
+**Trabalho Final Integrado**  
+Programação II · Engenharia de Software I · Banco de Dados II  
+Ciência da Computação — Universidade do Oeste de Santa Catarina (UNOESC)  
+Campus São Miguel do Oeste · 2026/02
+
+[Visão geral](#visão-geral) · [Funcionalidades](#funcionalidades) · [Tecnologias](#tecnologias) · [Arquitetura](#arquitetura) · [Instalação](#instalação-e-execução) · [Documentação](#documentação-e-entregas) · [Equipe](#equipe)
 
 </div>
 
 ---
 
-> [!IMPORTANT]
-> **Situação atual (20/10/2026):** **Banco de Dados II — 8 de 8 objetivos técnicos/documentais concluídos**, conforme testes locais informados pela equipe: modelo de 9 tabelas e 47 colunas validado em 9 testes físicos; JOINs e 3 views; índices e restrições; 2 triggers; 2 procedures; três usuários com login real e verificações de acesso; backup e restauração isolada; documentação atualizada. No **checklist de acompanhamento sem apresentação oral**, são **8 de 8 critérios técnicos/documentais concluídos (100%)**. Dez capturas de evidências foram publicadas em 26/10/2026; o log integral da restauração ainda não foi localizado e a avaliação do professor continua pendente. **A aplicação Java/web continua incompleta** (cadastro/login do aplicativo, carrinho, compras, biblioteca e administração). Os testes do PostgreSQL local foram executados pela equipe, não pelo assistente. Veja a [matriz](docs/matriz-avaliacao.md) e o [plano de testes](docs/plano-testes.md).
+## Visão geral
 
-## 📖 Sobre o KODA
+O **KODA** é uma plataforma web de **distribuição digital simulada de jogos**. A proposta é concentrar a experiência de descoberta, compra e organização da biblioteca pessoal em uma interface única, com uma estrutura administrativa e um banco de dados relacional para apoiar as operações do sistema.
 
-O **KODA** é uma aplicação web pensada para **comprar e gerenciar jogos digitais** em um só lugar. Clientes poderão se cadastrar, navegar pelos jogos disponíveis, realizar **compras simuladas**, consultar seu histórico e acessar a biblioteca pessoal de títulos adquiridos. Administradores poderão manter o catálogo e consultar relatórios gerenciais.
+O projeto foi idealizado como trabalho integrado de três disciplinas da Ciência da Computação na UNOESC. A aplicação usa **HTML, CSS e JavaScript** na interface, **Java com Spring Boot** na API e **PostgreSQL** para persistência, consultas, regras de integridade e auditoria.
 
-**Modelo de negócio:** venda digital de licenças fictícias para fins acadêmicos, sem processamento de pagamentos reais e sem coleta de dados de cartão. O direito de acesso a um jogo será registrado na **biblioteca** após a confirmação simulada do pagamento.
+> **Escopo acadêmico:** os jogos, licenças e pagamentos são fictícios. O KODA não processa cobranças reais, não coleta dados de cartão e ainda **não está pronto para uso em produção**.
 
-### 👥 Equipe
+### O que o KODA pretende oferecer
 
-| Integrante | Participação |
-|---|---|
-| Alex de Bortoli | Desenvolvimento e documentação (divisão de tarefas a definir) |
-| Gabriel Klein | Desenvolvimento e documentação (divisão de tarefas a definir) |
-| Guilherme Bertol | Desenvolvimento e documentação (divisão de tarefas a definir) |
-| Pedro Belloli | Desenvolvimento e documentação (divisão de tarefas a definir) |
+| Para visitantes e clientes | Para administradores | Para a equipe técnica |
+|---|---|---|
+| Explorar o catálogo de jogos | Gerenciar títulos e categorias | Modelar e consultar dados relacionais |
+| Buscar títulos e consultar detalhes | Acompanhar vendas e relatórios | Aplicar regras de integridade e auditoria |
+| Criar conta e acessar sua biblioteca | Consultar indicadores de negócio | Testar usuários, permissões e recuperação |
+| Montar carrinho e simular compras | Controlar disponibilidade do catálogo | Fazer backup e restauração controlada |
 
-## 📋 Requisitos funcionais e não funcionais
+As funcionalidades completas representam o **escopo planejado**, não recursos inteiramente finalizados. A situação atual está discriminada a seguir.
 
-Os requisitos do **KODA** foram especificados a partir da descrição do negócio. Eles são diferentes dos **critérios oficiais de nota das disciplinas**, detalhados separadamente na [matriz de avaliação](docs/matriz-avaliacao.md).
+## Estado atual do desenvolvimento
 
-### ✅ Requisitos funcionais (RF)
+| Frente | Situação | Resumo |
+|---|---|---|
+| **Banco de Dados II** | Concluído no checklist interno | Modelo, índices, views, triggers, procedures, permissões, relatórios e restauração testados localmente pela equipe |
+| **API Java** | Inicial | Aplicação Spring Boot com consulta de jogos e endpoint de saúde |
+| **Interface web** | Em desenvolvimento | Landing page, catálogo e campo de pesquisa; depende da API |
+| **Cadastro, login e autorização da aplicação** | Pendente | Implementar autenticação e proteção de rotas na API |
+| **Carrinho, pagamento e biblioteca via aplicação** | Pendente | Existem regras SQL iniciais, mas faltam telas e integração completa |
+| **Documentação de Engenharia de Software** | Diagramas produzidos | Cinco tipos de diagramas e descrições documentados; avaliação docente pendente |
+| **Artigo no modelo UNOESC/ABNT** | Pendente | Produzir versão final e reunir telas, scripts, diagramas e conclusões |
 
-O que o sistema **deve fazer**:
+**Banco de Dados II:** os **8 critérios técnicos/documentais do checklist interno** foram marcados como concluídos pela equipe, **excluindo a apresentação oral**. Foram publicadas **10 capturas de evidência**; o log integral da restauração ainda precisa ser localizado. Os resultados foram informados a partir de testes locais realizados pela equipe e **não representam nota atribuída pelos professores**. Consulte [matriz de avaliação](docs/matriz-avaliacao.md), [plano de testes](docs/plano-testes.md) e [evidências BDII](docs/evidencias/BDII/README.md).
 
-| Código | Descrição | Estado |
-|:--:|---|---|
-| **RF01** | Cadastrar clientes, com e-mail único e senha protegida | ⏳ Pendente |
-| **RF02** | Autenticar usuários e restringir acesso conforme perfil | ⏳ Pendente |
-| **RF03** | Listar jogos ativos e permitir pesquisa/filtros | 🧱 Parcial |
-| **RF04** | Apresentar detalhes completos dos jogos | 🧱 API inicial |
-| **RF05** | Criar carrinho/pedido com jogos e valores registrados | ⏳ Pendente |
-| **RF06** | Simular pagamento e atualizar o estado do pedido | 🧱 SQL inicial |
-| **RF07** | Disponibilizar biblioteca pessoal com jogos adquiridos | 🧱 SQL inicial |
-| **RF08** | Consultar histórico de pedidos | ⏳ Pendente |
-| **RF09** | Gerenciar jogos no painel administrativo | ⏳ Pendente |
-| **RF10** | Emitir relatórios com JOINs e VIEWs | 🧱 SQL inicial |
-| **RF11** | Auditar alterações em pagamentos | 🧱 Trigger inicial |
-| **RF12** | Gerar backup e restaurar dados de maneira controlada | 🧱 Scripts iniciais |
+---
 
-### 🔒 Requisitos não funcionais (RNF)
+## Funcionalidades
 
-Como o sistema **deve ser construído e funcionar**:
+### Requisitos funcionais
 
-| Código | Descrição |
-|:--:|---|
-| **RNF01** | Java 17+ com encapsulamento, herança e polimorfismo |
-| **RNF02** | Código organizado, seguindo convenções Java e JavaDoc |
-| **RNF03** | PostgreSQL, normalização, constraints, índices, views e persistência |
-| **RNF04** | Transações íntegras com triggers e stored procedures |
-| **RNF05** | Senhas protegidas e credenciais fora do repositório |
-| **RNF06** | Controle de permissões na API e por roles/grupos no banco |
-| **RNF07** | Interface responsiva, acessível e com mensagens claras |
-| **RNF08** | Backup e restore reproduzíveis, com testes |
-| **RNF09** | Versionamento no GitHub e documentação em Markdown |
-| **RNF10** | Testes com evidências para funcionalidades, SQL e POO |
-| **RNF11** | Diagramas UML e artigo conforme modelo UNOESC/ABNT |
+O projeto organiza suas funcionalidades em **12 requisitos funcionais (RF)**. A terminologia abaixo acompanha a especificação do repositório.
 
-📑 [**Especificação completa com prioridades, atores, regras de negócio e critérios de aceite**](docs/requisitos.md)  
-🔀 [**Casos de uso do sistema**](docs/casos-de-uso.md)  
-🎯 [**24 critérios acompanhados nas três disciplinas, sem apresentação oral, com pesos e evidências**](docs/matriz-avaliacao.md)  
-🧪 [**Plano de testes**](docs/plano-testes.md)
+| ID | Requisito | Situação da aplicação |
+|:---:|---|---|
+| RF01 | Cadastro de usuários com e-mail único e senha protegida | Pendente |
+| RF02 | Autenticação, sessão e controle de perfil | Pendente |
+| RF03 | Catálogo de jogos ativos com busca e filtros | Parcial |
+| RF04 | Página e API de detalhes de jogos | API inicial |
+| RF05 | Carrinho e pedidos com itens e preços registrados | Pendente |
+| RF06 | Simulação de pagamento e atualização de pedidos | SQL inicial |
+| RF07 | Biblioteca dos jogos adquiridos por usuário | SQL inicial |
+| RF08 | Histórico de pedidos e valores | Pendente |
+| RF09 | Gerenciamento de jogos pelo administrador | Pendente |
+| RF10 | Relatórios gerenciais com JOINs e VIEWs | SQL inicial |
+| RF11 | Auditoria das alterações em pagamentos | Trigger inicial |
+| RF12 | Backup e recuperação de dados | Scripts e testes locais |
 
-**Legenda:** 🧱 existe base inicial ainda não validada; ⏳ pendente de implementar. Nenhum requisito foi declarado totalmente concluído.
+**Nota:** um recurso que já possui implementação SQL **não é necessariamente uma funcionalidade finalizada na interface ou na API**. Os critérios de aceite, atores, prioridades e regras de negócio estão no documento de [requisitos completos](docs/requisitos.md).
 
-## 🛠 Tecnologias
+### Requisitos não funcionais
 
-| Camada | Ferramentas |
-|---|---|
-| Front-end | HTML5, CSS3, JavaScript |
-| Back-end | Java 17, Spring Boot 3.5.6, Spring JDBC |
-| Banco de dados | PostgreSQL 14+, SQL e PL/pgSQL |
-| Build | Maven |
-| Diagramas | PlantUML e Mermaid |
-| Gestão de código | Git e GitHub |
+| ID | Área | Diretriz |
+|:---:|---|---|
+| RNF01 | Programação | Java 17+ com encapsulamento, herança e polimorfismo |
+| RNF02 | Qualidade do código | Organização em camadas, convenções Java e JavaDoc |
+| RNF03 | Persistência | PostgreSQL normalizado, restrições, índices, views e SQL |
+| RNF04 | Integridade | Uso de transações, triggers e stored procedures |
+| RNF05 | Segurança | Senhas protegidas e credenciais fora do repositório |
+| RNF06 | Autorização | Permissões na API e roles/grupos no banco |
+| RNF07 | Interface | Responsividade, acessibilidade e mensagens claras |
+| RNF08 | Recuperação | Backup e restore documentados e reproduzíveis |
+| RNF09 | Versionamento | GitHub e documentação consistente em Markdown |
+| RNF10 | Testes | Evidências de POO, SQL e funcionalidades |
+| RNF11 | Entrega | Diagramas UML e artigo no modelo UNOESC/ABNT |
 
-Estas tecnologias são a **escolha inicial da equipe**, e não uma imposição integral do enunciado. Podem ser revistas conforme orientação dos professores.
+### Regras de negócio centrais
 
-## 🏗 Arquitetura proposta
+1. Cada usuário deve ter um e-mail único, e sua senha deve ser armazenada de maneira segura.
+2. Apenas jogos ativos podem ser comercializados.
+3. Um pedido só pode ser confirmado se possuir itens; seu total deve corresponder à soma dos preços registrados.
+4. Apenas pagamentos elegíveis podem ser aprovados. Uma aprovação não pode ser repetida indevidamente.
+5. Uma compra aprovada deve liberar o jogo na biblioteca do cliente, sem duplicar registros.
+6. O acesso a pedidos, biblioteca e administração depende do perfil e do usuário autenticado.
+
+As restrições do banco já cobrem **parte** dessas regras; a implementação na aplicação ainda necessita de autenticação, validação e controles adicionais. Mais detalhes em [requisitos e regras de negócio](docs/requisitos.md).
+
+---
+
+## Tecnologias
+
+| Camada | Tecnologia | Uso no KODA |
+|---|---|---|
+| **Front-end** | HTML5, CSS3, JavaScript | Interface web, catálogo e interação com a API |
+| **Back-end** | Java 17, Spring Boot 3.5.6 | Endpoints HTTP e regras de negócio |
+| **Persistência** | Spring JDBC | Acesso aos dados PostgreSQL |
+| **Banco de dados** | PostgreSQL 14+, SQL, PL/pgSQL | Tabelas, relatórios, permissões e rotinas |
+| **Build** | Maven | Dependências e execução da aplicação Java |
+| **Modelagem** | PlantUML e Mermaid | Diagramas de software e banco |
+| **Gestão** | Git e GitHub | Versionamento, colaboração e documentação |
+
+Estas são as tecnologias **adotadas inicialmente pela equipe**, sujeitas a revisão durante o desenvolvimento acadêmico.
+
+## Arquitetura
+
+O sistema utiliza uma arquitetura web em camadas. O navegador acessa a API via HTTP/JSON; a API concentra as regras do aplicativo e usa a camada de persistência para consultar e modificar o banco.
 
 ```mermaid
 flowchart LR
-    A["Navegador<br/>HTML, CSS e JavaScript"] -->|HTTP/JSON| B["API Java<br/>Controller / Service"]
-    B --> C["Repository / Spring JDBC"]
-    C --> D[("PostgreSQL<br/>tabelas, views, triggers, procedures")]
+    A["Navegador<br/>HTML, CSS e JavaScript"] -->|HTTP / JSON| B["API Java<br/>Spring Boot"]
+    B --> C["Persistência<br/>Spring JDBC"]
+    C --> D[("PostgreSQL")]
 ```
 
-### Modelo lógico relacional (visão resumida)
+### Modelo de dados
+
+O modelo relacional foi organizado em **9 tabelas e 47 colunas**, com chaves primárias, estrangeiras e restrições de integridade. A estrutura contempla contas, jogos, categorias, pedidos, pagamentos, biblioteca e auditoria.
 
 ```mermaid
 erDiagram
     USUARIO ||--o{ PEDIDO : realiza
+    USUARIO ||--o{ BIBLIOTECA : possui
+    JOGO ||--o{ BIBLIOTECA : integra
     PEDIDO ||--o{ ITEM_PEDIDO : contem
     JOGO ||--o{ ITEM_PEDIDO : vendido_em
     PEDIDO ||--o| PAGAMENTO : recebe
-    USUARIO ||--o{ BIBLIOTECA : possui
-    JOGO ||--o{ BIBLIOTECA : integra
-    CATEGORIA ||--o{ JOGO_CATEGORIA : agrupa
-    JOGO ||--o{ JOGO_CATEGORIA : pertence
     PAGAMENTO ||--o{ AUDITORIA_PAGAMENTO : gera
+    JOGO ||--o{ JOGO_CATEGORIA : pertence
+    CATEGORIA ||--o{ JOGO_CATEGORIA : agrupa
 ```
 
-Modelo completo, normalização e verificação: [modelo relacional](docs/modelo-relacional.md) · [dicionário de dados](docs/dicionario-de-dados.md) · [SQL para validar o modelo instalado](sql/10_validar_modelo.sql). O pedido pode existir inicialmente sem itens; a regra de não confirmar pedido vazio é implementada na procedure.
+<details>
+<summary><strong>Ver as tabelas e suas responsabilidades</strong></summary>
 
-## 📁 Estrutura do repositório
+| Tabela | Responsabilidade |
+|---|---|
+| `usuario` | Armazena as contas e os perfis |
+| `jogo` | Mantém catálogo, preço e situação do jogo |
+| `categoria` | Organiza gêneros e categorias |
+| `jogo_categoria` | Relaciona jogos e categorias |
+| `pedido` | Registra a solicitação de compra e seu total |
+| `item_pedido` | Mantém os jogos e os preços registrados no pedido |
+| `pagamento` | Representa a tentativa de pagamento simulada |
+| `biblioteca` | Relaciona usuários aos jogos adquiridos |
+| `auditoria_pagamento` | Rastreia operações realizadas sobre pagamentos |
+
+O modelo implementa **9 PKs, 9 FKs, 7 restrições UNIQUE e 10 CHECKs**, conforme a validação documentada pela equipe. O pedido aberto pode existir sem itens, mas não deve ser aprovado enquanto estiver vazio.
+
+</details>
+
+Documentação detalhada: [modelo relacional e normalização](docs/modelo-relacional.md) · [dicionário de dados](docs/dicionario-de-dados.md) · [SQL de validação do esquema](sql/10_validar_modelo.sql).
+
+---
+
+## Estrutura do repositório
 
 ```text
-KODA/
-├── README.md
-├── .gitignore
-├── .env.example
+Projeto-Final---KODA-/
 ├── backend/
 │   ├── pom.xml
 │   └── src/
-│       ├── main/
-│       │   ├── java/br/edu/unoesc/koda/
-│       │   │   ├── KodaApplication.java
-│       │   │   ├── controller/
-│       │   │   ├── model/
-│       │   │   ├── repository/
-│       │   │   └── service/
-│       │   └── resources/application.properties
+│       ├── main/java/br/edu/unoesc/koda/
+│       │   ├── KodaApplication.java
+│       │   ├── controller/
+│       │   ├── model/
+│       │   ├── repository/
+│       │   └── service/
+│       ├── main/resources/
 │       └── test/
 ├── frontend/
 │   ├── index.html
@@ -162,52 +209,53 @@ KODA/
 ├── scripts/
 │   ├── backup.sh
 │   └── restore.sh
-└── docs/
-    ├── requisitos.md
-    ├── matriz-avaliacao.md
-    ├── casos-de-uso.md
-    ├── plano-testes.md
-    ├── execucao-dbeaver.md
-    ├── planejamento.md
-    ├── modelo-relacional.md
-    ├── dicionario-de-dados.md
-    ├── relatorios.md
-    ├── politicas-de-acesso.md
-    ├── backup-restore.md
-    ├── artigo/roteiro-artigo.md
-    ├── imagens/
-    └── uml/
-        ├── casos-de-uso.puml
-        ├── classes.puml
-        ├── sequencia.puml
-        ├── atividades.puml
-        └── estados.puml
+├── docs/
+│   ├── imagens/
+│   │   └── koda-readme-banner.svg
+│   ├── evidencias/BDII/
+│   ├── artigo/
+│   ├── uml/
+│   ├── requisitos.md
+│   ├── casos-de-uso.md
+│   ├── matriz-avaliacao.md
+│   ├── modelo-relacional.md
+│   ├── dicionario-de-dados.md
+│   ├── planejamento.md
+│   ├── plano-testes.md
+│   └── demais documentos de suporte
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-## 🚀 Como executar
+## Instalação e execução
 
-**Pré-requisitos:** Java 17+, Maven 3.9+, PostgreSQL 14+, `psql`. Para a página web, Python 3 (ou outro servidor HTTP estático).
+A execução local é dividida em três partes: **banco de dados**, **API Java** e **interface web**. A API e o front-end estão em desenvolvimento; algumas funcionalidades ainda não estão integradas.
 
-### 1 — Baixar
+### Pré-requisitos
+
+- Java **17 ou superior**.
+- Maven **3.9 ou superior**.
+- PostgreSQL **14 ou superior**, com `psql` ou DBeaver.
+- Python 3 ou outro servidor HTTP para arquivos estáticos.
+- Acesso autorizado ao repositório privado.
+
+### 1. Clonar o projeto
 
 ```bash
 git clone https://github.com/Belloli7/Projeto-Final---KODA-.git
 cd Projeto-Final---KODA-
 ```
 
-> O repositório é privado: quem clonar precisa ter acesso autorizado.
+### 2. Preparar o PostgreSQL
 
-### Guia de execução pelo DBeaver
+Os scripts devem ser executados **na ordem numérica**. Primeiro, cria-se o banco usando a conexão administrativa; depois, os demais scripts rodam dentro de `koda`.
 
-Se a equipe estiver usando o **DBeaver** em vez do terminal, seguir as instruções de [execução SQL passo a passo](docs/execucao-dbeaver.md), conferindo o banco selecionado e os comandos executados. A inserção de jogos e categorias usa comandos separados por `;`, para permitir tanto **Alt+X** (tudo) quanto **Ctrl+Enter** (um bloco).
-
-### 2 — Preparar o PostgreSQL
+<details>
+<summary><strong>Exibir todos os comandos de criação pelo psql</strong></summary>
 
 ```bash
-# Primeiro comando conectado ao banco padrão para criar o banco koda:
 psql -U postgres -d postgres -f sql/00_criar_banco.sql
-
-# Os demais scripts são executados dentro de koda:
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/01_tabelas.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/02_indices.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/03_dados_exemplo.sql
@@ -218,13 +266,17 @@ psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/07_permissoes.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/08_relatorios.sql
 ```
 
-**Atenção:** `07_permissoes.sql` requer um usuário com privilégios para criar roles. Após executá-lo, configurar senhas individuais no `psql` como administrador com `\password koda_leitor`, `\password koda_api` e `\password koda_auditor`. Não executar `\password` como SQL no DBeaver. **Não colocar senhas no Git.**
+</details>
 
-Para conferir a instalação, executar os 9 testes apenas de leitura de [`sql/10_validar_modelo.sql`](sql/10_validar_modelo.sql) com conexão ao banco `koda`. Os resultados locais confirmados em 20/10/2026 estão no [plano de testes](docs/plano-testes.md).
+**Usando DBeaver:** a equipe pode executar cada script pelo cliente SQL. Consulte o [guia com instruções de execução](docs/execucao-dbeaver.md), com atenção ao banco selecionado e ao uso de `Alt+X` / `Ctrl+Enter`.
 
-### 3 — Iniciar a API Java
+**Permissões:** `07_permissoes.sql` exige privilégios para criar usuários e grupos. As senhas de `koda_leitor`, `koda_api` e `koda_auditor` devem ser configuradas localmente por um administrador com `\password nome_do_usuario` no **psql**; este comando não é SQL para DBeaver. Não publique senhas no Git.
 
-Definir as variáveis do ambiente (o arquivo `.env.example` explica as opções):
+Para conferir o modelo sem alterá-lo, use [10_validar_modelo.sql](sql/10_validar_modelo.sql), conectado ao banco `koda`. O [plano de testes](docs/plano-testes.md) registra os resultados de validação local.
+
+### 3. Iniciar a API Spring Boot
+
+Configure as variáveis de ambiente indicadas em [`.env.example`](.env.example). Um exemplo de sessão de terminal Unix/macOS:
 
 ```bash
 export DB_HOST=localhost
@@ -237,9 +289,19 @@ cd backend
 mvn spring-boot:run
 ```
 
-A API inicial disponibiliza `GET http://localhost:8080/api/health`, `GET http://localhost:8080/api/jogos` e `GET http://localhost:8080/api/jogos/{id}`. O endpoint de jogos depende de um banco preparado e acessível.
+No Windows PowerShell, as variáveis podem ser definidas com `$env:DB_HOST="localhost"` e assim por diante. Não inclua senhas reais em commits.
 
-### 4 — Abrir o front-end
+**Endpoints presentes na API inicial:**
+
+| Método | Caminho | Propósito |
+|---|---|---|
+| `GET` | `/api/health` | Verificar o estado básico da API |
+| `GET` | `/api/jogos` | Listar jogos a partir do banco |
+| `GET` | `/api/jogos/{id}` | Consultar detalhes de um jogo |
+
+A API usa, por padrão, `http://localhost:8080`. As consultas de jogos precisam de uma conexão PostgreSQL válida.
+
+### 4. Abrir o front-end
 
 Em outro terminal, na raiz do projeto:
 
@@ -248,100 +310,189 @@ cd frontend
 python3 -m http.server 5500
 ```
 
-Acessar **http://localhost:5500**. A página consulta a API em `http://localhost:8080` e exibe erro amigável quando o backend não está iniciado.
+No Windows, `python -m http.server 5500` pode ser a forma disponível. Abra **http://localhost:5500**. A página consulta a API em **http://localhost:8080**. Se a API estiver desligada ou indisponível, o front-end apresenta uma mensagem informativa.
 
-### 5 — Backup e restore
+### 5. Backup e restauração
 
-Consultar [instruções e cuidados](docs/backup-restore.md). A restauração sobrescreve objetos do banco e exige confirmação explícita.
+Há scripts de apoio em [`scripts/`](scripts/), e a equipe também documentou execução por DBeaver. A restauração **pode remover objetos no banco de destino**; execute apenas em ambiente separado e descartável. Veja [Backup e recuperação](docs/backup-restore.md) antes de realizar qualquer operação.
 
-## 📚 Documentação e entregas
+<details>
+<summary><strong>Ver os scripts SQL e sua finalidade</strong></summary>
 
-O **enunciado oficial** pede artigo no modelo da UNOESC e normas ABNT, contendo telas, scripts SQL, modelo relacional, diagramas UML, SELECTs dos relatórios, dicionário de dados, modelo de negócio e conclusões. O artigo final **ainda precisa ser produzido no modelo disponibilizado pela instituição**.
-
-| Entrega | Local | Situação |
-|---|---|---|
-| Requisitos funcionais e não funcionais | [Especificação](docs/requisitos.md) | 🧱 Documentados; implementar e testar |
-| Critérios de avaliação das três disciplinas | [Matriz](docs/matriz-avaliacao.md) | 🧱 Mapeados |
-| Descrição dos casos de uso | [Casos de uso](docs/casos-de-uso.md) | 🧱 Primeira versão |
-| Plano de testes e evidências | [Plano](docs/plano-testes.md) · [Índice das evidências BDII](docs/evidencias/BDII/README.md) | ✅ Dez capturas reais de BDII publicadas e indexadas; log integral de restauração ainda não localizado |
-| Planejamento de atividades | [Planejamento](docs/planejamento.md) | 🧱 Inicial |
-| Modelo lógico normalizado | [Modelo relacional](docs/modelo-relacional.md) | ✅ Revisão documental e 9/9 testes físicos detalhados sem divergência |
-| Dicionário de dados | [Dicionário](docs/dicionario-de-dados.md) | ✅ 47 colunas, tipos, nulidade e restrições documentados |
-| Diagrama de casos de uso | [PlantUML](docs/uml/casos-de-uso.puml) | 🧱 Inicial |
-| Diagrama de classes | [PlantUML](docs/uml/classes.puml) · [SVG](docs/imagens/koda-diagrama-de-classes.svg) | ✅ Modelo Java existente e domínio de compra planejado documentados |
-| Diagrama de sequência | [PlantUML](docs/uml/sequencia.puml) · [SVG](docs/imagens/koda-diagrama-de-sequencia.svg) | ✅ Fluxo de compra simulada modelado e documentado |
-| Diagrama de atividades | [PlantUML](docs/uml/atividades.puml) · [SVG](docs/imagens/koda-diagrama-de-atividades.svg) | ✅ Fluxo de compra modelado, revisado e documentado |
-| Diagrama de estados | [PlantUML](docs/uml/estados.puml) · [SVG](docs/imagens/koda-diagrama-de-estados.svg) | ✅ Ciclo de vida do pedido modelado, revisado e documentado |
-| SQL de tabelas, índices e views | [sql/](sql/) | ✅ Scripts de BDII executados e verificados em cenário local |
-| Triggers e stored procedures | [sql/](sql/) | ✅ 2 triggers e 2 procedures com testes de sucesso e erro |
-| Perfis e privilégios | [Políticas de acesso](docs/politicas-de-acesso.md) | ✅ Três logins reais e testes positivos/negativos de privilégios concluídos |
-| Relatórios com JOINs e views | [Relatórios](docs/relatorios.md) | ✅ JOINs e 3 views conferidos em compra/cancelamento |
-| Backup e restore | [Guia](docs/backup-restore.md) | ✅ Backup e restauração em banco separado confirmados; guardar evidências |
-| Telas e artigo ABNT | [Roteiro do artigo](docs/artigo/roteiro-artigo.md) | ⏳ Pendente |
-| JavaDoc e testes | [backend/](backend/) | ⏳ Em andamento |
-
-### 🎯 Checklist de acompanhamento das três disciplinas — sem apresentação oral
-
-Acompanhamos **24 critérios** nas três disciplinas (**9 de Programação II, 7 de Engenharia de Software I e 8 de Banco de Dados II**), com pesos originais, evidências e pendências na [**matriz de avaliação**](docs/matriz-avaliacao.md). A apresentação oral foi retirada dos três checklists a pedido da equipe; **isso não modifica as obrigações do enunciado oficial**. Os itens só são marcados como concluídos quando houver validação.
-
-<details><summary><b>Programação II — 9 critérios acompanhados (sem apresentação)</b></summary>
-
-- [ ] **1,0** — Implementação do projeto proposto
-- [ ] **1,0** — Encapsulamento, herança e polimorfismo (POO)
-- [ ] **1,0** — Documentação do código-fonte com JavaDoc
-- [ ] **1,0** — Legibilidade, organização e convenções Java
-- [ ] **1,0** — Persistência dos dados
-- [ ] **1,0** — Recursos e funcionalidades adicionais
-- [ ] **1,0** — Versionamento do código no GitHub
-- [ ] **1,0** — Autoavaliação (individual)
-- [ ] **1,0** — Avaliação dos colegas da equipe (individual)
+| Script | Objetivo |
+|---|---|
+| [`00_criar_banco.sql`](sql/00_criar_banco.sql) | Criar o banco de dados `koda` |
+| [`01_tabelas.sql`](sql/01_tabelas.sql) | Tabelas, relacionamentos e constraints |
+| [`02_indices.sql`](sql/02_indices.sql) | Índices |
+| [`03_dados_exemplo.sql`](sql/03_dados_exemplo.sql) | Dados fictícios para o desenvolvimento |
+| [`04_views.sql`](sql/04_views.sql) | Views gerenciais |
+| [`05_triggers.sql`](sql/05_triggers.sql) | Gatilhos e auditoria |
+| [`06_procedures.sql`](sql/06_procedures.sql) | Procedures de negócio |
+| [`07_permissoes.sql`](sql/07_permissoes.sql) | Usuários, grupos e privilégios |
+| [`08_relatorios.sql`](sql/08_relatorios.sql) | Consultas e relatórios |
+| [`09_testes.sql`](sql/09_testes.sql) | Cenários de testes SQL |
+| [`10_validar_modelo.sql`](sql/10_validar_modelo.sql) | Verificação física do modelo instalado |
 
 </details>
-
-<details><summary><b>Engenharia de Software I — 7 critérios acompanhados (sem apresentação)</b></summary>
-
-- [x] **1,0** — Modelos de casos de uso conforme os requisitos: ✅ [diagrama SVG](docs/imagens/casos-de-uso-koda.svg), [PlantUML](docs/uml/casos-de-uso.puml) e [descrições UC01–UC10](docs/casos-de-uso.md) revisados
-- [x] **1,0** — Diagramas de sequência: ✅ [SVG](docs/imagens/koda-diagrama-de-sequencia.svg), [PlantUML](docs/uml/sequencia.puml) e [descrição do fluxo de compra](docs/diagrama-sequencia.md) concluídos
-- [x] **1,0** — Diagramas de atividades: ✅ [SVG](docs/imagens/koda-diagrama-de-atividades.svg), [PlantUML](docs/uml/atividades.puml) e [documentação](docs/diagrama-atividades.md) concluídos
-- [x] **1,0** — Diagramas de estado: ✅ [SVG](docs/imagens/koda-diagrama-de-estados.svg), [PlantUML](docs/uml/estados.puml) e [documentação](docs/diagrama-estados.md) concluídos
-- [x] **1,0** — Diagrama de classes: ✅ [SVG](docs/imagens/koda-diagrama-de-classes.svg), [PlantUML](docs/uml/classes.puml) e [documentação](docs/diagrama-classes.md) concluídos
-- [ ] **1,5** — Metodologia de planejamento de atividades
-- [ ] **1,0** — Versionamento usando Git e GitHub
-
-</details>
-
-<details><summary><b>Banco de Dados II — 8 critérios acompanhados: 100% concluído (8/8 ✅)</b></summary>
-
-- [x] **1,0** — Modelo lógico relacional e normalização: ✅ revisão documental e 9 testes físicos concluídos
-- [x] **1,0** — Relatórios com JOINs e VIEWs: ✅ implementados e testados
-- [x] **1,0** — Tabelas, índices, views e constraints: ✅ implementados e testados
-- [x] **1,0** — Usuários, grupos e privilégios: ✅ 3 logins reais, leituras permitidas e operações negadas conferidas
-- [x] **1,0** — Duas triggers: ✅ testadas
-- [x] **1,0** — Duas stored procedures: ✅ testadas em cenários de sucesso e erro
-- [x] **1,0** — Backup e restore: ✅ restauração em banco separado verificada
-- [x] **1,0** — README GitHub: ✅ documentação dos resultados de BDII organizada e atualizada
-
-**Status do checklist técnico de BDII: 100% (8 de 8 itens marcados).** Testes locais informados pela equipe; dez capturas publicadas para a entrega. O log integral da restauração e a avaliação docente continuam pendentes.
-
-**Escopo:** 100% refere-se aos oito critérios de BDII acompanhados, sem apresentação oral. Embora dez capturas estejam publicadas, outros logs/evidências e a avaliação docente ainda podem ser exigidos na entrega.
-
-</details>
-
-**O artigo também é exigido:** modelo UNOESC/ABNT, contendo telas do sistema, scripts de criação, diagrama relacional, diagramas UML, SELECTs dos relatórios, dicionário de dados, descrição do modelo de negócio e conclusões. Esses itens são controlados na [matriz](docs/matriz-avaliacao.md).
-
-## 🗺 Planejamento
-
-Etapas: **(1)** requisitos e modelagem → **(2)** banco de dados → **(3)** API Java → **(4)** interface web → **(5)** integração e testes → **(6)** diagramas, artigo e apresentação.
-
-Detalhes, divisão sugerida de atividades e critérios de pronto estão em [docs/planejamento.md](docs/planejamento.md).
-
-## 🔗 Repositórios de referência
-
-- [Projeto-Final — Lu1srh](https://github.com/Lu1srh/Projeto-Final): organização por frente do trabalho.
-- [BD2 Exemplo Hotel — robersonjfa](https://github.com/robersonjfa/bd2-exemplo-hotel): estrutura de documentação, UML, Java, SQL e regras de banco.
-
-Os exemplos foram **referências de organização e abordagem acadêmica**. O modelo de dados e os artefatos do KODA foram elaborados para o domínio de jogos digitais.
 
 ---
 
-<div align="center"><sub>Desenvolvido pela equipe KODA · UNOESC · 2026/02</sub></div>
+## Documentação e entregas
+
+O enunciado da UNOESC determina a entrega disponibilizada pelo **README do repositório**, com títulos e listas em Markdown, além de um **artigo no modelo da instituição**, conforme as normas metodológicas da ABNT. O conjunto deve contemplar telas, scripts, modelo relacional, UML, SQL dos relatórios, dicionário de dados, modelo de negócio e conclusões.
+
+### Engenharia de Software I
+
+| Documento | Material |
+|---|---|
+| Requisitos funcionais e não funcionais | [Especificação](docs/requisitos.md) |
+| Casos de uso | [Descrições UC01–UC10](docs/casos-de-uso.md) · [Diagrama SVG](docs/imagens/casos-de-uso-koda.svg) · [PlantUML](docs/uml/casos-de-uso.puml) |
+| Diagrama de classes | [Visualização SVG](docs/imagens/koda-diagrama-de-classes.svg) · [Fonte](docs/uml/classes.puml) · [Análise](docs/diagrama-classes.md) |
+| Diagrama de sequência | [Visualização SVG](docs/imagens/koda-diagrama-de-sequencia.svg) · [Fonte](docs/uml/sequencia.puml) · [Análise](docs/diagrama-sequencia.md) |
+| Diagrama de atividades | [Visualização SVG](docs/imagens/koda-diagrama-de-atividades.svg) · [Fonte](docs/uml/atividades.puml) · [Análise](docs/diagrama-atividades.md) |
+| Diagrama de estados | [Visualização SVG](docs/imagens/koda-diagrama-de-estados.svg) · [Fonte](docs/uml/estados.puml) · [Análise](docs/diagrama-estados.md) |
+| Planejamento e metodologia | [Plano de atividades](docs/planejamento.md) |
+
+<details>
+<summary><strong>Visualizar o diagrama de classes</strong></summary>
+
+<br />
+
+![Diagrama de classes do KODA](docs/imagens/koda-diagrama-de-classes.svg)
+
+</details>
+
+### Banco de Dados II
+
+| Entrega | Arquivos e comprovações |
+|---|---|
+| Modelo lógico e normalização | [Modelo relacional](docs/modelo-relacional.md) · [Validação](sql/10_validar_modelo.sql) |
+| Dicionário de dados | [Dicionário com as 47 colunas](docs/dicionario-de-dados.md) |
+| Base de dados, índices, views e constraints | [Scripts SQL](sql/) |
+| Relatórios com JOINs e VIEWs | [Consultas e documentação](docs/relatorios.md) |
+| Duas triggers de integridade/auditoria | [SQL de triggers](sql/05_triggers.sql) |
+| Duas stored procedures | [SQL de procedures](sql/06_procedures.sql) |
+| Grupos, usuários e privilégios | [Política de acesso](docs/politicas-de-acesso.md) |
+| Backup e restore | [Procedimentos](docs/backup-restore.md) |
+| Testes e capturas | [Plano de testes](docs/plano-testes.md) · [Índice das 10 evidências](docs/evidencias/BDII/README.md) |
+
+**Resumo dos testes locais relatados:** nove verificações físicas do modelo concluídas, três views conferidas, duas triggers e duas procedures testadas, três contas PostgreSQL autenticadas em testes de privilégio e backup restaurado em base separada. As evidências estão documentadas, mas o log integral de restauração ainda não foi localizado. Esse progresso não deve ser confundido com avaliação final da disciplina.
+
+### Programação II e entrega integrada
+
+| Item | Local ou situação |
+|---|---|
+| Código Java, POO e persistência | [Backend](backend/) — implementação em andamento |
+| JavaDoc e testes automatizados | [Backend](backend/) — trabalho pendente/em andamento |
+| Interface e telas do sistema | [Front-end](frontend/) — catálogo inicial |
+| Critérios e evidências por disciplina | [Matriz de avaliação](docs/matriz-avaliacao.md) |
+| Modelo de negócio | [Sobre o KODA](#visão-geral) · [Requisitos](docs/requisitos.md) |
+| Artigo em formato UNOESC/ABNT e conclusões | [Roteiro do artigo](docs/artigo/roteiro-artigo.md) — pendente |
+
+### Acompanhamento dos critérios de avaliação
+
+A equipe mantém uma [matriz com 24 critérios técnicos/documentais acompanhados sem apresentação oral](docs/matriz-avaliacao.md): **9 de Programação II, 7 de Engenharia de Software I e 8 de Banco de Dados II**. O registro diferencia os artefatos produzidos da efetiva implementação do aplicativo.
+
+> **Atenção ao enunciado:** o documento oficial lista **apresentação oral nas três disciplinas**, enquanto a matriz interna acompanha os demais itens. É preciso confirmar eventuais mudanças desse requisito diretamente com os professores. Nenhum status de implementação é equivalente a uma nota já atribuída.
+
+<details>
+<summary><strong>Programação II — critérios acompanhados</strong></summary>
+
+| Critério | Situação de trabalho |
+|---|---|
+| Implementação do projeto proposto | Em desenvolvimento |
+| POO: encapsulamento, herança e polimorfismo | Parcial; demonstrar e testar |
+| Documentação com JavaDoc | Em desenvolvimento |
+| Organização e convenções do código Java | Em revisão |
+| Persistência de dados | Inicial |
+| Funcionalidades adicionais | Pendente |
+| Versionamento pelo GitHub | Em andamento |
+| Autoavaliação individual | Pendente |
+| Avaliação dos colegas | Pendente |
+
+</details>
+
+<details>
+<summary><strong>Engenharia de Software I — critérios acompanhados</strong></summary>
+
+| Critério | Situação de trabalho |
+|---|---|
+| Casos de uso conforme requisitos | Artefato documentado |
+| Diagrama de sequência | Artefato documentado |
+| Diagrama de atividades | Artefato documentado |
+| Diagrama de estados | Artefato documentado |
+| Diagrama de classes | Artefato documentado |
+| Metodologia de planejamento | Em andamento |
+| Versionamento Git e GitHub | Em andamento |
+
+</details>
+
+<details>
+<summary><strong>Banco de Dados II — critérios técnicos/documentais acompanhados</strong></summary>
+
+| Critério | Situação informada pela equipe |
+|---|---|
+| Modelo lógico relacional e normalização | Testado localmente |
+| JOINs e VIEWs para relatórios | Testados localmente |
+| Scripts, índices, views e constraints | Testados localmente |
+| Políticas de acesso, usuários e privilégios | Testados localmente |
+| Duas triggers | Testadas localmente |
+| Duas stored procedures | Testadas localmente |
+| Backup e restauração | Conferidos em banco separado |
+| Organização do README no GitHub | Documentado e em revisão editorial |
+
+**Total do checklist interno de BDII: 8 de 8 critérios marcados.** A avaliação dos professores e a exigência de apresentação não estão incluídas nessa contagem.
+
+</details>
+
+---
+
+## Segurança e limitações
+
+O KODA é **uma implementação acadêmica**, não um serviço público pronto para hospedagem. As políticas atuais de banco demonstram conceitos de usuários, grupos e privilégios, mas ainda é necessário desenvolver controles seguros de autenticação, sessão, propriedade de pedidos e autorização na API.
+
+Não devem ser enviados ao repositório senhas, arquivos `.env` reais, dados de cartão, backups contendo informações privadas ou outras credenciais. Consulte a [política de acesso](docs/politicas-de-acesso.md) e os arquivos de exemplo de configuração.
+
+## Planejamento e próximos passos
+
+A organização proposta usa **Kanban no GitHub Projects**, com tarefas distribuídas entre Backlog, A fazer, Em desenvolvimento, Em revisão e Concluído. A divisão individual entre integrantes ainda precisa ser definida pela equipe.
+
+| Etapa | Próxima entrega |
+|---|---|
+| Banco de dados | Consolidar logs/evidências e preservar os scripts validados |
+| Back-end | Finalizar cadastro, autenticação, operações de pedidos e biblioteca |
+| Front-end | Integrar catálogo, telas de usuário, carrinho e administração |
+| Integração | Testar fluxos completos, permissões e cenários de erro |
+| Programação II | Evidenciar POO, JavaDoc, testes e recursos adicionais |
+| Entrega acadêmica | Finalizar artigo UNOESC/ABNT, telas, conclusões e revisão dos critérios |
+
+A sequência detalhada, critérios de pronto e convenções de commits constam em [planejamento de atividades](docs/planejamento.md).
+
+---
+
+## Equipe
+
+| Integrante | Projeto |
+|---|---|
+| Alex de Bortoli | Desenvolvimento e documentação |
+| Gabriel Klein | Desenvolvimento e documentação |
+| Guilherme Bertol | Desenvolvimento e documentação |
+| Pedro Belloli | Desenvolvimento e documentação |
+
+A divisão específica de responsabilidades está sujeita à organização interna do grupo.
+
+### Referências de organização
+
+A equipe consultou repositórios acadêmicos como referência de **estrutura de documentação e organização**, sem utilizar esses exemplos como substitutos da modelagem própria do KODA:
+
+- [Projeto-Final — Lu1srh](https://github.com/Lu1srh/Projeto-Final)
+- [BD2 Exemplo Hotel — robersonjfa](https://github.com/robersonjfa/bd2-exemplo-hotel)
+
+---
+
+<div align="center">
+
+**KODA** · Trabalho Final Integrado · Ciência da Computação  
+UNOESC — São Miguel do Oeste · 2026/02
+
+</div>
