@@ -56,6 +56,20 @@ Esses pontos orientam a conferência documental; seu **status** é registrado so
 - Consultar o histórico de commits como evidência de versionamento.
 - Preparar e ensaiar a apresentação oral individual prevista no enunciado.
 
+## Histórico verificável de trabalho da equipe
+
+A metodologia Kanban segue **proposta** no início deste documento. Para comprovar as etapas realmente desenvolvidas, o repositório mantém o histórico de commits de código e documentação:
+
+| Período | Entrega documentada no repositório | Evidência |
+|---|---|---|
+| 20/10/2026 | Modelo físico, testes de permissões e regras do PostgreSQL, backup e restore | [Histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) · [evidências BDII](evidencias/BDII/README.md) |
+| 21/10/2026 | Elaboração de diagramas de casos de uso, sequência, atividades, estados e classes | [Fontes PlantUML](uml/) · [documentação UML](diagrama-classes.md) · histórico de commits |
+| 27–28/10/2026 | Backend Java, testes JUnit, geração de JavaDoc, revisão de documentação e evidências extras | [Backend](../backend/) · [plano de testes](plano-testes.md) · [evidências](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
+
+**O que isso prova:** houve etapas de trabalho com artefatos e versionamento verificáveis. **O que ainda não prova:** execução efetiva de Kanban com cartões movimentados, responsáveis definidos, prazos cumpridos ou reuniões de acompanhamento. Não foram localizadas issues e pull requests no repositório durante esta conferência; não se deve inventá-las para cumprir a rubrica.
+
+Para demonstrar a metodologia exigida pela professora, a equipe deve documentar apenas as informações reais sobre **como dividiu, organizou, priorizou e acompanhou as tarefas**, incluindo evidências de um quadro, registros de reuniões ou atribuição de responsáveis, se existirem. O progresso oficial continua registrado apenas na [matriz de avaliação](matriz-avaliacao.md).
+
 ## Roteiro para apresentação oral
 
 1. Apresentar o problema, o público e a proposta do KODA.
