@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"br.edu.unoesc.koda.config"},{"l":"br.edu.unoesc.koda.controller"},{"l":"br.edu.unoesc.koda.model"},{"l":"br.edu.unoesc.koda.repository"},{"l":"br.edu.unoesc.koda.service"}];updateSearchResults();
