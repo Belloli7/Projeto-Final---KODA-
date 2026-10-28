@@ -47,10 +47,10 @@ As funcionalidades completas representam o **escopo planejado**, não recursos i
 | Frente | Situação | Resumo |
 |---|---|---|
 | **Banco de Dados II** | Concluído no checklist interno | Modelo, índices, views, triggers, procedures, permissões, relatórios e restauração testados localmente pela equipe |
-| **API Java** | Inicial | Aplicação Spring Boot com consulta de jogos e endpoint de saúde |
+| **API Java** | Backend implementado | Catálogo, cadastro/login JWT, permissões CLIENTE/ADMIN, pedidos, pagamento simulado e biblioteca digital, com testes manuais registrados |
 | **Interface web** | Em desenvolvimento | Landing page, catálogo e campo de pesquisa; depende da API |
-| **Cadastro, login e autorização da aplicação** | Pendente | Implementar autenticação e proteção de rotas na API |
-| **Carrinho, pagamento e biblioteca via aplicação** | Pendente | Existem regras SQL iniciais, mas faltam telas e integração completa |
+| **Cadastro, login e autorização da aplicação** | Backend implementado | Cadastro, autenticação JWT, BCrypt, proteção de rotas e perfis CLIENTE/ADMIN; integração visual pendente |
+| **Pedidos, pagamento e biblioteca via aplicação** | Backend implementado, frontend pendente | Fluxos demonstrados via API e PostgreSQL; interface/carrinho ainda sem integração final |
 | **Documentação de Engenharia de Software** | Diagramas produzidos | Cinco tipos de diagramas e descrições documentados; avaliação docente pendente |
 | **Artigo no modelo UNOESC/ABNT** | Pendente | Produzir versão final e reunir telas, scripts, diagramas e conclusões |
 
@@ -382,8 +382,8 @@ O enunciado da UNOESC determina a entrega disponibilizada pelo **README do repos
 
 | Item | Local ou situação |
 |---|---|
-| Código Java, POO e persistência | [Backend](backend/) — implementação em andamento |
-| JavaDoc e testes automatizados | [Backend](backend/) — trabalho pendente/em andamento |
+| Código Java, POO e persistência | [Backend](backend/) — concluídos no acompanhamento técnico; integração frontend pendente |
+| JavaDoc e testes automatizados | [JavaDoc](backend/docs/javadoc/index.html) · [testes JUnit](backend/src/test/java/br/edu/unoesc/koda/model/) — concluídos; saída local com 5 testes, 0 falhas e BUILD SUCCESS |
 | Interface e telas do sistema | [Front-end](frontend/) — catálogo inicial |
 | Critérios e evidências por disciplina | [Matriz de avaliação](docs/matriz-avaliacao.md) |
 | Funcionalidades extras de Programação II — critério 6 | [JWT, permissões, pagamento e biblioteca: dez prints reais](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) — ✅ concluído |
@@ -392,7 +392,7 @@ O enunciado da UNOESC determina a entrega disponibilizada pelo **README do repos
 
 ### Acompanhamento dos critérios de avaliação
 
-A equipe mantém uma [matriz com 24 critérios técnicos/documentais acompanhados sem apresentação oral](docs/matriz-avaliacao.md): **9 de Programação II, 7 de Engenharia de Software I e 8 de Banco de Dados II**. O registro diferencia os artefatos produzidos da efetiva implementação do aplicativo.
+A equipe mantém uma [matriz com 24 critérios não orais acompanhados](docs/matriz-avaliacao.md): **9 de Programação II, 7 de Engenharia de Software I e 8 de Banco de Dados II**. Na revisão técnica de Programação II, 6 dos 7 critérios de implementação e versionamento (1–7) estão concluídos; o critério 1 depende da integração do frontend. Os critérios individuais 9 e 10 estão temporariamente fora do acompanhamento operacional.
 
 > **Atenção ao enunciado:** o documento oficial lista **apresentação oral nas três disciplinas**, enquanto a matriz interna acompanha os demais itens. É preciso confirmar eventuais mudanças desse requisito diretamente com os professores. Nenhum status de implementação é equivalente a uma nota já atribuída.
 
@@ -402,14 +402,15 @@ A equipe mantém uma [matriz com 24 critérios técnicos/documentais acompanhado
 | Critério | Situação de trabalho |
 |---|---|
 | Implementação do projeto proposto | Em desenvolvimento |
-| POO: encapsulamento, herança e polimorfismo | Parcial; demonstrar e testar |
-| Documentação com JavaDoc | Em desenvolvimento |
-| Organização e convenções do código Java | Em revisão |
-| Persistência de dados | Inicial |
+| POO: encapsulamento, herança e polimorfismo | ✅ Concluído — testes JUnit e classes Java publicados |
+| Documentação com JavaDoc | ✅ Concluído — documentação gerada e publicada |
+| Organização e convenções do código Java | ✅ Revisão concluída — [documentação](docs/programacao-ii-criterios-4-e-6.md) |
+| Persistência de dados | ✅ Concluído — Spring JDBC/PostgreSQL, testes e evidências |
 | Funcionalidades adicionais (critério 6) | ✅ Concluído — [10 evidências publicadas](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
 | Versionamento pelo GitHub | ✅ Concluído no acompanhamento da equipe; histórico de commits disponível |
-| Autoavaliação individual | Pendente |
-| Avaliação dos colegas | Pendente |
+| Apresentação oral individual (critério 8) | Pendente — exigência oficial |
+
+**Critérios 9 e 10:** autoavaliação e avaliação dos colegas estão temporariamente fora deste acompanhamento, sem deixar de constar do enunciado oficial.
 
 </details>
 
@@ -450,7 +451,7 @@ A equipe mantém uma [matriz com 24 critérios técnicos/documentais acompanhado
 
 ## Segurança e limitações
 
-O KODA é **uma implementação acadêmica**, não um serviço público pronto para hospedagem. As políticas atuais de banco demonstram conceitos de usuários, grupos e privilégios, mas ainda é necessário desenvolver controles seguros de autenticação, sessão, propriedade de pedidos e autorização na API.
+O KODA é **uma implementação acadêmica**, não um serviço público pronto para hospedagem. O backend já inclui autenticação JWT, senhas com BCrypt e autorização por perfis CLIENTE/ADMIN, demonstradas em testes locais. Isso não representa uma auditoria completa de segurança nem a integração final do frontend.
 
 Não devem ser enviados ao repositório senhas, arquivos `.env` reais, dados de cartão, backups contendo informações privadas ou outras credenciais. Consulte a [política de acesso](docs/politicas-de-acesso.md) e os arquivos de exemplo de configuração.
 
@@ -461,10 +462,10 @@ A organização proposta usa **Kanban no GitHub Projects**, com tarefas distribu
 | Etapa | Próxima entrega |
 |---|---|
 | Banco de dados | Consolidar logs/evidências e preservar os scripts validados |
-| Back-end | Finalizar cadastro, autenticação, operações de pedidos e biblioteca |
+| Back-end | Recursos Java principais implementados; preservar testes e revisar apenas se surgir falha concreta |
 | Front-end | Integrar catálogo, telas de usuário, carrinho e administração |
 | Integração | Testar fluxos completos, permissões e cenários de erro |
-| Programação II | Evidenciar POO, JavaDoc, testes e recursos adicionais |
+| Programação II | Critérios 2–7 concluídos no acompanhamento técnico; integrar frontend (critério 1) e preparar apresentação oral (critério 8) |
 | Entrega acadêmica | Finalizar artigo UNOESC/ABNT, telas, conclusões e revisão dos critérios |
 
 A sequência detalhada, critérios de pronto e convenções de commits constam em [planejamento de atividades](docs/planejamento.md).
