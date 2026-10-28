@@ -42,21 +42,13 @@ O projeto foi idealizado como trabalho integrado de três disciplinas da Ciênci
 
 As funcionalidades completas representam o **escopo planejado**, não recursos inteiramente finalizados. A situação atual está discriminada a seguir.
 
-## Estado atual do desenvolvimento
+## Acompanhamento do projeto
 
-| Frente | Situação | Resumo |
-|---|---|---|
-| **Banco de Dados II** | Concluído no checklist interno | Modelo, índices, views, triggers, procedures, permissões, relatórios e restauração testados localmente pela equipe |
-| **API Java** | Backend implementado | Catálogo, cadastro/login JWT, permissões CLIENTE/ADMIN, pedidos, pagamento simulado e biblioteca digital, com testes manuais registrados |
-| **Interface web** | Em desenvolvimento | Landing page, catálogo e campo de pesquisa; depende da API |
-| **Cadastro, login e autorização da aplicação** | Backend implementado | Cadastro, autenticação JWT, BCrypt, proteção de rotas e perfis CLIENTE/ADMIN; integração visual pendente |
-| **Pedidos, pagamento e biblioteca via aplicação** | Backend implementado, frontend pendente | Fluxos demonstrados via API e PostgreSQL; interface/carrinho ainda sem integração final |
-| **Documentação de Engenharia de Software** | Diagramas produzidos | Cinco tipos de diagramas e descrições documentados; avaliação docente pendente |
-| **Artigo no modelo UNOESC/ABNT** | Pendente | Produzir versão final e reunir telas, scripts, diagramas e conclusões |
+A **[matriz de avaliação](docs/matriz-avaliacao.md)** é o único painel atualizado de progresso dos critérios de **Programação II, Engenharia de Software I e Banco de Dados II**, incluindo o checklist final e as pendências da entrega. O README apresenta o projeto e aponta para seus materiais, sem reproduzir tabelas de status.
 
-**Banco de Dados II:** os **8 critérios técnicos/documentais do checklist interno** foram marcados como concluídos pela equipe, **excluindo a apresentação oral**. Foram publicadas **10 capturas de evidência**; o log integral da restauração ainda precisa ser localizado. Os resultados foram informados a partir de testes locais realizados pela equipe e **não representam nota atribuída pelos professores**. Consulte [matriz de avaliação](docs/matriz-avaliacao.md), [plano de testes](docs/plano-testes.md) e [evidências BDII](docs/evidencias/BDII/README.md).
+**Documentação e comprovações:** [código e testes Java](backend/) · [documentação JavaDoc](backend/docs/javadoc/index.html) · [requisitos](docs/requisitos.md) · [UML](docs/uml/) · [scripts SQL](sql/) · [planejamento](docs/planejamento.md) · [plano de testes](docs/plano-testes.md) · [evidências de BDII](docs/evidencias/BDII/README.md) · [evidências das funcionalidades extras](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md).
 
----
+As capturas demonstram resultados locais de testes da equipe; nenhuma nota docente é inferida dessas evidências.
 
 ## Funcionalidades
 
@@ -64,22 +56,22 @@ As funcionalidades completas representam o **escopo planejado**, não recursos i
 
 O projeto organiza suas funcionalidades em **12 requisitos funcionais (RF)**. A terminologia abaixo acompanha a especificação do repositório.
 
-| ID | Requisito | Situação da aplicação |
-|:---:|---|---|
-| RF01 | Cadastro de usuários com e-mail único e senha protegida | Pendente |
-| RF02 | Autenticação, sessão e controle de perfil | Pendente |
-| RF03 | Catálogo de jogos ativos com busca e filtros | Parcial |
-| RF04 | Página e API de detalhes de jogos | API inicial |
-| RF05 | Carrinho e pedidos com itens e preços registrados | Pendente |
-| RF06 | Simulação de pagamento e atualização de pedidos | SQL inicial |
-| RF07 | Biblioteca dos jogos adquiridos por usuário | SQL inicial |
-| RF08 | Histórico de pedidos e valores | Pendente |
-| RF09 | Gerenciamento de jogos pelo administrador | Pendente |
-| RF10 | Relatórios gerenciais com JOINs e VIEWs | SQL inicial |
-| RF11 | Auditoria das alterações em pagamentos | Trigger inicial |
-| RF12 | Backup e recuperação de dados | Scripts e testes locais |
+| ID | Requisito previsto no escopo |
+|:---:|---|
+| RF01 | Cadastro de usuários com e-mail único e senha protegida |
+| RF02 | Autenticação, sessão e controle de perfil |
+| RF03 | Catálogo de jogos ativos com busca e filtros |
+| RF04 | Página e API de detalhes de jogos |
+| RF05 | Carrinho e pedidos com itens e preços registrados |
+| RF06 | Simulação de pagamento e atualização de pedidos |
+| RF07 | Biblioteca dos jogos adquiridos por usuário |
+| RF08 | Histórico de pedidos e valores |
+| RF09 | Gerenciamento de jogos pelo administrador |
+| RF10 | Relatórios gerenciais com JOINs e VIEWs |
+| RF11 | Auditoria das alterações em pagamentos |
+| RF12 | Backup e recuperação de dados |
 
-**Nota:** um recurso que já possui implementação SQL **não é necessariamente uma funcionalidade finalizada na interface ou na API**. Os critérios de aceite, atores, prioridades e regras de negócio estão no documento de [requisitos completos](docs/requisitos.md).
+**Nota:** esta tabela descreve o escopo de requisitos, não o andamento de implementação. Consulte a [matriz de avaliação](docs/matriz-avaliacao.md) para o progresso e os [requisitos completos](docs/requisitos.md) para critérios de aceite e regras de negócio.
 
 ### Requisitos não funcionais
 
@@ -378,76 +370,22 @@ O enunciado da UNOESC determina a entrega disponibilizada pelo **README do repos
 
 **Resumo dos testes locais relatados:** nove verificações físicas do modelo concluídas, três views conferidas, duas triggers e duas procedures testadas, três contas PostgreSQL autenticadas em testes de privilégio e backup restaurado em base separada. As evidências estão documentadas, mas o log integral de restauração ainda não foi localizado. Esse progresso não deve ser confundido com avaliação final da disciplina.
 
-### Programação II e entrega integrada
+### Documentações e entrega integrada
 
-| Item | Local ou situação |
+A organização do trabalho segue os materiais já existentes, sem pastas adicionais por critério:
+
+| Material | Onde consultar |
 |---|---|
-| Código Java, POO e persistência | [Backend](backend/) — concluídos no acompanhamento técnico; integração frontend pendente |
-| JavaDoc e testes automatizados | [JavaDoc](backend/docs/javadoc/index.html) · [testes JUnit](backend/src/test/java/br/edu/unoesc/koda/model/) — concluídos; saída local com 5 testes, 0 falhas e BUILD SUCCESS |
-| Interface e telas do sistema | [Front-end](frontend/) — catálogo inicial |
-| Critérios e evidências por disciplina | [Matriz de avaliação](docs/matriz-avaliacao.md) |
-| Funcionalidades extras de Programação II — critério 6 | [JWT, permissões, pagamento e biblioteca: dez prints reais](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) — ✅ concluído |
-| Modelo de negócio | [Sobre o KODA](#visão-geral) · [Requisitos](docs/requisitos.md) |
-| Artigo em formato UNOESC/ABNT e conclusões | [Roteiro do artigo](docs/artigo/roteiro-artigo.md) — pendente |
+| **Progresso das três disciplinas e checklist final** | **[Matriz única de avaliação](docs/matriz-avaliacao.md)** |
+| Código Java, POO, persistência e testes JUnit | [Backend](backend/) · [Testes JUnit](backend/src/test/java/) |
+| JavaDoc | [Documentação gerada](backend/docs/javadoc/index.html) |
+| Evidências das funcionalidades extras | [Dez prints em evidências](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
+| Banco de Dados II | [SQL](sql/) · [modelo relacional](docs/modelo-relacional.md) · [dez prints em evidências](docs/evidencias/BDII/README.md) |
+| Engenharia de Software I | [Casos de uso](docs/casos-de-uso.md) · [diagramas UML](docs/uml/) · [planejamento](docs/planejamento.md) |
+| Execuções e resultados de testes | [Plano de testes](docs/plano-testes.md) |
+| Modelo de negócio e artigo | [Requisitos](docs/requisitos.md) · [roteiro do artigo UNOESC/ABNT](docs/artigo/roteiro-artigo.md) |
 
-### Acompanhamento dos critérios de avaliação
-
-A equipe mantém uma [matriz com 24 critérios não orais acompanhados](docs/matriz-avaliacao.md): **9 de Programação II, 7 de Engenharia de Software I e 8 de Banco de Dados II**. Na revisão técnica de Programação II, 6 dos 7 critérios de implementação e versionamento (1–7) estão concluídos; o critério 1 depende da integração do frontend. Os critérios individuais 9 e 10 estão temporariamente fora do acompanhamento operacional.
-
-> **Atenção ao enunciado:** o documento oficial lista **apresentação oral nas três disciplinas**, enquanto a matriz interna acompanha os demais itens. É preciso confirmar eventuais mudanças desse requisito diretamente com os professores. Nenhum status de implementação é equivalente a uma nota já atribuída.
-
-<details>
-<summary><strong>Programação II — critérios acompanhados</strong></summary>
-
-| Critério | Situação de trabalho |
-|---|---|
-| Implementação do projeto proposto | Em desenvolvimento |
-| POO: encapsulamento, herança e polimorfismo | ✅ Concluído — testes JUnit e classes Java publicados |
-| Documentação com JavaDoc | ✅ Concluído — documentação gerada e publicada |
-| Organização e convenções do código Java | ✅ Revisão concluída — [documentação](docs/programacao-ii-criterios-4-e-6.md) |
-| Persistência de dados | ✅ Concluído — Spring JDBC/PostgreSQL, testes e evidências |
-| Funcionalidades adicionais (critério 6) | ✅ Concluído — [10 evidências publicadas](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
-| Versionamento pelo GitHub | ✅ Concluído no acompanhamento da equipe; histórico de commits disponível |
-| Apresentação oral individual (critério 8) | Pendente — exigência oficial |
-
-**Critérios 9 e 10:** autoavaliação e avaliação dos colegas estão temporariamente fora deste acompanhamento, sem deixar de constar do enunciado oficial.
-
-</details>
-
-<details>
-<summary><strong>Engenharia de Software I — critérios acompanhados</strong></summary>
-
-| Critério | Situação de trabalho |
-|---|---|
-| Casos de uso conforme requisitos | Artefato documentado |
-| Diagrama de sequência | Artefato documentado |
-| Diagrama de atividades | Artefato documentado |
-| Diagrama de estados | Artefato documentado |
-| Diagrama de classes | Artefato documentado |
-| Metodologia de planejamento | Em andamento |
-| Versionamento Git e GitHub | Em andamento |
-
-</details>
-
-<details>
-<summary><strong>Banco de Dados II — critérios técnicos/documentais acompanhados</strong></summary>
-
-| Critério | Situação informada pela equipe |
-|---|---|
-| Modelo lógico relacional e normalização | Testado localmente |
-| JOINs e VIEWs para relatórios | Testados localmente |
-| Scripts, índices, views e constraints | Testados localmente |
-| Políticas de acesso, usuários e privilégios | Testados localmente |
-| Duas triggers | Testadas localmente |
-| Duas stored procedures | Testadas localmente |
-| Backup e restauração | Conferidos em banco separado |
-| Organização do README no GitHub | Documentado e em revisão editorial |
-
-**Total do checklist interno de BDII: 8 de 8 critérios marcados.** A avaliação dos professores e a exigência de apresentação não estão incluídas nessa contagem.
-
-</details>
-
----
+O enunciado oficial também prevê apresentações orais e avaliações individuais. Seus status e o andamento de todas as demais tarefas ficam concentrados **somente na matriz**, sem checklists paralelos.
 
 ## Segurança e limitações
 
@@ -457,20 +395,9 @@ Não devem ser enviados ao repositório senhas, arquivos `.env` reais, dados de 
 
 ## Planejamento e próximos passos
 
-A organização proposta usa **Kanban no GitHub Projects**, com tarefas distribuídas entre Backlog, A fazer, Em desenvolvimento, Em revisão e Concluído. A divisão individual entre integrantes ainda precisa ser definida pela equipe.
+O método de trabalho, o backlog proposto, o roteiro de apresentação e a convenção de commits estão em [planejamento de atividades](docs/planejamento.md). O **acompanhamento de status e o checklist final** ficam exclusivamente na [matriz de avaliação](docs/matriz-avaliacao.md).
 
-| Etapa | Próxima entrega |
-|---|---|
-| Banco de dados | Consolidar logs/evidências e preservar os scripts validados |
-| Back-end | Recursos Java principais implementados; preservar testes e revisar apenas se surgir falha concreta |
-| Front-end | Integrar catálogo, telas de usuário, carrinho e administração |
-| Integração | Testar fluxos completos, permissões e cenários de erro |
-| Programação II | Critérios 2–7 concluídos no acompanhamento técnico; integrar frontend (critério 1) e preparar apresentação oral (critério 8) |
-| Entrega acadêmica | Finalizar artigo UNOESC/ABNT, telas, conclusões e revisão dos critérios |
-
-A sequência detalhada, critérios de pronto e convenções de commits constam em [planejamento de atividades](docs/planejamento.md).
-
----
+A pasta [`docs/evidencias/`](docs/evidencias/) permanece dedicada a capturas e registros comprobatórios.
 
 ## Equipe
 
