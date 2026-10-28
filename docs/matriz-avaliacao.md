@@ -1,9 +1,9 @@
 # 🎯 Matriz de Avaliação — Trabalho Final Integrado KODA
 
 **Fonte:** Enunciado UNOESC, semestre **2026/02**, disciplinas **Programação II, Engenharia de Software I e Banco de Dados II**.  
-**Propósito:** acompanhar os **24 critérios sem apresentação oral** das três disciplinas (Programação II: 9; Engenharia de Software I: 7; Banco de Dados II: 8), com seus pesos originais, evidências e situações. **Este recorte não substitui o enunciado oficial da UNOESC**.
+**Painel único de acompanhamento do projeto:** esta matriz é o único lugar para consultar o **progresso dos critérios das três disciplinas**. Contém os **24 critérios não orais** (Programação II: 9; Engenharia de Software I: 7; Banco de Dados II: 8), os links das implementações, testes e documentações existentes e o checklist final. O [README principal](../README.md) serve como entrada e documentação do projeto; [docs/planejamento.md](planejamento.md) detalha o método e o plano de atividades, e [docs/evidencias/](evidencias/) guarda os prints. **Não criar pastas por critério nem manter outras tabelas de progresso por disciplina.**
 
-**Legenda:** 🧱 = arquivos/bases já criados, mas sem validação integral; ⏳ = tarefa a concluir. **Nenhuma nota está sendo afirmada.**
+**Última revisão:** 28/10/2026, a partir dos documentos e arquivos publicados no GitHub. **Legenda:** ✅ = concluído no acompanhamento interno, com arquivos ou resultados registrados; 🟡 = parcialmente atendido / necessita conferência; ⏳ = pendente; — = temporariamente fora do acompanhamento. A matriz não substitui o enunciado original nem representa nota atribuída.
 
 ## Programação II — 9 critérios acompanhados (sem apresentação oral)
 
@@ -25,22 +25,22 @@
 
 ## Engenharia de Software I — 7 critérios acompanhados
 
+**Conferência documental de 28/10/2026:** cinco tipos de diagramas produzidos e registrados; metodologia Kanban descrita como **proposta**, sem comprovação de execução do quadro; versionamento Git/GitHub comprovado pelo histórico do repositório. Os diagramas de compra foram elaborados para o fluxo previsto e devem ser confrontados com o backend atual e com a integração final da interface.
+
 | Nº | Peso | Critério oficial | Onde demonstrar / tarefa | Status |
 |:--:|:--:|---|---|:--:|
 | 1 | 1,0 | Modelos de casos de uso conforme requisitos | [Casos de uso UC01–UC10](casos-de-uso.md), [fonte PlantUML](uml/casos-de-uso.puml), [diagrama SVG](imagens/casos-de-uso-koda.svg), rastreabilidade RF01–RF12 e cinco atores; artefato produzido e conferido pela equipe | ✅ Diagrama e documentação concluídos; avaliação docente pendente |
-| 2 | 1,0 | Diagramas de sequência | [SVG](imagens/koda-diagrama-de-sequencia.svg), [PlantUML](uml/sequencia.puml) e [documentação](diagrama-sequencia.md) do fluxo planejado de compra simulada, com blocos alt para sucesso e falha | ✅ Diagrama produzido e conferido; integração Java pendente |
-| 3 | 1,0 | Diagramas de atividades | [SVG exportado](imagens/koda-diagrama-de-atividades.svg), [código PlantUML](uml/atividades.puml) e [descrição](diagrama-atividades.md): fluxo de compra com raias Cliente/Sistema KODA/PostgreSQL e caminhos de sucesso/erro | ✅ Modelo concluído e conferido; integração Java planejada |
+| 2 | 1,0 | Diagramas de sequência | [SVG](imagens/koda-diagrama-de-sequencia.svg), [PlantUML](uml/sequencia.puml) e [documentação](diagrama-sequencia.md) do fluxo planejado de compra simulada, com alternativas de sucesso/falha | ✅ Diagrama entregue; conferir aderência ao backend atual e à integração final |
+| 3 | 1,0 | Diagramas de atividades | [SVG](imagens/koda-diagrama-de-atividades.svg), [PlantUML](uml/atividades.puml) e [descrição](diagrama-atividades.md): fluxo de compra com raias e caminhos de sucesso/erro | ✅ Diagrama entregue; conferir aderência ao fluxo final |
 | 4 | 1,0 | Diagramas de estado | [SVG do ciclo de vida do pedido](imagens/koda-diagrama-de-estados.svg), [PlantUML](uml/estados.puml), [documentação](diagrama-estados.md) e vínculo com procedures e regras RN03–RN07 | ✅ Diagrama produzido e conferido; avaliação docente pendente |
-| 5 | 1,0 | Diagrama de classes | [SVG](imagens/koda-diagrama-de-classes.svg), [PlantUML](uml/classes.puml) e [documentação](diagrama-classes.md); classes reais conferidas no Java e classes de compra explicitamente marcadas como planejadas | ✅ Artefato produzido e revisado; avaliação docente pendente |
-| 6 | 1,5 | **Metodologia de planejamento de atividades** | [Planejamento](planejamento.md) e quadro de tarefas com responsáveis | 🧱 |
-| 7 | 1,0 | Versionamento Git e GitHub | Commits/branches/PRs da equipe | 🧱 |
+| 5 | 1,0 | Diagrama de classes | [SVG](imagens/koda-diagrama-de-classes.svg), [PlantUML](uml/classes.puml) e [documentação](diagrama-classes.md); **atenção:** o documento antigo ainda descreve Pedido, ItemPedido e Pagamento como planejados, mas essas classes já existem no backend atual | ✅ Artefato produzido; **revisar atualização do modelo frente ao código** |
+| 6 | 1,5 | **Metodologia de planejamento de atividades** | [Planejamento Kanban proposto](planejamento.md); confirmar registro real do quadro, responsáveis, prazos e movimentação de atividades | 🟡 Metodologia descrita; execução ainda não evidenciada |
+| 7 | 1,0 | Versionamento Git e GitHub | [Histórico de commits da branch main](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/), com arquivos de código e documentação versionados | ✅ Versionamento comprovado no repositório; sem atribuir participação individual |
 
 **Apresentação oral:** o enunciado também prevê 1,0 ponto individual para Engenharia de Software I. Preparação e roteiro constam em [planejamento](planejamento.md); a apresentação ainda deve ser realizada. Os oito itens de ESI listados no enunciado somam 8,5 pontos; confirmar com a professora como se compõe a nota total. Este item permanece fora dos 24 critérios técnicos/documentais contados nesta matriz.
 ## Banco de Dados II — 8 critérios acompanhados
 
-**Progresso atualizado em 20/10/2026:** **8/8 critérios de BDII acompanhados concluídos (100%)**, sem apresentação oral no acompanhamento. Dez capturas já foram publicadas em [evidências BDII](evidencias/BDII/README.md); o log integral da restauração e a avaliação docente permanecem pendentes. Isto **não garante nota**.
-
-**Legenda específica de BDII:** ✅ = requisito implementado e cenário relevante testado pela equipe; 🟡 = existe implementação/documentação, mas ainda falta validação ou acabamento; ⏳ = não realizado.
+**Conferência documental em 28/10/2026:** **8/8 critérios técnicos de BDII concluídos no acompanhamento interno**, com os resultados locais registrados no [plano de testes](plano-testes.md), scripts e [10 capturas publicadas](evidencias/BDII/README.md). O log integral da restauração e a avaliação docente permanecem fora dessa conclusão técnica. Isto **não garante nota**.
 
 | Nº | Peso | Critério oficial | Evidências já disponíveis | Status |
 |:--:|:--:|---|---|---|
@@ -103,10 +103,10 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 ### Engenharia de Software I e entrega integrada
 
 - [x] Cinco tipos de diagramas UML produzidos e publicados com documentação: casos de uso, sequência, atividades, estados e classes.
-- [ ] Conferir a consistência final entre UML, requisitos e a integração real do sistema antes da entrega.
-- [ ] Concluir/verificar o registro do planejamento de atividades e o versionamento exigido especificamente para Engenharia de Software I.
+- [ ] Conferir a consistência final entre UML, requisitos e a integração real do sistema; atualizar especialmente o diagrama de classes, que ainda cita entidades de compra como planejadas.
+- [ ] Comprovar a execução da metodologia de planejamento de Engenharia de Software I (quadro, responsáveis e evolução). O versionamento Git/GitHub já tem histórico verificável.
 - [ ] Finalizar a integração de telas e fluxos do frontend com o backend.
 - [ ] Preparar o artigo no modelo UNOESC/ABNT, com telas, scripts, diagramas, dicionário de dados, modelo de negócio e conclusões.
 - [ ] Realizar as apresentações orais exigidas no enunciado, conforme orientação dos professores.
 
-**Limites do checklist:** as partes assinaladas como concluídas foram verificadas por artefatos do repositório e registros de testes da equipe, não por nova execução ponta a ponta no ambiente local nesta atualização. A integração visual, o artigo e as apresentações permanecem pendentes.
+**Limites do checklist:** este checklist faz parte exclusivamente da matriz central de progresso. Os itens assinalados como concluídos se baseiam em artefatos do repositório e registros de testes da equipe, não em uma nova execução ponta a ponta nesta atualização. A integração visual, a revisão final de UML, o artigo e as apresentações permanecem pendentes.
