@@ -25,7 +25,7 @@
 
 ## Engenharia de Software I — 7 critérios acompanhados
 
-**Conferência documental de 28/10/2026:** cinco tipos de diagramas produzidos e registrados. O **diagrama de classes foi atualizado** em SVG e PlantUML para refletir os modelos reais do backend; os fluxos de sequência e atividades ainda devem ser conferidos contra a integração final. O [planejamento](planejamento.md) agora documenta entregas e datas do histórico Git, mas **não comprova a execução do Kanban** (tarefas atribuídas, movimentação no quadro e prazos).
+**Conferência documental de 28/10/2026:** cinco tipos de diagramas produzidos e registrados. O **diagrama de classes foi atualizado** em SVG e PlantUML para refletir os modelos reais do backend; os fluxos de sequência e atividades ainda devem ser conferidos contra a integração final. O [planejamento](planejamento.md) documenta entregas no histórico Git **e a divisão nominal das responsabilidades aceita em 28/10/2026**; ainda **não comprova a execução do Kanban** (movimentação em quadro, atribuições reais por cartão e prazos).
 
 | Nº | Peso | Critério oficial | Onde demonstrar / tarefa | Status |
 |:--:|:--:|---|---|:--:|
@@ -34,7 +34,7 @@
 | 3 | 1,0 | Diagramas de atividades | [SVG](imagens/koda-diagrama-de-atividades.svg), [PlantUML](uml/atividades.puml) e [descrição](diagrama-atividades.md): fluxo de compra com raias e caminhos de sucesso/erro | ✅ Diagrama entregue; conferir aderência ao fluxo final |
 | 4 | 1,0 | Diagramas de estado | [SVG do ciclo de vida do pedido](imagens/koda-diagrama-de-estados.svg), [PlantUML](uml/estados.puml), [documentação](diagrama-estados.md) e vínculo com procedures e regras RN03–RN07 | ✅ Diagrama produzido e conferido; avaliação docente pendente |
 | 5 | 1,0 | Diagrama de classes | [SVG atualizado](imagens/koda-diagrama-de-classes.svg), [PlantUML atualizado](uml/classes.puml) e [documentação revisada](diagrama-classes.md): Pedido, ItemPedido e Pagamento reais; Biblioteca representada por serviço/repositório, sem inventar model Java | ✅ Diagrama atualizado conforme o código |
-| 6 | 1,5 | **Metodologia de planejamento de atividades** | [Planejamento e linha do tempo de entregas confirmadas](planejamento.md); [commits reais](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/). Falta comprovar a aplicação da metodologia escolhida: quadro, divisão de tarefas, responsáveis e acompanhamento | 🟡 Planejamento e histórico evidenciados; Kanban executado ainda não comprovado |
+| 6 | 1,5 | **Metodologia de planejamento de atividades** | [Planejamento com divisão nominal entre Gabriel, Alex, Guilherme e Pedro](planejamento.md) e [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/). Falta comprovar a aplicação real do método de organização e acompanhamento das tarefas | 🟡 Divisão de responsabilidades registrada; comprovação do acompanhamento pendente |
 | 7 | 1,0 | Versionamento Git e GitHub | [Histórico de commits da branch main](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/), com arquivos de código e documentação versionados | ✅ Versionamento comprovado no repositório; sem atribuir participação individual |
 
 **Apresentação oral:** o enunciado também prevê 1,0 ponto individual para Engenharia de Software I. Preparação e roteiro constam em [planejamento](planejamento.md); a apresentação ainda deve ser realizada. Os oito itens de ESI listados no enunciado somam 8,5 pontos; confirmar com a professora como se compõe a nota total. Este item permanece fora dos 24 critérios técnicos/documentais contados nesta matriz.
@@ -106,7 +106,8 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 - [x] Atualizar o diagrama de classes em SVG e PlantUML para representar as classes Java de compra existentes e o acesso à biblioteca.
 - [ ] Conferir a consistência final dos diagramas de sequência e atividades com os fluxos integrados do sistema após o frontend.
 - [x] Registrar no planejamento a evolução do projeto por entregas verificáveis no histórico de commits.
-- [ ] Comprovar a execução da metodologia Kanban na equipe (quadro, responsáveis, prazos e evolução). O histórico de commits, por si só, não comprova o uso do quadro.
+- [x] Documentar a divisão nominal das responsabilidades e próximas tarefas de Gabriel, Alex, Guilherme e Pedro.
+- [ ] Comprovar como a equipe organizou e acompanhou as tarefas na prática (por exemplo, quadro, mensagens, atribuições e prazos reais). O histórico de commits e a divisão acordada não comprovam, isoladamente, a aplicação do Kanban.
 - [ ] Finalizar a integração de telas e fluxos do frontend com o backend.
 - [ ] Preparar o artigo no modelo UNOESC/ABNT, com telas, scripts, diagramas, dicionário de dados, modelo de negócio e conclusões.
 - [ ] Realizar as apresentações orais exigidas no enunciado, conforme orientação dos professores.
