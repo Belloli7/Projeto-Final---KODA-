@@ -43,11 +43,11 @@ Essas observações são de **manutenibilidade**, não falhas de compilação id
 5. Mostrar os jogos adquiridos na biblioteca do cliente, consultando também as tabelas correspondentes no PostgreSQL.
 6. Demonstrar que um pagamento duplicado é recusado.
 
-**Estado das evidências:** os fluxos principais foram testados manualmente no ambiente de desenvolvimento durante a preparação do projeto (incluindo HTTP 401/403, pagamento simulado, biblioteca e persistência). Antes da entrega, **reunir capturas dessas execuções sem senhas, tokens JWT ou outros dados sensíveis** e, preferencialmente, repetir os testes no ambiente usado para a apresentação. Ainda não foi executado pelo assistente um teste automatizado ponta a ponta de todos esses fluxos.
+**Estado das evidências (28/10/2026):** ✅ as [10 capturas reais do critério 6](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) foram publicadas e verificadas no GitHub, após ocultação das linhas contendo senhas de teste. As capturas registram HTTP 401/403, acesso ADMIN autorizado, pagamento simulado, recusa de duplicidade, pedido pago, persistência e biblioteca no PostgreSQL. O critério foi marcado como concluído no acompanhamento interno, sujeito à avaliação docente. Nenhum teste ponta a ponta foi executado novamente nesta revisão.
 
 ## Limites e próximos passos
 
 - O **frontend está intencionalmente fora desta revisão**; a integração de interface permanece como tarefa do critério 1.
 - A revisão do critério 4 é **estática**, baseada nas classes publicadas; organização adequada não equivale a nota garantida.
-- O critério 6 tem **implementação verificável no código**; a apresentação deve incluir evidências práticas.
-- Recomenda-se uma execução limpa de `mvn test` antes da entrega final.
+- O critério 6 tem **implementação verificável no código e dez evidências PNG publicadas**; a apresentação pode utilizar as capturas existentes.
+- A equipe já apresentou saída Maven com **5 testes aprovados, 0 falhas, 0 erros e `BUILD SUCCESS`** em 27/10/2026. Uma nova execução limpa próxima à entrega é opcional para confirmar o estado atual, sem alterar o código.
