@@ -1,28 +1,34 @@
 # Diagrama de classes — KODA
 
-**Critério 5 de Engenharia de Software I.** O diagrama apresenta as classes Java efetivamente existentes no repositório e separa, em outro pacote, entidades de compra **planejadas para futura implementação em Java**.
+**Critério 5 de Engenharia de Software I.** Revisado em **28/10/2026** conforme as classes Java existentes na branch `main`. O diagrama anterior apresentava entidades de compra como planejadas; essa informação foi corrigida. A revisão é documental: não altera as classes nem o frontend.
 
-![KODA — Diagrama de Classes](imagens/koda-diagrama-de-classes.svg)
+![KODA — Diagrama de Classes Atualizado](imagens/koda-diagrama-de-classes.svg)
 
-**Arquivos:** [SVG exportado pela equipe](imagens/koda-diagrama-de-classes.svg) · [PlantUML editável](uml/classes.puml) · [requisitos funcionais](requisitos.md) · [modelo relacional PostgreSQL](modelo-relacional.md).
+**Artefatos:** [SVG atualizado](imagens/koda-diagrama-de-classes.svg) · [fonte PlantUML editável](uml/classes.puml) · [classes de modelo Java](../backend/src/main/java/br/edu/unoesc/koda/model/) · [requisitos](requisitos.md) · [modelo relacional](modelo-relacional.md).
 
-## Modelo Java implementado
+## Classes de modelo realmente implementadas
 
-- **`Usuario`**: classe abstrata, com atributos privados `id`, `nome` e `email`; getters, setters e método abstrato `getPerfil()`.
-- **`Cliente`** e **`Administrador`**: especializam `Usuario` e sobrescrevem `getPerfil()`, exemplificando herança e polimorfismo.
-- **`Jogo`**: representa a entidade de consulta do catálogo, com identificador, título, descrição, preço, imagem e categorias.
-- **`JogoController`**, **`JogoService`** e **`JogoRepository`**: camadas existentes de entrada HTTP, lógica de catálogo e consultas JDBC ao PostgreSQL, respectivamente. As dependências seguem `Controller → Service → Repository → Jogo`.
+- **`Usuario`** é abstrata, possui `id`, `nome` e `email`, atributos encapsulados e método abstrato `getPerfil()`.
+- **`Cliente`** e **`Administrador`** estendem `Usuario` e sobrescrevem `getPerfil()`; demonstram herança e polimorfismo.
+- **`Jogo`** representa um título do catálogo e seu preço, descrição, imagem e categorias.
+- **`Pedido`** possui `id`, `usuarioId`, `status` e `valorTotal`.
+- **`ItemPedido`** possui `id`, `pedidoId`, `jogoId` e `precoUnitario`.
+- **`Pagamento`** possui `id`, `pedidoId`, `formaPagamento`, `valor` e `status`.
 
-Essas classes e os métodos exibidos foram conferidos com os arquivos em `backend/src/main/java/br/edu/unoesc/koda/` antes da elaboração do diagrama.
+**Importante:** `Pedido`, `ItemPedido` e `Pagamento` já possuem classes Java reais, portanto **não** devem aparecer como `<<planejado>>`.
 
-## Domínio de compra planejado
+## Serviços e persistência
 
-- **`Pedido`**, **`ItemPedido`**, **`Pagamento`** e **`Biblioteca`** estão identificadas pelo estereótipo `<<planejado>>`.
-- Os atributos mostrados nessas classes são **propostas de modelagem**, coerentes com as tabelas do PostgreSQL, e **não significam classes Java já criadas**.
-- As associações e multiplicidades representam o modelo conceitual: um cliente pode ter vários pedidos, um pedido contém itens e pode ter pagamento, e a biblioteca associa cliente e jogos adquiridos.
+- **`PedidoService`** utiliza `PedidoRepository`, com criação e listagem de pedidos.
+- **`PagamentoService`** utiliza `PagamentoRepository` e `PedidoRepository`, inclusive na validação do pagamento simulado.
+- **`BibliotecaService`** utiliza `BibliotecaRepository`, que consulta jogos associados ao usuário por meio do PostgreSQL.
 
-## Notação UML e observações
+**Não existe classe `model/Biblioteca.java` no backend atual.** A biblioteca é modelada por tabela no PostgreSQL e acessada por classes de serviço/repositório. Portanto, ela não aparece como classe de modelo no diagrama revisado.
 
-O símbolo `-` representa visibilidade privada e `+` pública; a seta de generalização indica herança; dependências e associações mostram os vínculos entre classes. O diagrama reúne **o código implementado e a intenção de projeto**, distinguindo claramente essas duas condições.
+As ligações entre cliente, pedidos, itens, jogos e pagamentos são **conceituais, via campos identificadores e relações do banco de dados**; não significam que os atributos Java armazenem referências diretas a objetos dessas outras classes.
 
-**Situação do critério:** diagrama produzido no PlantUML Online, conferido visualmente pela equipe, exportado em SVG e sincronizado com o código PlantUML editável. A integração de compra no backend continua pendente; a avaliação acadêmica final cabe ao professor.
+## Revisão e limites
+
+As classes, atributos e dependências principais foram comparados com os arquivos Java publicados no GitHub. O diagrama foi atualizado tanto em SVG quanto em PlantUML. O material do critério 5 permanece produzido e agora está alinhado às entidades efetivamente implementadas. A aceitação acadêmica final e eventual revisão de aderência à integração frontend continuam sendo assuntos de avaliação docente.
+
+**Controle de progresso:** consultar exclusivamente a [matriz de avaliação](matriz-avaliacao.md). Este arquivo descreve o artefato, não mantém um segundo checklist.
