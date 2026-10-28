@@ -16,29 +16,43 @@ Kanban no GitHub Projects, com colunas **Backlog → A fazer → Em desenvolvime
 | 6. ES I | 5 tipos de diagramas e planejamento | Diagramas correspondem à implementação |
 | 7. Entrega | README, artigo UNOESC/ABNT, capturas e ensaio | Checklist validado e revisado |
 
+## Divisão de responsabilidades — registrada em 28/10/2026
+
+A divisão abaixo foi **aceita nesta conversa de planejamento**. As atividades já associadas à equipe foram informadas pelo responsável pelo acompanhamento; as próximas entregas são uma distribuição **proposta e aprovada para organizar o trabalho futuro**, não uma declaração de que todos já as executaram ou que a equipe inteira ratificou a distribuição individualmente.
+
+| Integrante | Frente já atribuída | Próximas responsabilidades acordadas |
+|---|---|---|
+| **Gabriel Klein** | README e diagramas UML | Revisar a coerência dos cinco diagramas com o sistema entregue, manter a documentação organizada e revisar visualmente o frontend |
+| **Alex De Bortoli** | Trabalho acadêmico no formato UNOESC/ABNT, junto de Guilherme | Redigir introdução, objetivos, metodologia e referências do artigo; desenvolver a estrutura das telas e os estilos HTML/CSS do frontend |
+| **Guilherme Bertol** | Trabalho acadêmico no formato UNOESC/ABNT, junto de Alex | Redigir resultados, discussão e conclusão do artigo; conectar as telas à API por JavaScript |
+| **Pedro Belloli** | Backend Java e banco de dados PostgreSQL | Manter os testes das funcionalidades, apoiar a integração do frontend com a API e o banco, e auxiliar na resolução de problemas técnicos |
+
+**Responsabilidades comuns:** revisar o sistema integrado, validar a entrega acadêmica, conferir as evidências e preparar a apresentação individual. As atividades futuras ficam sujeitas à disponibilidade, ao conhecimento técnico e aos ajustes combinados pela equipe. Não foram atribuídos prazos fictícios.
+
 ## Como trabalhar em equipe
-- **Alex, Gabriel, Guilherme e Pedro:** divisão de responsabilidades a ser definida em reunião.
-- Registrar decisões em issues.
-- Não publicar credenciais, arquivos .env nem backups com dados.
+
+- Registrar decisões e mudanças de escopo nos canais realmente usados pela equipe; usar issues e pull requests **se** o fluxo GitHub for adotado.
+- Manter o acompanhamento de status exclusivamente na [matriz de avaliação](matriz-avaliacao.md).
+- Não publicar credenciais, arquivos `.env` reais nem backups com dados privados.
 - Testar scripts primeiro em banco de desenvolvimento.
-- Marcar somente entregas efetivamente validadas como concluídas.
+- Marcar entregas como concluídas somente após a conferência.
 
 
 ## Tarefas para organizar no quadro
 
-A lista abaixo é um **backlog proposto**, não prova de que um quadro já está em uso. Responsáveis, prazos e movimentações devem ser definidos e registrados pela equipe. Tarefas de código são apenas descritas aqui.
+A lista abaixo é um **backlog proposto**, não prova de que um quadro já está em uso. A divisão geral de responsabilidades está registrada acima; os responsáveis por cada tarefa específica, os prazos e as movimentações devem ser confirmados e registrados conforme o trabalho real. Tarefas de código são apenas descritas aqui.
 
-| Tarefa proposta | Responsável a definir | Critério de aceite |
+| Atividade prevista | Frente responsável | Critério de aceite |
 |---|---|---|
-| Criar ou organizar o quadro Kanban e registrar as tarefas | A definir | Quadro acessível à equipe, com colunas e tarefas registradas |
-| Distribuir atividades e definir prazos | A definir | Cada tarefa acordada possui responsável e prazo registrado |
-| Revisar casos de uso com os requisitos | A definir | Atores e fluxos coerentes com o escopo acordado; diferenças registradas |
-| Revisar sequência e atividades da compra | A definir | Modelos distinguem fluxo planejado do fluxo efetivamente implementado |
-| Revisar estados do pedido | A definir | Transições e regras documentadas correspondem às regras adotadas |
-| Atualizar diagrama de classes | A definir | Classes existentes e planejadas identificadas e conferidas com o código da entrega |
-| Registrar evidências de planejamento e versionamento | A definir | Links ou capturas reais do quadro e histórico de alterações disponíveis |
-| Preparar artigo e telas reais | A definir | Modelo oficial UNOESC aplicado e resultados e imagens verificáveis incluídos |
-| Preparar apresentação individual | A definir | Cada integrante explica sua contribuição, diagramas e situação do projeto |
+| Confirmar o método de acompanhamento e registrar tarefas e prazos | Equipe | Método realmente usado, tarefas, responsáveis e prazos documentados |
+| Conferir casos de uso, requisitos e cinco diagramas UML | Gabriel, com revisão da equipe | Modelos coerentes com os fluxos da entrega e eventuais diferenças registradas |
+| Manter diagrama de classes coerente com o backend | Gabriel, com suporte técnico de Pedro | SVG e PlantUML reproduzem as classes Java existentes |
+| Produzir HTML/CSS das telas previstas | Alex | Telas prontas para utilização e integração |
+| Integrar frontend com a API por JavaScript | Guilherme, com suporte de Pedro | Fluxos entre interface, API e PostgreSQL testáveis |
+| Preparar artigo no formato UNOESC/ABNT | Alex e Guilherme | Introdução, metodologia, resultados, conclusão e referências revisados |
+| Verificar backend, banco de dados e testes de integração | Pedro, com colaboração da equipe | Cenários funcionais e de erro registrados |
+| Reunir evidências de planejamento e versionamento | Equipe, com apoio documental de Gabriel | Registros reais e links verificáveis, sem inventar quadro ou reuniões |
+| Preparar a apresentação oral individual | Cada integrante | Cada integrante explica sua contribuição, os diagramas e a situação do projeto |
 
 ### Registro de cada tarefa
 
@@ -66,9 +80,9 @@ A metodologia Kanban segue **proposta** no início deste documento. Para comprov
 | 21/10/2026 | Elaboração de diagramas de casos de uso, sequência, atividades, estados e classes | [Fontes PlantUML](uml/) · [documentação UML](diagrama-classes.md) · histórico de commits |
 | 27–28/10/2026 | Backend Java, testes JUnit, geração de JavaDoc, revisão de documentação e evidências extras | [Backend](../backend/) · [plano de testes](plano-testes.md) · [evidências](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
 
-**O que isso prova:** houve etapas de trabalho com artefatos e versionamento verificáveis. **O que ainda não prova:** execução efetiva de Kanban com cartões movimentados, responsáveis definidos, prazos cumpridos ou reuniões de acompanhamento. Não foram localizadas issues e pull requests no repositório durante esta conferência; não se deve inventá-las para cumprir a rubrica.
+**O que isso prova:** houve etapas de trabalho com artefatos e versionamento verificáveis; agora também há uma divisão nominal das frentes e próximas tarefas registrada neste documento. **O que ainda não prova:** execução efetiva de Kanban com cartões movimentados, atribuições registradas no quadro, prazos cumpridos ou reuniões de acompanhamento. Não foram localizadas issues e pull requests no repositório durante a conferência anterior; não se deve inventá-las para cumprir a rubrica.
 
-Para demonstrar a metodologia exigida pela professora, a equipe deve documentar apenas as informações reais sobre **como dividiu, organizou, priorizou e acompanhou as tarefas**, incluindo evidências de um quadro, registros de reuniões ou atribuição de responsáveis, se existirem. O progresso oficial continua registrado apenas na [matriz de avaliação](matriz-avaliacao.md).
+Para demonstrar a metodologia exigida pela professora, a equipe deve documentar apenas fatos sobre **como organizou, priorizou e acompanhou as tarefas ao longo do trabalho**, incluindo evidências de um quadro, mensagens de coordenação, registros de reuniões ou movimentações, caso existam. A **divisão nominal já foi registrada** acima; ainda falta evidência da aplicação do método, e a metodologia deve refletir o que realmente for utilizado. O progresso oficial continua registrado apenas na [matriz de avaliação](matriz-avaliacao.md).
 
 ## Roteiro para apresentação oral
 
