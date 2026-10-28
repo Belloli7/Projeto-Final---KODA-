@@ -12,9 +12,9 @@
 | 1 | 1,0 | Implementação do projeto proposto | [Frontend](../frontend/) + [backend](../backend/): integrar cadastro, carrinho, biblioteca | 🧱 |
 | 2 | 1,0 | Encapsulamento, herança e polimorfismo | [Modelos Java](../backend/src/main/java/br/edu/unoesc/koda/model/) e teste POO | 🧱 |
 | 3 | 1,0 | Documentação do código com **JavaDoc** | [Backend](../backend/): gerar e revisar documentação | 🧱 |
-| 4 | 1,0 | Clareza, legibilidade, organização e convenções Java | Revisão de classes, métodos, atributos, pacotes | 🧱 |
+| 4 | 1,0 | Clareza, legibilidade, organização e convenções Java | [Revisão estática do backend e oportunidades de melhoria](programacao-ii-criterios-4-e-6.md) | ✅ Organização revisada; validação Maven limpa pendente |
 | 5 | 1,0 | Persistência dos dados | [JDBC](../backend/src/main/java/br/edu/unoesc/koda/repository/JogoRepository.java) + [SQL](../sql/), teste real | 🧱 |
-| 6 | 1,0 | Outros recursos/funcionalidades ao sistema | Escolher recurso extra, implementar e demonstrar | ⏳ |
+| 6 | 1,0 | Outros recursos/funcionalidades ao sistema | [JWT, perfis, BCrypt, pagamento simulado e biblioteca](programacao-ii-criterios-4-e-6.md) | ✅ Recursos implementados; consolidar evidências de demonstração |
 | 7 | 1,0 | Versionamento de código usando GitHub | Histórico de commits, participação da equipe | 🧱 |
 | 9 | 1,0 | Autoavaliação (**individual**) | Cada integrante realiza avaliação solicitada | ⏳ |
 | 10 | 1,0 | Média da avaliação dos colegas de equipe (**individual**) | Avaliação dos pares conforme docente | ⏳ |
