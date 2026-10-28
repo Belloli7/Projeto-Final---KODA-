@@ -14,8 +14,8 @@
 | 3 | 1,0 | Documentação do código com **JavaDoc** | [Backend](../backend/): gerar e revisar documentação | 🧱 |
 | 4 | 1,0 | Clareza, legibilidade, organização e convenções Java | [Revisão estática do backend e oportunidades de melhoria](programacao-ii-criterios-4-e-6.md) | ✅ Organização revisada; validação Maven limpa pendente |
 | 5 | 1,0 | Persistência dos dados | [JDBC](../backend/src/main/java/br/edu/unoesc/koda/repository/JogoRepository.java) + [SQL](../sql/), teste real | 🧱 |
-| 6 | 1,0 | Outros recursos/funcionalidades ao sistema | [JWT, perfis, BCrypt, pagamento simulado e biblioteca](programacao-ii-criterios-4-e-6.md) | ✅ Recursos implementados; consolidar evidências de demonstração |
-| 7 | 1,0 | Versionamento de código usando GitHub | Histórico de commits, participação da equipe | 🧱 |
+| 6 | 1,0 | Outros recursos/funcionalidades ao sistema | [JWT, perfis, BCrypt, pagamento simulado e biblioteca](programacao-ii-criterios-4-e-6.md) · [10 capturas publicadas](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) | ✅ **Concluído**: implementação e evidências verificadas no GitHub |
+| 7 | 1,0 | Versionamento de código usando GitHub | [Histórico da branch main](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) | ✅ Concluído no acompanhamento da equipe: repositório e histórico de commits disponíveis |
 | 9 | 1,0 | Autoavaliação (**individual**) | Cada integrante realiza avaliação solicitada | ⏳ |
 | 10 | 1,0 | Média da avaliação dos colegas de equipe (**individual**) | Avaliação dos pares conforme docente | ⏳ |
 
