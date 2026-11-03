@@ -107,13 +107,11 @@ As restrições do banco já cobrem **parte** dessas regras; a implementação n
 | Camada | Tecnologia | Uso no KODA |
 |---|---|---|
 | **Front-end** | HTML5, CSS3, JavaScript | Interface web, catálogo e interação com a API |
-| **Back-end** | Java 17, Spring Boot 3.5.6 | Endpoints HTTP e regras de negócio |
+| **Back-end** | Java 17, Spring Boot 3.5.6, Eclipse IDE | Desenvolvimento, execução e testes da API Java e das regras de negócio |
 | **Persistência** | Spring JDBC | Acesso aos dados PostgreSQL |
-| **Banco de dados** | PostgreSQL 14+, SQL, PL/pgSQL | Tabelas, relatórios, permissões e rotinas |
+| **Banco de dados** | PostgreSQL 14+, SQL, PL/pgSQL, DBeaver | Modelagem, consultas SQL, testes, relatórios, permissões e rotinas |
 | **Build** | Maven | Dependências e execução da aplicação Java |
 | **Modelagem** | PlantUML, Mermaid e Visual Paradigm | Diagramas UML, modelagem de software e banco de dados |
-| **IDE Java** | Eclipse IDE | Desenvolvimento, execução e testes do backend Java |
-| **Administração do banco** | DBeaver | Execução de consultas SQL, testes e inspeção do PostgreSQL |
 | **Gestão** | Git e GitHub | Versionamento, colaboração e documentação |
 
 Estas são as tecnologias **adotadas inicialmente pela equipe**, sujeitas a revisão durante o desenvolvimento acadêmico.
