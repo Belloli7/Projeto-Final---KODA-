@@ -182,11 +182,7 @@ Projeto-Final---KODA-/
 │       │   └── service/
 │       ├── main/resources/
 │       └── test/
-├── frontend/                  # Interface HTML/JS anterior (preservada)
-│   ├── index.html
-│   ├── css/styles.css
-│   └── js/app.js
-├── frontend-react/            # Interface React do Gabriel (Vite + TypeScript)
+├── frontend koda/            # Interface oficial React (Vite + TypeScript)
 │   ├── package.json
 │   ├── src/
 │   └── public/
@@ -233,7 +229,7 @@ A execução local é dividida em três partes: **banco de dados**, **API Java**
 - Java **17 ou superior**.
 - Maven **3.9 ou superior**.
 - PostgreSQL **14 ou superior**, com `psql` ou DBeaver.
-- Node.js **20.19+ ou 22.12+** (ou versão mais recente compatível) com **npm**, para o frontend React com Vite 8. O projeto também mantém a interface estática antiga em `frontend/`.
+- Node.js **20.19+ ou 22.12+** (ou versão mais recente compatível) com **npm**, para o frontend React com Vite 8.
 - Acesso autorizado ao repositório privado.
 
 ### 1. Clonar o projeto
@@ -310,7 +306,7 @@ As rotas de cadastro, login e catálogo são públicas; as demais exigem autenti
 Com o PostgreSQL ativo e a API Spring Boot executando na porta **8080**, abra **outro terminal**, a partir da raiz do repositório, e entre no projeto React:
 
 ```powershell
-cd frontend-react
+cd "frontend koda"
 npm.cmd ci
 npm.cmd run dev -- --port 5500 --strictPort
 ```
@@ -323,7 +319,7 @@ No macOS/Linux, use `npm ci` e `npm run dev -- --port 5500 --strictPort` (sem `.
 
 Se aparecer **“API indisponível. Mostrando jogos de exemplo”**, o frontend está exibindo dados de demonstração: verifique o PostgreSQL, a API em `8080` e a execução do React na porta `5500`. Essa mensagem **não comprova** comunicação com o banco.
 
-**Interface anterior:** a pasta `frontend/` (HTML/CSS/JS) foi mantida para preservar o trabalho existente. O frontend React está em `frontend-react/` e é a interface usada no teste integrado.
+**Interface oficial:** a pasta [`frontend koda/`](frontend%20koda/) contém o frontend React usado no teste integrado. A interface inicial em HTML/CSS/JS foi removida do repositório para manter uma única versão.
 
 ### 5. Backup e restauração
 

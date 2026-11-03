@@ -11,7 +11,7 @@
 
 | Nº | Peso | Critério oficial | Implementação e evidência no GitHub | Status |
 |:--:|:--:|---|---|:--:|
-| 1 | 1,0 | Implementação do projeto proposto | [Backend Java](../backend/) desenvolvido; [frontend](../frontend/) ainda precisa ser integrado aos fluxos do sistema | 🟡 Parcial: integração do frontend pendente |
+| 1 | 1,0 | Implementação do projeto proposto | [Backend Java](../backend/) desenvolvido; [frontend KODA](../frontend%20koda/) com catálogo integrado ao Java/PostgreSQL e [captura da execução](evidencias/KODA-integracao-react-postgresql.webp); demais fluxos de interface ainda requerem validação | 🟡 Parcial: integração do frontend pendente |
 | 2 | 1,0 | Encapsulamento, herança e polimorfismo | [Usuario, Cliente e Administrador](../backend/src/main/java/br/edu/unoesc/koda/model/) + [UsuarioPooTest](../backend/src/test/java/br/edu/unoesc/koda/model/UsuarioPooTest.java) e [UsuarioTest](../backend/src/test/java/br/edu/unoesc/koda/model/UsuarioTest.java); execução local registrada com 5 testes JUnit aprovados, 0 falhas e 0 erros | ✅ Concluído |
 | 3 | 1,0 | Documentação do código com **JavaDoc** | [JavaDoc gerado e versionado](../backend/docs/javadoc/index.html); geração registrada no Eclipse | ✅ Concluído |
 | 4 | 1,0 | Clareza, legibilidade, organização e convenções Java | [Revisão estática](programacao-ii-criterios-4-e-6.md): pacotes model, repository, service, controller e config; uso de construtores, nomenclatura e SQL parametrizado | ✅ Revisão concluída |
@@ -60,7 +60,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 
 | Item obrigatório | Arquivo associado | O que falta |
 |---|---|---|
-| Telas do sistema | [Frontend](../frontend/), [capturas](imagens/) | Capturar telas reais da versão funcionando |
+| Telas do sistema | [Frontend KODA](../frontend%20koda/), [captura do catálogo integrado](evidencias/KODA-integracao-react-postgresql.webp), [outras imagens](imagens/) | Capturar telas reais da versão funcionando |
 | Scripts de criação do banco | [SQL](../sql/) | Testes locais realizados; consolidar registros/prints para a entrega |
 | Diagrama do modelo relacional | [Modelo](modelo-relacional.md) | Conferência estática e 9 testes físicos detalhados concluídos; apreciação docente pendente |
 | Diagramas UML | [UML](uml/) | Revisar equivalência com requisitos e código |
