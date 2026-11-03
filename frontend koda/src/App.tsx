@@ -9,21 +9,14 @@ type Jogo = {
   imagemUrl: string | null
   categorias: string
 }
-// Capas dos jogos cadastrados no PostgreSQL.
-// URLs de imagens gratuitas; ver fontes em public/capas/CREDITOS.md.
+// Capas locais dos jogos cadastrados no PostgreSQL (arquivos em public/).
 const capasPorTitulo: Record<string, string> = {
-  'nebula drift':
-    'https://images.unsplash.com/photo-1677029907981-e9a44fb7409a?auto=format&fit=crop&w=1200&q=80',
-  'pixel valley':
-    'https://img.craftpix.net/2023/04/Free-Nature-Backgrounds-Pixel-Art4.png',
-  'chrono circuit':
-    'https://images.unsplash.com/photo-1782330300966-5b9fe90446af?auto=format&fit=crop&w=1200&q=80',
-  'forja do norte':
-    'https://images.unsplash.com/photo-1766940973188-598a6bd59ad6?auto=format&fit=crop&w=1200&q=80',
-  'lendas do eclipse':
-    'https://images.unsplash.com/photo-1714652233130-5618e3384f3f?auto=format&fit=crop&w=1200&q=80',
-  'noite no farol':
-    'https://images.unsplash.com/photo-1758301064875-b46ec97564dd?auto=format&fit=crop&w=1200&q=80',
+  'nebula drift': '/nebula_drift.png',
+  'pixel valley': '/pixel%20valley.png',
+  'chrono circuit': '/chrono_circuit.png',
+  'forja do norte': '/forja_do_norte.png',
+  'lendas do eclipse': '/lendas_do_eclipse.png',
+  'noite no farol': '/noite_no_farol.png',
 }
 
 function App() {
@@ -174,7 +167,7 @@ useEffect(() => {
                       src={jogo.imagemUrl}
                       alt={`Capa de ${jogo.titulo}`}
                       onError={(evento) => {
-                        // Mantém o fundo do card se a URL externa estiver indisponível.
+                        // Mantém o fundo do card se a imagem não carregar.
                         evento.currentTarget.style.display = 'none'
                       }}
                     />
