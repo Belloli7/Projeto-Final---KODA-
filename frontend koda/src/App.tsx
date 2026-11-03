@@ -173,6 +173,10 @@ useEffect(() => {
                       className="jogo-imagem"
                       src={jogo.imagemUrl}
                       alt={`Capa de ${jogo.titulo}`}
+                      onError={(evento) => {
+                        // Mantém o fundo do card se a URL externa estiver indisponível.
+                        evento.currentTarget.style.display = 'none'
+                      }}
                     />
                   )}
                   <span>{jogo.categorias || 'Jogo'}</span>
