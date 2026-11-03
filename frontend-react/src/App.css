@@ -1,0 +1,392 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #101017;
+  color: #f5f4fa;
+  font-family: 'DM Sans', sans-serif;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.app {
+  min-height: 100vh;
+  background: #101017;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 7%;
+  border-bottom: 1px solid #2b2937;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #906cfa;
+}
+
+nav {
+  display: flex;
+  gap: 35px;
+}
+
+nav a {
+  color: #aaa7ba;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #906cfa;
+}
+
+.header-tag {
+  color: #bba7ff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 580px;
+  padding: 80px 7%;
+  gap: 40px;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.subtitle {
+  color: #a98aff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+h1,
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+h1 {
+  font-size: clamp(42px, 5vw, 76px);
+  line-height: 1.1;
+  margin: 25px 0;
+}
+
+h1 span {
+  background: linear-gradient(90deg, #906cfa, #ec82be);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-content p,
+.catalogo > p {
+  color: #aaa7ba;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 16px 30px;
+  background: #906cfa;
+  color: white;
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: #a98aff;
+}
+
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 350px;
+  background: radial-gradient(circle, #55348a65, transparent 65%);
+}
+
+.koda-symbol {
+  color: #b69bff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: bold;
+  font-size: clamp(120px, 18vw, 250px);
+}
+
+.catalogo {
+  padding: 70px 7%;
+  background: #171620;
+}
+
+.catalogo h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.catalogo > p {
+  margin-top: 0;
+}
+
+.catalogo-controles {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.catalogo-controles input {
+  width: 100%;
+  max-width: 420px;
+  padding: 14px 16px;
+  border: 1px solid #343140;
+  border-radius: 10px;
+  outline: none;
+  background: #101017;
+  color: #f5f4fa;
+  font: inherit;
+}
+
+.catalogo-controles input:focus {
+  border-color: #906cfa;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filtro {
+  padding: 9px 16px;
+  border: 1px solid #343140;
+  border-radius: 20px;
+  background: transparent;
+  color: #aaa7ba;
+  cursor: pointer;
+  font: inherit;
+}
+
+.filtro:hover,
+.filtro.ativo {
+  border-color: #906cfa;
+  background: #906cfa;
+  color: white;
+}
+
+.jogos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.jogo-card {
+  overflow: hidden;
+  border: 1px solid #2b2937;
+  border-radius: 14px;
+  background: #101017;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.jogo-card:hover {
+  transform: translateY(-5px);
+  border-color: #906cfa;
+}
+
+.jogo-capa {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+  background: linear-gradient(145deg, #55348a, #21192f);
+}
+
+.jogo-capa.rosa {
+  background: linear-gradient(145deg, #a94382, #29162f);
+}
+
+.jogo-capa.azul {
+  background: linear-gradient(145deg, #286b93, #171c38);
+}
+
+.jogo-capa.dourado {
+  background: linear-gradient(145deg, #98733b, #30231c);
+}
+
+.jogo-capa span {
+  align-self: flex-start;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #101017aa;
+  color: white;
+  font-size: 12px;
+}
+
+.jogo-capa strong {
+  max-width: 220px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+}
+
+.jogo-info {
+  padding: 16px;
+}
+
+.jogo-info h3 {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.jogo-info p,
+.catalogo .sem-resultados {
+  margin: 0;
+  color: #aaa7ba;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+  .header {
+    padding: 20px;
+  }
+
+  .hero {
+    flex-direction: column;
+    padding: 70px 20px;
+    align-items: flex-start;
+  }
+
+  .hero-visual {
+    width: 100%;
+    min-height: 200px;
+  }
+
+  .catalogo {
+    padding: 50px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    gap: 18px;
+  }
+
+  .catalogo-controles input {
+    max-width: none;
+  }
+
+  .catalogo h2 {
+    font-size: 30px;
+  }
+}
+.jogo-capa {
+  position: relative;
+  overflow: hidden;
+}
+
+.jogo-imagem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jogo-capa span {
+  position: relative;
+  z-index: 1;
+}
+
+.jogo-info > strong {
+  display: inline-block;
+  margin-top: 12px;
+  color: #bba7ff;
+}
+.jogo-capa {
+  isolation: isolate;
+  background-size: cover;
+}
+
+.jogo-capa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.85;
+}
+
+.capa-1 {
+  background: radial-gradient(circle at 75% 25%, #b58cff 0, transparent 25%),
+    linear-gradient(145deg, #20235d, #101017);
+}
+
+.capa-2 {
+  background: radial-gradient(circle at 70% 30%, #d8f2ff 0, transparent 18%),
+    linear-gradient(145deg, #48788f, #182332 65%);
+}
+
+.capa-3 {
+  background: repeating-linear-gradient(
+      135deg,
+      transparent 0 18px,
+      #ff9b6a33 19px 22px
+    ),
+    linear-gradient(145deg, #8d3f6a, #261a38);
+}
+
+.capa-4 {
+  background: radial-gradient(circle at 50% 35%, #d7b17a 0, transparent 12%),
+    linear-gradient(145deg, #554139, #17151b);
+}
+
+.capa-5 {
+  background: repeating-linear-gradient(
+      0deg,
+      transparent 0 28px,
+      #a8e6a433 29px 31px
+    ),
+    linear-gradient(145deg, #477d62, #1b342c);
+}
+
+.capa-6 {
+  background: radial-gradient(circle at 50% 40%, #ffc36e 0, transparent 18%),
+    linear-gradient(145deg, #654578, #22172f);
+}
