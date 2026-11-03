@@ -171,6 +171,21 @@ public class SecurityConfig {
                     "/api/jogos/*"
                 ).permitAll()
 
+                // Interface React compilada servida pelo Spring Boot em localhost:8080
+                // Somente recursos estaticos publicos (sem liberar rotas de API protegidas).
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/",
+                    "/index.html",
+                    "/assets/**",
+                    "/*.png",
+                    "/*.jpg",
+                    "/*.jpeg",
+                    "/*.webp",
+                    "/*.svg",
+                    "/*.ico"
+                ).permitAll()
+
                 // Cadastro de clientes e login
                 .requestMatchers(
                     HttpMethod.POST,

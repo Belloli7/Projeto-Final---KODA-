@@ -30,3 +30,6 @@ backups/
 # Arquivos temporários
 tmp/
 *.tmp
+
+# Build local da interface React servido pelo Spring Boot
+backend/src/main/resources/static/
