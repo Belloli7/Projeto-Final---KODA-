@@ -98,7 +98,7 @@ O projeto organiza suas funcionalidades em **12 requisitos funcionais (RF)**. A 
 5. Uma compra aprovada deve liberar o jogo na biblioteca do cliente, sem duplicar registros.
 6. O acesso a pedidos, biblioteca e administração depende do perfil e do usuário autenticado.
 
-As restrições do banco já cobrem **parte** dessas regras; a implementação na aplicação ainda necessita de autenticação, validação e controles adicionais. Mais detalhes em [requisitos e regras de negócio](docs/requisitos.md).
+As restrições do banco cobrem **parte** dessas regras. O backend já implementa autenticação JWT e controles de acesso para as rotas protegidas; os fluxos correspondentes ainda precisam de integração na interface React e validação final do projeto. Mais detalhes em [requisitos e regras de negócio](docs/requisitos.md).
 
 ---
 
@@ -106,7 +106,7 @@ As restrições do banco já cobrem **parte** dessas regras; a implementação n
 
 | Camada | Tecnologia | Uso no KODA |
 |---|---|---|
-| **Front-end** | HTML5, CSS3, JavaScript | Interface web, catálogo e interação com a API |
+| **Front-end** | React 19, TypeScript, Vite 8, HTML5, CSS3 e JavaScript | Catálogo web, busca, filtros e consulta à API Java |
 | **Back-end** | Java 17, Spring Boot 3.5.6, Eclipse IDE | Desenvolvimento, execução e testes da API Java e das regras de negócio |
 | **Persistência** | Spring JDBC | Acesso aos dados PostgreSQL |
 | **Banco de dados** | PostgreSQL 14+, SQL, PL/pgSQL, DBeaver | Modelagem, consultas SQL, testes, relatórios, permissões e rotinas |
@@ -182,10 +182,14 @@ Projeto-Final---KODA-/
 │       │   └── service/
 │       ├── main/resources/
 │       └── test/
-├── frontend/
+├── frontend/                  # Interface HTML/JS anterior (preservada)
 │   ├── index.html
 │   ├── css/styles.css
 │   └── js/app.js
+├── frontend-react/            # Interface React do Gabriel (Vite + TypeScript)
+│   ├── package.json
+│   ├── src/
+│   └── public/
 ├── sql/
 │   ├── 00_criar_banco.sql
 │   ├── 01_tabelas.sql
@@ -222,14 +226,14 @@ Projeto-Final---KODA-/
 
 ## Instalação e execução
 
-A execução local é dividida em três partes: **banco de dados**, **API Java** e **interface web**. A API e o front-end estão em desenvolvimento; algumas funcionalidades ainda não estão integradas.
+A execução local é dividida em três partes: **banco de dados**, **API Java** e **interface React**. A integração do **catálogo React → Spring Boot → PostgreSQL** foi demonstrada localmente com os seis jogos reais em 03/11/2026; outras telas e fluxos, como login e compras pela interface, ainda não foram integrados. [Evidência do catálogo](docs/evidencias/KODA-integracao-react-postgresql.webp).
 
 ### Pré-requisitos
 
 - Java **17 ou superior**.
 - Maven **3.9 ou superior**.
 - PostgreSQL **14 ou superior**, com `psql` ou DBeaver.
-- Python 3 ou outro servidor HTTP para arquivos estáticos.
+- Node.js **20.19+ ou 22.12+** (ou versão mais recente compatível) com **npm**, para o frontend React com Vite 8. O projeto também mantém a interface estática antiga em `frontend/`.
 - Acesso autorizado ao repositório privado.
 
 ### 1. Clonar o projeto
@@ -268,7 +272,7 @@ Para conferir o modelo sem alterá-lo, use [10_validar_modelo.sql](sql/10_valida
 
 ### 3. Iniciar a API Spring Boot
 
-Configure as variáveis de ambiente indicadas em [`.env.example`](.env.example). Um exemplo de sessão de terminal Unix/macOS:
+Configure as variáveis de ambiente indicadas em [`.env.example`](.env.example) e **`JWT_SECRET`**, que deve ser uma chave própria codificada em Base64, correspondente a **32 bytes**. No Eclipse, execute `KodaApplication.java` com as variáveis configuradas no ambiente de execução. Um exemplo alternativo de sessão de terminal Unix/macOS:
 
 ```bash
 export DB_HOST=localhost
@@ -276,6 +280,7 @@ export DB_PORT=5432
 export DB_NAME=koda
 export DB_USER=postgres
 export DB_PASSWORD="sua_senha_local"
+# Também defina JWT_SECRET com uma chave local segura de 32 bytes em Base64.
 
 cd backend
 mvn spring-boot:run
@@ -283,26 +288,42 @@ mvn spring-boot:run
 
 No Windows PowerShell, as variáveis podem ser definidas com `$env:DB_HOST="localhost"` e assim por diante. Não inclua senhas reais em commits.
 
-**Endpoints presentes na API inicial:**
+**Endpoints principais da API:**
 
 | Método | Caminho | Propósito |
 |---|---|---|
 | `GET` | `/api/health` | Verificar o estado básico da API |
 | `GET` | `/api/jogos` | Listar jogos a partir do banco |
 | `GET` | `/api/jogos/{id}` | Consultar detalhes de um jogo |
+| `POST` | `/api/usuarios` | Cadastrar cliente |
+| `POST` | `/api/usuarios/login` | Autenticar e obter token JWT |
+| `GET` | `/api/usuarios/me` | Consultar usuário autenticado |
+| `GET` | `/api/pedidos` | Consultar pedidos do cliente |
+| `POST` | `/api/pedidos` | Criar pedido para os jogos selecionados |
+| `POST` | `/api/pedidos/{pedidoId}/pagamento` | Simular pagamento |
+| `GET` | `/api/biblioteca` | Consultar jogos adquiridos |
 
-A API usa, por padrão, `http://localhost:8080`. As consultas de jogos precisam de uma conexão PostgreSQL válida.
+As rotas de cadastro, login e catálogo são públicas; as demais exigem autenticação JWT e as permissões previstas em `SecurityConfig.java`. A API usa, por padrão, `http://localhost:8080`. As consultas de jogos precisam de uma conexão PostgreSQL válida.
 
-### 4. Abrir o front-end
+### 4. Iniciar o front-end React (interface do Gabriel)
 
-Em outro terminal, na raiz do projeto:
+Com o PostgreSQL ativo e a API Spring Boot executando na porta **8080**, abra **outro terminal**, a partir da raiz do repositório, e entre no projeto React:
 
-```bash
-cd frontend
-python3 -m http.server 5500
+```powershell
+cd frontend-react
+npm.cmd ci
+npm.cmd run dev -- --port 5500 --strictPort
 ```
 
-No Windows, `python -m http.server 5500` pode ser a forma disponível. Abra **http://localhost:5500**. A página consulta a API em **http://localhost:8080**. Se a API estiver desligada ou indisponível, o front-end apresenta uma mensagem informativa.
+No macOS/Linux, use `npm ci` e `npm run dev -- --port 5500 --strictPort` (sem `.cmd`). Depois, abra **http://localhost:5500/**.
+
+**Por que a porta 5500?** O controlador Java de jogos permite CORS para `http://localhost:5500` e `http://127.0.0.1:5500`. A porta padrão 5173 do Vite ainda não está liberada no backend. A interface solicita `GET http://localhost:8080/api/jogos` e apresenta título, descrição, preço e categorias dos jogos ativos do PostgreSQL.
+
+**Conferência da integração:** acesse **http://localhost:8080/api/jogos** e compare com o catálogo React. No teste local de 03/11/2026, os seis jogos cadastrados foram exibidos no React. Veja o [print da integração](docs/evidencias/KODA-integracao-react-postgresql.webp). O campo `imagemUrl` dos jogos cadastrados estava vazio; por isso, a interface apresenta fundos gráficos em vez de capas reais.
+
+Se aparecer **“API indisponível. Mostrando jogos de exemplo”**, o frontend está exibindo dados de demonstração: verifique o PostgreSQL, a API em `8080` e a execução do React na porta `5500`. Essa mensagem **não comprova** comunicação com o banco.
+
+**Interface anterior:** a pasta `frontend/` (HTML/CSS/JS) foi mantida para preservar o trabalho existente. O frontend React está em `frontend-react/` e é a interface usada no teste integrado.
 
 ### 5. Backup e restauração
 
