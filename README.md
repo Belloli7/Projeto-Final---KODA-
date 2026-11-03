@@ -111,7 +111,7 @@ As restrições do banco já cobrem **parte** dessas regras; a implementação n
 | **Persistência** | Spring JDBC | Acesso aos dados PostgreSQL |
 | **Banco de dados** | PostgreSQL 14+, SQL, PL/pgSQL | Tabelas, relatórios, permissões e rotinas |
 | **Build** | Maven | Dependências e execução da aplicação Java |
-| **Modelagem** | PlantUML e Mermaid | Diagramas de software e banco |
+| **Modelagem** | PlantUML, Mermaid e Visual Paradigm | Diagramas UML, modelagem de software e banco de dados |
 | **Gestão** | Git e GitHub | Versionamento, colaboração e documentação |
 
 Estas são as tecnologias **adotadas inicialmente pela equipe**, sujeitas a revisão durante o desenvolvimento acadêmico.
