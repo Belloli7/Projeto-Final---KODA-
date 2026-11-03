@@ -18,7 +18,15 @@
 
 **Critérios 2 a 7:** registrados como concluídos no acompanhamento interno. POO demonstrada em `Usuario`, `Cliente`, `Administrador` e nos testes `UsuarioPooTest` e `UsuarioTest`; JavaDoc gerado; código Java organizado por responsabilidades; persistência demonstrada em PostgreSQL; e os **dez prints reais do critério 6** publicados em [evidências das funcionalidades extras](evidencias/evidencias%20-%20funcionalidades%20extras/README.md), incluindo respostas HTTP 401, 403, pagamento aprovado e negado, biblioteca e auditoria. O histórico Git encontra-se disponível.
 
-**Critério 1:** integração das telas do frontend com os fluxos do backend pendente. **Critério 8:** apresentação oral individual pendente. Critérios 9 e 10 excluídos temporariamente do checklist operacional por solicitação da equipe, sem eliminação das exigências oficiais. Os testes aqui descritos são execuções anteriores relatadas e fotografadas pela equipe; nenhuma nova execução ocorreu nesta atualização documental.
+**Critério 1:** catálogo React integrado à API Java e ao PostgreSQL em execução local de 03/11/2026; resta confirmar a suficiência da interface simples com o professor, pois login/compra/biblioteca não foram demonstrados pela tela. **Critério 8:** apresentação oral individual pendente. Critérios 9 e 10 excluídos temporariamente do checklist operacional por solicitação da equipe, sem eliminação das exigências oficiais. Os testes aqui descritos são execuções anteriores relatadas e fotografadas pela equipe; nenhuma nova execução ocorreu nesta atualização documental.
+
+## Registro complementar — catálogo React integrado (03/11/2026)
+
+**Cenário manual informado pela equipe:** PostgreSQL ativo, backend Spring Boot iniciado no Eclipse (porta `8080`) e frontend React iniciado com `npm.cmd run dev -- --port 5500 --strictPort` (porta `5500`). A equipe abriu `http://localhost:8080/api/jogos` e informou resposta JSON com seis jogos ativos: Chrono Circuit, Forja do Norte, Lendas do Eclipse, Nebula Drift, Noite no Farol e Pixel Valley. Em seguida, abriu o React em `http://localhost:5500/` e observou os mesmos jogos, títulos, preços e categorias, sem mensagem de API indisponível.
+
+**Resultado esperado:** a interface consumir `GET /api/jogos` e apresentar os registros reais do banco `koda`, em lugar dos quatro jogos de exemplo usados como alternativa quando a API falha. **Resultado relatado:** seis jogos exibidos na interface. **Evidência:** [captura enviada pela equipe e publicada no GitHub](evidencias/KODA-integracao-react-postgresql.webp). O campo `imagemUrl` dos registros retornados estava `null`; não houve teste de capas reais.
+
+Este registro **não comprova** execução dos fluxos de cadastro, login, pedido, pagamento ou biblioteca a partir do React. A professora/orientação docente, segundo a equipe, admite uma interface simples; a suficiência exata da demonstração para a rubrica de Programação II ainda deve ser confirmada. A validação foi relatada e documentada por imagem fornecida pela equipe, não reproduzida em ambiente do assistente. O status oficial do critério fica **somente** na [matriz de avaliação](matriz-avaliacao.md).
 
 ## Como registrar uma execução
 Para cada caso anotar: identificação, data, responsável, pré-condições, dados fictícios usados, comandos/passos, resultado esperado, observado e captura/log. Nunca incluir senhas nem dados pessoais reais.
@@ -26,7 +34,7 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | ID | Verificação | Esperado | Rubrica associada | Resultado |
 |:--:|---|---|---|:--:|
 | T01 | Cadastro/login e controle de acesso | Cadastro válido, e-mail repetido rejeitado e área admin protegida | PII-01, RNF05/06 | ⏳ |
-| T02 | Catálogo, busca e detalhes | Consultas GET válidas e erro para jogo inexistente | PII-01/05 | ⏳ |
+| T02 | Catálogo, busca e detalhes | Consultas GET válidas e erro para jogo inexistente | PII-01/05 | 🟡 Consulta `GET /api/jogos` + catálogo React demonstrados em 03/11/2026; falta comprovar teste de ID inexistente, responsividade e fluxos adicionais exigidos |
 | T03 | Carrinho e pedido | Um ou mais itens, total consistente, preço histórico preservado | PII-01, BDII-03 | 🟡 Parcial: pedido 1 e Nebula Drift inseridos por SQL por R$ 79,90; carrinho Java não testado |
 | T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | 🟡 Parcial: pedido 1 PAGO/pagamento APROVADO e biblioteca liberada; pedido 2/pagamento CANCELADO; procedures rejeitaram IDs inexistentes (-9999), cancelamento do pedido pago (1) e confirmação repetida do pagamento aprovado (1); demais cenários de erro pendentes |
 | T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | ✅ INSERT/UPDATE de pagamentos 1 e 2 confirmados; acesso direto do auditor a UPDATE pagamento negado no psql; não é teste de todos os caminhos da API |

@@ -12,20 +12,20 @@ Kanban no GitHub Projects, com colunas **Backlog → A fazer → Em desenvolvime
 | 2. Modelagem | Modelo normalizado e dicionário | Tabelas e chaves coerentes |
 | 3. Banco | Scripts, índices, views, procedures, triggers e perfis | Testes SQL reproduzíveis |
 | 4. Backend | CRUD, autenticação, compra, biblioteca, JavaDoc | Endpoints e testes |
-| 5. Frontend | Catálogo, formulários, administração, biblioteca | Integração funcional |
+| 5. Interface | Catálogo React com busca e filtros; demais telas conforme definição docente | Catálogo consumindo dados reais da API; demais interações apenas se exigidas |
 | 6. ES I | 5 tipos de diagramas e planejamento | Diagramas correspondem à implementação |
 | 7. Entrega | README, artigo UNOESC/ABNT, capturas e ensaio | Checklist validado e revisado |
 
-## Divisão de responsabilidades — registrada em 28/10/2026
+## Divisão de responsabilidades — registrada em 28/10/2026 e complementada em 03/11/2026
 
-A divisão abaixo foi **aceita nesta conversa de planejamento**. As atividades já associadas à equipe foram informadas pelo responsável pelo acompanhamento; as próximas entregas são uma distribuição **proposta e aprovada para organizar o trabalho futuro**, não uma declaração de que todos já as executaram ou que a equipe inteira ratificou a distribuição individualmente.
+A divisão inicial foi registrada em 28/10/2026. Em 03/11/2026 foi confirmado, por commit e teste local relatado pela equipe, que **Gabriel desenvolveu a interface React** e que o catálogo foi executado com a API Java e o PostgreSQL. A tabela distingue contribuições já relatadas das atividades futuras sugeridas: não é prova de uso de um quadro Kanban nem de validação individual por cada integrante.
 
-| Integrante | Frente já atribuída | Próximas responsabilidades acordadas |
+| Integrante | Contribuição informada / evidenciada | Próxima atividade sugerida |
 |---|---|---|
-| **Gabriel Klein** | README e diagramas UML | Revisar a coerência dos cinco diagramas com o sistema entregue, manter a documentação organizada e revisar visualmente o frontend |
-| **Alex De Bortoli** | Trabalho acadêmico no formato UNOESC/ABNT, junto de Guilherme | Redigir introdução, objetivos, metodologia e referências do artigo; desenvolver a estrutura das telas e os estilos HTML/CSS do frontend |
-| **Guilherme Bertol** | Trabalho acadêmico no formato UNOESC/ABNT, junto de Alex | Redigir resultados, discussão e conclusão do artigo; conectar as telas à API por JavaScript |
-| **Pedro Belloli** | Backend Java e banco de dados PostgreSQL | Manter os testes das funcionalidades, apoiar a integração do frontend com a API e o banco, e auxiliar na resolução de problemas técnicos |
+| **Gabriel Klein** | README, diagramas UML e [frontend React](../frontend%20koda/) (commit de 03/11/2026 na branch original `frontend-gabriel`) | Revisar a coerência dos diagramas com a demonstração final e conferir o visual da interface |
+| **Alex De Bortoli** | Trabalho acadêmico UNOESC/ABNT, em conjunto com Guilherme | Consolidar introdução, objetivos, metodologia e referências do artigo |
+| **Guilherme Bertol** | Trabalho acadêmico UNOESC/ABNT, em conjunto com Alex | Consolidar resultados, discussão, conclusão e evidências do artigo |
+| **Pedro Belloli** | Backend Java e banco PostgreSQL; execução local da API e do catálogo integrado relatada em 03/11/2026 | Conferir a demonstração do catálogo real e apoiar os testes finais, se necessários |
 
 **Responsabilidades comuns:** revisar o sistema integrado, validar a entrega acadêmica, conferir as evidências e preparar a apresentação individual. As atividades futuras ficam sujeitas à disponibilidade, ao conhecimento técnico e aos ajustes combinados pela equipe. Não foram atribuídos prazos fictícios.
 
@@ -47,8 +47,8 @@ A lista abaixo é um **backlog proposto**, não prova de que um quadro já está
 | Confirmar o método de acompanhamento e registrar tarefas e prazos | Equipe | Método realmente usado, tarefas, responsáveis e prazos documentados |
 | Conferir casos de uso, requisitos e cinco diagramas UML | Gabriel, com revisão da equipe | Modelos coerentes com os fluxos da entrega e eventuais diferenças registradas |
 | Manter diagrama de classes coerente com o backend | Gabriel, com suporte técnico de Pedro | SVG e PlantUML reproduzem as classes Java existentes |
-| Produzir HTML/CSS das telas previstas | Alex | Telas prontas para utilização e integração |
-| Integrar frontend com a API por JavaScript | Guilherme, com suporte de Pedro | Fluxos entre interface, API e PostgreSQL testáveis |
+| Revisar e demonstrar o catálogo React existente | Gabriel (interface), Pedro (API e banco) | Exibição dos jogos reais e confirmação do escopo aceito pelo professor |
+| Avaliar telas adicionais apenas se forem exigidas | Equipe, conforme disponibilidade | Implementar somente os fluxos solicitados após validação do escopo |
 | Preparar artigo no formato UNOESC/ABNT | Alex e Guilherme | Introdução, metodologia, resultados, conclusão e referências revisados |
 | Verificar backend, banco de dados e testes de integração | Pedro, com colaboração da equipe | Cenários funcionais e de erro registrados |
 | Reunir evidências de planejamento e versionamento | Equipe, com apoio documental de Gabriel | Registros reais e links verificáveis, sem inventar quadro ou reuniões |
@@ -79,8 +79,9 @@ A metodologia Kanban segue **proposta** no início deste documento. Para comprov
 | 20/10/2026 | Modelo físico, testes de permissões e regras do PostgreSQL, backup e restore | [Histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) · [evidências BDII](evidencias/BDII/README.md) |
 | 21/10/2026 | Elaboração de diagramas de casos de uso, sequência, atividades, estados e classes | [Fontes PlantUML](uml/) · [documentação UML](diagrama-classes.md) · histórico de commits |
 | 27–28/10/2026 | Backend Java, testes JUnit, geração de JavaDoc, revisão de documentação e evidências extras | [Backend](../backend/) · [plano de testes](plano-testes.md) · [evidências](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
+| 03/11/2026 | Gabriel publicou interface React; equipe demonstrou localmente o catálogo com seis jogos reais via Spring Boot/PostgreSQL; interface incorporada à `main` e consolidada como `frontend koda` | [Interface React](../frontend%20koda/) · [print da integração](evidencias/KODA-integracao-react-postgresql.webp) · [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) |
 
-**O que isso prova:** houve etapas de trabalho com artefatos e versionamento verificáveis; agora também há uma divisão nominal das frentes e próximas tarefas registrada neste documento. **O que ainda não prova:** execução efetiva de Kanban com cartões movimentados, atribuições registradas no quadro, prazos cumpridos ou reuniões de acompanhamento. Não foram localizadas issues e pull requests no repositório durante a conferência anterior; não se deve inventá-las para cumprir a rubrica.
+**O que isso prova:** houve etapas de trabalho com artefatos e versionamento verificáveis, autoria da interface React registrada no Git e demonstração local do catálogo com seis jogos reais documentada em captura; existe também divisão nominal das frentes e próximas tarefas. **O que ainda não prova:** execução efetiva de Kanban com cartões movimentados, atribuições registradas no quadro, prazos cumpridos ou reuniões de acompanhamento. Não foram localizadas issues e pull requests no repositório durante a conferência anterior; não se deve inventá-las para cumprir a rubrica.
 
 Para demonstrar a metodologia exigida pela professora, a equipe deve documentar apenas fatos sobre **como organizou, priorizou e acompanhou as tarefas ao longo do trabalho**, incluindo evidências de um quadro, mensagens de coordenação, registros de reuniões ou movimentações, caso existam. A **divisão nominal já foi registrada** acima; ainda falta evidência da aplicação do método, e a metodologia deve refletir o que realmente for utilizado. O progresso oficial continua registrado apenas na [matriz de avaliação](matriz-avaliacao.md).
 

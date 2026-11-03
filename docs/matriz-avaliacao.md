@@ -3,15 +3,15 @@
 **Fonte:** Enunciado UNOESC, semestre **2026/02**, disciplinas **Programação II, Engenharia de Software I e Banco de Dados II**.  
 **Painel único de acompanhamento do projeto:** esta matriz é o único lugar para consultar o **progresso dos critérios das três disciplinas**. Contém os **24 critérios não orais** (Programação II: 9; Engenharia de Software I: 7; Banco de Dados II: 8), os links das implementações, testes e documentações existentes e o checklist final. O [README principal](../README.md) serve como entrada e documentação do projeto; [docs/planejamento.md](planejamento.md) detalha o método e o plano de atividades, e [docs/evidencias/](evidencias/) guarda os prints. **Não criar pastas por critério nem manter outras tabelas de progresso por disciplina.**
 
-**Última revisão:** 28/10/2026, a partir dos documentos e arquivos publicados no GitHub. **Legenda:** ✅ = concluído no acompanhamento interno, com arquivos ou resultados registrados; 🟡 = parcialmente atendido / necessita conferência; ⏳ = pendente; — = temporariamente fora do acompanhamento. A matriz não substitui o enunciado original nem representa nota atribuída.
+**Última revisão:** 03/11/2026, incluindo o relato de execução local e o print do catálogo integrado, além dos arquivos publicados no GitHub. **Legenda:** ✅ = concluído no acompanhamento interno, com arquivos ou resultados registrados; 🟡 = parcialmente atendido / necessita conferência; ⏳ = pendente; — = temporariamente fora do acompanhamento. A matriz não substitui o enunciado original nem representa nota atribuída.
 
 ## Programação II — 9 critérios acompanhados (sem apresentação oral)
 
-**Conferência de 28/10/2026:** 6 dos 7 critérios técnicos (1–7) estão concluídos no acompanhamento interno da equipe. O critério 1 segue parcialmente atendido, pois a integração do frontend não foi finalizada e está fora desta revisão. A classificação não representa nota da professora.
+**Atualização de 03/11/2026:** 6 dos 7 critérios técnicos (1–7) permanecem concluídos no acompanhamento interno da equipe. O **catálogo React foi demonstrado com os seis jogos reais** retornados pelo Spring Boot/PostgreSQL e possui [captura publicada](evidencias/KODA-integracao-react-postgresql.webp). O critério 1 permanece **parcial** até confirmar com o professor se essa interface simples atende ao escopo pedido; login, compras e biblioteca não foram demonstrados na interface. A classificação não representa nota da professora.
 
 | Nº | Peso | Critério oficial | Implementação e evidência no GitHub | Status |
 |:--:|:--:|---|---|:--:|
-| 1 | 1,0 | Implementação do projeto proposto | [Backend Java](../backend/) desenvolvido; [frontend KODA](../frontend%20koda/) com catálogo integrado ao Java/PostgreSQL e [captura da execução](evidencias/KODA-integracao-react-postgresql.webp); demais fluxos de interface ainda requerem validação | 🟡 Parcial: integração do frontend pendente |
+| 1 | 1,0 | Implementação do projeto proposto | [Backend Java](../backend/); [frontend KODA](../frontend%20koda/) integrado ao endpoint público de catálogo; [captura dos seis jogos reais](evidencias/KODA-integracao-react-postgresql.webp) em 03/11/2026. Confirmar com o professor se a demonstração simples é suficiente; outros fluxos permanecem restritos aos testes de API/BD. | 🟡 Catálogo integrado; aprovação do escopo da interface pendente |
 | 2 | 1,0 | Encapsulamento, herança e polimorfismo | [Usuario, Cliente e Administrador](../backend/src/main/java/br/edu/unoesc/koda/model/) + [UsuarioPooTest](../backend/src/test/java/br/edu/unoesc/koda/model/UsuarioPooTest.java) e [UsuarioTest](../backend/src/test/java/br/edu/unoesc/koda/model/UsuarioTest.java); execução local registrada com 5 testes JUnit aprovados, 0 falhas e 0 erros | ✅ Concluído |
 | 3 | 1,0 | Documentação do código com **JavaDoc** | [JavaDoc gerado e versionado](../backend/docs/javadoc/index.html); geração registrada no Eclipse | ✅ Concluído |
 | 4 | 1,0 | Clareza, legibilidade, organização e convenções Java | [Revisão estática](programacao-ii-criterios-4-e-6.md): pacotes model, repository, service, controller e config; uso de construtores, nomenclatura e SQL parametrizado | ✅ Revisão concluída |
@@ -25,7 +25,7 @@
 
 ## Engenharia de Software I — 7 critérios acompanhados
 
-**Conferência documental de 28/10/2026:** cinco tipos de diagramas produzidos e registrados. O **diagrama de classes foi atualizado** em SVG e PlantUML para refletir os modelos reais do backend; os fluxos de sequência e atividades ainda devem ser conferidos contra a integração final. O [planejamento](planejamento.md) documenta entregas no histórico Git **e a divisão nominal das responsabilidades aceita em 28/10/2026**; ainda **não comprova a execução do Kanban** (movimentação em quadro, atribuições reais por cartão e prazos).
+**Conferência documental atualizada em 03/11/2026:** cinco tipos de diagramas produzidos e registrados. O **diagrama de classes foi atualizado** em SVG e PlantUML para refletir os modelos reais do backend. A integração comprovada da interface é a do **catálogo**, enquanto os diagramas de sequência e atividades representam o fluxo **planejado de compra**; conferir sua coerência com o escopo final. O [planejamento](planejamento.md) documenta entregas no histórico Git **e a divisão nominal das responsabilidades aceita em 28/10/2026**; ainda **não comprova a execução do Kanban** (movimentação em quadro, atribuições reais por cartão e prazos).
 
 | Nº | Peso | Critério oficial | Onde demonstrar / tarefa | Status |
 |:--:|:--:|---|---|:--:|
@@ -60,7 +60,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 
 | Item obrigatório | Arquivo associado | O que falta |
 |---|---|---|
-| Telas do sistema | [Frontend KODA](../frontend%20koda/), [captura do catálogo integrado](evidencias/KODA-integracao-react-postgresql.webp), [outras imagens](imagens/) | Capturar telas reais da versão funcionando |
+| Telas do sistema | [Frontend KODA](../frontend%20koda/), [captura do catálogo integrado](evidencias/KODA-integracao-react-postgresql.webp), [outras imagens](imagens/) | Catálogo real registrado; outras telas/capturas somente conforme exigências finais do professor |
 | Scripts de criação do banco | [SQL](../sql/) | Testes locais realizados; consolidar registros/prints para a entrega |
 | Diagrama do modelo relacional | [Modelo](modelo-relacional.md) | Conferência estática e 9 testes físicos detalhados concluídos; apreciação docente pendente |
 | Diagramas UML | [UML](uml/) | Revisar equivalência com requisitos e código |
@@ -72,11 +72,11 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 **Pendente:** aplicar o modelo de artigo oficial da trilha UNOESC e confirmar sua conformidade ABNT.  
 **Observação:** pesos originais dos critérios acompanhados, sem redistribuição. O critério de apresentação oral foi omitido deste acompanhamento por solicitação da equipe; as exigências oficiais permanecem conforme o enunciado e devem ser confirmadas com os professores.
 
-## Checklist final de validação — atualizado em 28/10/2026
+## Checklist final de validação — atualizado em 03/11/2026
 
 **Legenda:** [x] = entregue, implementado ou demonstrado conforme o escopo e as evidências registrados; [ ] = pendente de conclusão ou conferência. Não corresponde à atribuição de nota pelos docentes.
 
-### Programação II — sem considerar o frontend na revisão técnica
+### Programação II — catálogo integrado demonstrado; critério 1 em validação
 
 - [x] **Critério 2 — POO:** encapsulamento, herança e polimorfismo nas classes de usuário, com 5 testes JUnit aprovados no registro local de 27/10/2026.
 - [x] **Critério 3 — JavaDoc:** documentação das classes Java gerada, revisada e publicada em [backend/docs/javadoc](../backend/docs/javadoc/index.html).
@@ -84,7 +84,8 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 - [x] **Critério 5 — Persistência:** repositórios Spring JDBC e PostgreSQL; escrita e leitura demonstradas nos testes e prints publicados.
 - [x] **Critério 6 — Funcionalidades extras:** JWT, CLIENTE/ADMIN, BCrypt, pagamento e biblioteca documentados com [10 evidências PNG](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) publicadas.
 - [x] **Critério 7 — Versionamento:** código e documentação versionados no GitHub; histórico de commits acessível.
-- [ ] **Critério 1 — Implementação completa do projeto:** concluir a integração do frontend aos fluxos já existentes no backend.
+- [x] **Integração parcial demonstrada:** catálogo React exibiu seis jogos reais do PostgreSQL via Spring Boot na porta 8080; [captura publicada](evidencias/KODA-integracao-react-postgresql.webp) em 03/11/2026.
+- [ ] **Critério 1 — Implementação do projeto proposto:** confirmar com o professor se a interface simples integrada ao catálogo cumpre o escopo; caso contrário, implementar apenas as interações adicionais exigidas.
 - [ ] **Critério 8 — Apresentação oral individual:** preparar e realizar quando solicitado pela professora.
 
 **Critérios 9 e 10 de Programação II:** temporariamente desconsiderados neste checklist, a pedido da equipe; seguem como obrigações individuais do enunciado oficial. **Não houve uma nova execução de testes nesta revisão documental**; os resultados acima se baseiam nos arquivos publicados e nas capturas de execuções locais anteriores.
@@ -104,12 +105,12 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 
 - [x] Cinco tipos de diagramas UML produzidos e publicados com documentação: casos de uso, sequência, atividades, estados e classes.
 - [x] Atualizar o diagrama de classes em SVG e PlantUML para representar as classes Java de compra existentes e o acesso à biblioteca.
-- [ ] Conferir a consistência final dos diagramas de sequência e atividades com os fluxos integrados do sistema após o frontend.
+- [ ] Conferir a consistência dos diagramas de sequência e atividades (compra planejada) com os endpoints Java e o escopo de interface aceito pelo professor.
 - [x] Registrar no planejamento a evolução do projeto por entregas verificáveis no histórico de commits.
 - [x] Documentar a divisão nominal das responsabilidades e próximas tarefas de Gabriel, Alex, Guilherme e Pedro.
 - [ ] Comprovar como a equipe organizou e acompanhou as tarefas na prática (por exemplo, quadro, mensagens, atribuições e prazos reais). O histórico de commits e a divisão acordada não comprovam, isoladamente, a aplicação do Kanban.
-- [ ] Finalizar a integração de telas e fluxos do frontend com o backend.
+- [ ] Confirmar o escopo mínimo exigido para a interface React: catálogo já integrado; login, pedido, pagamento e biblioteca pela tela somente se solicitados.
 - [ ] Preparar o artigo no modelo UNOESC/ABNT, com telas, scripts, diagramas, dicionário de dados, modelo de negócio e conclusões.
 - [ ] Realizar as apresentações orais exigidas no enunciado, conforme orientação dos professores.
 
-**Limites do checklist:** este checklist faz parte exclusivamente da matriz central de progresso. Os itens assinalados como concluídos se baseiam em artefatos do repositório e registros de testes da equipe, não em uma nova execução ponta a ponta nesta atualização. A integração visual, a verificação dos fluxos UML após a integração, o artigo e as apresentações permanecem pendentes.
+**Limites do checklist:** este checklist faz parte exclusivamente da matriz central de progresso. Os itens assinalados como concluídos se baseiam em artefatos e registros de testes da equipe, não em uma nova execução independente pelo assistente. A integração **do catálogo** foi demonstrada localmente e registrada em captura; a aceitação do escopo da interface, a revisão dos fluxos UML de compra, o artigo e as apresentações ainda dependem de conclusão ou conferência.

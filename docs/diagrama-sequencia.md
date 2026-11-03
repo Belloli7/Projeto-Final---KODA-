@@ -1,6 +1,6 @@
 # Diagrama de sequência — KODA
 
-**Cenário modelado:** UC04 — Comprar jogo / RF05 (pedido e itens), RF06 (pagamento simulado) e RF07 (biblioteca do cliente). O diagrama apresenta um **fluxo planejado de integração Java**, não uma funcionalidade já concluída no backend.
+**Cenário modelado:** UC04 — Comprar jogo / RF05 (pedido e itens), RF06 (pagamento simulado) e RF07 (biblioteca do cliente). O backend Java já oferece endpoints para esses fluxos e há testes de API/banco, mas o diagrama representa a **compra planejada do ponto de vista da interface**, não uma compra demonstrada de ponta a ponta no React.
 
 ![KODA — Diagrama de Sequência: Compra Simulada de Jogo](imagens/koda-diagrama-de-sequencia.svg)
 
@@ -26,6 +26,6 @@
 
 O diagrama inclui blocos **alt** para os cenários de sucesso e falha e mensagens numeradas automaticamente.
 
-**Estado da implementação em 20/10/2026:** as duas triggers e a procedure de confirmação foram testadas diretamente no PostgreSQL pela equipe no contexto de BDII. A orquestração da compra pelo frontend/API/serviço ainda é planejada. O desenho é um artefato de Engenharia de Software I e não comprova a integração em execução.
+**Atualização contextual (03/11/2026):** além das triggers e procedures testadas no PostgreSQL, o backend Java possui controllers de pedido, pagamento e biblioteca, com evidências de funcionalidades extras. A integração **efetivamente demonstrada no React foi somente a do catálogo** ([print](evidencias/KODA-integracao-react-postgresql.webp)); a compra pela interface ainda não foi demonstrada. O desenho continua sendo um artefato de Engenharia de Software I e não comprova, isoladamente, uma compra ponta a ponta.
 
 **Situação documental:** SVG conferido visualmente pela equipe e versão editável PlantUML publicada no GitHub. Avaliação definitiva do critério cabe ao professor.

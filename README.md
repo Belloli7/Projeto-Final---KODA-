@@ -27,7 +27,7 @@ Campus São Miguel do Oeste · 2026/02
 
 O **KODA** é uma plataforma web de **distribuição digital simulada de jogos**. A proposta é concentrar a experiência de descoberta, compra e organização da biblioteca pessoal em uma interface única, com uma estrutura administrativa e um banco de dados relacional para apoiar as operações do sistema.
 
-O projeto foi idealizado como trabalho integrado de três disciplinas da Ciência da Computação na UNOESC. A aplicação usa **HTML, CSS e JavaScript** na interface, **Java com Spring Boot** na API e **PostgreSQL** para persistência, consultas, regras de integridade e auditoria.
+O projeto foi idealizado como trabalho integrado de três disciplinas da Ciência da Computação na UNOESC. A aplicação usa **React, TypeScript, HTML e CSS** na interface, **Java com Spring Boot** na API e **PostgreSQL** para persistência, consultas, regras de integridade e auditoria.
 
 > **Escopo acadêmico:** os jogos, licenças e pagamentos são fictícios. O KODA não processa cobranças reais, não coleta dados de cartão e ainda **não está pronto para uso em produção**.
 
@@ -46,7 +46,7 @@ As funcionalidades completas representam o **escopo planejado**, não recursos i
 
 A **[matriz de avaliação](docs/matriz-avaliacao.md)** é o único painel atualizado de progresso dos critérios de **Programação II, Engenharia de Software I e Banco de Dados II**, incluindo o checklist final e as pendências da entrega. O README apresenta o projeto e aponta para seus materiais, sem reproduzir tabelas de status.
 
-**Documentação e comprovações:** [código e testes Java](backend/) · [documentação JavaDoc](backend/docs/javadoc/index.html) · [requisitos](docs/requisitos.md) · [UML](docs/uml/) · [scripts SQL](sql/) · [planejamento](docs/planejamento.md) · [plano de testes](docs/plano-testes.md) · [evidências de BDII](docs/evidencias/BDII/README.md) · [evidências das funcionalidades extras](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md).
+**Documentação e comprovações:** [código e testes Java](backend/) · [documentação JavaDoc](backend/docs/javadoc/index.html) · [requisitos](docs/requisitos.md) · [UML](docs/uml/) · [scripts SQL](sql/) · [planejamento](docs/planejamento.md) · [plano de testes](docs/plano-testes.md) · [evidências de BDII](docs/evidencias/BDII/README.md) · [evidências das funcionalidades extras](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) · [captura da integração React–Java–PostgreSQL](docs/evidencias/KODA-integracao-react-postgresql.webp).
 
 As capturas demonstram resultados locais de testes da equipe; nenhuma nota docente é inferida dessas evidências.
 
@@ -400,6 +400,7 @@ A organização do trabalho segue os materiais já existentes, sem pastas adicio
 | Banco de Dados II | [SQL](sql/) · [modelo relacional](docs/modelo-relacional.md) · [dez prints em evidências](docs/evidencias/BDII/README.md) |
 | Engenharia de Software I | [Casos de uso](docs/casos-de-uso.md) · [diagramas UML](docs/uml/) · [planejamento](docs/planejamento.md) |
 | Execuções e resultados de testes | [Plano de testes](docs/plano-testes.md) |
+| Catálogo React integrado ao PostgreSQL | [Interface oficial](frontend%20koda/) · [captura com seis jogos reais](docs/evidencias/KODA-integracao-react-postgresql.webp) |
 | Modelo de negócio e artigo | [Requisitos](docs/requisitos.md) · [roteiro do artigo UNOESC/ABNT](docs/artigo/roteiro-artigo.md) |
 
 O enunciado oficial também prevê apresentações orais e avaliações individuais. Seus status e o andamento de todas as demais tarefas ficam concentrados **somente na matriz**, sem checklists paralelos.
@@ -418,14 +419,14 @@ A pasta [`docs/evidencias/`](docs/evidencias/) permanece dedicada a capturas e r
 
 ## Equipe
 
-| Integrante | Projeto |
+| Integrante | Contribuição informada pela equipe |
 |---|---|
-| Alex de Bortoli | Desenvolvimento e documentação |
-| Gabriel Klein | Desenvolvimento e documentação |
-| Guilherme Bertol | Desenvolvimento e documentação |
-| Pedro Belloli | Desenvolvimento e documentação |
+| Alex De Bortoli | Trabalho acadêmico no formato UNOESC/ABNT, em conjunto com Guilherme |
+| Gabriel Klein | README, diagramas UML e desenvolvimento da interface React do KODA |
+| Guilherme Bertol | Trabalho acadêmico no formato UNOESC/ABNT, em conjunto com Alex |
+| Pedro Belloli | Backend Java, PostgreSQL e execução local da integração com o catálogo React |
 
-A divisão específica de responsabilidades está sujeita à organização interna do grupo.
+A [distribuição de atividades e próximos trabalhos](docs/planejamento.md) detalha as frentes da equipe. As atribuições acima não substituem a comprovação da metodologia de acompanhamento exigida em Engenharia de Software I.
 
 ### Referências de organização
 

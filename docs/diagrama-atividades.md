@@ -1,6 +1,6 @@
 # Diagrama de atividades — KODA
 
-**Cenário modelado:** UC04 — Comprar jogo, associado aos requisitos RF05 (pedido e carrinho), RF06 (pagamento simulado) e RF07 (biblioteca). Este diagrama representa o **fluxo planejado de integração da aplicação**; não afirma que a compra já funciona integralmente em Java.
+**Cenário modelado:** UC04 — Comprar jogo, associado aos requisitos RF05 (pedido e carrinho), RF06 (pagamento simulado) e RF07 (biblioteca). O backend Java já possui endpoints e testes para essas operações, mas o diagrama representa o **fluxo planejado de compra pela interface**; não afirma que a compra foi demonstrada de ponta a ponta no React.
 
 ![KODA — Diagrama de Atividades: Compra Simulada de Jogo](imagens/koda-diagrama-de-atividades.svg)
 
@@ -26,4 +26,4 @@ O diagrama usa **raias de responsabilidade, início/fim de fluxo e decisões con
 
 ## Estado do artefato
 
-**Critério 3 de Engenharia de Software I — diagrama de atividades:** elaborado, revisado visualmente e publicado em SVG e PlantUML editável. O modelo documenta uma funcionalidade planejada; o backend Java ainda precisa ser integrado. A validação acadêmica final é responsabilidade do professor.
+**Critério 3 de Engenharia de Software I — diagrama de atividades:** elaborado, revisado visualmente e publicado em SVG e PlantUML editável. O modelo descreve a compra planejada pela interface; em 03/11/2026 a equipe comprovou apenas a integração do **catálogo React → API Java → PostgreSQL** ([evidência](evidencias/KODA-integracao-react-postgresql.webp)). Os endpoints Java de compra já existem; uma compra pelo React não foi demonstrada. A validação acadêmica final é responsabilidade do professor.
