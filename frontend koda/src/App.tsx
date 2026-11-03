@@ -9,40 +9,22 @@ type Jogo = {
   imagemUrl: string | null
   categorias: string
 }
-const jogosExemplo: Jogo[] = [
-  {
-    id: 1,
-    titulo: 'Ecos do Abismo',
-    descricao: 'Explore um mundo submerso cheio de mistérios.',
-    preco: 89.9,
-    imagemUrl: '/capas/ecos_do_abismo_sem_genero.png',
-    categorias: 'Aventura',
-  },
-  {
-    id: 2,
-    titulo: 'Neon Drift',
-    descricao: 'Dispute corridas em uma cidade iluminada por neon.',
-    preco: 59.9,
-    imagemUrl: '/capas/neon_drift_sem_genero.png',
-    categorias: 'Corrida',
-  },
-  {
-    id: 3,
-    titulo: 'Última Fronteira',
-    descricao: 'Enfrente desafios em uma galáxia distante.',
-    preco: 119.9,
-    imagemUrl: '/capas/ultima_fronteira_sem_genero.png',
-    categorias: 'Ação',
-  },
-  {
-    id: 4,
-    titulo: 'Reinos de Eldoria',
-    descricao: 'Crie seu caminho em um reino de fantasia.',
-    preco: 79.9,
-    imagemUrl: '/capas/reinos_de_eldoria_sem_genero.png',
-    categorias: 'RPG',
-  },
-]
+// Capas dos jogos cadastrados no PostgreSQL.
+// URLs de imagens gratuitas; ver fontes em public/capas/CREDITOS.md.
+const capasPorTitulo: Record<string, string> = {
+  'nebula drift':
+    'https://images.unsplash.com/photo-1677029907981-e9a44fb7409a?auto=format&fit=crop&w=1200&q=80',
+  'pixel valley':
+    'https://img.craftpix.net/2023/04/Free-Nature-Backgrounds-Pixel-Art4.png',
+  'chrono circuit':
+    'https://images.unsplash.com/photo-1782330300966-5b9fe90446af?auto=format&fit=crop&w=1200&q=80',
+  'forja do norte':
+    'https://images.unsplash.com/photo-1766940973188-598a6bd59ad6?auto=format&fit=crop&w=1200&q=80',
+  'lendas do eclipse':
+    'https://images.unsplash.com/photo-1714652233130-5618e3384f3f?auto=format&fit=crop&w=1200&q=80',
+  'noite no farol':
+    'https://images.unsplash.com/photo-1758301064875-b46ec97564dd?auto=format&fit=crop&w=1200&q=80',
+}
 
 function App() {
   const [jogos, setJogos] = useState<Jogo[]>([])
@@ -59,11 +41,20 @@ useEffect(() => {
       }
       return resposta.json()
     })
-    .then((dados: Jogo[]) => setJogos(dados))
+    .then((dados: Jogo[]) => {
+      setJogos(
+        dados.map((jogo) => ({
+          ...jogo,
+          imagemUrl:
+            capasPorTitulo[jogo.titulo.trim().toLocaleLowerCase('pt-BR')] ??
+            jogo.imagemUrl,
+        })),
+      )
+    })
     .catch(() => {
-  setJogos(jogosExemplo)
-  setErro('API indisponível. Mostrando jogos de exemplo.')
-})
+      setJogos([])
+      setErro('API indisponível. Não foi possível carregar os jogos.')
+    })
     .finally(() => setCarregando(false))
 }, [])
   const generos = [
