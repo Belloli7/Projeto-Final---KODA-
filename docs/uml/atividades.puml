@@ -1,75 +1,64 @@
 @startuml
-
-title KODA - Diagrama de Atividades: Compra Simulada de Jogo
+title KODA - Diagrama de Atividades: Pedido e Pagamento Simulado
 
 skinparam shadowing false
 
-|Cliente|
+|Cliente (consumidor da API)|
 start
-:Selecionar jogos do catálogo;
-:Adicionar jogos ao carrinho;
-:Solicitar finalização da compra;
+:Enviar JWT e jogoIds\nPOST /api/pedidos;
 
-|Sistema KODA|
-:Verificar autenticação do cliente;
-:Validar carrinho e jogos ativos;
+|Backend Java|
+:Identificar cliente pelo JWT;
+:Validar jogos selecionados\ne impedir repeticoes;
 
-if (Dados da compra válidos?) then (Sim)
+if (Dados do pedido validos?) then (Sim)
+    |PostgreSQL|
+    :Criar pedido ABERTO;
+    :Registrar itens de jogos ativos;
+    :Calcular e atualizar total;
 
-  :Calcular valor total;
+    |Backend Java|
+    :Retornar HTTP 201 e dados do pedido;
 
-  |PostgreSQL|
-  :Criar pedido com status ABERTO;
-  :Registrar itens e preços;
-  :Criar pagamento PENDENTE;
-  :Trigger registra INSERT na auditoria;
+    |Cliente (consumidor da API)|
+    :Enviar JWT e pedidoId\nPOST /api/pedidos/{pedidoId}/pagamento;
 
-  |Sistema KODA|
-  :Solicitar confirmação do pagamento;
+    |Backend Java|
+    :Verificar proprietario e estado do pedido;
 
-  |PostgreSQL|
-  :Executar sp_confirmar_pagamento;
-  :Validar estados, itens e valores;
+    if (Pedido pertence ao cliente\ne esta ABERTO?) then (Sim)
+        |PostgreSQL|
+        :Criar pagamento PENDENTE;
+        :Trigger registra INSERT na auditoria;
+        :Executar sp_confirmar_pagamento;
+        :Validar estado, itens e valores;
 
-  if (Pagamento pode ser confirmado?) then (Sim)
+        if (Pagamento valido?) then (Sim)
+            :Atualizar pagamento para APROVADO;
+            :Trigger registra UPDATE na auditoria;
+            :Atualizar pedido para PAGO;
+            :Trigger libera jogos na biblioteca;
 
-    :Atualizar pagamento para APROVADO;
-    :Trigger registra UPDATE na auditoria;
-    :Atualizar pedido para PAGO;
-    :Trigger libera jogos na biblioteca;
-
-    |Sistema KODA|
-    :Exibir confirmação da compra;
-
-    |Cliente|
-    :Visualizar compra concluída;
-
-  else (Não)
-
-    |Sistema KODA|
-    :Informar falha na confirmação;
-
-    |Cliente|
-    :Visualizar mensagem de erro;
-
-  endif
-
-else (Não)
-
-  |Sistema KODA|
-  :Informar dados inválidos;
-
-  |Cliente|
-  :Visualizar mensagem de erro;
-
+            |Backend Java|
+            :Retornar HTTP 200 e pagamento aprovado;
+        else (Nao)
+            :Reverter transacao de pagamento;
+            |Backend Java|
+            :Retornar erro de confirmacao;
+        endif
+    else (Nao)
+        :Retornar HTTP 400;
+    endif
+else (Nao)
+    :Retornar HTTP 400;
 endif
 
 stop
 
 note right
-Fluxo planejado para integração Java.
-Procedures e triggers já foram
-testadas diretamente no PostgreSQL.
+  O catalogo e exibido no React.
+  Pedido e pagamento sao operacoes
+  separadas da API Java.
 end note
 
 @enduml

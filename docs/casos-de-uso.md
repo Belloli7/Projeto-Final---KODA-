@@ -1,24 +1,32 @@
 # Casos de uso — KODA
 
-**Artefato de Engenharia de Software I criado na fase de modelagem.** O diagrama SVG e sua fonte PlantUML preservam a proposta original (UC01–UC10); **não devem ser interpretados como prova de implementação de todas as telas e funcionalidades**. Esta revisão de 05/11/2026 explica a correspondência com o backend e com os scripts efetivamente existentes.
+O diagrama de casos de uso representa as funcionalidades do KODA implementadas no React, na API Java e no PostgreSQL, com cinco atores e doze casos de uso vinculados aos requisitos funcionais RF01 a RF12.
 
-![Diagrama de casos de uso do KODA — modelo conceitual original](imagens/casos-de-uso-koda.svg)
+![KODA — Diagrama de casos de uso do sistema implementado](imagens/casos-de-uso-koda.svg)
 
-**Fontes:** [SVG](imagens/casos-de-uso-koda.svg) · [PlantUML](uml/casos-de-uso.puml) · [requisitos revisados](requisitos.md) · [código Java](../backend/src/main/java/br/edu/unoesc/koda/controller/).
+**Arquivos:** [diagrama SVG](imagens/casos-de-uso-koda.svg) · [fonte PlantUML](uml/casos-de-uso.puml) · [requisitos](requisitos.md).
 
-| Caso do desenho | Origem | Parte realmente implementada | Limite do modelo original |
+## Casos de uso
+
+| Caso | Requisito | Ator | Operação do sistema |
 |---|---|---|---|
-| UC01 — Criar conta | RF01 | `POST /api/usuarios` cadastra cliente, valida e grava hash BCrypt | Não há formulário React de cadastro |
-| UC02 — Login/logout | RF02 | `POST /api/usuarios/login` gera JWT; `GET /api/usuarios/me` identifica cliente/ADMIN | **“Encerrar sessão” no desenho é conceitual**; não existe logout/revogação de sessão no servidor |
-| UC03 — Navegar catálogo | RF03/RF04 | React lista, busca e filtra jogos; API `GET /api/jogos` e `GET /api/jogos/{id}` | Não há página React separada de detalhes |
-| UC04 — Comprar jogo | RF05/RF06 | API cria pedido e processa pagamento simulado; PostgreSQL valida e atualiza os estados | O fluxo visual de carrinho/compra do desenho é **planejado**, não implementado em React |
-| UC05 — Biblioteca | RF07 | API `GET /api/biblioteca` e trigger de liberação dos jogos | Sem tela React; persistência comprovada em SQL |
-| UC06 — Histórico | RF08 | API `GET /api/pedidos` lista pedidos do cliente | Não há página React de histórico |
-| UC07 — Gerenciar catálogo | Modelo inicial | `GET /api/admin/status` verifica autorização de ADMIN | O diagrama registra a funcionalidade originalmente modelada; o requisito atual RF09 descreve a verificação de acesso |
-| UC08 — Emitir relatórios | RF10 | `sql/08_relatorios.sql` e 3 VIEWs do PostgreSQL | **Não há rota REST nem painel administrativo** para execução dos relatórios |
-| UC09 — Auditoria | RF11 | Trigger e tabela `auditoria_pagamento`; consultas e permissões SQL | É trabalho técnico do banco, não tela web |
-| UC10 — Backup/restore | RF12 | Scripts/política de recuperação e restauração de teste documentada | É trabalho técnico do banco, não tela web |
+| UC01 — Cadastrar cliente | RF01 | Visitante | `POST /api/usuarios`: valida os dados e registra senha com hash BCrypt. |
+| UC02 — Autenticar usuário | RF02 | Cliente / Administrador | `POST /api/usuarios/login`: valida as credenciais e retorna JWT com perfil. |
+| UC03 — Consultar catálogo e filtrar jogos | RF03 | Visitante / Cliente | React consulta `GET /api/jogos`, pesquisa jogos por texto e aplica filtros de categorias. |
+| UC04 — Consultar detalhes de jogo | RF04 | Visitante / Cliente | `GET /api/jogos/{id}`: retorna dados do jogo ativo. |
+| UC05 — Criar pedido | RF05 | Cliente | `POST /api/pedidos`: valida os `jogoIds`, registra pedido/itens e total. |
+| UC06 — Realizar pagamento simulado | RF06 | Cliente | `POST /api/pedidos/{pedidoId}/pagamento`: confirma o pagamento pela procedure e aciona as triggers. |
+| UC07 — Consultar biblioteca | RF07 | Cliente | `GET /api/biblioteca`: lista os títulos adquiridos pelo cliente autenticado. |
+| UC08 — Consultar pedidos | RF08 | Cliente | `GET /api/pedidos`: lista pedidos e valores pertencentes ao cliente. |
+| UC09 — Verificar acesso ADMIN | RF09 | Administrador | `GET /api/admin/status`: confirma autorização do perfil ADMIN. |
+| UC10 — Consultar relatórios SQL | RF10 | Auditor técnico | Consultas e VIEWs de vendas, faturamento e jogos em `sql/08_relatorios.sql`. |
+| UC11 — Consultar auditoria de pagamentos | RF11 | Auditor técnico | Consulta os registros produzidos pela trigger na tabela `auditoria_pagamento`. |
+| UC12 — Realizar backup e restauração | RF12 | Operador técnico | Executa os procedimentos documentados para PostgreSQL em ambiente de teste. |
 
-O caso **“Simular pagamento”** está incorporado ao UC04 no desenho; no backend é realizado por `POST /api/pedidos/{pedidoId}/pagamento`. Os cinco tipos de atores continuam úteis para descrever o domínio, mas suas interações reais se dividem entre **React, API Java e ferramentas PostgreSQL**.
+## Fluxos relacionados
 
-**Sobre o desenho original:** o SVG e o PlantUML foram preservados como evidência da etapa de modelagem. A tabela relaciona os casos de uso com as operações atualmente desenvolvidas. Para os requisitos funcionais da versão entregue, consulte [requisitos.md](requisitos.md).
+A criação do pedido (UC05) e o pagamento simulado (UC06) são **duas requisições HTTP separadas**. Na confirmação do pagamento, o PostgreSQL registra a auditoria e libera os jogos adquiridos na biblioteca. O React apresenta o catálogo, enquanto as operações de compra e consulta à biblioteca são disponibilizadas pela API.
+
+Os casos UC10 a UC12 representam atividades técnicas de banco de dados, realizadas por meio de consultas e ferramentas PostgreSQL.
+
+**Referências:** [diagrama de sequência](diagrama-sequencia.md) · [diagrama de atividades](diagrama-atividades.md) · [modelo relacional](modelo-relacional.md) · [matriz avaliativa](matriz-avaliacao.md).

@@ -1,60 +1,101 @@
 @startuml
-title KODA - Diagrama de Sequência: Compra Simulada de Jogo
+title KODA - Diagrama de Sequencia: Pedido e Pagamento Simulado
 
 autonumber
 
-actor Cliente
-participant "Interface Web" as Tela
-participant "API Java" as API
-participant "Serviço de Pedidos" as Servico
+actor "Cliente (consumidor da API)" as Cliente
+participant "PedidoController" as PC
+participant "PedidoService" as PS
+participant "PedidoRepository" as PR
+participant "PagamentoController" as PgC
+participant "PagamentoService" as PgS
+participant "PagamentoRepository" as PgR
 database "PostgreSQL" as BD
 
-Cliente -> Tela: Selecionar jogo e finalizar compra
-Tela -> API: Solicitar compra
-API -> Servico: Validar cliente e carrinho
+== 1. Criar pedido ==
+Cliente -> PC: POST /api/pedidos\nJWT e jogoIds
+PC -> PS: criarPedido(usuarioId, jogoIds)
 
-alt Cliente ou carrinho inválido
-    Servico --> API: Retornar erro
-    API --> Tela: Informar erro
-    Tela --> Cliente: Exibir mensagem
-else Dados válidos
-    Servico -> BD: Criar pedido ABERTO e itens
-    BD --> Servico: ID do pedido
+alt Dados do pedido invalidos
+    PS --> PC: IllegalArgumentException
+    PC --> Cliente: HTTP 400
+else Dados validos
+    PS -> PR: criarPedido(usuarioId)
+    PR -> BD: INSERT pedido (ABERTO)
+    BD --> PR: pedidoId
+    PR --> PS: pedidoId
 
-    Servico -> BD: Criar pagamento PENDENTE
-    BD -> BD: Trigger registra INSERT na auditoria
-    BD --> Servico: ID do pagamento
+    loop Para cada jogo selecionado
+        PS -> PR: adicionarJogo(pedidoId, jogoId)
+        PR -> BD: INSERT item_pedido\n(somente jogo ativo)
+        BD --> PR: resultado
+        PR --> PS: quantidade inserida
+    end
 
-    Servico -> BD: CALL sp_confirmar_pagamento(id)
+    PS -> PR: atualizarTotal(pedidoId)
+    PR -> BD: UPDATE pedido.valor_total
+    BD --> PR: atualizado
+    PR --> PS: resultado
+    PS -> PR: buscarPorIdEUsuario(pedidoId, usuarioId)
+    PR -> BD: SELECT pedido
+    BD --> PR: dados do pedido
+    PR --> PS: Pedido
+    PS --> PC: Pedido
+    PC --> Cliente: HTTP 201 + pedido criado
+end
 
-    BD -> BD: Validar pedido ABERTO
-    BD -> BD: Validar pagamento PENDENTE
-    BD -> BD: Conferir itens e valores
+== 2. Pagar o pedido em outra requisicao ==
+Cliente -> PgC: POST /api/pedidos/{pedidoId}/pagamento\nJWT
+PgC -> PgS: realizarPagamento(pedidoId, usuarioId)
+PgS -> PR: buscarPorIdEUsuario(pedidoId, usuarioId)
+PR -> BD: SELECT pedido do cliente
+BD --> PR: dados do pedido
+PR --> PgS: Pedido ou vazio
 
-    alt Validações aprovadas
-        BD -> BD: Atualizar pagamento para APROVADO
-        BD -> BD: Trigger registra UPDATE na auditoria
+alt Pedido inexistente, de outro cliente ou nao ABERTO
+    PgS --> PgC: IllegalArgumentException
+    PgC --> Cliente: HTTP 400
+else Pedido apto ao pagamento
+    PgS -> PgR: criarPagamentoPendente(pedidoId, usuarioId)
+    PgR -> BD: INSERT pagamento (PENDENTE)
+    BD -> BD: tg_auditar_pagamento\nregistra INSERT
+    BD --> PgR: pagamentoId ou nenhuma insercao
 
-        BD -> BD: Atualizar pedido para PAGO
-        BD -> BD: Trigger libera jogos na biblioteca
+    alt Pagamento nao inserido
+        PgR --> PgS: Optional vazio
+        PgS --> PgC: IllegalArgumentException
+        PgC --> Cliente: HTTP 400
+    else Pagamento inserido
+        PgR --> PgS: pagamentoId
+        PgS -> PgR: confirmarPagamento(pagamentoId)
+        PgR -> BD: CALL sp_confirmar_pagamento(pagamentoId)
+        BD -> BD: Validar estados, itens e valores
 
-        BD --> Servico: Compra confirmada
-        Servico --> API: Retornar sucesso
-        API --> Tela: Confirmação da compra
-        Tela --> Cliente: Exibir compra concluída
-
-    else Validação rejeitada
-        BD --> Servico: Erro de confirmação
-        Servico --> API: Retornar falha
-        API --> Tela: Informar falha
-        Tela --> Cliente: Exibir mensagem de erro
+        alt Confirmacao valida
+            BD -> BD: pagamento = APROVADO\npedido = PAGO
+            BD -> BD: tg_auditar_pagamento\nregistra UPDATE
+            BD -> BD: tg_liberar_biblioteca\nregistra jogos adquiridos
+            BD --> PgR: confirmacao concluida
+            PgR --> PgS: retorno
+            PgS --> PgC: pagamentoId
+            PgC --> Cliente: HTTP 200 + APROVADO
+        else Falha na procedure
+            BD --> PgR: erro SQL
+            note over PgR,BD
+              A transacao do pagamento
+              e revertida em caso de erro.
+            end note
+            PgR --> PgS: excecao
+            PgS --> PgC: erro
+            PgC --> Cliente: resposta de erro
+        end
     end
 end
 
-note over API,BD
-Fluxo planejado para integração Java.
-As procedures e triggers já foram
-testadas diretamente no PostgreSQL.
+note over PC,BD
+  Os endpoints sao executados separadamente.
+  O React atual exibe o catalogo;
+  os pedidos e pagamentos sao acessados pela API.
 end note
 
 @enduml

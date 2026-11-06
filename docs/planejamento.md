@@ -64,7 +64,7 @@ Ao abrir uma tarefa no quadro, registrar **descrição**, **responsável**, **pr
 Esses pontos orientam a conferência documental; seu **status** é registrado somente na [matriz de avaliação](matriz-avaliacao.md).
 
 - Relacionar os casos de uso aos requisitos e confirmar os atores e fluxos.
-- Conferir os diagramas de sequência e atividades com o fluxo efetivamente entregue, mantendo explícito o que for planejado.
+- Conferir os diagramas de sequência e atividades com os endpoints reais de criação de pedido e pagamento, representados separadamente na API.
 - Conferir os estados e transições do pedido com as regras e a implementação.
 - Atualizar o diagrama de classes para representar as classes Java atualmente existentes e distingui-las das propostas.
 - Registrar o uso real do planejamento, com responsáveis e evolução das tarefas.

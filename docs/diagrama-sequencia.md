@@ -1,31 +1,29 @@
 # Diagrama de sequência — KODA
 
-**Cenário modelado:** UC04 — Comprar jogo / RF05 (pedido e itens), RF06 (pagamento simulado) e RF07 (biblioteca do cliente). O backend Java já oferece endpoints para esses fluxos e há testes de API/banco, mas o diagrama representa a **compra planejada do ponto de vista da interface**, não uma compra demonstrada de ponta a ponta no React.
+**Cenário:** criação de pedido (UC05/RF05) seguida de pagamento simulado (UC06/RF06), com registro de auditoria e disponibilização dos jogos na biblioteca (RF07).
 
-![KODA — Diagrama de Sequência: Compra Simulada de Jogo](imagens/koda-diagrama-de-sequencia.svg)
+![KODA — Diagrama de sequência: pedido e pagamento simulado](imagens/koda-diagrama-de-sequencia.svg)
 
-**Artefatos:** [SVG exportado pela equipe](imagens/koda-diagrama-de-sequencia.svg) · [PlantUML editável](uml/sequencia.puml) · [casos de uso](casos-de-uso.md) · [requisitos](requisitos.md).
+**Arquivos:** [SVG](imagens/koda-diagrama-de-sequencia.svg) · [PlantUML](uml/sequencia.puml) · [casos de uso](casos-de-uso.md) · [requisitos](requisitos.md).
 
 ## Participantes
 
-- **Cliente:** solicita a compra e recebe o resultado.
-- **Interface Web:** encaminha a solicitação e exibe mensagens.
-- **API Java:** recebe a solicitação e devolve uma resposta para a interface (integração planejada).
-- **Serviço de Pedidos:** valida cliente e carrinho, cria pedido e pagamento e solicita confirmação (integração planejada).
-- **PostgreSQL:** armazena pedido/pagamento e executa regras de confirmação, auditoria e liberação da biblioteca.
+- Cliente consumidor da API, autenticado por token JWT.
+- `PedidoController`, `PedidoService` e `PedidoRepository`.
+- `PagamentoController`, `PagamentoService` e `PagamentoRepository`.
+- PostgreSQL, responsável pelos registros, procedures e triggers.
 
 ## Fluxo representado
 
-1. Cliente escolhe jogo; a interface envia a compra à API e ao serviço.
-2. Se cliente ou carrinho forem inválidos, a aplicação retorna uma mensagem de erro.
-3. Caso sejam válidos, o serviço cria o pedido **ABERTO** com seus itens e o pagamento **PENDENTE**.
-4. O INSERT de pagamento dispara a trigger de auditoria.
-5. O serviço chama `sp_confirmar_pagamento(id)`, cuja implementação SQL valida os estados e os valores dos itens.
-6. Na confirmação, o pagamento muda para **APROVADO** (trigger de auditoria), o pedido para **PAGO** (trigger de liberação dos jogos na biblioteca) e a interface exibe sucesso.
-7. Se uma validação da confirmação falhar, o serviço retorna erro, sem representar uma compra paga.
+1. O cliente envia `POST /api/pedidos` com JWT e `jogoIds`.
+2. `PedidoService` verifica a lista de jogos, IDs e duplicidades. Os casos inválidos são tratados com HTTP 400.
+3. `PedidoRepository` grava pedido `ABERTO`, adiciona jogos ativos, calcula o total e consulta o pedido criado. A API retorna HTTP 201.
+4. Em **outra requisição**, o cliente envia `POST /api/pedidos/{pedidoId}/pagamento` com JWT.
+5. `PagamentoService` verifica se o pedido pertence ao cliente e está `ABERTO`; em seguida, `PagamentoRepository` registra um pagamento `PENDENTE`.
+6. A trigger `tg_auditar_pagamento` registra o INSERT. O repositório chama `sp_confirmar_pagamento(pagamentoId)`, que valida estados, itens e valores.
+7. Na confirmação válida, o pagamento se torna `APROVADO` e o pedido se torna `PAGO`. As triggers registram a alteração e liberam os jogos na biblioteca. A API retorna HTTP 200.
+8. Os caminhos alternativos mostram requisições inválidas, tentativas sem pagamento elegível e erros de confirmação. A transação de pagamento é revertida em caso de exceção.
 
-O diagrama inclui blocos **alt** para os cenários de sucesso e falha e mensagens numeradas automaticamente.
+O diagrama inclui blocos UML **alt**, um bloco **loop** para os jogos do pedido e mensagens numeradas. Representa o fluxo efetivo dos controllers, services e repositories Java, combinado às regras SQL.
 
-**Atualização contextual (03/11/2026):** além das triggers e procedures testadas no PostgreSQL, o backend Java possui controllers de pedido, pagamento e biblioteca, com evidências de funcionalidades extras. A integração **efetivamente demonstrada no React foi somente a do catálogo** ([print](evidencias/KODA-integracao-react-postgresql.webp)); a compra pela interface ainda não foi demonstrada. O desenho continua sendo um artefato de Engenharia de Software I e não comprova, isoladamente, uma compra ponta a ponta.
-
-**Situação documental (revisão 05/11/2026):** o SVG e o PlantUML permanecem como representação do **fluxo conceitual da compra**, e não como registro exato de uma interface React que compra. Na implementação, **criação do pedido** e **pagamento** são operações HTTP separadas: `POST /api/pedidos` cria pedido/itens; posteriormente, `POST /api/pedidos/{pedidoId}/pagamento` cria o pagamento pendente e chama a procedure. Assim, trechos do diagrama que agrupem tudo em uma chamada correspondem à **abstração original do processo**. A biblioteca pode ser consultada em `GET /api/biblioteca`. SVG e PlantUML foram preservados; a avaliação definitiva cabe ao professor.
+**Integração:** a interface React exibe o catálogo; a criação de pedidos e o pagamento simulado são operações da API. Os testes de API e PostgreSQL informados pela equipe estão em [plano de testes](plano-testes.md) e [evidências](evidencias/evidencias%20-%20funcionalidades%20extras/README.md). A validação acadêmica do diagrama cabe à professora.

@@ -356,7 +356,7 @@ Segundo o comunicado do professor de Banco de Dados II, o **artigo final deve co
 | Documento | Material |
 |---|---|
 | Requisitos funcionais e não funcionais | [Especificação](docs/requisitos.md) |
-| Casos de uso | [Descrições UC01–UC10](docs/casos-de-uso.md) · [Diagrama SVG](docs/imagens/casos-de-uso-koda.svg) · [PlantUML](docs/uml/casos-de-uso.puml) |
+| Casos de uso | [Descrições UC01–UC12](docs/casos-de-uso.md) · [Diagrama SVG](docs/imagens/casos-de-uso-koda.svg) · [PlantUML](docs/uml/casos-de-uso.puml) |
 | Diagrama de classes | [Visualização SVG](docs/imagens/koda-diagrama-de-classes.svg) · [Fonte](docs/uml/classes.puml) · [Análise](docs/diagrama-classes.md) |
 | Diagrama de sequência | [Visualização SVG](docs/imagens/koda-diagrama-de-sequencia.svg) · [Fonte](docs/uml/sequencia.puml) · [Análise](docs/diagrama-sequencia.md) |
 | Diagrama de atividades | [Visualização SVG](docs/imagens/koda-diagrama-de-atividades.svg) · [Fonte](docs/uml/atividades.puml) · [Análise](docs/diagrama-atividades.md) |

@@ -1,51 +1,53 @@
 @startuml
 left to right direction
-
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-title KODA - Diagrama de Casos de Uso
+title KODA - Diagrama de Casos de Uso (sistema implementado)
 
 actor "Visitante" as Visitante
 actor "Cliente" as Cliente
 actor "Administrador" as Admin
-actor "Auditor Técnico" as Auditor
-actor "Operador Técnico" as Operador
+actor "Auditor Tecnico" as Auditor
+actor "Operador Tecnico" as Operador
 
-rectangle "Sistema KODA" {
-
-  usecase "Cadastrar conta" as UC01
-  usecase "Realizar login" as UC02
-  usecase "Encerrar sessão" as Logout
-  usecase "Consultar catálogo\ne detalhes dos jogos" as UC03
-  usecase "Comprar jogos" as UC04
-  usecase "Consultar biblioteca" as UC05
-  usecase "Consultar histórico\nde pedidos" as UC06
-  usecase "Gerenciar catálogo" as UC07
-  usecase "Consultar relatórios" as UC08
-  usecase "Consultar auditoria\nde pagamentos" as UC09
-  usecase "Realizar backup\ne restauração" as UC10
-  usecase "Simular pagamento" as Pagamento
+rectangle "KODA - React, API Java e PostgreSQL" {
+    usecase "Cadastrar cliente\n(API)" as UC01
+    usecase "Autenticar usuario\n(JWT)" as UC02
+    usecase "Consultar catalogo\ne filtrar jogos" as UC03
+    usecase "Consultar detalhes\nde jogo (API)" as UC04
+    usecase "Criar pedido\n(API)" as UC05
+    usecase "Realizar pagamento\nsimulado (API)" as UC06
+    usecase "Consultar biblioteca\n(API)" as UC07
+    usecase "Consultar pedidos\n(API)" as UC08
+    usecase "Verificar acesso\nADMIN (API)" as UC09
+    usecase "Consultar relatorios\nSQL" as UC10
+    usecase "Consultar auditoria\nde pagamentos" as UC11
+    usecase "Realizar backup\ne restauracao" as UC12
 }
 
 Visitante --> UC01
 Visitante --> UC03
+Visitante --> UC04
 
 Cliente --> UC02
-Cliente --> Logout
 Cliente --> UC03
 Cliente --> UC04
 Cliente --> UC05
 Cliente --> UC06
+Cliente --> UC07
+Cliente --> UC08
 
 Admin --> UC02
-Admin --> Logout
-Admin --> UC07
-Admin --> UC08
+Admin --> UC09
 
-Auditor --> UC09
-Operador --> UC10
+Auditor --> UC10
+Auditor --> UC11
+Operador --> UC12
 
-UC04 ..> Pagamento : <<include>>
+note bottom of UC06
+  O pagamento e uma requisicao
+  posterior a criacao do pedido.
+end note
 
 @enduml
