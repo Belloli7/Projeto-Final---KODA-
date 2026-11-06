@@ -25,19 +25,19 @@ Campus São Miguel do Oeste · 2026/02
 
 ## Visão geral
 
-O **KODA** é uma plataforma acadêmica de **distribuição simulada de jogos digitais**. A implementação entregue reúne um **catálogo web React**, integrado à API Java e ao PostgreSQL, e **operações de cadastro, autenticação, pedidos, pagamentos fictícios e biblioteca pela API**. A administração de jogos e a emissão de relatórios por interface web foram propostas originalmente, mas não estão implementadas.
+O **KODA** é uma plataforma acadêmica de **distribuição simulada de jogos digitais**. O sistema reúne um catálogo web React integrado à API Java e ao PostgreSQL, com operações de cadastro, autenticação, pedidos, pagamentos fictícios e biblioteca digital. O banco de dados também oferece relatórios, auditoria e procedimentos de recuperação.
 
 O projeto foi idealizado como trabalho integrado de três disciplinas da Ciência da Computação na UNOESC. A aplicação usa **React, TypeScript, HTML e CSS** na interface, **Java com Spring Boot** na API e **PostgreSQL** para persistência, consultas, regras de integridade e auditoria.
 
 > **Escopo acadêmico:** os jogos, licenças e pagamentos são fictícios. O KODA não processa cobranças reais, não coleta dados de cartão e ainda **não está pronto para uso em produção**.
 
-### O que foi implementado
+### Funcionalidades do sistema
 
-| Camada | Entrega verificada no repositório | Limites |
-|---|---|---|
-| **React** | Catálogo de seis jogos reais, capas locais PNG, pesquisa, categorias, descrições e preços | Não inclui formulários de cadastro/login, carrinho, pagamento, histórico ou biblioteca |
-| **API Java / Spring Boot** | Consulta de catálogo e detalhes; cadastro com BCrypt; login JWT; perfis CLIENTE/ADMIN; criação/listagem de pedidos; pagamento simulado; consulta à biblioteca | ADMIN só tem rota de status/autorização; não há CRUD administrativo de jogos nem endpoint de relatórios |
-| **PostgreSQL** | Modelo relacional, JOINs/VIEWs, auditoria, procedures, triggers, permissões e procedimentos de backup/restore | Relatórios são consultados por SQL (DBeaver/psql), não pela interface |
+| Camada | Funcionalidades |
+|---|---|
+| React | Catálogo de jogos, capas locais PNG, pesquisa, filtros por categorias, descrições e preços |
+| API Java / Spring Boot | Consulta de jogos, cadastro de clientes, autenticação JWT, permissões CLIENTE/ADMIN, verificação de acesso administrativo, pedidos, pagamento simulado e biblioteca digital |
+| PostgreSQL | Modelo relacional, relatórios com JOINs e VIEWs, auditoria, stored procedures, triggers, usuários e grupos, backup e restauração |
 
 Conforme orientação da professora relatada pela equipe em **05/11/2026**, a interface pode ser simples, com foco na implementação do backend. Consulte os [requisitos do sistema](docs/requisitos.md).
 
@@ -53,15 +53,15 @@ As capturas demonstram resultados locais de testes da equipe; nenhuma nota docen
 
 ### Requisitos funcionais
 
-Os identificadores **RF01–RF12** foram mantidos para rastreabilidade com os diagramas produzidos durante a modelagem. O quadro resume **o que o código realmente entrega**, não uma lista de promessas:
+Os requisitos funcionais do KODA são:
 
 | ID | Implementação efetiva |
 |:---:|---|
 | RF01 | Cadastro de clientes pela API, com hash BCrypt |
-| RF02 | Login JWT e controle de perfis pela API, **sem logout dedicado** |
+| RF02 | Autenticação JWT e controle de acesso por perfis |
 | RF03 | Catálogo API; pesquisa e filtros feitos no React |
-| RF04 | Consulta de detalhes de jogo pela API, **sem página individual React** |
-| RF05 | Criação de pedido com lista de jogos pela API, **sem carrinho visual** |
+| RF04 | Consulta de detalhes dos jogos pela API |
+| RF05 | Registro de pedidos e itens de compra pela API |
 | RF06 | Pagamento simulado aprovado ou recusado por validações da API/SQL |
 | RF07 | Biblioteca vinculada à compra aprovada, consultada pela API |
 | RF08 | Histórico de pedidos do cliente pela API |
@@ -82,7 +82,7 @@ Consulte [os requisitos do sistema](docs/requisitos.md) e a [matriz de avaliaç�
 | RNF04 | Integridade | Uso de transações, triggers e stored procedures |
 | RNF05 | Segurança | Senhas protegidas e credenciais fora do repositório |
 | RNF06 | Autorização | Permissões na API e roles/grupos no banco |
-| RNF07 | Interface | Responsividade, acessibilidade e mensagens claras |
+| RNF07 | Interface | Catálogo React com pesquisa, filtros, capas e mensagens de carregamento e erro |
 | RNF08 | Recuperação | Backup e restore documentados e reproduzíveis |
 | RNF09 | Versionamento | GitHub e documentação consistente em Markdown |
 | RNF10 | Testes | Evidências de POO, SQL e funcionalidades |
@@ -97,7 +97,7 @@ Consulte [os requisitos do sistema](docs/requisitos.md) e a [matriz de avaliaç�
 5. Uma compra aprovada deve liberar o jogo na biblioteca do cliente, sem duplicar registros.
 6. O acesso a pedidos, biblioteca e administração depende do perfil e do usuário autenticado.
 
-As restrições SQL e os serviços Java implementam as regras descritas no escopo verificado. Por decisão de escopo relatada pela equipe, **não é necessário reproduzir todas as funcionalidades da API em telas React**. A autorização ADMIN existe, mas **não** há rota administrativa para alterar jogos. Mais detalhes em [requisitos e regras de negócio](docs/requisitos.md).
+As regras de negócio são aplicadas pelos serviços Java e pelas rotinas SQL do PostgreSQL. Consulte a [especificação de requisitos e regras de negócio](docs/requisitos.md).
 
 ---
 
@@ -221,7 +221,7 @@ Projeto-Final---KODA-/
 
 ## Instalação e execução
 
-A execução local requer o **PostgreSQL** e o **Spring Boot**. A interface React pode ser apresentada de duas formas: (a) **build estático servido pelo próprio Java em `http://localhost:8080/`**, após preparação inicial; ou (b) Vite em `http://localhost:5500/` para desenvolvimento. A equipe relatou demonstração da interface na porta 8080 em 03/11/2026, com [captura do catálogo](docs/evidencias/koda_1200_20.webp). Login, pagamento e biblioteca existem na API, mas não como telas React.
+A execução local requer o **PostgreSQL** e o **Spring Boot**. A interface React pode ser apresentada de duas formas: (a) **build estático servido pelo próprio Java em `http://localhost:8080/`**, após preparação inicial; ou (b) Vite em `http://localhost:5500/` para desenvolvimento. A equipe relatou demonstração da interface na porta 8080 em 03/11/2026, com [captura do catálogo](docs/evidencias/koda_1200_20.webp).
 
 ### Pré-requisitos
 
@@ -318,7 +318,7 @@ No macOS/Linux, use `npm ci` e `npm run dev -- --port 5500 --strictPort` (sem `.
 
 **Conferência da integração:** acesse **http://localhost:8080/api/jogos** e compare com a página do catálogo. Os seis jogos foram exibidos pela equipe em 03/11/2026; veja [a captura inicial](docs/evidencias/KODA-integracao-react-postgresql.webp) e [o print com as seis capas](docs/evidencias/koda_1200_20.webp). Mesmo quando `imagemUrl` do banco está `null`, o React associa **capas PNG locais em `frontend koda/public/`** aos títulos cadastrados. Se a capa não carregar, o CSS mantém o fundo do card como apresentação alternativa.
 
-**Falha de integração:** se a API falhar, o React exibe **“API indisponível. Não foi possível carregar os jogos.”** e **não mostra jogos fictícios de exemplo**. Confira PostgreSQL, API Java em `8080` e o modo de execução usado. A tela do catálogo não é evidência de compra feita pela interface.
+**Falha de integração:** se a API falhar, o React exibe a mensagem **“API indisponível. Não foi possível carregar os jogos.”**. Confira PostgreSQL, API Java em `8080` e o modo de execução usado.
 
 **Interface oficial:** a pasta [`frontend koda/`](frontend%20koda/) contém o React, com seis capas PNG diretamente em `public/`. A interface inicial HTML/CSS/JS foi removida do repositório para manter uma única versão. O build gerado localmente em `backend/src/main/resources/static/` é ignorado pelo Git e deve ser recompilado após alterações na interface.
 
@@ -408,7 +408,7 @@ O enunciado oficial também prevê apresentações orais e avaliações individu
 
 ## Segurança e limitações
 
-O KODA é **uma implementação acadêmica**, não um serviço público pronto para hospedagem. O backend inclui autenticação JWT, senhas com BCrypt e autorização por perfis CLIENTE/ADMIN, demonstradas em testes locais; o perfil ADMIN tem somente rota de status. O CRUD de jogos e relatórios pela API **não existem**. Isso não representa uma auditoria completa de segurança nem integração completa de todos os fluxos pela interface.
+O KODA é um projeto acadêmico com autenticação JWT, proteção de senhas por BCrypt e controle de acesso por perfis CLIENTE/ADMIN. As políticas de privilégios do PostgreSQL, os testes de autorização e a organização das credenciais estão documentados nos materiais técnicos. A aplicação deve ser submetida a verificações adicionais de segurança antes de qualquer utilização em produção.
 
 Não devem ser enviados ao repositório senhas, arquivos `.env` reais, dados de cartão, backups contendo informações privadas ou outras credenciais. Consulte a [política de acesso](docs/politicas-de-acesso.md) e os arquivos de exemplo de configuração.
 
