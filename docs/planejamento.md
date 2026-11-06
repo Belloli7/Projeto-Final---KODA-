@@ -2,8 +2,9 @@
 
 Este documento descreve a **metodologia e as atividades propostas**, não é um painel paralelo de progresso. Para consultar os critérios concluídos e pendentes de Programação II, Engenharia de Software I e Banco de Dados II, use exclusivamente a [matriz de avaliação](matriz-avaliacao.md).
 
-## Metodologia proposta
-Kanban no GitHub Projects, com colunas **Backlog → A fazer → Em desenvolvimento → Em revisão → Concluído**. Cada tarefa deve ter responsável, critério de aceite e issue vinculada; usar pull requests para revisão.
+## Metodologia proposta e acompanhamento comprovado
+
+A equipe propôs Kanban no GitHub Projects, com as colunas **Backlog → A fazer → Em desenvolvimento → Em revisão → Concluído**, mas **não há evidência de que esse quadro tenha sido efetivamente utilizado**. O acompanhamento comprovado no repositório é o **histórico de commits**, os arquivos de entrega e a distribuição informada das responsabilidades. As conversas do WhatsApp foram mencionadas pela equipe como possível registro de coordenação, mas **ainda não foram apresentadas ou conferidas**; não se devem inventar mensagens, tarefas, reuniões ou prazos.
 
 ## Fases
 | Fase | Entregas | Critério de pronto |
@@ -11,8 +12,8 @@ Kanban no GitHub Projects, com colunas **Backlog → A fazer → Em desenvolvime
 | 1. Requisitos | Escopo, RF/RNF, casos de uso | Revisado pelos 4 integrantes |
 | 2. Modelagem | Modelo normalizado e dicionário | Tabelas e chaves coerentes |
 | 3. Banco | Scripts, índices, views, procedures, triggers e perfis | Testes SQL reproduzíveis |
-| 4. Backend | CRUD, autenticação, compra, biblioteca, JavaDoc | Endpoints e testes |
-| 5. Interface | Catálogo React com busca e filtros; demais telas conforme definição docente | Catálogo consumindo dados reais da API; demais interações apenas se exigidas |
+| 4. Backend | Consultas de jogos, cadastro, JWT, pedidos, pagamento, biblioteca e JavaDoc | Endpoints implementados e testes registrados; **não inclui CRUD de jogos por ADMIN** |
+| 5. Interface | Catálogo React com busca, filtros e capas | Catálogo consumindo dados reais da API; professora aceita interface simples segundo relato de 05/11/2026 |
 | 6. ES I | 5 tipos de diagramas e planejamento | Diagramas correspondem à implementação |
 | 7. Entrega | README, artigo UNOESC/ABNT, capturas e ensaio | Checklist validado e revisado |
 
@@ -47,8 +48,8 @@ A lista abaixo é um **backlog proposto**, não prova de que um quadro já está
 | Confirmar o método de acompanhamento e registrar tarefas e prazos | Equipe | Método realmente usado, tarefas, responsáveis e prazos documentados |
 | Conferir casos de uso, requisitos e cinco diagramas UML | Gabriel, com revisão da equipe | Modelos coerentes com os fluxos da entrega e eventuais diferenças registradas |
 | Manter diagrama de classes coerente com o backend | Gabriel, com suporte técnico de Pedro | SVG e PlantUML reproduzem as classes Java existentes |
-| Revisar e demonstrar o catálogo React existente | Gabriel (interface), Pedro (API e banco) | Exibição dos jogos reais e confirmação do escopo aceito pelo professor |
-| Avaliar telas adicionais apenas se forem exigidas | Equipe, conforme disponibilidade | Implementar somente os fluxos solicitados após validação do escopo |
+| Revisar e demonstrar o catálogo React existente | Gabriel (interface), Pedro (API e banco) | Seis jogos reais e capas na interface; orientação docente relatada de interface simples |
+| Conferir o escopo final dos requisitos com a implementação | Equipe, conforme disponibilidade | RF09 marcado como não implementado, RF10 como SQL; demais funções da API e da interface descritas sem promessas adicionais |
 | Preparar artigo no formato UNOESC/ABNT | Alex e Guilherme | Introdução, metodologia, resultados, conclusão e referências revisados |
 | Verificar backend, banco de dados e testes de integração | Pedro, com colaboração da equipe | Cenários funcionais e de erro registrados |
 | Reunir evidências de planejamento e versionamento | Equipe, com apoio documental de Gabriel | Registros reais e links verificáveis, sem inventar quadro ou reuniões |
@@ -72,18 +73,22 @@ Esses pontos orientam a conferência documental; seu **status** é registrado so
 
 ## Histórico verificável de trabalho da equipe
 
-A metodologia Kanban segue **proposta** no início deste documento. Para comprovar as etapas realmente desenvolvidas, o repositório mantém o histórico de commits de código e documentação:
+A metodologia Kanban **permanece uma proposta, sem comprovação de execução em quadro**. Para identificar entregas realmente realizadas, o repositório mantém o histórico de commits de código e documentação:
 
 | Período | Entrega documentada no repositório | Evidência |
 |---|---|---|
 | 20/10/2026 | Modelo físico, testes de permissões e regras do PostgreSQL, backup e restore | [Histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) · [evidências BDII](evidencias/BDII/README.md) |
 | 21/10/2026 | Elaboração de diagramas de casos de uso, sequência, atividades, estados e classes | [Fontes PlantUML](uml/) · [documentação UML](diagrama-classes.md) · histórico de commits |
 | 27–28/10/2026 | Backend Java, testes JUnit, geração de JavaDoc, revisão de documentação e evidências extras | [Backend](../backend/) · [plano de testes](plano-testes.md) · [evidências](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
-| 03/11/2026 | Gabriel publicou interface React; equipe demonstrou localmente o catálogo com seis jogos reais via Spring Boot/PostgreSQL; interface incorporada à `main` e consolidada como `frontend koda` | [Interface React](../frontend%20koda/) · [print da integração](evidencias/KODA-integracao-react-postgresql.webp) · [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) |
+| 03/11/2026 | Gabriel publicou interface React; equipe demonstrou localmente catálogo com seis jogos reais e capas via Spring Boot/PostgreSQL; interface incorporada à `main` e publicada na pasta `frontend koda` | [Interface React](../frontend%20koda/) · [print com capas](evidencias/koda_1200_20.webp) · [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) |
 
-**O que isso prova:** houve etapas de trabalho com artefatos e versionamento verificáveis, autoria da interface React registrada no Git e demonstração local do catálogo com seis jogos reais documentada em captura; existe também divisão nominal das frentes e próximas tarefas. **O que ainda não prova:** execução efetiva de Kanban com cartões movimentados, atribuições registradas no quadro, prazos cumpridos ou reuniões de acompanhamento. Não foram localizadas issues e pull requests no repositório durante a conferência anterior; não se deve inventá-las para cumprir a rubrica.
+**O que isso prova:** houve etapas de trabalho com artefatos e versionamento verificáveis, autoria da interface React registrada no Git e demonstração local do catálogo com seis jogos reais e capas locais documentada em capturas; existe também divisão nominal das frentes e próximas tarefas. **O que ainda não prova:** execução efetiva de Kanban com cartões movimentados, atribuições registradas no quadro, prazos cumpridos ou reuniões de acompanhamento. Não foram localizadas issues e pull requests no repositório durante a conferência anterior; não se deve inventá-las para cumprir a rubrica.
 
 Para demonstrar a metodologia exigida pela professora, a equipe deve documentar apenas fatos sobre **como organizou, priorizou e acompanhou as tarefas ao longo do trabalho**, incluindo evidências de um quadro, mensagens de coordenação, registros de reuniões ou movimentações, caso existam. A **divisão nominal já foi registrada** acima; ainda falta evidência da aplicação do método, e a metodologia deve refletir o que realmente for utilizado. O progresso oficial continua registrado apenas na [matriz de avaliação](matriz-avaliacao.md).
+
+## Revisão documental de escopo (05/11/2026)
+
+Conforme orientação relatada da professora de Programação II, **não serão adicionadas telas React só para repetir a API**, já que a interface pode ser simples e o foco da avaliação está no backend. Os [requisitos](requisitos.md) identificam a diferença entre recursos implementados e funcionalidades inicialmente imaginadas, em especial o **RF09, que não contém CRUD administrativo**, e o **RF10, implementado apenas como relatórios SQL**. Isso não altera o histórico de tarefas executadas nem comprova uso de Kanban.
 
 ## Roteiro para apresentação oral
 

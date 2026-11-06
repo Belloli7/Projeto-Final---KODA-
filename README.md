@@ -25,22 +25,21 @@ Campus São Miguel do Oeste · 2026/02
 
 ## Visão geral
 
-O **KODA** é uma plataforma web de **distribuição digital simulada de jogos**. A proposta é concentrar a experiência de descoberta, compra e organização da biblioteca pessoal em uma interface única, com uma estrutura administrativa e um banco de dados relacional para apoiar as operações do sistema.
+O **KODA** é uma plataforma acadêmica de **distribuição simulada de jogos digitais**. A implementação entregue reúne um **catálogo web React**, integrado à API Java e ao PostgreSQL, e **operações de cadastro, autenticação, pedidos, pagamentos fictícios e biblioteca pela API**. A administração de jogos e a emissão de relatórios por interface web foram propostas originalmente, mas não estão implementadas.
 
 O projeto foi idealizado como trabalho integrado de três disciplinas da Ciência da Computação na UNOESC. A aplicação usa **React, TypeScript, HTML e CSS** na interface, **Java com Spring Boot** na API e **PostgreSQL** para persistência, consultas, regras de integridade e auditoria.
 
 > **Escopo acadêmico:** os jogos, licenças e pagamentos são fictícios. O KODA não processa cobranças reais, não coleta dados de cartão e ainda **não está pronto para uso em produção**.
 
-### O que o KODA pretende oferecer
+### O que foi implementado
 
-| Para visitantes e clientes | Para administradores | Para a equipe técnica |
+| Camada | Entrega verificada no repositório | Limites |
 |---|---|---|
-| Explorar o catálogo de jogos | Gerenciar títulos e categorias | Modelar e consultar dados relacionais |
-| Buscar títulos e consultar detalhes | Acompanhar vendas e relatórios | Aplicar regras de integridade e auditoria |
-| Criar conta e acessar sua biblioteca | Consultar indicadores de negócio | Testar usuários, permissões e recuperação |
-| Montar carrinho e simular compras | Controlar disponibilidade do catálogo | Fazer backup e restauração controlada |
+| **React** | Catálogo de seis jogos reais, capas locais PNG, pesquisa, categorias, descrições e preços | Não inclui formulários de cadastro/login, carrinho, pagamento, histórico ou biblioteca |
+| **API Java / Spring Boot** | Consulta de catálogo e detalhes; cadastro com BCrypt; login JWT; perfis CLIENTE/ADMIN; criação/listagem de pedidos; pagamento simulado; consulta à biblioteca | ADMIN só tem rota de status/autorização; não há CRUD administrativo de jogos nem endpoint de relatórios |
+| **PostgreSQL** | Modelo relacional, JOINs/VIEWs, auditoria, procedures, triggers, permissões e procedimentos de backup/restore | Relatórios são consultados por SQL (DBeaver/psql), não pela interface |
 
-As funcionalidades completas representam o **escopo planejado**, não recursos inteiramente finalizados. A situação atual está discriminada a seguir.
+Conforme orientação da professora relatada pela equipe em **05/11/2026**, uma interface simples é suficiente quando o backend contempla os critérios acadêmicos. Essa informação não substitui a avaliação final nem significa que todas as funcionalidades inicialmente idealizadas tenham sido implementadas. Consulte [requisitos e limites verificados](docs/requisitos.md).
 
 ## Acompanhamento do projeto
 
@@ -54,24 +53,24 @@ As capturas demonstram resultados locais de testes da equipe; nenhuma nota docen
 
 ### Requisitos funcionais
 
-O projeto organiza suas funcionalidades em **12 requisitos funcionais (RF)**. A terminologia abaixo acompanha a especificação do repositório.
+Os identificadores **RF01–RF12** foram mantidos para rastreabilidade com os diagramas produzidos durante a modelagem. O quadro resume **o que o código realmente entrega**, não uma lista de promessas:
 
-| ID | Requisito previsto no escopo |
+| ID | Implementação efetiva |
 |:---:|---|
-| RF01 | Cadastro de usuários com e-mail único e senha protegida |
-| RF02 | Autenticação, sessão e controle de perfil |
-| RF03 | Catálogo de jogos ativos com busca e filtros |
-| RF04 | Página e API de detalhes de jogos |
-| RF05 | Carrinho e pedidos com itens e preços registrados |
-| RF06 | Simulação de pagamento e atualização de pedidos |
-| RF07 | Biblioteca dos jogos adquiridos por usuário |
-| RF08 | Histórico de pedidos e valores |
-| RF09 | Gerenciamento de jogos pelo administrador |
-| RF10 | Relatórios gerenciais com JOINs e VIEWs |
-| RF11 | Auditoria das alterações em pagamentos |
-| RF12 | Backup e recuperação de dados |
+| RF01 | Cadastro de clientes pela API, com hash BCrypt |
+| RF02 | Login JWT e controle de perfis pela API, **sem logout dedicado** |
+| RF03 | Catálogo API; pesquisa e filtros feitos no React |
+| RF04 | Consulta de detalhes de jogo pela API, **sem página individual React** |
+| RF05 | Criação de pedido com lista de jogos pela API, **sem carrinho visual** |
+| RF06 | Pagamento simulado aprovado ou recusado por validações da API/SQL |
+| RF07 | Biblioteca vinculada à compra aprovada, consultada pela API |
+| RF08 | Histórico de pedidos do cliente pela API |
+| RF09 | **Previsto, não implementado:** CRUD administrativo de jogos |
+| RF10 | Relatórios SQL com JOINs e VIEWs no PostgreSQL, **sem tela nem endpoint** |
+| RF11 | Auditoria de pagamentos por trigger no PostgreSQL |
+| RF12 | Backup e restauração por procedimentos técnicos do banco |
 
-**Nota:** esta tabela descreve o escopo de requisitos, não o andamento de implementação. Consulte a [matriz de avaliação](docs/matriz-avaliacao.md) para o progresso e os [requisitos completos](docs/requisitos.md) para critérios de aceite e regras de negócio.
+Consulte [a especificação com limites e rastreabilidade](docs/requisitos.md) e a [matriz de avaliação das disciplinas](docs/matriz-avaliacao.md).
 
 ### Requisitos não funcionais
 
@@ -98,7 +97,7 @@ O projeto organiza suas funcionalidades em **12 requisitos funcionais (RF)**. A 
 5. Uma compra aprovada deve liberar o jogo na biblioteca do cliente, sem duplicar registros.
 6. O acesso a pedidos, biblioteca e administração depende do perfil e do usuário autenticado.
 
-As restrições do banco cobrem **parte** dessas regras. O backend já implementa autenticação JWT e controles de acesso para as rotas protegidas; os fluxos correspondentes ainda precisam de integração na interface React e validação final do projeto. Mais detalhes em [requisitos e regras de negócio](docs/requisitos.md).
+As restrições SQL e os serviços Java implementam as regras descritas no escopo verificado. Por decisão de escopo relatada pela equipe, **não é necessário reproduzir todas as funcionalidades da API em telas React**. A autorização ADMIN existe, mas **não** há rota administrativa para alterar jogos. Mais detalhes em [requisitos e regras de negócio](docs/requisitos.md).
 
 ---
 
@@ -222,7 +221,7 @@ Projeto-Final---KODA-/
 
 ## Instalação e execução
 
-A execução local é dividida em três partes: **banco de dados**, **API Java** e **interface React**. A integração do **catálogo React → Spring Boot → PostgreSQL** foi demonstrada localmente com os seis jogos reais em 03/11/2026; outras telas e fluxos, como login e compras pela interface, ainda não foram integrados. [Evidência do catálogo](docs/evidencias/KODA-integracao-react-postgresql.webp).
+A execução local requer o **PostgreSQL** e o **Spring Boot**. A interface React pode ser apresentada de duas formas: (a) **build estático servido pelo próprio Java em `http://localhost:8080/`**, após preparação inicial; ou (b) Vite em `http://localhost:5500/` para desenvolvimento. A equipe relatou demonstração da interface na porta 8080 em 03/11/2026, com [captura do catálogo](docs/evidencias/koda_1200_20.webp). Login, pagamento e biblioteca existem na API, mas não como telas React.
 
 ### Pré-requisitos
 
@@ -301,9 +300,11 @@ No Windows PowerShell, as variáveis podem ser definidas com `$env:DB_HOST="loca
 
 As rotas de cadastro, login e catálogo são públicas; as demais exigem autenticação JWT e as permissões previstas em `SecurityConfig.java`. A API usa, por padrão, `http://localhost:8080`. As consultas de jogos precisam de uma conexão PostgreSQL válida.
 
-### 4. Iniciar o front-end React (interface do Gabriel)
+### 4. Abrir a interface React (interface do Gabriel)
 
-Com o PostgreSQL ativo e a API Spring Boot executando na porta **8080**, abra **outro terminal**, a partir da raiz do repositório, e entre no projeto React:
+**Modo recomendado para demonstrar pelo Eclipse (sem PowerShell a cada uso):** na primeira preparação após atualizar os arquivos do GitHub, execute o arquivo [`PREPARAR-KODA-PARA-ECLIPSE.cmd`](PREPARAR-KODA-PARA-ECLIPSE.cmd) na raiz do projeto. Ele instala dependências se preciso, compila o React e copia `dist/` para recursos estáticos do Spring Boot. Em seguida, no Eclipse, atualize o projeto com **F5**, execute `KodaApplication.java` e abra **http://localhost:8080/**. É preciso manter o PostgreSQL funcionando. Após alterar o React ou suas capas, execute novamente o preparo. Consulte o [passo a passo](docs/abrir-interface-pelo-eclipse.md). A equipe relatou que a página abriu com esse procedimento; não houve teste remoto do assistente no Windows.
+
+**Alternativa para desenvolvimento com Vite (porta 5500):** com PostgreSQL e Spring Boot ativos, execute:
 
 ```powershell
 cd "frontend koda"
@@ -315,11 +316,11 @@ No macOS/Linux, use `npm ci` e `npm run dev -- --port 5500 --strictPort` (sem `.
 
 **Por que a porta 5500?** O controlador Java de jogos permite CORS para `http://localhost:5500` e `http://127.0.0.1:5500`. A porta padrão 5173 do Vite ainda não está liberada no backend. A interface solicita `GET http://localhost:8080/api/jogos` e apresenta título, descrição, preço e categorias dos jogos ativos do PostgreSQL.
 
-**Conferência da integração:** acesse **http://localhost:8080/api/jogos** e compare com o catálogo React. No teste local de 03/11/2026, os seis jogos cadastrados foram exibidos no React. Veja o [print da integração](docs/evidencias/KODA-integracao-react-postgresql.webp). O campo `imagemUrl` dos jogos cadastrados estava vazio; por isso, a interface apresenta fundos gráficos em vez de capas reais.
+**Conferência da integração:** acesse **http://localhost:8080/api/jogos** e compare com a página do catálogo. Os seis jogos foram exibidos pela equipe em 03/11/2026; veja [a captura inicial](docs/evidencias/KODA-integracao-react-postgresql.webp) e [o print com as seis capas](docs/evidencias/koda_1200_20.webp). Mesmo quando `imagemUrl` do banco está `null`, o React associa **capas PNG locais em `frontend koda/public/`** aos títulos cadastrados. Se a capa não carregar, o CSS mantém o fundo do card como apresentação alternativa.
 
-Se aparecer **“API indisponível. Mostrando jogos de exemplo”**, o frontend está exibindo dados de demonstração: verifique o PostgreSQL, a API em `8080` e a execução do React na porta `5500`. Essa mensagem **não comprova** comunicação com o banco.
+**Falha de integração:** se a API falhar, o React exibe **“API indisponível. Não foi possível carregar os jogos.”** e **não mostra jogos fictícios de exemplo**. Confira PostgreSQL, API Java em `8080` e o modo de execução usado. A tela do catálogo não é evidência de compra feita pela interface.
 
-**Interface oficial:** a pasta [`frontend koda/`](frontend%20koda/) contém o frontend React usado no teste integrado. A interface inicial em HTML/CSS/JS foi removida do repositório para manter uma única versão.
+**Interface oficial:** a pasta [`frontend koda/`](frontend%20koda/) contém o React, com seis capas PNG diretamente em `public/`. A interface inicial HTML/CSS/JS foi removida do repositório para manter uma única versão. O build gerado localmente em `backend/src/main/resources/static/` é ignorado pelo Git e deve ser recompilado após alterações na interface.
 
 ### 5. Backup e restauração
 
@@ -348,7 +349,7 @@ Há scripts de apoio em [`scripts/`](scripts/), e a equipe também documentou ex
 
 ## Documentação e entregas
 
-O enunciado da UNOESC determina a entrega disponibilizada pelo **README do repositório**, com títulos e listas em Markdown, além de um **artigo no modelo da instituição**, conforme as normas metodológicas da ABNT. O conjunto deve contemplar telas, scripts, modelo relacional, UML, SQL dos relatórios, dicionário de dados, modelo de negócio e conclusões.
+Segundo o comunicado do professor de Banco de Dados II, o **artigo final deve constar no README do repositório em Markdown**, seguindo o modelo de artigo UNOESC e as orientações metodológicas aplicáveis. Este README **ainda é a documentação técnica e o índice das evidências, não o artigo final completo**. O texto acadêmico, especialmente resultados, discussões, conclusões e referências, deve ser consolidado com a equipe antes da entrega, incluindo telas, scripts, modelo relacional, UML, relatórios e dicionário. Veja [roteiro do artigo](docs/artigo/roteiro-artigo.md).
 
 ### Engenharia de Software I
 
@@ -407,7 +408,7 @@ O enunciado oficial também prevê apresentações orais e avaliações individu
 
 ## Segurança e limitações
 
-O KODA é **uma implementação acadêmica**, não um serviço público pronto para hospedagem. O backend já inclui autenticação JWT, senhas com BCrypt e autorização por perfis CLIENTE/ADMIN, demonstradas em testes locais. Isso não representa uma auditoria completa de segurança nem a integração final do frontend.
+O KODA é **uma implementação acadêmica**, não um serviço público pronto para hospedagem. O backend inclui autenticação JWT, senhas com BCrypt e autorização por perfis CLIENTE/ADMIN, demonstradas em testes locais; o perfil ADMIN tem somente rota de status. O CRUD de jogos e relatórios pela API **não existem**. Isso não representa uma auditoria completa de segurança nem integração completa de todos os fluxos pela interface.
 
 Não devem ser enviados ao repositório senhas, arquivos `.env` reais, dados de cartão, backups contendo informações privadas ou outras credenciais. Consulte a [política de acesso](docs/politicas-de-acesso.md) e os arquivos de exemplo de configuração.
 

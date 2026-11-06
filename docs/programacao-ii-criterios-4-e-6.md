@@ -47,7 +47,7 @@ Essas observações são de **manutenibilidade**, não falhas de compilação id
 
 ## Limites e próximos passos
 
-- O **frontend está intencionalmente fora desta revisão**; a integração de interface permanece como tarefa do critério 1.
+- O **frontend esteve intencionalmente fora da revisão estática original (27/10)**. Posteriormente, a equipe demonstrou o catálogo React integrado ao backend e ao PostgreSQL, e relatou orientação docente de que **uma interface simples é suficiente**, desde que o backend seja avaliado. A API não possui CRUD de jogos por ADMIN (RF09) nem endpoints de relatórios (RF10, disponível somente em SQL). Consulte [requisitos revisados](requisitos.md); isso não invalida as dez evidências do critério 6.
 - A revisão do critério 4 é **estática**, baseada nas classes publicadas; organização adequada não equivale a nota garantida.
 - O critério 6 tem **implementação verificável no código e dez evidências PNG publicadas**; a apresentação pode utilizar as capturas existentes.
 - A equipe já apresentou saída Maven com **5 testes aprovados, 0 falhas, 0 erros e `BUILD SUCCESS`** em 27/10/2026. Uma nova execução limpa próxima à entrega é opcional para confirmar o estado atual, sem alterar o código.

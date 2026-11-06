@@ -32,3 +32,5 @@ As ligações entre cliente, pedidos, itens, jogos e pagamentos são **conceitua
 As classes, atributos e dependências principais foram comparados com os arquivos Java publicados no GitHub. O diagrama foi atualizado tanto em SVG quanto em PlantUML. O material do critério 5 permanece produzido e agora está alinhado às entidades efetivamente implementadas. A aceitação acadêmica final e eventual revisão de aderência à integração frontend continuam sendo assuntos de avaliação docente.
 
 **Controle de progresso:** consultar exclusivamente a [matriz de avaliação](matriz-avaliacao.md). Este arquivo descreve o artefato, não mantém um segundo checklist.
+
+**Escopo de API conferido em 05/11/2026:** o diagrama representa as classes e dependências Java realmente existentes; isso não implica CRUD de jogos por ADMIN (RF09), endpoint de relatórios (RF10) ou telas React de compra/biblioteca. Esses limites estão em [requisitos.md](requisitos.md). A revisão documental não altera a modelagem de classes já conferida.

@@ -18,3 +18,14 @@
 13. Referências bibliográficas.
 
 A documentação deste repositório fornece material-base. Inclua somente resultados realmente executados, imagens reais e verificações realizadas.
+
+## Delimitação do relato acadêmico (revisão 05/11/2026)
+
+- Descrever a **interface React como catálogo integrado** com capas locais e a aplicação Java/Spring Boot como **API com cadastro, JWT, pedidos, pagamento e biblioteca**. Não afirmar que essas operações possuem telas web.
+- Descrever **RF09 como funcionalidade administrativa originalmente proposta e não implementada**, limitando a rota ADMIN existente à conferência de permissão.
+- Descrever **RF10 como relatórios SQL executáveis em DBeaver/psql**, sem painel ou endpoint.
+- Explicar que o diagrama de casos de uso e os diagramas de compra preservam **modelos conceituais da etapa de Engenharia de Software I**; as limitações estão documentadas em [requisitos](../requisitos.md) e [casos de uso](../casos-de-uso.md).
+- Em Banco de Dados II, citar os testes **relatados pela equipe** e suas capturas reais, sem insinuar que o assistente os executou novamente.
+- A professora de Programação II, conforme informação da equipe, admite **interface simples e foco no backend**. Não transformar essa informação em aprovação formal de todos os critérios.
+- A conclusão deve relatar resultados reais e limitações; **não inventar** referências acadêmicas, dados, reuniões Kanban ou testes.
+- O artigo completo em Markdown no README principal **ainda precisa ser redigido e aprovado pela equipe**, com modelo UNOESC e orientações ABNT; este roteiro não é o artigo final.

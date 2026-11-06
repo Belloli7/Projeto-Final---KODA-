@@ -23,3 +23,5 @@ O nó inicial UML indica a criação do pedido com estado `ABERTO`. As transiç�
 ## Situação documental
 
 **Critério 4 de Engenharia de Software I — diagrama de estados:** elaborado, conferido visualmente pela equipe e salvo em SVG e PlantUML editável. O teste de regras de estado via procedures foi informado pela equipe no contexto de BDII. A avaliação final do artefato compete ao professor.
+
+**Escopo de execução (05/11/2026):** as transições representam regras reais da procedure SQL e do backend, não um fluxo de compra demonstrado pela interface React. O endpoint Java de pagamento aprova uma compra simulada elegível; o cancelamento é documentado como stored procedure no PostgreSQL, sem endpoint de cancelamento no backend atual. Consulte [requisitos.md](requisitos.md).
