@@ -2,7 +2,10 @@
 -- Duas Stored Procedures exigidas em Banco de Dados II (PostgreSQL).
 -- Codigo de criacao e consultas de conferencia confirmados pela equipe no DBeaver.
 -- Execute uma procedure inteira por vez (incluindo $$;) ou use Alt+X no arquivo inteiro.
--- As procedures sao criadas aqui, mas ainda precisam de testes com pedidos ficticios.
+-- Criacao e testes com pedidos ficticios ja registrados pela equipe no DBeaver.
+-- Os cenarios documentados incluem confirmacao, cancelamento e recusas esperadas.
+-- Ver: docs/plano-testes.md e docs/evidencias/BDII/README.md.
+-- Nao houve nova execucao de testes nesta revisao documental (05/11/2026).
 
 -- PROCEDURE 1: confirmar pagamento de pedido aberto, com itens e valores corretos.
 CREATE OR REPLACE PROCEDURE sp_confirmar_pagamento(
@@ -136,4 +139,5 @@ ORDER BY routine_name;
 
 -- IMPORTANTE: A seguranca tambem depende de restringir UPDATE direto
 -- sobre pedido/pagamento, conforme sql/07_permissoes.sql.
--- Verificar autorizacoes e resultados com dados ficticios antes da entrega.
+-- A equipe registrou testes de autorizacao e cenarios ficticios no plano de testes.
+-- Ao reproduzir, usar banco de desenvolvimento e conferir os resultados novamente.

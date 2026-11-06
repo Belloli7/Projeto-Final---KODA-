@@ -86,6 +86,9 @@ WHERE tgname IN (
 AND NOT tgisinternal
 ORDER BY tgname;
 
--- Criacao confirmada pela equipe; testes de comportamento ainda pendentes.
+-- Criacao e testes de comportamento registrados pela equipe no DBeaver (outubro/2026).
+-- Conferidos eventos de INSERT/UPDATE na auditoria e liberacao de jogos apos pedido PAGO.
+-- Resultados e capturas: docs/plano-testes.md e docs/evidencias/BDII/README.md.
+-- Nao houve nova execucao de testes nesta revisao documental (05/11/2026).
 -- Alteracoes de estado devem ocorrer por procedures autorizadas,
 -- nao por UPDATE direto de perfis operacionais.

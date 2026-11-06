@@ -1,69 +1,74 @@
-# 📋 Requisitos do Sistema — KODA
+# Requisitos e escopo efetivamente entregue — KODA
 
-> **Versão inicial (2026/02).** Estes requisitos foram propostos a partir da descrição do KODA feita pela equipe. **Não são uma transcrição do enunciado dos professores**, que define os critérios das disciplinas. As funcionalidades precisam ser implementadas, testadas e revistas durante o desenvolvimento.
+> **Revisão documental em 05/11/2026.** Esta especificação distingue o **escopo inicialmente proposto** da **implementação existente** no repositório. Os requisitos elaborados pela equipe não são uma transcrição literal da rubrica das três disciplinas. Conforme orientação da professora relatada pela equipe, a interface pode ser simples, com foco na implementação do backend. Essa orientação não equivale a uma avaliação ou nota final.
 
-## 1. Visão do sistema e modelo de negócio
+## 1. Modelo de negócio e arquitetura
 
-O **KODA** é uma plataforma web acadêmica para venda **simulada** de jogos digitais e gerenciamento de biblioteca pessoal. Não há pagamento real, armazenamento de dados de cartão nem distribuição de licenças reais.
+O **KODA** é um protótipo acadêmico de catálogo e compra **simulada** de jogos digitais. O visitante navega pelo catálogo no React; a API Java/Spring Boot disponibiliza cadastro, autenticação JWT, consultas, pedidos, pagamento simulado e biblioteca do cliente. O PostgreSQL armazena jogos, categorias, usuários, pedidos, itens, pagamentos, biblioteca e auditoria, além de fornecer relatórios, regras de integridade e rotinas de recuperação.
 
-**Atores:** Visitante (pesquisa produtos/cadastra conta); Cliente (consulta, compra e acessa biblioteca); Administrador (mantém catálogo e consulta relatórios); Operador técnico (backup/restore e auditoria do banco).
+- **Visitante:** consulta o catálogo React, busca e filtra jogos; pode cadastrar conta pela API.
+- **Cliente:** autentica-se pela API com JWT, cria pedidos, simula pagamentos e consulta pedidos e biblioteca **pela API**, não pela tela React atual.
+- **Administrador:** autentica-se e demonstra autorização por perfil no endpoint `GET /api/admin/status`. Não possui CRUD administrativo de jogos na implementação atual.
+- **Operação/auditoria do banco:** executa consultas SQL, relatórios, verificações de privilégios, backup e restore por ferramentas de banco de dados. Não há painel web de relatórios.
 
-## 2. Requisitos funcionais (RF)
+A interface React apresenta catálogo, capas locais, preços, descrições, pesquisa textual e filtros de categorias. **Não há carrinho visual, tela de login, tela de pagamento, tela de biblioteca nem painel administrativo React.** Isso não impede o uso e os testes dos respectivos endpoints já implementados.
 
-Os RFs especificam **o que o sistema deve fazer**. Esta seção preserva os critérios de aceite originais e não representa o andamento atual: consulte exclusivamente a [matriz de avaliação](matriz-avaliacao.md) para o progresso das disciplinas. O catálogo React já foi demonstrado com dados reais em 03/11/2026 ([evidência](evidencias/KODA-integracao-react-postgresql.webp)).
+## 2. Rastreabilidade dos requisitos funcionais originais (RF01–RF12)
 
-| Código | Requisito | Ator | Prioridade | Critério de aceite |
-|:--:|---|---|:--:|---|
-| RF01 | Cadastrar cliente com nome, e-mail e senha. | Visitante | Alta | Cadastro válido persiste; e-mail duplicado é recusado; senha armazenada apenas como hash. |
-| RF02 | Autenticar e encerrar sessões conforme perfil. | Cliente/Admin | Alta | Login válido permite acesso; senha inválida é recusada; usuário comum não acessa área admin. |
-| RF03 | Listar jogos ativos e pesquisar por título/categoria. | Todos | Alta | Listagem e busca retornam jogos esperados; jogos desativados não aparecem. |
-| RF04 | Mostrar página de detalhes do jogo. | Todos | Alta | Título, preço, descrição, categorias e imagem são mostrados; ID inválido retorna erro adequado. |
-| RF05 | Montar carrinho e registrar pedido com seus itens. | Cliente | Alta | Pedido tem ao menos 1 item e total calculado; preço histórico preservado. |
-| RF06 | Simular aprovação ou recusa do pagamento. | Cliente | Alta | Aprovação altera pedido para PAGO; aprovação duplicada/inválida é recusada; sem cobrança real. |
-| RF07 | Disponibilizar jogos comprados na biblioteca pessoal. | Cliente | Alta | Após pedido pago, jogos aparecem para o dono sem duplicar. |
-| RF08 | Consultar histórico de pedidos com valores e status. | Cliente | Média | Cliente visualiza apenas seus próprios pedidos. |
-| RF09 | Cadastrar, editar e desativar jogos no painel. | Administrador | Alta | Apenas administradores alteram catálogo; dados e preços são validados. |
-| RF10 | Consultar relatórios de vendas, faturamento e jogos mais vendidos. | Administrador | Alta | Resultados coerentes com vendas pagas, usando **JOINs e VIEWs**. |
-| RF11 | Registrar auditoria de inserção/alteração de pagamentos. | Auditor técnico | Média | Cada evento registra operação, status anterior/novo, data e usuário do banco. |
-| RF12 | Gerar backup e restaurar banco de teste. | Operador técnico | Alta | Backup criado e restauração verificada em base separada. |
+Os códigos originais foram **preservados** para manter a ligação com os casos de uso e os diagramas. A coluna de implementação retrata o código publicado; os testes realizados pela equipe estão em [plano de testes](plano-testes.md) e [evidências](evidencias/). O acompanhamento avaliativo permanece exclusivamente na [matriz](matriz-avaliacao.md).
+
+| Código | Necessidade do modelo inicial | Implementação efetiva e limite |
+|:--:|---|---|
+| **RF01** | Cadastrar clientes | `POST /api/usuarios`: nome, e-mail e senha; validações, e-mail único e hash BCrypt no PostgreSQL. **Sem formulário React.** |
+| **RF02** | Autenticar e controlar perfil | `POST /api/usuarios/login` gera JWT; `GET /api/usuarios/me` identifica usuário; `SecurityConfig` protege rotas por CLIENTE/ADMIN. **Não existe endpoint de logout/sessão revogável no servidor**: autenticação é stateless com token. |
+| **RF03** | Consultar e pesquisar jogos ativos | `GET /api/jogos` retorna jogos ativos do PostgreSQL; o **React** pesquisa por título/descrição e filtra categorias **localmente** sobre a lista recebida. Não há endpoint específico de pesquisa. |
+| **RF04** | Detalhar um jogo | `GET /api/jogos/{id}` retorna jogo ativo ou HTTP 404. A informação de descrição/preço/categorias é exibida nos cards; **não existe página React individual de detalhes**. |
+| **RF05** | Selecionar jogos e registrar pedido | `POST /api/pedidos` recebe `jogoIds`, valida itens únicos/ativos, grava pedido e itens e calcula o total. **Não existe carrinho visual** na interface. |
+| **RF06** | Pagamento simulado | `POST /api/pedidos/{pedidoId}/pagamento`: valida proprietário/estado, registra pagamento, chama `sp_confirmar_pagamento` e aprova compra fictícia. Pedidos inválidos ou pagamento repetido são **recusados por erro**, não há fluxo de cartão ou escolha de aprovação/recusa por tela. |
+| **RF07** | Biblioteca do cliente | Trigger `tg_liberar_biblioteca` vincula os jogos após pedido pago; `GET /api/biblioteca` busca jogos do cliente autenticado. **Não existe tela React da biblioteca**; a persistência foi conferida no PostgreSQL. |
+| **RF08** | Histórico do cliente | `GET /api/pedidos` lista pedidos pertencentes ao titular do JWT, com status e valor. **Sem tela React de histórico.** |
+| **RF09** | Cadastrar, editar e desativar jogos pelo administrador | **Previsto no escopo inicial, mas NÃO implementado.** O `AdminController` contém apenas `GET /api/admin/status` para testar autorização. Não há endpoints administrativos de criação/edição/desativação e não se afirma que esse CRUD exista. A necessidade de ampliá-lo depende do escopo acadêmico exigido. |
+| **RF10** | Relatórios de vendas/faturamento/jogos mais vendidos | **Realizado no PostgreSQL**, com JOINs, três VIEWs e consultas em [`sql/08_relatorios.sql`](../sql/08_relatorios.sql), executáveis no DBeaver/psql. **Não existe endpoint REST ou painel administrativo** para relatórios. |
+| **RF11** | Auditoria de pagamentos | `fn_auditar_pagamento`/`tg_auditar_pagamento` registram INSERT e UPDATE de status na tabela `auditoria_pagamento`; consultas e privilégios SQL documentados. |
+| **RF12** | Backup e restauração | Política em [backup-restore.md](backup-restore.md), scripts de apoio e teste relatado de restauração no banco separado `koda_restauracao`. É operação técnica no PostgreSQL, **não funcionalidade da interface**. |
+
+**Delimitação do escopo final documentado:** RF01–RF08 têm implementação na API e/ou no React nos limites acima; RF09 permanece registrado como proposta **não implementada**; RF10–RF12 são recursos de Banco de Dados II e de operação, não funcionalidades administrativas web. Nenhuma funcionalidade ausente foi renomeada para parecer concluída.
 
 ## 3. Requisitos não funcionais (RNF)
 
-RNFs definem **qualidade, tecnologia, segurança, manutenção e evidências** do projeto. Para a avaliação de atendimento, use a [matriz de avaliação](matriz-avaliacao.md), sem duplicar aqui um painel de progresso.
+| Código | Categoria | Implementação / conferência |
+|:--:|---|---|
+| RNF01 | Java/POO | Java 17+, encapsulamento, herança e polimorfismo em `Usuario`, `Cliente`, `Administrador`; testes JUnit documentados. |
+| RNF02 | Organização e JavaDoc | Camadas controller/service/repository/model/config; JavaDoc gerado em `backend/docs/javadoc/`. |
+| RNF03 | Persistência | PostgreSQL com 9 tabelas, constraints, índices e VIEWs; validações físicas registradas. |
+| RNF04 | Integridade | Transações Spring, duas triggers e duas procedures SQL; cenários de teste relatados e evidenciados. |
+| RNF05 | Proteção de credenciais | BCrypt, JWT, arquivos locais de configuração fora do Git. Não implica auditoria de segurança nem prontidão para produção. |
+| RNF06 | Acesso por perfis | CLIENTE e ADMIN na API; usuários, grupos e GRANTs no PostgreSQL. O ADMIN **não gerencia jogos pela API**. |
+| RNF07 | Interface | Catálogo React e mensagens de carregamento/erro; **não há comprovação completa de responsividade/acessibilidade** no plano de testes. |
+| RNF08 | Recuperação | Política e procedimentos de backup/restore; restauração de teste registrada, log integral ainda não anexado. |
+| RNF09 | Versionamento | Commits e documentação publicados no GitHub. |
+| RNF10 | Testes | Testes JUnit, SQL e evidências da API; a execução de todos os fluxos pela interface React **não foi demonstrada**. |
+| RNF11 | Entrega acadêmica | Diagramas UML já elaborados; artigo no modelo UNOESC/ABNT e apresentação são etapas da entrega, ainda não comprovadamente finalizadas. |
 
-| Código | Categoria | Requisito não funcional | Como verificar |
-|:--:|---|---|---|
-| RNF01 | Linguagem / POO | Backend em Java 17+, usando encapsulamento, herança e polimorfismo. | Revisão de classes, testes POO. |
-| RNF02 | Manutenibilidade | Padrão de nomes Java, separação de camadas e documentação **JavaDoc**. | Análise do código e JavaDoc gerado. |
-| RNF03 | Persistência | PostgreSQL, modelo normalizado, PK/FK, UNIQUE, CHECK, índices e VIEWs. | Execução e testes dos scripts. |
-| RNF04 | Consistência | Duas ou mais triggers e duas procedures para regras de integridade/transações. | Testes de sucesso e erro. |
-| RNF05 | Segurança | Senhas protegidas, nenhuma credencial no Git e dados sensíveis não expostos. | Testar autenticação, acesso e revisão. |
-| RNF06 | Autorização | Acesso controlado na API e no banco por usuários, roles/grupos e privilégios. | Casos de acesso permitido/negado. |
-| RNF07 | Interface | Interface responsiva, navegável por teclado, com mensagens claras. | Teste em desktop/mobile e acessibilidade básica. |
-| RNF08 | Recuperação | Procedimento de backup e restore documentado e reproduzível. | Restore verificado em banco de teste. |
-| RNF09 | Versionamento | GitHub com commits compreensíveis, README organizado e documentação rastreável. | Inspeção de histórico e arquivos. |
-| RNF10 | Testabilidade | Testes de POO, banco, API e fluxos de compra com resultados documentados. | Evidências no [plano de testes](plano-testes.md). |
-| RNF11 | Documentação | Casos de uso, sequência, atividades, estado, classes, artigo UNOESC/ABNT e anexos. | Inspeção dos artefatos e [rubrica](matriz-avaliacao.md). |
+## 4. Regras de negócio verificáveis
 
-## 4. Regras de negócio
+- **RN01:** o e-mail de usuário é único e a senha é persistida como hash BCrypt.
+- **RN02:** o catálogo e os pedidos consideram apenas jogos ativos.
+- **RN03:** `sp_confirmar_pagamento` exige pedido com itens; a API rejeita pedido vazio.
+- **RN04:** total do pagamento e do pedido deve corresponder aos valores dos itens registrados.
+- **RN05:** aprovação exige pagamento `PENDENTE` e pedido `ABERTO`; repetição não é permitida.
+- **RN06:** aprovação muda pedido para `PAGO`, registra auditoria e libera jogos na biblioteca sem duplicidade por `ON CONFLICT`.
+- **RN07:** `sp_cancelar_pedido` permite cancelar apenas pedido `ABERTO`.
+- **RN08:** pedidos e biblioteca são consultados por ID de usuário retirado do JWT validado; `/api/admin/status` é restrita ao papel ADMIN. **A antiga previsão “só ADMIN altera o catálogo” não foi implementada porque não há rota de alteração.**
 
-- **RN01:** e-mail de conta deve ser único, com senha armazenada como hash adequado.
-- **RN02:** apenas jogos ativos podem ser vendidos; jogos inativos não aparecem no catálogo.
-- **RN03:** pedido só pode ser confirmado se possuir um ou mais itens.
-- **RN04:** o valor total deve coincidir com a soma dos preços registrados nos itens.
-- **RN05:** apenas pagamento PENDENTE de pedido ABERTO pode ser aprovado.
-- **RN06:** aprovação deve marcar o pedido PAGO e liberar jogos na biblioteca sem duplicatas.
-- **RN07:** pedido PAGO não pode ser cancelado pela procedure de cancelamento simples.
-- **RN08:** o cliente acessa apenas os próprios pedidos/biblioteca, e só o administrador altera o catálogo.
+Essas regras são uma descrição do código e das rotinas SQL existentes; a verificação de segurança completa e a aceitação acadêmica são temas distintos.
 
-> As restrições SQL fornecem **parte** dessas garantias e o backend Java já possui endpoints de cadastro, login JWT, pedidos, pagamento simulado e biblioteca. A demonstração do React em 03/11/2026 cobriu o **catálogo**, não os fluxos de compra pela interface. A aceitação acadêmica depende do professor.
+## 5. Referências e limites dos artefatos
 
-## 5. Rastreabilidade
+- [Controllers e serviços Java](../backend/src/main/java/br/edu/unoesc/koda/) — implementação da API.
+- [Interface React](../frontend%20koda/src/App.tsx) e [capas em `public/`](../frontend%20koda/public/) — catálogo demonstrado.
+- [Casos de uso](casos-de-uso.md) e [diagramas UML](uml/) — modelos criados durante o projeto; **alguns representam fluxos conceituais ou inicialmente planejados**, devidamente identificados na documentação.
+- [Modelo relacional](modelo-relacional.md), [dicionário](dicionario-de-dados.md), [relatórios](relatorios.md), [triggers](../sql/05_triggers.sql), [procedures](../sql/06_procedures.sql).
+- [Plano de testes](plano-testes.md) e [matriz única de avaliação](matriz-avaliacao.md).
 
-- [Casos de uso textuais](casos-de-uso.md) e [diagrama UML](uml/casos-de-uso.puml).
-- [Diagrama relacional](modelo-relacional.md), [dicionário](dicionario-de-dados.md), [tabelas](../sql/01_tabelas.sql).
-- [Relatórios com JOIN e VIEW](relatorios.md), [triggers](../sql/05_triggers.sql), [procedures](../sql/06_procedures.sql).
-- [Matriz de avaliação de **todas as disciplinas**](matriz-avaliacao.md).
-- [Plano de testes e evidências](plano-testes.md).
-
-A especificação mantém o escopo e os critérios de aceite, sem atribuir notas ou status de conclusão. As evidências de execução ficam no [plano de testes](plano-testes.md), e o acompanhamento dos critérios na [matriz única](matriz-avaliacao.md).
+**Critérios oficiais dos professores ≠ lista de funcionalidades inicialmente proposta.** A professora de Programação II, segundo a equipe, aceitou uma interface simples e prioriza o backend. Isso **não é prova de que cada requisito RF01–RF12 originalmente proposto foi implementado**, nem substitui eventual orientação específica sobre RF09/RF10.
