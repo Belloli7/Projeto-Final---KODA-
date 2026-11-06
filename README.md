@@ -55,7 +55,7 @@ As capturas demonstram resultados locais de testes da equipe; nenhuma nota docen
 
 Os requisitos funcionais do KODA são:
 
-| ID | Implementação efetiva |
+| ID | Descrição |
 |:---:|---|
 | RF01 | Cadastro de clientes pela API, com hash BCrypt |
 | RF02 | Autenticação JWT e controle de acesso por perfis |
@@ -74,19 +74,19 @@ Consulte [os requisitos do sistema](docs/requisitos.md) e a [matriz de avaliaç�
 
 ### Requisitos não funcionais
 
-| ID | Área | Diretriz |
-|:---:|---|---|
-| RNF01 | Programação | Java 17+ com encapsulamento, herança e polimorfismo |
-| RNF02 | Qualidade do código | Organização em camadas, convenções Java e JavaDoc |
-| RNF03 | Persistência | PostgreSQL normalizado, restrições, índices, views e SQL |
-| RNF04 | Integridade | Uso de transações, triggers e stored procedures |
-| RNF05 | Segurança | Senhas protegidas e credenciais fora do repositório |
-| RNF06 | Autorização | Permissões na API e roles/grupos no banco |
-| RNF07 | Interface | Catálogo React com pesquisa, filtros, capas e mensagens de carregamento e erro |
-| RNF08 | Recuperação | Backup e restore documentados e reproduzíveis |
-| RNF09 | Versionamento | GitHub e documentação consistente em Markdown |
-| RNF10 | Testes | Evidências de POO, SQL e funcionalidades |
-| RNF11 | Entrega | Diagramas UML e artigo no modelo UNOESC/ABNT |
+| ID | Descrição |
+|:---:|---|
+| RNF01 | Java 17+ com encapsulamento, herança e polimorfismo |
+| RNF02 | Organização em camadas, convenções Java e JavaDoc |
+| RNF03 | PostgreSQL normalizado, restrições, índices, views e SQL |
+| RNF04 | Uso de transações, triggers e stored procedures |
+| RNF05 | Senhas protegidas e credenciais fora do repositório |
+| RNF06 | Permissões na API e roles/grupos no banco |
+| RNF07 | Catálogo React com pesquisa, filtros, capas e mensagens de carregamento e erro |
+| RNF08 | Backup e restore documentados e reproduzíveis |
+| RNF09 | GitHub e documentação consistente em Markdown |
+| RNF10 | Evidências de POO, SQL e funcionalidades |
+| RNF11 | Diagramas UML e artigo no modelo UNOESC/ABNT |
 
 ### Regras de negócio centrais
 
