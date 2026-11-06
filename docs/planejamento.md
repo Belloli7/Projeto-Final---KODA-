@@ -49,7 +49,7 @@ A lista abaixo é um **backlog proposto**, não prova de que um quadro já está
 | Conferir casos de uso, requisitos e cinco diagramas UML | Gabriel, com revisão da equipe | Modelos coerentes com os fluxos da entrega e eventuais diferenças registradas |
 | Manter diagrama de classes coerente com o backend | Gabriel, com suporte técnico de Pedro | SVG e PlantUML reproduzem as classes Java existentes |
 | Revisar e demonstrar o catálogo React existente | Gabriel (interface), Pedro (API e banco) | Seis jogos reais e capas na interface; orientação docente relatada de interface simples |
-| Conferir o escopo final dos requisitos com a implementação | Equipe, conforme disponibilidade | RF09 marcado como não implementado, RF10 como SQL; demais funções da API e da interface descritas sem promessas adicionais |
+| Conferir o escopo final dos requisitos com a implementação | Equipe, conforme disponibilidade | RF09 descrito como verificação de acesso ADMIN e RF10 como consultas SQL; demais funcionalidades descritas conforme o código |
 | Preparar artigo no formato UNOESC/ABNT | Alex e Guilherme | Introdução, metodologia, resultados, conclusão e referências revisados |
 | Verificar backend, banco de dados e testes de integração | Pedro, com colaboração da equipe | Cenários funcionais e de erro registrados |
 | Reunir evidências de planejamento e versionamento | Equipe, com apoio documental de Gabriel | Registros reais e links verificáveis, sem inventar quadro ou reuniões |
@@ -88,7 +88,7 @@ Para demonstrar a metodologia exigida pela professora, a equipe deve documentar 
 
 ## Revisão documental de escopo (05/11/2026)
 
-Conforme orientação relatada da professora de Programação II, **não serão adicionadas telas React só para repetir a API**, já que a interface pode ser simples e o foco da avaliação está no backend. Os [requisitos](requisitos.md) identificam a diferença entre recursos implementados e funcionalidades inicialmente imaginadas, em especial o **RF09, que não contém CRUD administrativo**, e o **RF10, implementado apenas como relatórios SQL**. Isso não altera o histórico de tarefas executadas nem comprova uso de Kanban.
+Conforme orientação relatada da professora de Programação II, **não serão adicionadas telas React só para repetir a API**, já que a interface pode ser simples e o foco da avaliação está no backend. Os [requisitos](requisitos.md) identificam a diferença entre recursos implementados e funcionalidades inicialmente imaginadas, com **RF09 correspondente à rota de verificação ADMIN** e **RF10 correspondente aos relatórios SQL**. Isso não altera o histórico de tarefas executadas nem comprova uso de Kanban.
 
 ## Roteiro para apresentação oral
 

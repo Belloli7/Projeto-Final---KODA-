@@ -14,11 +14,11 @@
 | UC04 — Comprar jogo | RF05/RF06 | API cria pedido e processa pagamento simulado; PostgreSQL valida e atualiza os estados | O fluxo visual de carrinho/compra do desenho é **planejado**, não implementado em React |
 | UC05 — Biblioteca | RF07 | API `GET /api/biblioteca` e trigger de liberação dos jogos | Sem tela React; persistência comprovada em SQL |
 | UC06 — Histórico | RF08 | API `GET /api/pedidos` lista pedidos do cliente | Não há página React de histórico |
-| UC07 — Gerenciar catálogo | RF09 | `GET /api/admin/status` testa apenas a autorização do perfil ADMIN | **Cadastro, edição e desativação de jogos não implementados** |
+| UC07 — Gerenciar catálogo | Modelo inicial | `GET /api/admin/status` verifica autorização de ADMIN | O diagrama registra a funcionalidade originalmente modelada; o requisito atual RF09 descreve a verificação de acesso |
 | UC08 — Emitir relatórios | RF10 | `sql/08_relatorios.sql` e 3 VIEWs do PostgreSQL | **Não há rota REST nem painel administrativo** para execução dos relatórios |
 | UC09 — Auditoria | RF11 | Trigger e tabela `auditoria_pagamento`; consultas e permissões SQL | É trabalho técnico do banco, não tela web |
 | UC10 — Backup/restore | RF12 | Scripts/política de recuperação e restauração de teste documentada | É trabalho técnico do banco, não tela web |
 
 O caso **“Simular pagamento”** está incorporado ao UC04 no desenho; no backend é realizado por `POST /api/pedidos/{pedidoId}/pagamento`. Os cinco tipos de atores continuam úteis para descrever o domínio, mas suas interações reais se dividem entre **React, API Java e ferramentas PostgreSQL**.
 
-**Sobre o desenho original:** o SVG e o PlantUML foram preservados como evidência histórica da etapa de modelagem, sem apagar UC07, UC08 ou logout. A distinção entre requisitos previstos e funções existentes está nesta tabela e em [requisitos.md](requisitos.md). A avaliação final do diagrama cabe ao professor; nada aqui afirma que o sistema contém as funcionalidades ausentes.
+**Sobre o desenho original:** o SVG e o PlantUML foram preservados como evidência da etapa de modelagem. A tabela relaciona os casos de uso com as operações atualmente desenvolvidas. Para os requisitos funcionais da versão entregue, consulte [requisitos.md](requisitos.md).

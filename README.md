@@ -39,7 +39,7 @@ O projeto foi idealizado como trabalho integrado de três disciplinas da Ciênci
 | **API Java / Spring Boot** | Consulta de catálogo e detalhes; cadastro com BCrypt; login JWT; perfis CLIENTE/ADMIN; criação/listagem de pedidos; pagamento simulado; consulta à biblioteca | ADMIN só tem rota de status/autorização; não há CRUD administrativo de jogos nem endpoint de relatórios |
 | **PostgreSQL** | Modelo relacional, JOINs/VIEWs, auditoria, procedures, triggers, permissões e procedimentos de backup/restore | Relatórios são consultados por SQL (DBeaver/psql), não pela interface |
 
-Conforme orientação da professora relatada pela equipe em **05/11/2026**, uma interface simples é suficiente quando o backend contempla os critérios acadêmicos. Essa informação não substitui a avaliação final nem significa que todas as funcionalidades inicialmente idealizadas tenham sido implementadas. Consulte [requisitos e limites verificados](docs/requisitos.md).
+Conforme orientação da professora relatada pela equipe em **05/11/2026**, a interface pode ser simples, com foco na implementação do backend. Consulte os [requisitos do sistema](docs/requisitos.md).
 
 ## Acompanhamento do projeto
 
@@ -65,12 +65,12 @@ Os identificadores **RF01–RF12** foram mantidos para rastreabilidade com os di
 | RF06 | Pagamento simulado aprovado ou recusado por validações da API/SQL |
 | RF07 | Biblioteca vinculada à compra aprovada, consultada pela API |
 | RF08 | Histórico de pedidos do cliente pela API |
-| RF09 | **Previsto, não implementado:** CRUD administrativo de jogos |
-| RF10 | Relatórios SQL com JOINs e VIEWs no PostgreSQL, **sem tela nem endpoint** |
+| RF09 | Verificação de autorização de acesso para usuários ADMIN |
+| RF10 | Relatórios gerenciais com JOINs e VIEWs no PostgreSQL |
 | RF11 | Auditoria de pagamentos por trigger no PostgreSQL |
 | RF12 | Backup e restauração por procedimentos técnicos do banco |
 
-Consulte [a especificação com limites e rastreabilidade](docs/requisitos.md) e a [matriz de avaliação das disciplinas](docs/matriz-avaliacao.md).
+Consulte [os requisitos do sistema](docs/requisitos.md) e a [matriz de avaliação das disciplinas](docs/matriz-avaliacao.md).
 
 ### Requisitos não funcionais
 

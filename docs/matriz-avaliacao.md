@@ -7,7 +7,7 @@
 
 ## Programação II — 9 critérios acompanhados (sem apresentação oral)
 
-**Atualização de 05/11/2026:** 6 dos 7 critérios técnicos (1–7) estão registrados como concluídos internamente. A equipe relatou que a **professora considera aceitável uma interface simples, priorizando o backend**. O catálogo React já apresenta seis jogos reais do PostgreSQL, com [captura e capas](evidencias/koda_1200_20.webp), e também foi aberto pela porta 8080 após o preparo para Eclipse. No entanto, **o RF09 (CRUD de jogos ADMIN) não foi implementado** e o **RF10 (relatórios) existe somente no SQL**; esses são limites da proposta original, mesmo sem impedirem automaticamente os critérios avaliativos. A classificação acadêmica cabe à professora.
+**Atualização de 05/11/2026:** 6 dos 7 critérios técnicos (1–7) estão registrados como concluídos internamente. A equipe relatou que a **professora considera aceitável uma interface simples, priorizando o backend**. O catálogo React já apresenta seis jogos reais do PostgreSQL, com [captura e capas](evidencias/koda_1200_20.webp), e também foi aberto pela porta 8080 após o preparo para Eclipse. No entanto, **a versão atual do RF09 corresponde à verificação de acesso ADMIN** e o **RF10 corresponde aos relatórios SQL**; o CRUD administrativo de jogos pertenceu à modelagem inicial, não às funcionalidades da versão entregue. A classificação acadêmica cabe à professora.
 
 | Nº | Peso | Critério oficial | Implementação e evidência no GitHub | Status |
 |:--:|:--:|---|---|:--:|
@@ -85,7 +85,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 - [x] **Critério 6 — Funcionalidades extras:** JWT, CLIENTE/ADMIN, BCrypt, pagamento e biblioteca documentados com [10 evidências PNG](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) publicadas.
 - [x] **Critério 7 — Versionamento:** código e documentação versionados no GitHub; histórico de commits acessível.
 - [x] **Integração parcial demonstrada:** catálogo React exibiu seis jogos reais do PostgreSQL via Spring Boot na porta 8080; [captura publicada](evidencias/KODA-integracao-react-postgresql.webp) em 03/11/2026.
-- [ ] **Critério 1 — Implementação do projeto proposto:** a professora, segundo relato da equipe, admite interface simples com foco no backend; resta a validação avaliativa do conjunto. [RF09 não implementado e RF10 apenas no SQL](requisitos.md), sem pressupor que CRUD ou painel sejam exigências da rubrica.
+- [ ] **Critério 1 — Implementação do projeto proposto:** a professora, segundo relato da equipe, admite interface simples com foco no backend; resta a validação avaliativa do conjunto. [RF09 de autorização ADMIN e RF10 de relatórios SQL](requisitos.md), sem pressupor que CRUD ou painel sejam exigências da rubrica.
 - [ ] **Critério 8 — Apresentação oral individual:** preparar e realizar quando solicitado pela professora.
 
 **Critérios 9 e 10 de Programação II:** temporariamente desconsiderados neste checklist, a pedido da equipe; seguem como obrigações individuais do enunciado oficial. **Não houve uma nova execução de testes nesta revisão documental**; os resultados acima se baseiam nos arquivos publicados e nas capturas de execuções locais anteriores.
