@@ -210,3 +210,8 @@ Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os reg
 ## Novo cenário — apelido do usuário (09/11/2026)
 
 **Ainda não executado localmente pela equipe:** após a migração `sql/11_apelido_usuario.sql`, executar o teste automatizado `UsuarioServiceApelidoTest` e conferir, no navegador, login de um usuário com nome de cadastro João → **Meu perfil → PedrinhoMatadordePorco → Salvar apelido** → sair → entrar novamente. Esperado: o nickname aparece no cabeçalho, enquanto nome de cadastro, email, perfil e senha não mudam. Salvar o apelido vazio deve remover o nickname. Tentativas com espaços internos ou acima de 32 caracteres devem ser rejeitadas pela API. O verificador `sql/10_validar_modelo.sql` foi atualizado para **48 colunas**, mas a nova execução física no PostgreSQL ainda deve ser realizada.
+
+
+## Complemento — nome e nickname de qualquer conta
+
+**A executar localmente:** criar duas contas novas com nomes diferentes, fazer login em cada uma e usar **Meu perfil → Nome de cadastro e Apelido → Salvar alterações**. O endpoint `PATCH /api/usuarios/me` deve atualizar somente a conta identificada pelo JWT, sem aceitar um ID fornecido pelo cliente. Conferir após logout/login que nome e nickname persistem. Testar apelido vazio, nome com menos de 2 caracteres, nome acima de 120 caracteres, apelido com espaços, apelido acima de 32 caracteres e tentativa sem token. Confirmar que e-mail, senha e perfil permanecem inalterados. O script `sql/11_apelido_usuario.sql` deve ser reexecutado de forma segura para conceder privilégios de atualização quando aplicável. A implementação foi adicionada, mas este cenário **não está declarado como executado pela equipe**.

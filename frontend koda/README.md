@@ -6,7 +6,7 @@ Interface oficial do projeto acadêmico KODA, desenvolvida com React 19, TypeScr
 
 - Catálogo de jogos com pesquisa, filtros por categoria e capas locais.
 - Detalhes de jogos obtidos por identificador da API.
-- Cadastro, login e edição do apelido em **Meu perfil**, com autenticação JWT validada pelo backend.
+- Cadastro, login e edição do **nome e apelido** em **Meu perfil**, com autenticação JWT validada pelo backend.
 - Carrinho de compras sem jogos repetidos; a API calcula o valor real do pedido.
 - Criação de pedidos, **boleto de demonstração imprimível**, pagamento simulado, histórico de pedidos e biblioteca digital.
 - Verificação de acesso administrativo para contas com perfil ADMIN.
@@ -27,11 +27,11 @@ O Vite encaminha as chamadas relativas `/api` ao backend em `http://localhost:80
 
 Após criar um pedido como CLIENTE, abra **Meus pedidos → Gerar boleto demonstrativo**. O documento mostra o número e o valor do pedido, o nome do usuário, uma data de vencimento ilustrativa (3 dias a partir da visualização) e uma referência no formato `KODA-DEMO-000001`. Ele pode ser impresso pelo navegador. **Não é boleto bancário real, não possui linha digitável nem código de barras válido e não pode ser pago.** O botão “Simular pagamento do boleto” faz uma requisição ao endpoint genérico já existente de pagamento, que confirma a compra fictícia no PostgreSQL. Apenas ver ou imprimir o documento não registra um pagamento. O backend não armazena o meio de pagamento “boleto”.
 
-## Alterar nickname (apelido)
+## Meu perfil: alterar nome e nickname para todas as contas
 
-Depois do login, escolha **Meu perfil** no menu. O nome de cadastro e o e-mail continuam intactos; altere somente o apelido. O nickname passa a aparecer no cabeçalho do KODA e permanece salvo no PostgreSQL após um novo login. Exemplo: **João → PedrinhoMatadordePorco**. São permitidos de 3 a 32 caracteres (letras, números, `_`, `-`, `.`). Se salvar o campo vazio, o nome original volta a aparecer.
+Qualquer usuário que concluir o cadastro pode, após fazer login, acessar **Meu perfil**, editar **Nome de cadastro** e **Apelido (nickname)** e clicar em **Salvar alterações**. O nome pode ter 2 a 120 caracteres, e o apelido é opcional, com 3 a 32 caracteres (letras, números, `_`, `-`, `.`). Exemplo: **João Pedro** como nome e **PedrinhoMatadordePorco** como apelido. Se o apelido ficar vazio, o sistema mostra o nome. O e-mail e as credenciais não mudam; os dados ficam no PostgreSQL e reaparecem no próximo login.
 
-**Atualização do PostgreSQL existente:** no DBeaver, conectado ao banco `koda` e com uma conta com permissão de modificar a tabela, execute o script [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) antes de reiniciar o Spring Boot atualizado. Não remova as tabelas nem recrie o banco. O arquivo `sql/10_validar_modelo.sql` já espera a nova coluna.
+**Banco existente:** no DBeaver, conectado ao banco `koda` como administrador, execute o [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql), **mesmo que já tenha criado a coluna `apelido` manualmente**, para garantir o GRANT de atualização de `nome` e `apelido` quando aplicável. É seguro executar o script mais de uma vez; não é preciso mudar cada conta. Reinicie o backend Java após atualizar os arquivos com `git pull origin main`. A API responde ao `PATCH /api/usuarios/me` com o perfil atualizado. Se aparecer HTTP 403, verifique primeiro se o Spring Boot está rodando o código mais recente e se a conta tem perfil CLIENTE ou ADMIN.
 
 ## Autenticação e segurança
 

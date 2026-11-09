@@ -84,9 +84,9 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 
 ## 6. Personalização opcional de perfil
 
-Como ampliação do acesso autenticado (RF02), cada usuário pode escolher um **apelido ou nickname** para exibição no KODA, sem modificar o nome de cadastro. Exemplo: nome de cadastro **João**, apelido **PedrinhoMatadordePorco**. A rota protegida `PATCH /api/usuarios/me` aceita `{"apelido":"PedrinhoMatadordePorco"}`; `GET /api/usuarios/me` retorna os dados do próprio perfil sem senha. A API identifica o usuário pelo JWT, aplica a validação (3 a 32 caracteres, letras/números, `_`, `-` e `.`) e atualiza a coluna opcional `usuario.apelido` no PostgreSQL. Apelido vazio remove o nickname e volta a mostrar o nome original.
+Como ampliação do perfil autenticado (RF02), **qualquer conta cadastrada** pode editar o próprio **nome de cadastro** e **apelido (nickname)** na tela **Meu perfil**. Exemplo: nome **João**, apelido **PedrinhoMatadordePorco**. A rota protegida `PATCH /api/usuarios/me` recebe `{"nome":"João","apelido":"PedrinhoMatadordePorco"}`, identifica o usuário exclusivamente pelo JWT e atualiza apenas seus dados. `GET /api/usuarios/me` retorna nome, e-mail, perfil e apelido, sem senha. São permitidos nomes de 2 a 120 caracteres e apelidos de 3 a 32 caracteres (letras, números, `_`, `-`, `.`); apelido vazio desativa o nickname. O nome e o apelido são persistidos no PostgreSQL, sem modificar e-mail, ID, senha ou permissões. O endpoint mantém compatibilidade com requisições antigas que mandam apenas o apelido.
 
-**Banco existente:** executar [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) no banco `koda` antes de testar o backend atualizado. Essa extensão não substitui os 12 requisitos funcionais originalmente documentados.
+**Banco existente:** executar [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) no banco `koda` e reiniciar o Spring Boot atualizado. Mesmo se a coluna já tiver sido adicionada manualmente, reexecutar o script garante os privilégios de `UPDATE (nome, apelido)` para `koda_operacao`, quando esse grupo existe. **Não há configuração manual por novo usuário.** Essa extensão não substitui os 12 requisitos funcionais originalmente documentados.
 
 ## 7. Documentação relacionada
 

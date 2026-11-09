@@ -58,7 +58,7 @@ Os requisitos funcionais do KODA são:
 | ID | Descrição |
 |:---:|---|
 | RF01 | Cadastro de clientes pela API, com hash BCrypt |
-| RF02 | Autenticação JWT, controle de acesso por perfis e personalização opcional do apelido da conta |
+| RF02 | Autenticação JWT, controle de acesso por perfis e edição do próprio nome e nickname |
 | RF03 | Catálogo API; pesquisa e filtros feitos no React |
 | RF04 | Consulta de detalhes dos jogos pela API |
 | RF05 | Registro de pedidos e itens de compra pela API |
@@ -229,15 +229,15 @@ Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQ
 
 **Validação pendente:** as novas telas foram publicadas, mas não foi executada aqui uma compilação Vite nem o fluxo completo com o PostgreSQL da equipe. Essas verificações devem ser feitas localmente antes da apresentação.
 
-## Apelido do usuário (ampliação opcional do perfil)
+## Meu perfil — nome e nickname editáveis
 
-Usuários CLIENTE e ADMIN podem acessar **Meu perfil → Alterar apelido** para escolher um nickname de 3 a 32 caracteres, como `PedrinhoMatadordePorco`. O apelido aparece no cabeçalho e é mantido no PostgreSQL mesmo após sair; o nome de cadastro, e-mail, senha e perfil permanecem inalterados. Limpar o campo e salvar volta a exibir o nome de cadastro.
+Qualquer usuário que se cadastrar ou entrar com uma conta existente (CLIENTE ou ADMIN) pode acessar **Meu perfil** para editar **seu próprio nome de cadastro** (de 2 a 120 caracteres) e seu **apelido (nickname)** opcional (de 3 a 32 caracteres). Por exemplo: nome **João**, nickname **PedrinhoMatadordePorco**. O apelido aparece no cabeçalho, ou o nome quando o apelido estiver vazio. Ambos os valores são persistidos no PostgreSQL e reaparecem após novo login.
 
-- `GET /api/usuarios/me`: consulta o perfil real identificado pelo JWT.
-- `PATCH /api/usuarios/me`: salva o apelido do próprio usuário autenticado, com corpo JSON `{"apelido":"PedrinhoMatadordePorco"}`.
-- Não é possível alterar apelido de outra conta pela interface.
+- `GET /api/usuarios/me`: consulta os dados da conta identificada pelo JWT, sem expor senha.
+- `PATCH /api/usuarios/me`: altera nome e apelido **somente da própria conta**, com JSON `{"nome":"João Pedro","apelido":"PedrinhoMatadordePorco"}`. Enviar apelido vazio restaura a exibição do nome. Requisições antigas contendo apenas `apelido` continuam aceitas.
+- O e-mail, o hash da senha, o ID e o perfil CLIENTE/ADMIN **não podem ser alterados por essa operação**. Não existe edição de outras contas.
 
-**Atenção para banco já existente:** antes de iniciar o backend com a nova versão, execute **uma única vez** o arquivo [`sql/11_apelido_usuario.sql`](sql/11_apelido_usuario.sql) no banco `koda`, usando DBeaver e uma conexão com permissão de ALTER TABLE. Ele adiciona a coluna sem remover contas ou pedidos. No modelo atualizado, são **9 tabelas e 48 colunas**. Os testes antigos de 47 colunas são históricos; o verificador SQL foi atualizado e precisa ser executado novamente localmente.
+**Instalação no banco existente:** execute [`sql/11_apelido_usuario.sql`](sql/11_apelido_usuario.sql) no banco `koda` com uma conexão administrativa, **mesmo se você já adicionou a coluna manualmente**. O script é repetível: preserva contas e pedidos e concede `UPDATE (nome, apelido)` ao grupo `koda_operacao`, caso ele exista. Não é necessário executar nada para cada novo cliente. O modelo contém 9 tabelas e 48 colunas; os testes físicos feitos quando eram 47 colunas são históricos e precisam ser repetidos após a migração.
 
 ## Instalação e execução
 
