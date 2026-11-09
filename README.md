@@ -35,7 +35,7 @@ O projeto foi idealizado como trabalho integrado de três disciplinas da Ciênci
 
 | Camada | Funcionalidades |
 |---|---|
-| React | Catálogo de jogos, capas locais PNG, pesquisa, filtros por categorias, descrições e preços |
+| React | Catálogo e detalhes de jogos, cadastro e login, carrinho, criação de pedidos, pagamento simulado, histórico de compras, biblioteca e verificação de acesso ADMIN — interfaces adicionadas, ainda pendentes de teste integrado local |
 | API Java / Spring Boot | Consulta de jogos, cadastro de clientes, autenticação JWT, permissões CLIENTE/ADMIN, verificação de acesso administrativo, pedidos, pagamento simulado e biblioteca digital |
 | PostgreSQL | Modelo relacional, relatórios com JOINs e VIEWs, auditoria, stored procedures, triggers, usuários e grupos, backup e restauração |
 
@@ -82,7 +82,7 @@ Consulte [os requisitos do sistema](docs/requisitos.md) e a [matriz de avaliaç�
 | RNF04 | Uso de transações, triggers e stored procedures |
 | RNF05 | Senhas protegidas e credenciais fora do repositório |
 | RNF06 | Permissões na API e roles/grupos no banco |
-| RNF07 | Catálogo React com pesquisa, filtros, capas e mensagens de carregamento e erro |
+| RNF07 | Interface React com catálogo, busca, filtros, capas, estados de carregamento e erro e fluxos de conta/compra |
 | RNF08 | Backup e restore documentados e reproduzíveis |
 | RNF09 | GitHub e documentação consistente em Markdown |
 | RNF10 | Evidências de POO, SQL e funcionalidades |
@@ -105,7 +105,7 @@ As regras de negócio são aplicadas pelos serviços Java e pelas rotinas SQL do
 
 | Camada | Tecnologia | Uso no KODA |
 |---|---|---|
-| **Front-end** | React 19, TypeScript, Vite 8, HTML5, CSS3, JavaScript e Visual Studio Code (VS Code) | Desenvolvimento da interface no VS Code; catálogo web, busca, filtros e consulta à API Java |
+| **Front-end** | React 19, TypeScript, Vite 8, HTML5, CSS3, JavaScript e Visual Studio Code (VS Code) | Catálogo, contas, carrinho, pedidos, pagamentos simulados e biblioteca conectados aos endpoints da API |
 | **Back-end** | Java 17, Spring Boot 3.5.6, Eclipse IDE | Desenvolvimento, execução e testes da API Java e das regras de negócio |
 | **Persistência** | Spring JDBC | Acesso aos dados PostgreSQL |
 | **Banco de dados** | PostgreSQL 14+, SQL, PL/pgSQL, DBeaver | Modelagem, consultas SQL, testes, relatórios, permissões e rotinas |
@@ -219,9 +219,17 @@ Projeto-Final---KODA-/
 └── README.md
 ```
 
+## Novas telas do frontend React — 09/11/2026
+
+Foram adicionadas interfaces para os requisitos **RF01 a RF09**: cadastro, login JWT, catálogo, detalhes de cada jogo, carrinho sem jogos repetidos, criação de pedido, confirmação de pagamento **exclusivamente simulado**, histórico, biblioteca e verificação da autorização ADMIN. A API Spring Boot continua responsável pelas validações e regras de acesso; o token JWT permanece apenas na memória da página (é necessário entrar novamente ao atualizar o navegador).
+
+Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQL/VIEWs, auditoria por trigger e backup/restore. Não existem endpoints administrativos correspondentes no backend; por isso, não foram adicionadas telas ou botões de administração de banco ao site.
+
+**Validação pendente:** as novas telas foram publicadas, mas não foi executada aqui uma compilação Vite nem o fluxo completo com o PostgreSQL da equipe. Essas verificações devem ser feitas localmente antes da apresentação.
+
 ## Instalação e execução
 
-A execução local requer o **PostgreSQL** e o **Spring Boot**. A interface React pode ser apresentada de duas formas: (a) **build estático servido pelo próprio Java em `http://localhost:8080/`**, após preparação inicial; ou (b) Vite em `http://localhost:5500/` para desenvolvimento. A equipe relatou demonstração da interface na porta 8080 em 03/11/2026, com [captura do catálogo](docs/evidencias/koda_1200_20.webp).
+A execução local requer o **PostgreSQL** e o **Spring Boot**. Em desenvolvimento o frontend chama caminhos relativos `/api`, encaminhados pelo proxy do Vite em `localhost:5500` para o Spring Boot em `localhost:8080`. Quando compilado no backend, `/api` é servido na mesma origem. A interface React pode ser apresentada de duas formas: (a) **build estático servido pelo próprio Java em `http://localhost:8080/`**, após preparação inicial; ou (b) Vite em `http://localhost:5500/` para desenvolvimento. A equipe relatou demonstração do catálogo na porta 8080 em 03/11/2026, com [captura](docs/evidencias/koda_1200_20.webp). As novas telas de conta, compras e biblioteca ainda precisam de teste integrado local.
 
 ### Pré-requisitos
 
