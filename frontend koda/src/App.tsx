@@ -355,7 +355,7 @@ function App() {
                 disabled={Boolean(operacao)}
                 onClick={() => setBoleto(criarBoletoDemonstrativo(p))}>
                 Gerar boleto demonstrativo
-              </button>
+              </button>}
             </article>)}</div>
             <p className="texto-secundario">Gere o boleto ilustrativo de um pedido aberto. Ao clicar em “Simular pagamento” dentro dele, a API confirma a compra fictícia. Nenhum documento gerado pode ser usado em bancos.</p>
           </>}
