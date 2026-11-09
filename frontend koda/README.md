@@ -1,75 +1,34 @@
-# React + TypeScript + Vite
+# KODA — Frontend React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interface oficial do projeto acadêmico KODA, desenvolvida com React 19, TypeScript e Vite 8.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Catálogo de jogos com pesquisa, filtros por categoria e capas locais.
+- Detalhes de jogos obtidos por identificador da API.
+- Cadastro e login, com autenticação JWT validada pelo backend.
+- Carrinho de compras sem jogos repetidos; a API calcula o valor real do pedido.
+- Criação de pedidos, pagamento **simulado**, histórico de pedidos e biblioteca digital.
+- Verificação de acesso administrativo para contas com perfil ADMIN.
 
-## React Compiler
+O frontend implementa telas para os **RF01 a RF09**. Os **RF10 a RF12** são requisitos técnicos de PostgreSQL (relatórios SQL, auditoria e backup/restore), sem endpoints web próprios. Não há processamento de pagamentos reais nem formulários de cartão.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Como executar
 
-## Expanding the ESLint configuration
+1. Inicie o PostgreSQL e o backend Spring Boot na porta **8080**.
+2. No terminal, entre na pasta `frontend koda`.
+3. Instale dependências: `npm.cmd install` (PowerShell do Windows) ou `npm install`.
+4. Inicie: `npm.cmd run dev` (PowerShell) ou `npm run dev`.
+5. Abra **http://localhost:5500/**.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+O Vite encaminha as chamadas relativas `/api` ao backend em `http://localhost:8080`. Para gerar o bundle, use `npm.cmd run build` ou `npm run build`. Para servir a interface compilada pelo próprio Spring Boot, consulte [o README principal](../README.md) e [o preparo para Eclipse](../docs/abrir-interface-pelo-eclipse.md).
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Autenticação e segurança
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+O JWT fica **somente em memória** durante o uso do site. Atualizar ou fechar a página encerra a sessão visual; faça login novamente. O backend é responsável por validar o token, a identidade do cliente, o perfil e todas as regras de negócio. O carrinho também é mantido apenas na memória e é limpo ao sair.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Validação da interface
 
-```
+Estas telas foram publicadas em 09/11/2026 e **ainda exigem teste integrado local**. Com a API e o PostgreSQL em execução, confira: cadastro → login → adicionar jogos → criar pedido → confirmar pagamento simulado → visualizar o histórico e a biblioteca. Para o perfil ADMIN, teste a verificação de autorização com uma conta ADMIN preparada no banco; contas CLIENTE não têm esse privilégio.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Se `npm` apresentar erro de execução de `npm.ps1` no PowerShell, use `npm.cmd` como indicado acima, sem alterar a política de execução do sistema.
