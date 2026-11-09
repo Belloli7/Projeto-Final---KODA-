@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
+import { requisicao } from './api'
+import type { Jogo, Pedido, Sessao } from './api'
 import './App.css'
 
-type Jogo = {
-  id: number
-  titulo: string
-  descricao: string
-  preco: number
-  imagemUrl: string | null
-  categorias: string
-}
-// Capas locais dos jogos cadastrados no PostgreSQL (arquivos em public/).
-const capasPorTitulo: Record<string, string> = {
+type Pagina = 'inicio' | 'catalogo' | 'carrinho' | 'pedidos' | 'biblioteca' | 'admin'
+type ModoConta = 'login' | 'cadastro'
+const capas: Record<string, string> = {
   'nebula drift': '/nebula_drift.png',
   'pixel valley': '/pixel%20valley.png',
   'chrono circuit': '/chrono_circuit.png',
@@ -18,180 +14,404 @@ const capasPorTitulo: Record<string, string> = {
   'lendas do eclipse': '/lendas_do_eclipse.png',
   'noite no farol': '/noite_no_farol.png',
 }
+const capa = (j: Jogo) => capas[j.titulo.trim().toLocaleLowerCase('pt-BR')] ?? j.imagemUrl
+const dinheiro = (v: string | number) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+const mensagem = (e: unknown) => e instanceof Error ? e.message : 'Ocorreu um erro inesperado.'
 
 function App() {
+  const [pagina, setPagina] = useState<Pagina>('inicio')
   const [jogos, setJogos] = useState<Jogo[]>([])
   const [busca, setBusca] = useState('')
-  const [generoSelecionado, setGeneroSelecionado] = useState('Todos')
+  const [genero, setGenero] = useState('Todos')
   const [carregando, setCarregando] = useState(true)
-  const [erro, setErro] = useState('')
+  const [erroCatalogo, setErroCatalogo] = useState('')
+  const [carrinho, setCarrinho] = useState<Jogo[]>([])
+  const [sessao, setSessao] = useState<Sessao | null>(null)
+  const [modalConta, setModalConta] = useState<ModoConta | null>(null)
+  const [nome, setNome] = useState('')
+  const [email, setEmail] = useState('')
+  const [senha, setSenha] = useState('')
+  const [confirmacao, setConfirmacao] = useState('')
+  const [erroConta, setErroConta] = useState('')
+  const [enviando, setEnviando] = useState(false)
+  const [aviso, setAviso] = useState('')
+  const [pedidos, setPedidos] = useState<Pedido[]>([])
+  const [biblioteca, setBiblioteca] = useState<Jogo[]>([])
+  const [carregandoDados, setCarregandoDados] = useState(false)
+  const [erroDados, setErroDados] = useState('')
+  const [operacao, setOperacao] = useState('')
+  const [detalhe, setDetalhe] = useState<Jogo | null>(null)
+  const [abrindoDetalhe, setAbrindoDetalhe] = useState(false)
+  const [erroDetalhe, setErroDetalhe] = useState('')
+  const [modalDetalhe, setModalDetalhe] = useState(false)
+  const [adminStatus, setAdminStatus] = useState('')
 
-useEffect(() => {
-  fetch('http://localhost:8080/api/jogos')
-    .then((resposta) => {
-      if (!resposta.ok) {
-        throw new Error('A API respondeu com erro.')
+  useEffect(() => {
+    let ativo = true
+    requisicao<Jogo[]>('/jogos')
+      .then((lista) => { if (ativo) setJogos(lista) })
+      .catch((e: unknown) => { if (ativo) setErroCatalogo(mensagem(e)) })
+      .finally(() => { if (ativo) setCarregando(false) })
+    return () => { ativo = false }
+  }, [])
+
+  useEffect(() => {
+    if (!sessao || sessao.perfil !== 'CLIENTE') return
+    let ativo = true
+    setCarregandoDados(true)
+    setErroDados('')
+    Promise.all([
+      requisicao<Pedido[]>('/pedidos', {}, sessao.token),
+      requisicao<Jogo[]>('/biblioteca', {}, sessao.token),
+    ]).then(([lista, adquiridos]) => {
+      if (ativo) { setPedidos(lista); setBiblioteca(adquiridos) }
+    }).catch((e: unknown) => {
+      if (ativo) setErroDados(mensagem(e))
+    }).finally(() => { if (ativo) setCarregandoDados(false) })
+    return () => { ativo = false }
+  }, [sessao])
+
+  const categorias = ['Todos', ...new Set(jogos.flatMap(j => (j.categorias || '').split(',').map(g => g.trim()).filter(Boolean)))]
+  const filtrados = jogos.filter(j =>
+    (j.titulo + ' ' + j.descricao).toLocaleLowerCase('pt-BR').includes(busca.toLocaleLowerCase('pt-BR')) &&
+    (genero === 'Todos' || (j.categorias || '').split(',').map(g => g.trim()).includes(genero))
+  )
+  const total = carrinho.reduce((valor, j) => valor + Number(j.preco), 0)
+
+  function navegar(destino: Pagina) {
+    setPagina(destino)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+  function abrirConta(modo: ModoConta) {
+    setModalConta(modo)
+    setErroConta('')
+    setSenha('')
+    setConfirmacao('')
+  }
+  function sair() {
+    setSessao(null)
+    setPedidos([])
+    setBiblioteca([])
+    setCarrinho([])
+    setAdminStatus('')
+    navegar('inicio')
+    setAviso('Sessão encerrada.')
+  }
+  async function enviarConta(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!modalConta) return
+    if (modalConta === 'cadastro' && senha !== confirmacao) {
+      setErroConta('As senhas não coincidem.')
+      return
+    }
+    setEnviando(true)
+    setErroConta('')
+    try {
+      if (modalConta === 'cadastro') {
+        await requisicao<{ id: number }>('/usuarios', {
+          method: 'POST',
+          body: JSON.stringify({ nome: nome.trim(), email: email.trim(), senha }),
+        })
       }
-      return resposta.json()
-    })
-    .then((dados: Jogo[]) => {
-      setJogos(
-        dados.map((jogo) => ({
-          ...jogo,
-          imagemUrl:
-            capasPorTitulo[jogo.titulo.trim().toLocaleLowerCase('pt-BR')] ??
-            jogo.imagemUrl,
-        })),
-      )
-    })
-    .catch(() => {
-      setJogos([])
-      setErro('API indisponível. Não foi possível carregar os jogos.')
-    })
-    .finally(() => setCarregando(false))
-}, [])
-  const generos = [
-    'Todos',
-    ...new Set(
-      jogos.flatMap((jogo) =>
-        jogo.categorias
-          .split(',')
-          .map((categoria) => categoria.trim())
-          .filter(Boolean),
-      ),
-    ),
-  ]
-
-  const jogosFiltrados = jogos.filter((jogo) => {
-    const textoBusca = `${jogo.titulo} ${jogo.descricao}`.toLowerCase()
-    const combinaBusca = textoBusca.includes(busca.toLowerCase())
-
-    const categorias = jogo.categorias
-      .split(',')
-      .map((categoria) => categoria.trim())
-
-    const combinaGenero =
-      generoSelecionado === 'Todos' ||
-      categorias.includes(generoSelecionado)
-
-    return combinaBusca && combinaGenero
-  })
+      const login = await requisicao<Sessao>('/usuarios/login', {
+        method: 'POST',
+        body: JSON.stringify({ email: email.trim(), senha }),
+      })
+      setSessao(login)
+      setModalConta(null)
+      setSenha('')
+      setConfirmacao('')
+      setAviso('Bem-vindo(a), ' + login.nome + '!')
+      if (login.perfil === 'ADMIN') navegar('admin')
+    } catch (e: unknown) {
+      setErroConta(mensagem(e))
+    } finally {
+      setEnviando(false)
+    }
+  }
+  async function abrirDetalhe(id: number) {
+    setModalDetalhe(true)
+    setAbrindoDetalhe(true)
+    setDetalhe(null)
+    setErroDetalhe('')
+    try {
+      setDetalhe(await requisicao<Jogo>('/jogos/' + id))
+    } catch (e: unknown) {
+      setErroDetalhe(mensagem(e))
+    } finally {
+      setAbrindoDetalhe(false)
+    }
+  }
+  function adicionar(j: Jogo) {
+    if (carrinho.some(item => item.id === j.id)) return
+    setCarrinho(atual => [...atual, j])
+    setAviso(j.titulo + ' foi adicionado ao carrinho.')
+  }
+  async function criarPedido() {
+    if (!sessao) {
+      abrirConta('login')
+      setAviso('Faça login para continuar a compra.')
+      return
+    }
+    if (sessao.perfil !== 'CLIENTE') {
+      setAviso('Somente contas CLIENTE podem comprar.')
+      return
+    }
+    if (!carrinho.length || operacao) return
+    setOperacao('criar')
+    setAviso('')
+    try {
+      const novo = await requisicao<Pedido>('/pedidos', {
+        method: 'POST',
+        body: JSON.stringify({ jogoIds: carrinho.map(j => j.id) }),
+      }, sessao.token)
+      setPedidos(anteriores => [novo, ...anteriores.filter(p => p.id !== novo.id)])
+      setCarrinho([])
+      navegar('pedidos')
+      setAviso('Pedido #' + novo.id + ' criado! Confirme o pagamento simulado.')
+    } catch (e: unknown) {
+      setAviso('Erro ao criar pedido: ' + mensagem(e))
+    } finally {
+      setOperacao('')
+    }
+  }
+  async function pagar(id: number) {
+    if (!sessao || sessao.perfil !== 'CLIENTE' || operacao) return
+    setOperacao('pagar-' + id)
+    setAviso('')
+    try {
+      await requisicao<{ status: string }>('/pedidos/' + id + '/pagamento', { method: 'POST' }, sessao.token)
+      setAviso('Pagamento simulado aprovado! Confira sua biblioteca.')
+      try {
+        const [lista, adquiridos] = await Promise.all([
+          requisicao<Pedido[]>('/pedidos', {}, sessao.token),
+          requisicao<Jogo[]>('/biblioteca', {}, sessao.token),
+        ])
+        setPedidos(lista)
+        setBiblioteca(adquiridos)
+        setErroDados('')
+      } catch (e: unknown) {
+        setErroDados('Pagamento aprovado, mas a atualização falhou: ' + mensagem(e))
+      }
+    } catch (e: unknown) {
+      setAviso('Pagamento não realizado: ' + mensagem(e))
+    } finally {
+      setOperacao('')
+    }
+  }
+  async function verificarAdmin() {
+    if (!sessao || sessao.perfil !== 'ADMIN') return
+    setOperacao('admin')
+    setAdminStatus('')
+    try {
+      const status = await requisicao<{ mensagem: string }>('/admin/status', {}, sessao.token)
+      setAdminStatus(status.mensagem)
+    } catch (e: unknown) {
+      setAdminStatus('Falha na verificação: ' + mensagem(e))
+    } finally {
+      setOperacao('')
+    }
+  }
+  function cartao(j: Jogo, comprar: boolean) {
+    return (
+      <article className="jogo-card" key={j.id}>
+        <div className={'jogo-capa capa-' + j.id}>
+          {capa(j) && <img className="jogo-imagem" src={capa(j) ?? ''} alt={'Capa de ' + j.titulo}
+            onError={e => { e.currentTarget.style.display = 'none' }} />}
+          <span>{j.categorias || 'Jogo'}</span>
+        </div>
+        <div className="jogo-info">
+          <h3>{j.titulo}</h3>
+          <p>{j.descricao}</p>
+          <strong>{dinheiro(j.preco)}</strong>
+          <div className="acoes-jogo">
+            <button type="button" className="btn-outline" onClick={() => { void abrirDetalhe(j.id) }}>Detalhes</button>
+            {comprar && <button type="button" className="btn-primary btn-small"
+              disabled={carrinho.some(item => item.id === j.id)} onClick={() => adicionar(j)}>
+              {carrinho.some(item => item.id === j.id) ? 'No carrinho' : 'Adicionar +'}
+            </button>}
+          </div>
+        </div>
+      </article>
+    )
+  }
+  const catalogo = (
+    <section id="catalogo" className="catalogo">
+      <span className="subtitle">DESCUBRA</span>
+      <h2>Explore novos universos.</h2>
+      <p>Encontre sua próxima aventura.</p>
+      <div className="catalogo-controles">
+        <input type="search" placeholder="Buscar jogo..." value={busca}
+          onChange={e => setBusca(e.target.value)} aria-label="Buscar jogo por nome ou descrição" />
+        <div className="filtros">{categorias.map(g =>
+          <button type="button" key={g} className={genero === g ? 'filtro ativo' : 'filtro'}
+            onClick={() => setGenero(g)}>{g}</button>
+        )}</div>
+      </div>
+      {carregando && <p>Carregando jogos...</p>}
+      {erroCatalogo && <p role="alert" className="mensagem-erro">API indisponível: {erroCatalogo}</p>}
+      {!carregando && !erroCatalogo && filtrados.length === 0 &&
+        <p className="sem-resultados">Nenhum jogo encontrado.</p>}
+      {!carregando && !erroCatalogo && <div className="jogos-grid">{filtrados.map(j => cartao(j, true))}</div>}
+    </section>
+  )
 
   return (
     <div className="app">
       <header className="header">
-        <div className="logo">K<span>O</span>DA.</div>
-
-        <nav>
-          <a href="#inicio">Início</a>
-          <a href="#catalogo">Explorar</a>
+        <button className="logo botao-logo" type="button" onClick={() => navegar('inicio')}>K<span>O</span>DA.</button>
+        <nav aria-label="Navegação principal" className="menu-principal">
+          <button className="nav-link" type="button" onClick={() => navegar('inicio')}>Início</button>
+          <button className="nav-link" type="button" onClick={() => navegar('catalogo')}>Explorar</button>
+          <button className="nav-link" type="button" onClick={() => navegar('carrinho')}>Carrinho ({carrinho.length})</button>
+          {sessao?.perfil === 'CLIENTE' && <>
+            <button className="nav-link" type="button" onClick={() => navegar('pedidos')}>Meus pedidos</button>
+            <button className="nav-link" type="button" onClick={() => navegar('biblioteca')}>Biblioteca</button>
+          </>}
+          {sessao?.perfil === 'ADMIN' &&
+            <button className="nav-link" type="button" onClick={() => navegar('admin')}>Admin</button>}
         </nav>
-
-        <div className="header-tag">KODA BETA</div>
+        <div className="cabecalho-acoes">
+          {sessao ? <>
+            <span className="nome-usuario">{sessao.nome} · {sessao.perfil}</span>
+            <button className="btn-outline" type="button" onClick={sair}>Sair</button>
+          </> : <>
+            <button className="btn-outline" type="button" onClick={() => abrirConta('login')}>Entrar</button>
+            <button className="btn-primary btn-small" type="button" onClick={() => abrirConta('cadastro')}>Criar conta</button>
+          </>}
+        </div>
       </header>
 
-      <main id="inicio" className="hero">
-        <div className="hero-content">
-          <span className="subtitle">O SEU UNIVERSO GAMER</span>
+      {aviso && <div className="aviso-global" role="status">{aviso}
+        <button type="button" aria-label="Fechar aviso" onClick={() => setAviso('')}>×</button></div>}
 
-          <h1>
-            Sua próxima aventura
-            <span> começa aqui.</span>
-          </h1>
+      <main>
+        {pagina === 'inicio' && <>
+          <section className="hero">
+            <div className="hero-content">
+              <span className="subtitle">O SEU UNIVERSO GAMER</span>
+              <h1>Sua próxima aventura<span> começa aqui.</span></h1>
+              <p>Explore novos mundos, descubra jogos incríveis e construa sua própria biblioteca digital.</p>
+              <button className="btn-primary" type="button" onClick={() => navegar('catalogo')}>Explorar jogos →</button>
+            </div>
+            <div className="hero-visual"><div className="koda-symbol">K.</div></div>
+          </section>
+          {catalogo}
+        </>}
+        {pagina === 'catalogo' && catalogo}
+        {pagina === 'carrinho' && <section className="pagina-interna">
+          <span className="subtitle">SUA SELEÇÃO</span>
+          <h1>Carrinho</h1>
+          {carrinho.length === 0 ? <div className="painel-vazio">
+            <p>Seu carrinho está vazio.</p>
+            <button className="btn-primary" type="button" onClick={() => navegar('catalogo')}>Ver jogos</button>
+          </div> : <div className="painel">
+            <ul className="lista-itens">{carrinho.map(j => <li key={j.id}>
+              <span><strong>{j.titulo}</strong><small>{j.categorias}</small></span>
+              <span className="linha-acoes"><strong>{dinheiro(j.preco)}</strong>
+                <button className="btn-outline" type="button" onClick={() => setCarrinho(items => items.filter(item => item.id !== j.id))}>Remover</button>
+              </span>
+            </li>)}</ul>
+            <div className="total-carrinho"><span>Total estimado</span><strong>{dinheiro(total)}</strong></div>
+            <p className="texto-secundario">A API calculará o total definitivo com os preços do banco. Não há cobrança real.</p>
+            <button className="btn-primary" type="button" disabled={Boolean(operacao)}
+              onClick={() => { void criarPedido() }}>{operacao === 'criar' ? 'Criando...' : 'Criar pedido'}</button>
+          </div>}
+        </section>}
 
-          <p>
-            Explore novos mundos, descubra jogos incríveis e construa sua
-            própria biblioteca digital.
-          </p>
-
-          <a href="#catalogo" className="btn-primary">
-            Explorar jogos →
-          </a>
-        </div>
-
-        <div className="hero-visual">
-          <div className="koda-symbol">K.</div>
-        </div>
+        {pagina === 'pedidos' && <section className="pagina-interna">
+          <span className="subtitle">SUAS COMPRAS</span>
+          <h1>Histórico de pedidos</h1>
+          {sessao?.perfil !== 'CLIENTE' ? <p>Entre com uma conta CLIENTE para acessar seus pedidos.</p> : <>
+            {carregandoDados && <p>Carregando pedidos...</p>}
+            {erroDados && <p className="mensagem-erro" role="alert">{erroDados}</p>}
+            {!carregandoDados && pedidos.length === 0 && <p className="painel-vazio">Você ainda não fez pedidos.</p>}
+            <div className="lista-pedidos">{pedidos.map(p => <article className="painel pedido-item" key={p.id}>
+              <div><span className="texto-secundario">Pedido #{p.id}</span>
+                <h2>{dinheiro(p.valorTotal)}</h2>
+                <span className={'etiqueta-status ' + p.status.toLowerCase()}>{p.status}</span></div>
+              {p.status === 'ABERTO' && <button className="btn-primary btn-small" type="button"
+                disabled={Boolean(operacao)} onClick={() => { void pagar(p.id) }}>
+                {operacao === 'pagar-' + p.id ? 'Processando...' : 'Confirmar pagamento simulado'}
+              </button>}
+            </article>)}</div>
+            <p className="texto-secundario">O pagamento é fictício e usa as regras de negócio do backend.</p>
+          </>}
+        </section>}
+        {pagina === 'biblioteca' && <section className="pagina-interna">
+          <span className="subtitle">SEUS JOGOS</span>
+          <h1>Biblioteca digital</h1>
+          {sessao?.perfil !== 'CLIENTE' ? <p>Entre com sua conta CLIENTE.</p> : <>
+            {carregandoDados && <p>Carregando biblioteca...</p>}
+            {erroDados && <p className="mensagem-erro" role="alert">{erroDados}</p>}
+            {!carregandoDados && biblioteca.length === 0 && <p className="painel-vazio">Sua biblioteca está vazia. Jogos pagos aparecerão aqui.</p>}
+            <div className="jogos-grid">{biblioteca.map(j => cartao(j, false))}</div>
+          </>}
+        </section>}
+        {pagina === 'admin' && <section className="pagina-interna">
+          <span className="subtitle">ACESSO RESTRITO</span>
+          <h1>Área administrativa</h1>
+          {sessao?.perfil !== 'ADMIN' ? <p>Acesso exclusivo de usuários ADMIN.</p> :
+            <div className="painel"><p>Verifique o acesso ao endpoint ADMIN. Este projeto ainda não possui CRUD administrativo de jogos.</p>
+              <button type="button" className="btn-primary" disabled={Boolean(operacao)} onClick={() => { void verificarAdmin() }}>
+                {operacao === 'admin' ? 'Verificando...' : 'Verificar autorização ADMIN'}
+              </button>
+              {adminStatus && <p className="texto-secundario" role="status">{adminStatus}</p>}
+            </div>}
+        </section>}
       </main>
 
-      <section id="catalogo" className="catalogo">
-        <span className="subtitle">DESCUBRA</span>
-        <h2>Explore novos universos.</h2>
-        <p>Encontre sua próxima aventura.</p>
+      <footer className="rodape"><span>K<span className="cor-acento">O</span>DA. · Projeto acadêmico UNOESC</span>
+        <span>Compras e pagamentos exclusivamente simulados.</span></footer>
 
-        <div className="catalogo-controles">
-          <input
-            type="search"
-            placeholder="Buscar jogo..."
-            value={busca}
-            onChange={(evento) => setBusca(evento.target.value)}
-            aria-label="Buscar jogo pelo nome"
-          />
+      {modalConta && <div className="modal-fundo" role="presentation"
+        onMouseDown={e => { if (e.target === e.currentTarget) setModalConta(null) }}>
+        <section className="modal-caixa" role="dialog" aria-modal="true" aria-label={modalConta === 'login' ? 'Entrar no KODA' : 'Criar conta'}>
+          <button type="button" className="fechar-modal" onClick={() => setModalConta(null)} aria-label="Fechar">×</button>
+          <span className="subtitle">{modalConta === 'login' ? 'BEM-VINDO DE VOLTA' : 'COMECE A JOGAR'}</span>
+          <h2>{modalConta === 'login' ? 'Entrar no KODA' : 'Criar sua conta'}</h2>
+          <form className="form-conta" onSubmit={e => { void enviarConta(e) }}>
+            {modalConta === 'cadastro' && <label>Nome completo
+              <input value={nome} onChange={e => setNome(e.target.value)} required minLength={2} autoComplete="name" />
+            </label>}
+            <label>E-mail<input type="email" value={email} onChange={e => setEmail(e.target.value)}
+              required autoComplete="email" /></label>
+            <label>Senha<input type="password" value={senha} onChange={e => setSenha(e.target.value)}
+              required minLength={6} autoComplete={modalConta === 'login' ? 'current-password' : 'new-password'} /></label>
+            {modalConta === 'cadastro' && <label>Confirmar senha
+              <input type="password" required minLength={6} value={confirmacao}
+                onChange={e => setConfirmacao(e.target.value)} autoComplete="new-password" /></label>}
+            {erroConta && <p className="mensagem-erro" role="alert">{erroConta}</p>}
+            <button className="btn-primary" type="submit" disabled={enviando}>
+              {enviando ? 'Aguarde...' : modalConta === 'login' ? 'Entrar' : 'Cadastrar e entrar'}
+            </button>
+          </form>
+          <button type="button" className="alternar-conta" onClick={() => abrirConta(modalConta === 'login' ? 'cadastro' : 'login')}>
+            {modalConta === 'login' ? 'Não tem conta? Cadastre-se' : 'Já tem conta? Faça login'}
+          </button>
+        </section>
+      </div>}
 
-          <div className="filtros">
-            {generos.map((genero) => (
-              <button
-                key={genero}
-                className={
-                  generoSelecionado === genero ? 'filtro ativo' : 'filtro'
-                }
-                onClick={() => setGeneroSelecionado(genero)}
-              >
-                {genero}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {carregando && <p>Carregando jogos...</p>}
-        {erro && <p className="sem-resultados">{erro}</p>}
-
-        {!carregando && !erro && jogos.length === 0 && (
-          <p className="sem-resultados">
-            A API conectou, mas não há jogos ativos cadastrados no catálogo.
-          </p>
-        )}
-
-        {!carregando && !erro && jogos.length > 0 && jogosFiltrados.length === 0 && (
-          <p className="sem-resultados">Nenhum jogo encontrado.</p>
-        )}
-
-        {!carregando && jogosFiltrados.length > 0 && (
-          <div className="jogos-grid">
-            {jogosFiltrados.map((jogo) => (
-              <article className="jogo-card" key={jogo.id}>
-                <div className={`jogo-capa capa-${jogo.id}`}>
-                  {jogo.imagemUrl && (
-                    <img
-                      className="jogo-imagem"
-                      src={jogo.imagemUrl}
-                      alt={`Capa de ${jogo.titulo}`}
-                      onError={(evento) => {
-                        // Mantém o fundo do card se a imagem não carregar.
-                        evento.currentTarget.style.display = 'none'
-                      }}
-                    />
-                  )}
-                  <span>{jogo.categorias || 'Jogo'}</span>
-                </div>
-
-                <div className="jogo-info">
-                  <h3>{jogo.titulo}</h3>
-                  <p>{jogo.descricao}</p>
-                  <strong>
-                    {Number(jogo.preco).toLocaleString('pt-BR', {
-                      style: 'currency',
-                      currency: 'BRL',
-                    })}
-                  </strong>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+      {modalDetalhe && <div className="modal-fundo" role="presentation"
+        onMouseDown={e => { if (e.target === e.currentTarget) setModalDetalhe(false) }}>
+        <section className="modal-caixa modal-detalhe" role="dialog" aria-modal="true" aria-label="Detalhes do jogo">
+          <button type="button" className="fechar-modal" onClick={() => setModalDetalhe(false)} aria-label="Fechar">×</button>
+          {abrindoDetalhe && <p>Carregando detalhes...</p>}
+          {erroDetalhe && <p className="mensagem-erro" role="alert">{erroDetalhe}</p>}
+          {detalhe && <>
+            {capa(detalhe) && <img className="detalhe-capa" src={capa(detalhe) ?? ''} alt={'Capa de ' + detalhe.titulo} />}
+            <span className="subtitle">{detalhe.categorias}</span>
+            <h2>{detalhe.titulo}</h2>
+            <p>{detalhe.descricao}</p>
+            <strong className="preco-detalhe">{dinheiro(detalhe.preco)}</strong>
+            <button className="btn-primary" type="button" disabled={carrinho.some(j => j.id === detalhe.id)}
+              onClick={() => { adicionar(detalhe); setModalDetalhe(false) }}>
+              {carrinho.some(j => j.id === detalhe.id) ? 'No carrinho' : 'Adicionar ao carrinho'}
+            </button>
+          </>}
+        </section>
+      </div>}
     </div>
   )
 }
-
 export default App
