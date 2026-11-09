@@ -63,9 +63,10 @@ function App() {
   const [erroDetalhe, setErroDetalhe] = useState('')
   const [modalDetalhe, setModalDetalhe] = useState(false)
   const [adminStatus, setAdminStatus] = useState('')
+  const [nomeEditado, setNomeEditado] = useState('')
   const [apelidoEditado, setApelidoEditado] = useState('')
-  const [salvandoApelido, setSalvandoApelido] = useState(false)
-  const [erroApelido, setErroApelido] = useState('')
+  const [salvandoPerfil, setSalvandoPerfil] = useState(false)
+  const [erroPerfil, setErroPerfil] = useState('')
   const [boleto, setBoleto] = useState<BoletoDemonstrativo | null>(null)
 
   useEffect(() => {
@@ -102,8 +103,9 @@ function App() {
 
   function navegar(destino: Pagina) {
     if (destino === 'perfil') {
+      setNomeEditado(sessao?.nome ?? '')
       setApelidoEditado(sessao?.apelido ?? '')
-      setErroApelido('')
+      setErroPerfil('')
     }
     setPagina(destino)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -227,25 +229,28 @@ function App() {
       setOperacao('')
     }
   }
-  async function salvarApelido(e: FormEvent<HTMLFormElement>) {
+  async function salvarPerfil(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!sessao || salvandoApelido) return
-    setSalvandoApelido(true)
-    setErroApelido('')
+    if (!sessao || salvandoPerfil) return
+    setSalvandoPerfil(true)
+    setErroPerfil('')
     try {
       const atualizado = await requisicao<Perfil>('/usuarios/me', {
         method: 'PATCH',
-        body: JSON.stringify({ apelido: apelidoEditado.trim() }),
+        body: JSON.stringify({ nome: nomeEditado.trim(), apelido: apelidoEditado.trim() }),
       }, sessao.token)
-      setSessao(atual => atual ? { ...atual, apelido: atualizado.apelido } : atual)
+      setSessao(atual => atual ? {
+        ...atual,
+        nome: atualizado.nome,
+        apelido: atualizado.apelido,
+      } : atual)
+      setNomeEditado(atualizado.nome)
       setApelidoEditado(atualizado.apelido ?? '')
-      setAviso(atualizado.apelido
-        ? 'Seu apelido foi atualizado para ' + atualizado.apelido + '!'
-        : 'Apelido removido. Seu nome de cadastro voltou a aparecer.')
+      setAviso('Nome e apelido atualizados com sucesso!')
     } catch (erro: unknown) {
-      setErroApelido(mensagem(erro))
+      setErroPerfil(mensagem(erro))
     } finally {
-      setSalvandoApelido(false)
+      setSalvandoPerfil(false)
     }
   }
 
@@ -420,15 +425,20 @@ function App() {
                 <div><dt>E-mail</dt><dd>{sessao.email}</dd></div>
                 <div><dt>Apelido atual</dt><dd>{sessao.apelido || 'Nenhum — usando o nome de cadastro'}</dd></div>
               </dl>
-              <form className="perfil-form" onSubmit={e => { void salvarApelido(e) }}>
-                <label htmlFor="apelido">Alterar apelido (nickname)</label>
+              <form className="perfil-form" onSubmit={e => { void salvarPerfil(e) }}>
+                <label htmlFor="nome-perfil">Nome de cadastro</label>
+                <input id="nome-perfil" type="text" required minLength={2} maxLength={120}
+                  value={nomeEditado} onChange={e => setNomeEditado(e.target.value)}
+                  placeholder="Ex.: João Pedro" autoComplete="name" />
+                <p className="texto-secundario">Pode alterar o nome da sua conta sem trocar o e-mail ou a senha.</p>
+                <label htmlFor="apelido">Apelido (nickname) opcional</label>
                 <input id="apelido" type="text" maxLength={32}
                   value={apelidoEditado} onChange={e => setApelidoEditado(e.target.value)}
                   placeholder="Ex.: PedrinhoMatadordePorco" autoComplete="nickname" />
-                <p className="texto-secundario">Use de 3 a 32 letras, números, _, - ou ponto. Deixe vazio para voltar a mostrar seu nome de cadastro.</p>
-                {erroApelido && <p role="alert" className="mensagem-erro">{erroApelido}</p>}
-                <button type="submit" className="btn-primary" disabled={salvandoApelido}>
-                  {salvandoApelido ? 'Salvando...' : 'Salvar apelido'}
+                <p className="texto-secundario">Use de 3 a 32 letras, números, _, - ou ponto. Deixe vazio para mostrar seu nome de cadastro.</p>
+                {erroPerfil && <p role="alert" className="mensagem-erro">{erroPerfil}</p>}
+                <button type="submit" className="btn-primary" disabled={salvandoPerfil}>
+                  {salvandoPerfil ? 'Salvando...' : 'Salvar alterações'}
                 </button>
               </form>
             </div>

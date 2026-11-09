@@ -199,7 +199,7 @@ public class SecurityConfig {
                     "/api/usuarios/me"
                 ).hasAnyRole("CLIENTE", "ADMIN")
 
-                // Alteracao do proprio apelido para CLIENTE e ADMIN
+                // Alteracao do proprio nome e apelido para CLIENTE e ADMIN
                 .requestMatchers(
                     HttpMethod.PATCH,
                     "/api/usuarios/me"

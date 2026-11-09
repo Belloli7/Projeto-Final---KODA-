@@ -194,8 +194,36 @@ public class UsuarioService {
     }
 
     /**
-     * Permite substituir ou limpar o apelido, sem alterar o nome legal.
-     * Aceita de 3 a 32 letras/numeros ou os caracteres _, - e ponto.
+     * Atualiza o nome de cadastro e o apelido do proprio usuario.
+     * Operacao atomica: nenhum dado de outras contas pode ser enviado como ID.
+     */
+    public UsuarioRepository.DadosPerfil atualizarPerfil(Long usuarioId, String nome, String apelido) {
+        if (nome == null || nome.trim().length() < 2 || nome.trim().length() > 120) {
+            throw new IllegalArgumentException("O nome deve ter entre 2 e 120 caracteres.");
+        }
+        if (apelido == null) {
+            throw new IllegalArgumentException("Informe o campo apelido (pode ser vazio).");
+        }
+
+        String nomeLimpo = nome.trim();
+        String novoApelido = apelido.trim();
+
+        if (!novoApelido.isEmpty() && !novoApelido.matches("[\\p{L}\\p{N}_.-]{3,32}")) {
+            throw new IllegalArgumentException(
+                "O apelido deve ter de 3 a 32 caracteres: letras, numeros, _, - ou ponto."
+            );
+        }
+
+        String apelidoParaSalvar = novoApelido.isEmpty() ? null : novoApelido;
+        if (!repository.atualizarNomeEApelido(usuarioId, nomeLimpo, apelidoParaSalvar)) {
+            throw new IllegalArgumentException("Usuario nao encontrado.");
+        }
+        return consultarPerfil(usuarioId);
+    }
+
+    /**
+     * Permite substituir ou limpar o apelido, sem alterar o nome de cadastro.
+     * Mantido para compatibilidade com clientes que enviam apenas apelido.
      */
     public UsuarioRepository.DadosPerfil alterarApelido(Long usuarioId, String apelido) {
         if (apelido == null) {

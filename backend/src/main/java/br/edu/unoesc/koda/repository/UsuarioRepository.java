@@ -188,6 +188,19 @@ public class UsuarioRepository {
         ), id).stream().findFirst();
     }
 
+    /**
+     * Atualiza os dois campos de apresentacao apenas para o ID do JWT.
+     * Email, senha e perfil nao sao alterados.
+     */
+    public boolean atualizarNomeEApelido(Long usuarioId, String nome, String apelido) {
+        return jdbc.update(
+            "UPDATE usuario SET nome = ?, apelido = ? WHERE id = ?",
+            nome,
+            apelido,
+            usuarioId
+        ) == 1;
+    }
+
     public boolean atualizarApelido(Long usuarioId, String apelido) {
         return jdbc.update(
             "UPDATE usuario SET apelido = ? WHERE id = ?",

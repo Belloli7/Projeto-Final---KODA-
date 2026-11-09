@@ -7,11 +7,12 @@ BEGIN;
 ALTER TABLE usuario
     ADD COLUMN IF NOT EXISTS apelido VARCHAR(32);
 
--- Quando a API usa o role koda_operacao, habilita alteracao somente dessa coluna.
+-- Se a API usa o role koda_operacao, concede alteracao dos campos de perfil.
+-- Reexecutar esta migracao eh seguro mesmo para quem ja criou a coluna manualmente.
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'koda_operacao') THEN
-        GRANT UPDATE (apelido) ON usuario TO koda_operacao;
+        GRANT UPDATE (nome, apelido) ON usuario TO koda_operacao;
     END IF;
 END;
 $$;

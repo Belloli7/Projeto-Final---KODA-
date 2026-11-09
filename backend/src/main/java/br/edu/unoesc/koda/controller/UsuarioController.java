@@ -249,17 +249,21 @@ public class UsuarioController {
     }
 
     /**
-     * Altera apenas o apelido do proprio usuario autenticado.
-     * Uma string vazia restaura a exibicao do nome de cadastro.
+     * Permite a qualquer usuario autenticado editar seu proprio nome e apelido.
+     * O ID vem exclusivamente do JWT, nunca do corpo da requisicao.
+     * Para clientes antigos, requisições apenas com apelido seguem aceitas.
      */
     @PatchMapping("/me")
-    public ResponseEntity<UsuarioRepository.DadosPerfil> alterarApelido(
+    public ResponseEntity<UsuarioRepository.DadosPerfil> atualizarPerfil(
             @AuthenticationPrincipal Jwt jwt,
-            @RequestBody AlterarApelidoRequest request) {
+            @RequestBody AtualizarPerfilRequest request) {
 
         Long id = Long.valueOf(jwt.getSubject());
-        return ResponseEntity.ok(service.alterarApelido(id, request.apelido()));
+        if (request.nome() == null) {
+            return ResponseEntity.ok(service.alterarApelido(id, request.apelido()));
+        }
+        return ResponseEntity.ok(service.atualizarPerfil(id, request.nome(), request.apelido()));
     }
 
-    public record AlterarApelidoRequest(String apelido) {}
+    public record AtualizarPerfilRequest(String nome, String apelido) {}
 }
