@@ -126,7 +126,8 @@ public class UsuarioService {
             Long id,
             String nome,
             String email,
-            String perfil
+            String perfil,
+            String apelido
     ) {}
 
     /**
@@ -179,7 +180,39 @@ public class UsuarioService {
             dados.id(),
             dados.nome(),
             dados.email(),
-            dados.perfil()
+            dados.perfil(),
+            dados.apelido()
         );
+    }
+
+    /**
+     * Consulta o perfil persistido para o usuario indicado pelo JWT.
+     */
+    public UsuarioRepository.DadosPerfil consultarPerfil(Long usuarioId) {
+        return repository.buscarPerfilPorId(usuarioId)
+                .orElseThrow(() -> new IllegalArgumentException("Usuario nao encontrado."));
+    }
+
+    /**
+     * Permite substituir ou limpar o apelido, sem alterar o nome legal.
+     * Aceita de 3 a 32 letras/numeros ou os caracteres _, - e ponto.
+     */
+    public UsuarioRepository.DadosPerfil alterarApelido(Long usuarioId, String apelido) {
+        if (apelido == null) {
+            throw new IllegalArgumentException("Informe o campo apelido.");
+        }
+
+        String novoApelido = apelido.trim();
+        if (!novoApelido.isEmpty() &&
+                !novoApelido.matches("[\\p{L}\\p{N}_.-]{3,32}")) {
+            throw new IllegalArgumentException(
+                "O apelido deve ter de 3 a 32 caracteres: letras, numeros, _, - ou ponto."
+            );
+        }
+        String valorSalvo = novoApelido.isEmpty() ? null : novoApelido;
+        if (!repository.atualizarApelido(usuarioId, valorSalvo)) {
+            throw new IllegalArgumentException("Usuario nao encontrado.");
+        }
+        return consultarPerfil(usuarioId);
     }
 }

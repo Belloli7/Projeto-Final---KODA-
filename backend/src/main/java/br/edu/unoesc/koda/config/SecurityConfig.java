@@ -199,6 +199,12 @@ public class SecurityConfig {
                     "/api/usuarios/me"
                 ).hasAnyRole("CLIENTE", "ADMIN")
 
+                // Alteracao do proprio apelido para CLIENTE e ADMIN
+                .requestMatchers(
+                    HttpMethod.PATCH,
+                    "/api/usuarios/me"
+                ).hasAnyRole("CLIENTE", "ADMIN")
+
                 // Biblioteca do cliente autenticado
                 .requestMatchers(
                     HttpMethod.GET,

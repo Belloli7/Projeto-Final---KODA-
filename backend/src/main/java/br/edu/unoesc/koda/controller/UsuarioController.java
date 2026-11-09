@@ -1,6 +1,7 @@
 
 package br.edu.unoesc.koda.controller;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
@@ -9,6 +10,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.edu.unoesc.koda.service.JwtService;
 import br.edu.unoesc.koda.service.UsuarioService;
+import br.edu.unoesc.koda.repository.UsuarioRepository;
 
 /**
  * Controlador REST responsavel pelo cadastro,
@@ -139,16 +142,15 @@ public class UsuarioController {
                     usuario.perfil()
             );
 
-            return ResponseEntity.ok(
-                    Map.of(
-                            "id", usuario.id(),
-                            "nome", usuario.nome(),
-                            "email", usuario.email(),
-                            "perfil", usuario.perfil(),
-                            "token", token,
-                            "tipo", "Bearer"
-                    )
-            );
+            Map<String, Object> resposta = new LinkedHashMap<>();
+            resposta.put("id", usuario.id());
+            resposta.put("nome", usuario.nome());
+            resposta.put("email", usuario.email());
+            resposta.put("perfil", usuario.perfil());
+            resposta.put("apelido", usuario.apelido());
+            resposta.put("token", token);
+            resposta.put("tipo", "Bearer");
+            return ResponseEntity.ok(resposta);
 
         } catch (IllegalArgumentException erro) {
 
@@ -239,16 +241,25 @@ public class UsuarioController {
      *         e o perfil do usuario autenticado
      */
     @GetMapping("/me")
-    public ResponseEntity<Map<String, Object>> meuPerfil(
+    public ResponseEntity<UsuarioRepository.DadosPerfil> meuPerfil(
             @AuthenticationPrincipal Jwt jwt) {
 
         Long id = Long.valueOf(jwt.getSubject());
-
-        String perfil = jwt.getClaimAsString("perfil");
-
-        return ResponseEntity.ok(Map.of(
-                "id", id,
-                "perfil", perfil
-        ));
+        return ResponseEntity.ok(service.consultarPerfil(id));
     }
+
+    /**
+     * Altera apenas o apelido do proprio usuario autenticado.
+     * Uma string vazia restaura a exibicao do nome de cadastro.
+     */
+    @PatchMapping("/me")
+    public ResponseEntity<UsuarioRepository.DadosPerfil> alterarApelido(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestBody AlterarApelidoRequest request) {
+
+        Long id = Long.valueOf(jwt.getSubject());
+        return ResponseEntity.ok(service.alterarApelido(id, request.apelido()));
+    }
+
+    public record AlterarApelidoRequest(String apelido) {}
 }

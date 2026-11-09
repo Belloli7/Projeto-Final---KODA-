@@ -163,7 +163,7 @@ GRANT INSERT
 ON usuario, pedido, item_pedido, pagamento
 TO koda_operacao;
 
-GRANT UPDATE (nome, email, senha_hash)
+GRANT UPDATE (nome, email, senha_hash, apelido)
 ON usuario
 TO koda_operacao;
 

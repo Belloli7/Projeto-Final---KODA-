@@ -123,7 +123,8 @@ public class UsuarioRepository {
             String nome,
             String email,
             String senhaHash,
-            String perfil
+            String perfil,
+            String apelido
     ) {}
 
     /**
@@ -145,7 +146,7 @@ public class UsuarioRepository {
     public Optional<DadosLogin> buscarPorEmail(String email) {
 
         String sql = """
-            SELECT id, nome, email, senha_hash, perfil
+            SELECT id, nome, email, senha_hash, perfil, apelido
             FROM usuario
             WHERE LOWER(email) = LOWER(?)
             """;
@@ -157,11 +158,41 @@ public class UsuarioRepository {
                 rs.getString("nome"),
                 rs.getString("email"),
                 rs.getString("senha_hash"),
-                rs.getString("perfil")
+                rs.getString("perfil"),
+                rs.getString("apelido")
             ),
             email
         );
 
         return usuarios.stream().findFirst();
+    }
+
+    /**
+     * Dados publicos do perfil, sem informacoes de senha.
+     * O ID e sempre fornecido pelo JWT validado na API.
+     */
+    public record DadosPerfil(Long id, String nome, String email, String perfil, String apelido) {}
+
+    public Optional<DadosPerfil> buscarPerfilPorId(Long id) {
+        String sql = """
+            SELECT id, nome, email, perfil, apelido
+            FROM usuario
+            WHERE id = ?
+            """;
+        return jdbc.query(sql, (rs, linha) -> new DadosPerfil(
+                rs.getLong("id"),
+                rs.getString("nome"),
+                rs.getString("email"),
+                rs.getString("perfil"),
+                rs.getString("apelido")
+        ), id).stream().findFirst();
+    }
+
+    public boolean atualizarApelido(Long usuarioId, String apelido) {
+        return jdbc.update(
+            "UPDATE usuario SET apelido = ? WHERE id = ?",
+            apelido,
+            usuarioId
+        ) == 1;
     }
 }
