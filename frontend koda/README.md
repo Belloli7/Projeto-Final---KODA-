@@ -6,7 +6,7 @@ Interface oficial do projeto acadêmico KODA, desenvolvida com React 19, TypeScr
 
 - Catálogo de jogos com pesquisa, filtros por categoria e capas locais.
 - Detalhes de jogos obtidos por identificador da API.
-- Cadastro e login, com autenticação JWT validada pelo backend.
+- Cadastro, login e edição do apelido em **Meu perfil**, com autenticação JWT validada pelo backend.
 - Carrinho de compras sem jogos repetidos; a API calcula o valor real do pedido.
 - Criação de pedidos, **boleto de demonstração imprimível**, pagamento simulado, histórico de pedidos e biblioteca digital.
 - Verificação de acesso administrativo para contas com perfil ADMIN.
@@ -26,6 +26,12 @@ O Vite encaminha as chamadas relativas `/api` ao backend em `http://localhost:80
 ## Boleto fictício (RF06)
 
 Após criar um pedido como CLIENTE, abra **Meus pedidos → Gerar boleto demonstrativo**. O documento mostra o número e o valor do pedido, o nome do usuário, uma data de vencimento ilustrativa (3 dias a partir da visualização) e uma referência no formato `KODA-DEMO-000001`. Ele pode ser impresso pelo navegador. **Não é boleto bancário real, não possui linha digitável nem código de barras válido e não pode ser pago.** O botão “Simular pagamento do boleto” faz uma requisição ao endpoint genérico já existente de pagamento, que confirma a compra fictícia no PostgreSQL. Apenas ver ou imprimir o documento não registra um pagamento. O backend não armazena o meio de pagamento “boleto”.
+
+## Alterar nickname (apelido)
+
+Depois do login, escolha **Meu perfil** no menu. O nome de cadastro e o e-mail continuam intactos; altere somente o apelido. O nickname passa a aparecer no cabeçalho do KODA e permanece salvo no PostgreSQL após um novo login. Exemplo: **João → PedrinhoMatadordePorco**. São permitidos de 3 a 32 caracteres (letras, números, `_`, `-`, `.`). Se salvar o campo vazio, o nome original volta a aparecer.
+
+**Atualização do PostgreSQL existente:** no DBeaver, conectado ao banco `koda` e com uma conta com permissão de modificar a tabela, execute o script [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) antes de reiniciar o Spring Boot atualizado. Não remova as tabelas nem recrie o banco. O arquivo `sql/10_validar_modelo.sql` já espera a nova coluna.
 
 ## Autenticação e segurança
 

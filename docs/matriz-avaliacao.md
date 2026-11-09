@@ -40,6 +40,8 @@
 **Apresentação oral:** o enunciado também prevê 1,0 ponto individual para Engenharia de Software I. Preparação e roteiro constam em [planejamento](planejamento.md); a apresentação ainda deve ser realizada. Os oito itens de ESI listados no enunciado somam 8,5 pontos; confirmar com a professora como se compõe a nota total. Este item permanece fora dos 24 critérios técnicos/documentais contados nesta matriz.
 ## Banco de Dados II — 8 critérios acompanhados
 
+**Evolução após a conferência:** em 09/11/2026 foi acrescentada a coluna opcional `usuario.apelido`, com script de migração [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql), elevando o modelo de 47 para **48 colunas**. As validações físicas de 47 colunas descritas abaixo são evidências históricas anteriores à mudança; é necessário reaplicar o verificador [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql) no banco atualizado. Os demais critérios não foram reclassificados nem testes locais inventados.
+
 **Conferência documental em 28/10/2026:** **8/8 critérios técnicos de BDII concluídos no acompanhamento interno**, com os resultados locais registrados no [plano de testes](plano-testes.md), scripts e [10 capturas publicadas](evidencias/BDII/README.md). O log integral da restauração e a avaliação docente permanecem fora dessa conclusão técnica. Isto **não garante nota**.
 
 | Nº | Peso | Critério oficial | Evidências já disponíveis | Status |
@@ -65,7 +67,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 | Diagrama do modelo relacional | [Modelo](modelo-relacional.md) | Conferência estática e 9 testes físicos detalhados concluídos; apreciação docente pendente |
 | Diagramas UML | [UML](uml/) | Revisar equivalência com requisitos e código |
 | Scripts SELECT dos relatórios | [Consultas](../sql/08_relatorios.sql) | Valores testados no cenário simulado; anexar evidências |
-| Dicionário de dados | [Dicionário](dicionario-de-dados.md) | 47 colunas, tipos e nulidade documentados; revisão final com professor |
+| Dicionário de dados | [Dicionário](dicionario-de-dados.md) | 48 colunas documentadas após extensão de apelido; conferir migração e verificador no banco local |
 | Descrição do modelo de negócio | [Requisitos](requisitos.md) | Revisar com equipe |
 | Conclusões do projeto | [Roteiro de artigo](artigo/roteiro-artigo.md) | Redigir após implementação e resultados |
 

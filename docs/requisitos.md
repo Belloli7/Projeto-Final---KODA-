@@ -82,7 +82,13 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 
 **Validação:** as telas dos RF01–RF09 ainda precisam ser compiladas e testadas ponta a ponta no computador da equipe, com API e PostgreSQL em execução. Este registro não substitui testes executados.
 
-## 6. Documentação relacionada
+## 6. Personalização opcional de perfil
+
+Como ampliação do acesso autenticado (RF02), cada usuário pode escolher um **apelido ou nickname** para exibição no KODA, sem modificar o nome de cadastro. Exemplo: nome de cadastro **João**, apelido **PedrinhoMatadordePorco**. A rota protegida `PATCH /api/usuarios/me` aceita `{"apelido":"PedrinhoMatadordePorco"}`; `GET /api/usuarios/me` retorna os dados do próprio perfil sem senha. A API identifica o usuário pelo JWT, aplica a validação (3 a 32 caracteres, letras/números, `_`, `-` e `.`) e atualiza a coluna opcional `usuario.apelido` no PostgreSQL. Apelido vazio remove o nickname e volta a mostrar o nome original.
+
+**Banco existente:** executar [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) no banco `koda` antes de testar o backend atualizado. Essa extensão não substitui os 12 requisitos funcionais originalmente documentados.
+
+## 7. Documentação relacionada
 
 - [Backend Java e controladores REST](../backend/src/main/java/br/edu/unoesc/koda/controller/)
 - [Interface React](../frontend%20koda/src/App.tsx)

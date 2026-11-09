@@ -205,3 +205,8 @@ Antes da entrega, registrar resultados observados e incluir evidências verific�
 Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os registros reais; ambos foram bloqueados pelo controle de privilégios. Os testes positivos comprovam o acesso consultivo; não foi realizada operação de INSERT real com a identidade `koda_api` nem execução das procedures sob esse login — os respectivos privilégios foram conferidos por consultas ao catálogo.
 
 **Conclusão:** os três perfis autenticados respeitaram a política acadêmica de acesso nos cenários positivos e negativos testados. A separação de acesso **não constitui endurecimento de segurança suficiente para produção**; consultar [políticas de acesso](politicas-de-acesso.md).
+
+
+## Novo cenário — apelido do usuário (09/11/2026)
+
+**Ainda não executado localmente pela equipe:** após a migração `sql/11_apelido_usuario.sql`, executar o teste automatizado `UsuarioServiceApelidoTest` e conferir, no navegador, login de um usuário com nome de cadastro João → **Meu perfil → PedrinhoMatadordePorco → Salvar apelido** → sair → entrar novamente. Esperado: o nickname aparece no cabeçalho, enquanto nome de cadastro, email, perfil e senha não mudam. Salvar o apelido vazio deve remover o nickname. Tentativas com espaços internos ou acima de 32 caracteres devem ser rejeitadas pela API. O verificador `sql/10_validar_modelo.sql` foi atualizado para **48 colunas**, mas a nova execução física no PostgreSQL ainda deve ser realizada.
