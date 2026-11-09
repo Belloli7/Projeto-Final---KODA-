@@ -105,7 +105,7 @@ As regras de negócio são aplicadas pelos serviços Java e pelas rotinas SQL do
 
 | Camada | Tecnologia | Uso no KODA |
 |---|---|---|
-| **Front-end** | React 19, TypeScript, Vite 8, HTML5, CSS3 e JavaScript | Catálogo web, busca, filtros e consulta à API Java |
+| **Front-end** | React 19, TypeScript, Vite 8, HTML5, CSS3, JavaScript e Visual Studio Code (VS Code) | Desenvolvimento da interface no VS Code; catálogo web, busca, filtros e consulta à API Java |
 | **Back-end** | Java 17, Spring Boot 3.5.6, Eclipse IDE | Desenvolvimento, execução e testes da API Java e das regras de negócio |
 | **Persistência** | Spring JDBC | Acesso aos dados PostgreSQL |
 | **Banco de dados** | PostgreSQL 14+, SQL, PL/pgSQL, DBeaver | Modelagem, consultas SQL, testes, relatórios, permissões e rotinas |
