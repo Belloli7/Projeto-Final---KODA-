@@ -25,6 +25,23 @@ Este quadro Kanban foi **organizado posteriormente, em 08/11/2026**, a partir de
 
 *Sem atividade especificamente confirmada na coluna “Em andamento” na data de criação deste quadro. As tarefas pendentes poderão ser movimentadas quando a equipe informar o início e a conclusão de cada uma.*
 
+## Cartões registrados no GitHub Issues
+
+As tarefas abaixo também foram registradas como **Issues** em 08/11/2026. As issues de entregas anteriores estão fechadas como concluídas e as tarefas futuras permanecem abertas. Esses registros foram criados retrospectivamente e **não constituem um GitHub Projects interativo**.
+
+| Nº | Cartão | Estado |
+|---|---|---|
+| [#2](https://github.com/Belloli7/Projeto-Final---KODA-/issues/2) | Backend Java e API | Concluído |
+| [#3](https://github.com/Belloli7/Projeto-Final---KODA-/issues/3) | Banco PostgreSQL e testes | Concluído |
+| [#4](https://github.com/Belloli7/Projeto-Final---KODA-/issues/4) | Integração do catálogo React | Concluído |
+| [#5](https://github.com/Belloli7/Projeto-Final---KODA-/issues/5) | Diagramas UML e casos de uso | Concluído |
+| [#6](https://github.com/Belloli7/Projeto-Final---KODA-/issues/6) | Requisitos e README | Concluído |
+| [#7](https://github.com/Belloli7/Projeto-Final---KODA-/issues/7) | Artigo acadêmico | A fazer |
+| [#8](https://github.com/Belloli7/Projeto-Final---KODA-/issues/8) | Apresentações orais | A fazer |
+| [#9](https://github.com/Belloli7/Projeto-Final---KODA-/issues/9) | Revisão final da entrega | A fazer |
+
+**Acesso rápido:** [Issues abertas](https://github.com/Belloli7/Projeto-Final---KODA-/issues?q=is%3Aissue%20is%3Aopen) · [Issues concluídas](https://github.com/Belloli7/Projeto-Final---KODA-/issues?q=is%3Aissue%20is%3Aclosed).
+
 ## Cartões e critérios de conclusão
 
 | Atividade | Responsável / frente | Critério de conclusão ou acompanhamento | Evidência |
