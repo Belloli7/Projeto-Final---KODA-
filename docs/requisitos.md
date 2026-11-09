@@ -2,7 +2,7 @@
 
 ## 1. Descrição do sistema
 
-O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos digitais. A interface React permite visualizar jogos, pesquisar títulos e filtrar categorias. O backend em Java e Spring Boot oferece cadastro de usuários, autenticação, criação de pedidos, pagamento simulado e consulta à biblioteca digital. O PostgreSQL armazena os dados do sistema e executa consultas, relatórios e rotinas de integridade.
+O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos digitais. A interface React disponibiliza catálogo, pesquisa, filtros, detalhes dos jogos, cadastro e login, carrinho, pedidos, pagamento simulado, histórico, biblioteca e verificação de acesso ADMIN, consumindo os endpoints já existentes no backend. As novas telas estão publicadas no repositório e precisam de testes integrados locais. O backend em Java e Spring Boot oferece cadastro de usuários, autenticação, criação de pedidos, pagamento simulado e consulta à biblioteca digital. O PostgreSQL armazena os dados do sistema e executa consultas, relatórios e rotinas de integridade.
 
 ### Atores
 
@@ -59,7 +59,28 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 | RN08 | As consultas de pedidos e da biblioteca devem considerar a identidade do cliente autenticado. |
 | RN09 | O acesso à rota administrativa de verificação deve ser autorizado somente para usuários com perfil ADMIN. |
 
-## 5. Documentação relacionada
+## 5. Correspondência entre requisitos e frontend (09/11/2026)
+
+| Requisito | Interface adicionada | Operação de backend |
+|---|---|---|
+| RF01 | Cadastro de cliente | `POST /api/usuarios` |
+| RF02 | Login, sessão em memória e navegação por perfil | `POST /api/usuarios/login` |
+| RF03 | Catálogo, busca e filtro de gêneros | `GET /api/jogos` |
+| RF04 | Janela de detalhes do jogo | `GET /api/jogos/{id}` |
+| RF05 | Carrinho sem repetição e criação de pedido | `POST /api/pedidos` |
+| RF06 | Botão de confirmação de pagamento fictício em pedido aberto | `POST /api/pedidos/{id}/pagamento` |
+| RF07 | Biblioteca do cliente autenticado | `GET /api/biblioteca` |
+| RF08 | Histórico de pedidos do cliente autenticado | `GET /api/pedidos` |
+| RF09 | Verificação de autorização do administrador | `GET /api/admin/status` |
+| RF10 | Sem tela web: relatórios técnicos executados no PostgreSQL | `sql/08_relatorios.sql`, `sql/04_views.sql` |
+| RF11 | Sem tela web: trigger registra auditoria automaticamente | `sql/05_triggers.sql` |
+| RF12 | Sem tela web: procedimento de backup/restore com ferramentas de administração | `docs/backup-restore.md`, `scripts/` |
+
+**Segurança:** o frontend não cria permissões por conta própria; as requisições protegidas usam JWT e as autorizações são aplicadas no Spring Security. O pagamento é exclusivamente simulado, sem dados de cartão. Relatórios gerenciais, auditoria e backup não foram expostos como endpoints públicos.
+
+**Validação:** as telas dos RF01–RF09 ainda precisam ser compiladas e testadas ponta a ponta no computador da equipe, com API e PostgreSQL em execução. Este registro não substitui testes executados.
+
+## 6. Documentação relacionada
 
 - [Backend Java e controladores REST](../backend/src/main/java/br/edu/unoesc/koda/controller/)
 - [Interface React](../frontend%20koda/src/App.tsx)
