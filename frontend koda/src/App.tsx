@@ -6,6 +6,24 @@ import './App.css'
 
 type Pagina = 'inicio' | 'catalogo' | 'carrinho' | 'pedidos' | 'biblioteca' | 'admin'
 type ModoConta = 'login' | 'cadastro'
+type BoletoDemonstrativo = {
+  pedidoId: number
+  valor: number | string
+  vencimento: string
+  referencia: string
+}
+
+/** Documento ilustrativo, sem linha digitavel ou codigo de barras bancario. */
+function criarBoletoDemonstrativo(pedido: Pedido): BoletoDemonstrativo {
+  const vencimento = new Date()
+  vencimento.setDate(vencimento.getDate() + 3)
+  return {
+    pedidoId: pedido.id,
+    valor: pedido.valorTotal,
+    vencimento: vencimento.toLocaleDateString('pt-BR'),
+    referencia: 'KODA-DEMO-' + String(pedido.id).padStart(6, '0'),
+  }
+}
 const capas: Record<string, string> = {
   'nebula drift': '/nebula_drift.png',
   'pixel valley': '/pixel%20valley.png',
@@ -45,6 +63,7 @@ function App() {
   const [erroDetalhe, setErroDetalhe] = useState('')
   const [modalDetalhe, setModalDetalhe] = useState(false)
   const [adminStatus, setAdminStatus] = useState('')
+  const [boleto, setBoleto] = useState<BoletoDemonstrativo | null>(null)
 
   useEffect(() => {
     let ativo = true
@@ -94,6 +113,7 @@ function App() {
     setBiblioteca([])
     setCarrinho([])
     setAdminStatus('')
+    setBoleto(null)
     navegar('inicio')
     setAviso('Sessão encerrada.')
   }
@@ -182,6 +202,7 @@ function App() {
     try {
       await requisicao<{ status: string }>('/pedidos/' + id + '/pagamento', { method: 'POST' }, sessao.token)
       setAviso('Pagamento simulado aprovado! Confira sua biblioteca.')
+      setBoleto(null)
       try {
         const [lista, adquiridos] = await Promise.all([
           requisicao<Pedido[]>('/pedidos', {}, sessao.token),
@@ -331,11 +352,12 @@ function App() {
                 <h2>{dinheiro(p.valorTotal)}</h2>
                 <span className={'etiqueta-status ' + p.status.toLowerCase()}>{p.status}</span></div>
               {p.status === 'ABERTO' && <button className="btn-primary btn-small" type="button"
-                disabled={Boolean(operacao)} onClick={() => { void pagar(p.id) }}>
-                {operacao === 'pagar-' + p.id ? 'Processando...' : 'Confirmar pagamento simulado'}
-              </button>}
+                disabled={Boolean(operacao)}
+                onClick={() => setBoleto(criarBoletoDemonstrativo(p))}>
+                Gerar boleto demonstrativo
+              </button>
             </article>)}</div>
-            <p className="texto-secundario">O pagamento é fictício e usa as regras de negócio do backend.</p>
+            <p className="texto-secundario">Gere o boleto ilustrativo de um pedido aberto. Ao clicar em “Simular pagamento” dentro dele, a API confirma a compra fictícia. Nenhum documento gerado pode ser usado em bancos.</p>
           </>}
         </section>}
         {pagina === 'biblioteca' && <section className="pagina-interna">
@@ -363,6 +385,43 @@ function App() {
 
       <footer className="rodape"><span>K<span className="cor-acento">O</span>DA. · Projeto acadêmico UNOESC</span>
         <span>Compras e pagamentos exclusivamente simulados.</span></footer>
+
+      {boleto && <div className="modal-fundo" role="presentation"
+        onMouseDown={e => { if (e.target === e.currentTarget && !operacao) setBoleto(null) }}>
+        <section className="modal-caixa modal-boleto" role="dialog" aria-modal="true"
+          aria-label={'Boleto demonstrativo do pedido ' + boleto.pedidoId}>
+          <button type="button" className="fechar-modal" aria-label="Fechar boleto"
+            disabled={Boolean(operacao)} onClick={() => setBoleto(null)}>×</button>
+          <div className="boleto-simulacao">
+            <div className="boleto-cabecalho">
+              <strong>K<span className="cor-acento">O</span>DA.</strong>
+              <span>DOCUMENTO DE DEMONSTRAÇÃO</span>
+            </div>
+            <h2>Boleto simulado</h2>
+            <p className="boleto-alerta">SEM VALOR BANCÁRIO · NÃO PAGÁVEL</p>
+            <p className="boleto-descricao">Exemplo acadêmico do processo de compra.
+              Este documento não é emitido por um banco e não pode ser pago.</p>
+            <dl className="boleto-dados">
+              <div><dt>Beneficiário fictício</dt><dd>KODA — Projeto acadêmico UNOESC</dd></div>
+              <div><dt>Pagador</dt><dd>{sessao?.nome || 'Cliente KODA'}</dd></div>
+              <div><dt>Pedido</dt><dd>#{boleto.pedidoId}</dd></div>
+              <div><dt>Vencimento ilustrativo</dt><dd>{boleto.vencimento}</dd></div>
+              <div><dt>Valor do pedido</dt><dd className="boleto-valor">{dinheiro(boleto.valor)}</dd></div>
+            </dl>
+            <div className="boleto-referencia">{boleto.referencia}</div>
+            <p className="boleto-nota">Referência de demonstração, não é linha digitável nem código de barras. O backend não registra “boleto” como forma bancária: ele apenas confirma pagamentos fictícios.</p>
+            <div className="boleto-acoes">
+              <button type="button" className="btn-outline" onClick={() => window.print()}>
+                Imprimir demonstrativo
+              </button>
+              <button type="button" className="btn-primary btn-small" disabled={Boolean(operacao)}
+                onClick={() => { void pagar(boleto.pedidoId) }}>
+                {operacao === 'pagar-' + boleto.pedidoId ? 'Processando...' : 'Simular pagamento do boleto'}
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>}
 
       {modalConta && <div className="modal-fundo" role="presentation"
         onMouseDown={e => { if (e.target === e.currentTarget) setModalConta(null) }}>
