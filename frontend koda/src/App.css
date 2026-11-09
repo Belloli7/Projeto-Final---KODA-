@@ -491,3 +491,18 @@ button:disabled { opacity: .52; cursor: not-allowed; }
   .modal-boleto { visibility: visible !important; position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; overflow: visible; border: 0; box-shadow: none; border-radius: 0; padding: 18mm; background: #fff; }
   .boleto-acoes, .boleto-acoes *, .fechar-modal { display: none !important; }
 }
+
+/* Edicao do apelido / nickname da conta */
+.perfil-painel { max-width: 680px; }
+.perfil-identidade { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+.perfil-identidade h2 { margin: 5px 0; font-size: 25px; color: #f5f4fa; overflow-wrap: anywhere; }
+.perfil-avatar { width: 64px; height: 64px; flex-shrink: 0; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(135deg,#8056e8,#d264c9); font-weight: 800; font-size: 32px; color: #fff; }
+.perfil-informacoes { border-top: 1px solid #393247; border-bottom: 1px solid #393247; margin: 0 0 22px; padding: 9px 0; }
+.perfil-informacoes div { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; flex-wrap: wrap; }
+.perfil-informacoes dt { color: #aaa7ba; font-size: 13px; }
+.perfil-informacoes dd { margin: 0; color: #f5f4fa; font-weight: 600; overflow-wrap: anywhere; }
+.perfil-form { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.perfil-form label { color: #e3d7fa; font-weight: 700; }
+.perfil-form input { width: 100%; background: #11101b; border: 1px solid #615078; border-radius: 10px; color: #fff; font: inherit; padding: 13px 15px; }
+.perfil-form input:focus { outline: 2px solid #906cfa; outline-offset: 1px; }
+.perfil-form p { margin: 0; }

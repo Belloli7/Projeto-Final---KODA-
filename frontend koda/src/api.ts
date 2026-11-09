@@ -14,11 +14,20 @@ export type Pedido = {
   valorTotal: number | string
 }
 
+export type Perfil = {
+  id: number
+  nome: string
+  email: string
+  perfil: 'CLIENTE' | 'ADMIN'
+  apelido: string | null
+}
+
 export type Sessao = {
   id: number
   nome: string
   email: string
   perfil: 'CLIENTE' | 'ADMIN'
+  apelido: string | null
   token: string
   tipo: string
 }

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { requisicao } from './api'
-import type { Jogo, Pedido, Sessao } from './api'
+import type { Jogo, Pedido, Sessao, Perfil } from './api'
 import './App.css'
 
-type Pagina = 'inicio' | 'catalogo' | 'carrinho' | 'pedidos' | 'biblioteca' | 'admin'
+type Pagina = 'inicio' | 'catalogo' | 'carrinho' | 'pedidos' | 'biblioteca' | 'admin' | 'perfil'
 type ModoConta = 'login' | 'cadastro'
 type BoletoDemonstrativo = {
   pedidoId: number
@@ -63,6 +63,9 @@ function App() {
   const [erroDetalhe, setErroDetalhe] = useState('')
   const [modalDetalhe, setModalDetalhe] = useState(false)
   const [adminStatus, setAdminStatus] = useState('')
+  const [apelidoEditado, setApelidoEditado] = useState('')
+  const [salvandoApelido, setSalvandoApelido] = useState(false)
+  const [erroApelido, setErroApelido] = useState('')
   const [boleto, setBoleto] = useState<BoletoDemonstrativo | null>(null)
 
   useEffect(() => {
@@ -98,6 +101,10 @@ function App() {
   const total = carrinho.reduce((valor, j) => valor + Number(j.preco), 0)
 
   function navegar(destino: Pagina) {
+    if (destino === 'perfil') {
+      setApelidoEditado(sessao?.apelido ?? '')
+      setErroApelido('')
+    }
     setPagina(destino)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -220,6 +227,28 @@ function App() {
       setOperacao('')
     }
   }
+  async function salvarApelido(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!sessao || salvandoApelido) return
+    setSalvandoApelido(true)
+    setErroApelido('')
+    try {
+      const atualizado = await requisicao<Perfil>('/usuarios/me', {
+        method: 'PATCH',
+        body: JSON.stringify({ apelido: apelidoEditado.trim() }),
+      }, sessao.token)
+      setSessao(atual => atual ? { ...atual, apelido: atualizado.apelido } : atual)
+      setApelidoEditado(atualizado.apelido ?? '')
+      setAviso(atualizado.apelido
+        ? 'Seu apelido foi atualizado para ' + atualizado.apelido + '!'
+        : 'Apelido removido. Seu nome de cadastro voltou a aparecer.')
+    } catch (erro: unknown) {
+      setErroApelido(mensagem(erro))
+    } finally {
+      setSalvandoApelido(false)
+    }
+  }
+
   async function verificarAdmin() {
     if (!sessao || sessao.perfil !== 'ADMIN') return
     setOperacao('admin')
@@ -291,10 +320,11 @@ function App() {
           </>}
           {sessao?.perfil === 'ADMIN' &&
             <button className="nav-link" type="button" onClick={() => navegar('admin')}>Admin</button>}
+          {sessao && <button className="nav-link" type="button" onClick={() => navegar('perfil')}>Meu perfil</button>}
         </nav>
         <div className="cabecalho-acoes">
           {sessao ? <>
-            <span className="nome-usuario">{sessao.nome} · {sessao.perfil}</span>
+            <span className="nome-usuario">{sessao.apelido || sessao.nome} · {sessao.perfil}</span>
             <button className="btn-outline" type="button" onClick={sair}>Sair</button>
           </> : <>
             <button className="btn-outline" type="button" onClick={() => abrirConta('login')}>Entrar</button>
@@ -369,6 +399,40 @@ function App() {
             {!carregandoDados && biblioteca.length === 0 && <p className="painel-vazio">Sua biblioteca está vazia. Jogos pagos aparecerão aqui.</p>}
             <div className="jogos-grid">{biblioteca.map(j => cartao(j, false))}</div>
           </>}
+        </section>}
+        {pagina === 'perfil' && <section className="pagina-interna">
+          <span className="subtitle">SUA CONTA</span>
+          <h1>Meu perfil</h1>
+          {!sessao ? <p>Entre na sua conta para editar seu perfil.</p> : (
+            <div className="painel perfil-painel">
+              <div className="perfil-identidade">
+                <div className="perfil-avatar" aria-hidden="true">
+                  {(sessao.apelido || sessao.nome).charAt(0).toLocaleUpperCase('pt-BR')}
+                </div>
+                <div>
+                  <span className="texto-secundario">Seu nome no KODA</span>
+                  <h2>{sessao.apelido || sessao.nome}</h2>
+                  <p className="texto-secundario">{sessao.perfil}</p>
+                </div>
+              </div>
+              <dl className="perfil-informacoes">
+                <div><dt>Nome de cadastro</dt><dd>{sessao.nome}</dd></div>
+                <div><dt>E-mail</dt><dd>{sessao.email}</dd></div>
+                <div><dt>Apelido atual</dt><dd>{sessao.apelido || 'Nenhum — usando o nome de cadastro'}</dd></div>
+              </dl>
+              <form className="perfil-form" onSubmit={e => { void salvarApelido(e) }}>
+                <label htmlFor="apelido">Alterar apelido (nickname)</label>
+                <input id="apelido" type="text" maxLength={32}
+                  value={apelidoEditado} onChange={e => setApelidoEditado(e.target.value)}
+                  placeholder="Ex.: PedrinhoMatadordePorco" autoComplete="nickname" />
+                <p className="texto-secundario">Use de 3 a 32 letras, números, _, - ou ponto. Deixe vazio para voltar a mostrar seu nome de cadastro.</p>
+                {erroApelido && <p role="alert" className="mensagem-erro">{erroApelido}</p>}
+                <button type="submit" className="btn-primary" disabled={salvandoApelido}>
+                  {salvandoApelido ? 'Salvando...' : 'Salvar apelido'}
+                </button>
+              </form>
+            </div>
+          )}
         </section>}
         {pagina === 'admin' && <section className="pagina-interna">
           <span className="subtitle">ACESSO RESTRITO</span>
