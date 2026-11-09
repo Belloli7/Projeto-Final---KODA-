@@ -1,10 +1,12 @@
 # Planejamento de atividades
 
-Este documento descreve a **metodologia e as atividades propostas**, não é um painel paralelo de progresso. Para consultar os critérios concluídos e pendentes de Programação II, Engenharia de Software I e Banco de Dados II, use exclusivamente a [matriz de avaliação](matriz-avaliacao.md).
+Este documento registra as responsabilidades, o planejamento e as entregas do projeto. O [quadro Kanban do KODA](kanban.md) organiza as tarefas por situação e responsável. Para consultar os critérios concluídos e pendentes das três disciplinas, use exclusivamente a [matriz de avaliação](matriz-avaliacao.md).
 
-## Metodologia proposta e acompanhamento comprovado
+## Metodologia de organização e acompanhamento
 
-A equipe propôs Kanban no GitHub Projects, com as colunas **Backlog → A fazer → Em desenvolvimento → Em revisão → Concluído**, mas **não há evidência de que esse quadro tenha sido efetivamente utilizado**. O acompanhamento comprovado no repositório é o **histórico de commits**, os arquivos de entrega e a distribuição informada das responsabilidades. As conversas do WhatsApp foram mencionadas pela equipe como possível registro de coordenação, mas **ainda não foram apresentadas ou conferidas**; não se devem inventar mensagens, tarefas, reuniões ou prazos.
+A equipe informou que **organizou e distribuiu as atividades pelo grupo de WhatsApp**, atribuindo frentes de trabalho aos integrantes. As responsabilidades e os resultados constam neste documento; o [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) e os arquivos publicados fornecem evidências das entregas. Não foram disponibilizadas capturas das conversas, portanto a utilização do WhatsApp é um **relato da equipe**, não uma comprovação direta do conteúdo das mensagens.
+
+Em 08/11/2026, as atividades foram organizadas retrospectivamente em um **[Kanban documental no GitHub](kanban.md)**, com colunas **A fazer → Em andamento → Concluído**. O quadro retrata entregas realizadas e atividades restantes e passa a servir de acompanhamento atual; não se apresenta como um histórico de cartões movimentados desde o início do desenvolvimento.
 
 ## Fases
 | Fase | Entregas | Critério de pronto |
@@ -41,7 +43,7 @@ A divisão inicial foi registrada em 28/10/2026. Em 03/11/2026 foi confirmado, p
 
 ## Tarefas para organizar no quadro
 
-A lista abaixo é um **backlog proposto**, não prova de que um quadro já está em uso. A divisão geral de responsabilidades está registrada acima; os responsáveis por cada tarefa específica, os prazos e as movimentações devem ser confirmados e registrados conforme o trabalho real. Tarefas de código são apenas descritas aqui.
+Esta tabela registra atividades previstas e critérios de aceite. O [quadro Kanban](kanban.md) apresenta as tarefas, os responsáveis, seus estados atuais e as evidências disponíveis. As datas e movimentações anteriores à criação do quadro não foram reconstruídas artificialmente.
 
 | Atividade prevista | Frente responsável | Critério de aceite |
 |---|---|---|
@@ -57,7 +59,7 @@ A lista abaixo é um **backlog proposto**, não prova de que um quadro já está
 
 ### Registro de cada tarefa
 
-Ao abrir uma tarefa no quadro, registrar **descrição**, **responsável**, **prazo**, **critério de aceite** e links para arquivos ou evidências. Mover o cartão conforme o trabalho real: Backlog, A fazer, Em desenvolvimento, Em revisão e Concluído. Não marcar como concluída antes da conferência.
+Para tarefas novas ou ainda abertas, registrar **descrição**, **responsável**, **critério de aceite** e links para arquivos ou evidências. Informar prazo apenas quando tiver sido combinado pela equipe. Atualizar os cartões entre **A fazer**, **Em andamento** e **Concluído**, conforme a evolução real do trabalho.
 
 ## Pontos de revisão para Engenharia de Software I
 
@@ -73,7 +75,7 @@ Esses pontos orientam a conferência documental; seu **status** é registrado so
 
 ## Histórico verificável de trabalho da equipe
 
-A metodologia Kanban **permanece uma proposta, sem comprovação de execução em quadro**. Para identificar entregas realmente realizadas, o repositório mantém o histórico de commits de código e documentação:
+O [Kanban atual](kanban.md) reúne as entregas e atividades pendentes com base neste histórico; para identificar a evolução que pode ser verificada independentemente, o repositório mantém os commits de código e documentação:
 
 | Período | Entrega documentada no repositório | Evidência |
 |---|---|---|
@@ -82,13 +84,13 @@ A metodologia Kanban **permanece uma proposta, sem comprovação de execução e
 | 27–28/10/2026 | Backend Java, testes JUnit, geração de JavaDoc, revisão de documentação e evidências extras | [Backend](../backend/) · [plano de testes](plano-testes.md) · [evidências](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
 | 03/11/2026 | Gabriel publicou interface React; equipe demonstrou localmente catálogo com seis jogos reais e capas via Spring Boot/PostgreSQL; interface incorporada à `main` e publicada na pasta `frontend koda` | [Interface React](../frontend%20koda/) · [print com capas](evidencias/koda_1200_20.webp) · [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) |
 
-**O que isso prova:** houve etapas de trabalho com artefatos e versionamento verificáveis, autoria da interface React registrada no Git e demonstração local do catálogo com seis jogos reais e capas locais documentada em capturas; existe também divisão nominal das frentes e próximas tarefas. **O que ainda não prova:** execução efetiva de Kanban com cartões movimentados, atribuições registradas no quadro, prazos cumpridos ou reuniões de acompanhamento. Não foram localizadas issues e pull requests no repositório durante a conferência anterior; não se deve inventá-las para cumprir a rubrica.
+**O que isso comprova:** entregas reais, versionamento e divisão de responsabilidades. A equipe também relatou organização pelo WhatsApp, sem fornecer prints. O Kanban publicado em 08/11/2026 é um registro atual e retrospectivo; ele não demonstra movimentação histórica de cartões, prazos cumpridos ou reuniões não documentadas. Esses acontecimentos não são inventados.
 
-Para demonstrar a metodologia exigida pela professora, a equipe deve documentar apenas fatos sobre **como organizou, priorizou e acompanhou as tarefas ao longo do trabalho**, incluindo evidências de um quadro, mensagens de coordenação, registros de reuniões ou movimentações, caso existam. A **divisão nominal já foi registrada** acima; ainda falta evidência da aplicação do método, e a metodologia deve refletir o que realmente for utilizado. O progresso oficial continua registrado apenas na [matriz de avaliação](matriz-avaliacao.md).
+A metodologia fica documentada pela **divisão de tarefas informada, pelo uso relatado do WhatsApp, pelo histórico de entregas e pelo quadro Kanban atual**. A eventual atribuição de nota e a suficiência das evidências cabem à professora. O progresso oficial dos critérios continua registrado apenas na [matriz de avaliação](matriz-avaliacao.md).
 
 ## Revisão documental de escopo (05/11/2026)
 
-Conforme orientação relatada da professora de Programação II, **não serão adicionadas telas React só para repetir a API**, já que a interface pode ser simples e o foco da avaliação está no backend. Os [requisitos](requisitos.md) identificam a diferença entre recursos implementados e funcionalidades inicialmente imaginadas, com **RF09 correspondente à rota de verificação ADMIN** e **RF10 correspondente aos relatórios SQL**. Isso não altera o histórico de tarefas executadas nem comprova uso de Kanban.
+Conforme orientação relatada da professora de Programação II, **não serão adicionadas telas React só para repetir a API**, já que a interface pode ser simples e o foco da avaliação está no backend. Os [requisitos](requisitos.md) identificam a diferença entre recursos implementados e funcionalidades inicialmente imaginadas, com **RF09 correspondente à rota de verificação ADMIN** e **RF10 correspondente aos relatórios SQL**. Isso não altera o histórico das entregas; a organização visual atual está registrada no [Kanban](kanban.md).
 
 ## Roteiro para apresentação oral
 

@@ -361,7 +361,7 @@ Segundo o comunicado do professor de Banco de Dados II, o **artigo final deve co
 | Diagrama de sequência | [Visualização SVG](docs/imagens/koda-diagrama-de-sequencia.svg) · [Fonte](docs/uml/sequencia.puml) · [Análise](docs/diagrama-sequencia.md) |
 | Diagrama de atividades | [Visualização SVG](docs/imagens/koda-diagrama-de-atividades.svg) · [Fonte](docs/uml/atividades.puml) · [Análise](docs/diagrama-atividades.md) |
 | Diagrama de estados | [Visualização SVG](docs/imagens/koda-diagrama-de-estados.svg) · [Fonte](docs/uml/estados.puml) · [Análise](docs/diagrama-estados.md) |
-| Planejamento e metodologia | [Plano de atividades](docs/planejamento.md) |
+| Planejamento e metodologia | [Plano de atividades](docs/planejamento.md) · [Quadro Kanban](docs/kanban.md) |
 
 <details>
 <summary><strong>Visualizar o diagrama de classes</strong></summary>
@@ -399,7 +399,7 @@ A organização do trabalho segue os materiais já existentes, sem pastas adicio
 | JavaDoc | [Documentação gerada](backend/docs/javadoc/index.html) |
 | Evidências das funcionalidades extras | [Dez prints em evidências](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
 | Banco de Dados II | [SQL](sql/) · [modelo relacional](docs/modelo-relacional.md) · [dez prints em evidências](docs/evidencias/BDII/README.md) |
-| Engenharia de Software I | [Casos de uso](docs/casos-de-uso.md) · [diagramas UML](docs/uml/) · [planejamento](docs/planejamento.md) |
+| Engenharia de Software I | [Casos de uso](docs/casos-de-uso.md) · [diagramas UML](docs/uml/) · [planejamento](docs/planejamento.md) · [Kanban](docs/kanban.md) |
 | Execuções e resultados de testes | [Plano de testes](docs/plano-testes.md) |
 | Catálogo React integrado ao PostgreSQL | [Interface oficial](frontend%20koda/) · [captura com seis jogos reais](docs/evidencias/KODA-integracao-react-postgresql.webp) |
 | Modelo de negócio e artigo | [Requisitos](docs/requisitos.md) · [roteiro do artigo UNOESC/ABNT](docs/artigo/roteiro-artigo.md) |
@@ -414,7 +414,7 @@ Não devem ser enviados ao repositório senhas, arquivos `.env` reais, dados de 
 
 ## Planejamento e próximos passos
 
-O método de trabalho, o backlog proposto, o roteiro de apresentação e a convenção de commits estão em [planejamento de atividades](docs/planejamento.md). O **acompanhamento de status e o checklist final** ficam exclusivamente na [matriz de avaliação](docs/matriz-avaliacao.md).
+O método de trabalho, o quadro [Kanban de atividades](docs/kanban.md), o roteiro de apresentação e a convenção de commits estão em [planejamento de atividades](docs/planejamento.md). O **acompanhamento de status e o checklist final** ficam exclusivamente na [matriz de avaliação](docs/matriz-avaliacao.md).
 
 A pasta [`docs/evidencias/`](docs/evidencias/) permanece dedicada a capturas e registros comprobatórios.
 
