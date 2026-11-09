@@ -1,6 +1,6 @@
 # Modelo lógico relacional — KODA
 
-**Modelo lógico do PostgreSQL, revisado contra o SQL de criação.** O diagrama apresenta as 9 relações e suas 47 colunas. Para ver tamanhos, nulidade, padrões e regras por campo, consulte o [dicionário de dados](dicionario-de-dados.md).
+**Modelo lógico do PostgreSQL, revisado contra o SQL de criação.** O diagrama atualizado apresenta as 9 relações e suas 48 colunas, incluindo `usuario.apelido` opcional. Para ver tamanhos, nulidade, padrões e regras por campo, consulte o [dicionário de dados](dicionario-de-dados.md).
 
 ```mermaid
 erDiagram
@@ -17,6 +17,7 @@ erDiagram
     USUARIO {
         bigint id PK
         varchar nome
+        varchar apelido
         varchar email UK
         varchar senha_hash
         varchar perfil
@@ -137,11 +138,17 @@ Todas as FKs acima são `NOT NULL` e utilizam `ON DELETE RESTRICT`, conforme `sq
 
 **Limites das garantias atuais:** a modelagem e os CHECKs não impõem sozinhos todas as regras do aplicativo. Por exemplo, a proibição de vender jogo inativo, a consulta apenas dos próprios pedidos e a consistência entre totais durante a criação do pedido dependem da lógica da aplicação/fluxo de operações e dos privilégios. Isso é distinto do requisito acadêmico de desenhar e justificar a estrutura relacional.
 
+## Evolução de perfil (09/11/2026)
+
+A tabela `usuario` ganhou a coluna opcional `apelido VARCHAR(32)`, totalizando agora **48 colunas em 9 tabelas**. O nome original (`usuario.nome`) permanece inalterado. A validação de tamanho e caracteres é feita pelo serviço Java; a coluna não acrescenta PK, FK, UNIQUE nem CHECK. Para bases já criadas, execute [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) antes de iniciar o backend atualizado. O [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql) agora verifica a nova coluna; a execução local após essa alteração ainda precisa ser feita.
+
 ## Resultado da conferência
 
 Na revisão estática de **20/10/2026**, foi feita uma comparação cruzada entre **[01_tabelas.sql](../sql/01_tabelas.sql), este diagrama e o [dicionário de dados](dicionario-de-dados.md)**. As três representações possuem as mesmas **9 tabelas e 47 colunas**, e os **47 campos do dicionário correspondem em nome, tipo e nulidade aos campos do SQL**. Conferidos também as **9 FKs, 9 PKs, 7 UNIQUE, 10 CHECKs**, as cardinalidades e a justificativa da normalização.
 
 **Validação física detalhada informada pela equipe no DBeaver, em 20/10/2026:** além das contagens de **9 tabelas, 47 colunas, 9 PK, 9 FK, 7 UNIQUE e 10 CHECK**, foram executados os **9 testes somente de leitura de [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql)** contra o banco `koda`. Os testes 1–3 e 5–8 retornaram **zero divergências**; o teste 4 retornou **OK** para os quatro tipos de restrição; o teste 9 listou **10 CHECKs**, comparados ao SQL de criação sem diferenças identificadas.
+
+**Nota:** as contagens de **47 colunas** registradas acima são resultados históricos de 20/10/2026, antes da inclusão de `apelido`. O esquema vigente após a migração terá **48 colunas**. Os resultados da execução anterior não comprovam a migração nem a nova coluna.
 
 **Conclusão da conferência:** o diagrama, o dicionário, o script SQL e as propriedades físicas verificadas coincidem no cenário testado. As consultas não alteraram os dados. A justificativa de normalização está documentada acima e continua sujeita à apreciação acadêmica do professor. A equipe executou o PostgreSQL local e informou os resultados; o assistente revisou os materiais, mas não executou o banco. Ver [registro detalhado dos nove testes](plano-testes.md#complemento-de-validação-física-do-modelo--20102026).
 

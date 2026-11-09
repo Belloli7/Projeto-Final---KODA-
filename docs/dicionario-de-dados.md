@@ -1,6 +1,6 @@
 # Dicionário de dados — KODA
 
-Referência do esquema PostgreSQL definido em [sql/01_tabelas.sql](../sql/01_tabelas.sql). São **9 tabelas e 47 colunas**. A coluna **Nulo?** indica se o valor `NULL` é permitido.
+Referência do esquema PostgreSQL definido em [sql/01_tabelas.sql](../sql/01_tabelas.sql). São **9 tabelas e 48 colunas** após a adição de `usuario.apelido` (migração [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) para bancos existentes). A coluna **Nulo?** indica se o valor `NULL` é permitido.
 
 ## 1. `usuario`
 
@@ -8,6 +8,7 @@ Referência do esquema PostgreSQL definido em [sql/01_tabelas.sql](../sql/01_tab
 |---|---|---|---|
 | `id` | `BIGINT` | Não | PK; `GENERATED ALWAYS AS IDENTITY` |
 | `nome` | `VARCHAR(120)` | Não | `CHECK (length(trim(nome)) >= 2)` |
+| `apelido` | `VARCHAR(32)` | Sim | Nome de exibição opcional; validado pela API (3 a 32 caracteres, letras/números, `_`, `-`, `.`) |
 | `email` | `VARCHAR(180)` | Não | `UNIQUE` |
 | `senha_hash` | `VARCHAR(255)` | Não | Campo obrigatório para hash de senha |
 | `perfil` | `VARCHAR(15)` | Não | Padrão `CLIENTE`; `CHECK IN ('CLIENTE','ADMIN')` |

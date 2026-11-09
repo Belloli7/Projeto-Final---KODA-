@@ -58,7 +58,7 @@ Os requisitos funcionais do KODA são:
 | ID | Descrição |
 |:---:|---|
 | RF01 | Cadastro de clientes pela API, com hash BCrypt |
-| RF02 | Autenticação JWT e controle de acesso por perfis |
+| RF02 | Autenticação JWT, controle de acesso por perfis e personalização opcional do apelido da conta |
 | RF03 | Catálogo API; pesquisa e filtros feitos no React |
 | RF04 | Consulta de detalhes dos jogos pela API |
 | RF05 | Registro de pedidos e itens de compra pela API |
@@ -128,7 +128,7 @@ flowchart LR
 
 ### Modelo de dados
 
-O modelo relacional foi organizado em **9 tabelas e 47 colunas**, com chaves primárias, estrangeiras e restrições de integridade. A estrutura contempla contas, jogos, categorias, pedidos, pagamentos, biblioteca e auditoria.
+O modelo relacional foi organizado em **9 tabelas e 48 colunas**, com chaves primárias, estrangeiras e restrições de integridade. A estrutura contempla contas, jogos, categorias, pedidos, pagamentos, biblioteca e auditoria.
 
 ```mermaid
 erDiagram
@@ -228,6 +228,16 @@ Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQ
 **Boleto demonstrativo:** após criar um pedido, o cliente pode visualizar e imprimir um documento com valor, vencimento ilustrativo e referência no formato `KODA-DEMO-...`. **Não é boleto bancário, não tem código de barras ou linha digitável válida e não pode ser pago.** O botão “Simular pagamento do boleto” chama o endpoint genérico já existente `POST /api/pedidos/{id}/pagamento`, que confirma a compra fictícia e libera a biblioteca. O backend não registra um meio de pagamento bancário específico nem confirma boletos reais.
 
 **Validação pendente:** as novas telas foram publicadas, mas não foi executada aqui uma compilação Vite nem o fluxo completo com o PostgreSQL da equipe. Essas verificações devem ser feitas localmente antes da apresentação.
+
+## Apelido do usuário (ampliação opcional do perfil)
+
+Usuários CLIENTE e ADMIN podem acessar **Meu perfil → Alterar apelido** para escolher um nickname de 3 a 32 caracteres, como `PedrinhoMatadordePorco`. O apelido aparece no cabeçalho e é mantido no PostgreSQL mesmo após sair; o nome de cadastro, e-mail, senha e perfil permanecem inalterados. Limpar o campo e salvar volta a exibir o nome de cadastro.
+
+- `GET /api/usuarios/me`: consulta o perfil real identificado pelo JWT.
+- `PATCH /api/usuarios/me`: salva o apelido do próprio usuário autenticado, com corpo JSON `{"apelido":"PedrinhoMatadordePorco"}`.
+- Não é possível alterar apelido de outra conta pela interface.
+
+**Atenção para banco já existente:** antes de iniciar o backend com a nova versão, execute **uma única vez** o arquivo [`sql/11_apelido_usuario.sql`](sql/11_apelido_usuario.sql) no banco `koda`, usando DBeaver e uma conexão com permissão de ALTER TABLE. Ele adiciona a coluna sem remover contas ou pedidos. No modelo atualizado, são **9 tabelas e 48 colunas**. Os testes antigos de 47 colunas são históricos; o verificador SQL foi atualizado e precisa ser executado novamente localmente.
 
 ## Instalação e execução
 
@@ -387,7 +397,7 @@ Segundo o comunicado do professor de Banco de Dados II, o **artigo final deve co
 | Entrega | Arquivos e comprovações |
 |---|---|
 | Modelo lógico e normalização | [Modelo relacional](docs/modelo-relacional.md) · [Validação](sql/10_validar_modelo.sql) |
-| Dicionário de dados | [Dicionário com as 47 colunas](docs/dicionario-de-dados.md) |
+| Dicionário de dados | [Dicionário com as 48 colunas](docs/dicionario-de-dados.md) |
 | Base de dados, índices, views e constraints | [Scripts SQL](sql/) |
 | Relatórios com JOINs e VIEWs | [Consultas e documentação](docs/relatorios.md) |
 | Duas triggers de integridade/auditoria | [SQL de triggers](sql/05_triggers.sql) |

@@ -29,11 +29,12 @@ SELECT 'TABELA EXTRA', tabela
 FROM (SELECT tabela FROM atual EXCEPT SELECT tabela FROM esperado) a
 ORDER BY situacao, tabela;
 
--- Teste 2: conferir nomes, tipos, nulidade e identidade das 47 colunas.
+-- Teste 2: conferir nomes, tipos, nulidade e identidade das 48 colunas (apos 11_apelido_usuario.sql).
 WITH esperado(tabela, coluna, tipo, obrigatorio, identidade) AS (
     VALUES
     ('usuario', 'id', 'bigint', TRUE, TRUE),
     ('usuario', 'nome', 'character varying(120)', TRUE, FALSE),
+    ('usuario', 'apelido', 'character varying(32)', FALSE, FALSE),
     ('usuario', 'email', 'character varying(180)', TRUE, FALSE),
     ('usuario', 'senha_hash', 'character varying(255)', TRUE, FALSE),
     ('usuario', 'perfil', 'character varying(15)', TRUE, FALSE),
