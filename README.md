@@ -62,7 +62,7 @@ Os requisitos funcionais do KODA são:
 | RF03 | Catálogo API; pesquisa e filtros feitos no React |
 | RF04 | Consulta de detalhes dos jogos pela API |
 | RF05 | Registro de pedidos e itens de compra pela API |
-| RF06 | Pagamento simulado aprovado ou recusado por validações da API/SQL |
+| RF06 | Pagamento simulado aprovado ou recusado por validações da API/SQL, com boleto demonstrativo na interface React |
 | RF07 | Biblioteca vinculada à compra aprovada, consultada pela API |
 | RF08 | Histórico de pedidos do cliente pela API |
 | RF09 | Verificação de autorização de acesso para usuários ADMIN |
@@ -224,6 +224,8 @@ Projeto-Final---KODA-/
 Foram adicionadas interfaces para os requisitos **RF01 a RF09**: cadastro, login JWT, catálogo, detalhes de cada jogo, carrinho sem jogos repetidos, criação de pedido, confirmação de pagamento **exclusivamente simulado**, histórico, biblioteca e verificação da autorização ADMIN. A API Spring Boot continua responsável pelas validações e regras de acesso; o token JWT permanece apenas na memória da página (é necessário entrar novamente ao atualizar o navegador).
 
 Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQL/VIEWs, auditoria por trigger e backup/restore. Não existem endpoints administrativos correspondentes no backend; por isso, não foram adicionadas telas ou botões de administração de banco ao site.
+
+**Boleto demonstrativo:** após criar um pedido, o cliente pode visualizar e imprimir um documento com valor, vencimento ilustrativo e referência no formato `KODA-DEMO-...`. **Não é boleto bancário, não tem código de barras ou linha digitável válida e não pode ser pago.** O botão “Simular pagamento do boleto” chama o endpoint genérico já existente `POST /api/pedidos/{id}/pagamento`, que confirma a compra fictícia e libera a biblioteca. O backend não registra um meio de pagamento bancário específico nem confirma boletos reais.
 
 **Validação pendente:** as novas telas foram publicadas, mas não foi executada aqui uma compilação Vite nem o fluxo completo com o PostgreSQL da equipe. Essas verificações devem ser feitas localmente antes da apresentação.
 

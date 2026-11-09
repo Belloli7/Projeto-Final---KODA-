@@ -68,13 +68,15 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 | RF03 | Catálogo, busca e filtro de gêneros | `GET /api/jogos` |
 | RF04 | Janela de detalhes do jogo | `GET /api/jogos/{id}` |
 | RF05 | Carrinho sem repetição e criação de pedido | `POST /api/pedidos` |
-| RF06 | Botão de confirmação de pagamento fictício em pedido aberto | `POST /api/pedidos/{id}/pagamento` |
+| RF06 | Boleto demonstrativo visual para pedido aberto; botão para confirmar pagamento exclusivamente simulado | `POST /api/pedidos/{id}/pagamento` |
 | RF07 | Biblioteca do cliente autenticado | `GET /api/biblioteca` |
 | RF08 | Histórico de pedidos do cliente autenticado | `GET /api/pedidos` |
 | RF09 | Verificação de autorização do administrador | `GET /api/admin/status` |
 | RF10 | Sem tela web: relatórios técnicos executados no PostgreSQL | `sql/08_relatorios.sql`, `sql/04_views.sql` |
 | RF11 | Sem tela web: trigger registra auditoria automaticamente | `sql/05_triggers.sql` |
 | RF12 | Sem tela web: procedimento de backup/restore com ferramentas de administração | `docs/backup-restore.md`, `scripts/` |
+
+**Boleto de demonstração:** a interface mostra valor retornado pela API, pedido, pagador, vencimento ilustrativo e referência `KODA-DEMO-...`, com opção de impressão. Não existe linha digitável, código de barras bancário, cobrança financeira ou integração com instituições financeiras. A visualização não altera o status do pedido. Somente ao clicar em “Simular pagamento do boleto” a API de pagamento fictício existente é acionada. O backend registra o pagamento simulado genérico, **não** o meio bancário boleto.
 
 **Segurança:** o frontend não cria permissões por conta própria; as requisições protegidas usam JWT e as autorizações são aplicadas no Spring Security. O pagamento é exclusivamente simulado, sem dados de cartão. Relatórios gerenciais, auditoria e backup não foram expostos como endpoints públicos.
 
