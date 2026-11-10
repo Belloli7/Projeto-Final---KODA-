@@ -35,8 +35,8 @@ O projeto foi idealizado como trabalho integrado de três disciplinas da Ciênci
 
 | Camada | Funcionalidades |
 |---|---|
-| React | Catálogo e detalhes de jogos, cadastro/login, edição de nome e nickname, carrinho, criação de pedidos, boleto demonstrativo, pagamento simulado, histórico, biblioteca e verificação de acesso ADMIN. A equipe relatou testes locais dos fluxos de compra e biblioteca em 09/11/2026; evidências antigas do catálogo não comprovam sozinhas as novas telas. |
-| API Java / Spring Boot | Consulta de jogos, cadastro de clientes, autenticação JWT, permissões CLIENTE/ADMIN, verificação de acesso administrativo, pedidos, pagamento simulado e biblioteca digital |
+| React | Catálogo e detalhes de jogos, cadastro/login, edição de nome e nickname, carrinho, pedidos, boleto e PIX demonstrativos, cancelamento de pedidos ABERTOS, histórico, biblioteca e cadastro/desativação de jogos por ADMIN. A equipe relatou testes locais dos fluxos de compra e biblioteca em 09/11/2026; evidências antigas do catálogo não comprovam sozinhas as novas telas. |
+| API Java / Spring Boot | Consulta e cadastro de jogos, desativação lógica ADMIN, autenticação JWT, permissões CLIENTE/ADMIN, pedidos, cancelamento autenticado, pagamento simulado e biblioteca digital |
 | PostgreSQL | Modelo relacional, relatórios com JOINs e VIEWs, auditoria, stored procedures, triggers, usuários e grupos, backup e restauração |
 
 Conforme orientação da professora relatada pela equipe em **05/11/2026**, a interface pode ser simples, com foco na implementação do backend. Consulte os [requisitos do sistema](docs/requisitos.md).
@@ -62,13 +62,15 @@ Os requisitos funcionais do KODA são:
 | RF03 | Catálogo API; pesquisa e filtros feitos no React |
 | RF04 | Consulta de detalhes dos jogos pela API |
 | RF05 | Registro de pedidos e itens de compra pela API |
-| RF06 | Pagamento simulado aprovado ou recusado por validações da API/SQL, com boleto demonstrativo na interface React |
+| RF06 | Pagamento exclusivamente simulado pela API/SQL, com boleto ou PIX visual não pagável na interface |
 | RF07 | Biblioteca vinculada à compra aprovada, consultada pela API |
 | RF08 | Histórico de pedidos do cliente pela API |
 | RF09 | Verificação de autorização de acesso para usuários ADMIN |
 | RF10 | Relatórios gerenciais com JOINs e VIEWs no PostgreSQL |
 | RF11 | Auditoria de pagamentos por trigger no PostgreSQL |
 | RF12 | Backup e restauração por procedimentos técnicos do banco |
+| RF13 (ampliação) | Cancelamento de pedido ABERTO do próprio cliente pela API e procedure |
+| RF14 (ampliação) | Cadastro e desativação lógica de jogos por usuários ADMIN |
 
 Consulte [os requisitos do sistema](docs/requisitos.md) e a [matriz de avaliação das disciplinas](docs/matriz-avaliacao.md).
 
@@ -198,7 +200,8 @@ Projeto-Final---KODA-/
 │   ├── 09_testes.sql
 │   ├── 10_validar_modelo.sql
 │   ├── 11_apelido_usuario.sql
-│   └── 12_capas_descricoes_jogos.sql
+│   ├── 12_capas_descricoes_jogos.sql
+│   └── 13_admin_catalogo.sql
 ├── scripts/
 │   ├── backup.sh
 │   └── restore.sh
@@ -221,15 +224,22 @@ Projeto-Final---KODA-/
 └── README.md
 ```
 
-## Interface React atual — 09/11/2026
+## Interface React atual — 10/11/2026
 
-Foram adicionadas interfaces para os requisitos **RF01 a RF09**: cadastro, login JWT, catálogo, detalhes de cada jogo, carrinho sem jogos repetidos, criação de pedido, confirmação de pagamento **exclusivamente simulado**, histórico, biblioteca e verificação da autorização ADMIN. A API Spring Boot continua responsável pelas validações e regras de acesso; o token JWT permanece apenas na memória da página (é necessário entrar novamente ao atualizar o navegador).
+As interfaces para **RF01–RF09** incluem cadastro, login JWT, catálogo, detalhes, carrinho sem repetições, pedidos, confirmação **exclusivamente simulada** por boleto ou PIX visual, histórico, biblioteca e autorização ADMIN. As extensões **RF13 e RF14** acrescentam cancelamento de pedido aberto e gestão do catálogo pelo ADMIN. A API Spring Boot continua responsável pelas validações e regras de acesso; o token JWT permanece apenas na memória da página (é necessário entrar novamente ao atualizar o navegador).
 
 Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQL/VIEWs, auditoria por trigger e backup/restore. Não existem endpoints administrativos correspondentes no backend; por isso, não foram adicionadas telas ou botões de administração de banco ao site.
 
-**Boleto demonstrativo:** após criar um pedido, o cliente pode visualizar e imprimir um documento com valor, vencimento ilustrativo e referência no formato `KODA-DEMO-...`. **Não é boleto bancário, não tem código de barras ou linha digitável válida e não pode ser pago.** O botão “Simular pagamento do boleto” chama o endpoint genérico já existente `POST /api/pedidos/{id}/pagamento`, que confirma a compra fictícia e libera a biblioteca. O backend não registra um meio de pagamento bancário específico nem confirma boletos reais.
+**Pagamento demonstrativo:** para um pedido `ABERTO`, o cliente escolhe **Boleto demonstrativo** (imprimível, sem linha digitável) ou **PIX simulado** (QR ornamental, não escaneável e sem chave PIX). Nenhum deles é pagável; ao clicar em **Simular pagamento**, ambos usam `POST /api/pedidos/{id}/pagamento`, que confirma apenas uma compra fictícia. A API e o PostgreSQL registram `SIMULADO`, não uma modalidade bancária.
 
 **Validação informada pela equipe (09/11/2026):** os fluxos de catálogo, compra, boleto demonstrativo, pagamento simulado e biblioteca foram testados localmente com API e PostgreSQL. Não foi executada nesta revisão uma compilação Vite independente nem foram anexadas novas capturas das telas completas; as verificações locais relatadas não equivalem a um relatório formal de testes ou à avaliação docente.
+
+## Cancelamento de pedidos e gestão ADMIN (extensões RF13–RF14)
+
+- **Cliente:** em **Meus pedidos**, pode clicar em **Cancelar pedido** somente quando o pedido estiver `ABERTO`. A rota autenticada `POST /api/pedidos/{id}/cancelar` valida o dono do pedido por JWT e chama `sp_cancelar_pedido`. A compra `PAGO` não pode ser cancelada nem estornada.
+- **Administrador:** entrando com uma conta de perfil `ADMIN`, acessa **Admin** para consultar categorias, **adicionar jogo** e **remover jogo do catálogo**. As rotas `GET /api/admin/categorias`, `POST /api/admin/jogos` e `DELETE /api/admin/jogos/{id}` exigem JWT ADMIN. Remover é desativar (`jogo.ativo=FALSE`), preservando pedidos e bibliotecas antigas. A criação usa categoria SQL existente e imagem local já disponível ou URL HTTPS; **não há upload de capa nem edição de jogo pelo navegador**.
+- **Permissões SQL:** execute [`sql/13_admin_catalogo.sql`](sql/13_admin_catalogo.sql) uma vez no banco `koda` com administrador do PostgreSQL, **depois de** [`sql/07_permissoes.sql`](sql/07_permissoes.sql). O script concede INSERT de jogos e associação de categorias, além de UPDATE restrito a `ativo`; não libera UPDATE direto de pedidos/pagamentos.
+- **Documentação:** [RF13 e RF14](docs/requisitos.md), [UC13 e UC14](docs/casos-de-uso.md). A implementação foi adicionada em 10/11/2026; **é necessário testar os fluxos novos localmente e regenerar o JavaDoc antes da entrega final**, pois classes e métodos Java públicos foram acrescentados.
 
 ## Meu perfil — nome e nickname editáveis
 
@@ -262,7 +272,7 @@ cd Projeto-Final---KODA-
 
 ### 2. Preparar o PostgreSQL
 
-Em uma **instalação nova**, execute o script 00 para criar o banco e, dentro de `koda`, os scripts 01 a 08, seguidos de 11 (migração/permissões de perfil) e 12 (capas e descrições dos jogos). Os scripts 09 e 10 são **de testes e validação**, e devem ser executados separadamente, quando apropriado. Para um banco **já existente**, não recrie as tabelas: aplique somente as migrações necessárias (11 e 12) com os privilégios adequados.
+Em uma **instalação nova**, execute o script 00 para criar o banco e, dentro de `koda`, os scripts 01 a 08, seguidos de 11 (migração/permissões de perfil), 12 (capas e descrições dos jogos) e 13 (permissões de gestão ADMIN). Os scripts 09 e 10 são **de testes e validação**, e devem ser executados separadamente, quando apropriado. Para um banco **já existente**, não recrie as tabelas: aplique somente as migrações necessárias (11, 12 e 13) com os privilégios adequados.
 
 <details>
 <summary><strong>Exibir todos os comandos de criação pelo psql</strong></summary>
@@ -279,6 +289,7 @@ psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/07_permissoes.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/08_relatorios.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/11_apelido_usuario.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/12_capas_descricoes_jogos.sql
+psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/13_admin_catalogo.sql
 ```
 
 </details>
