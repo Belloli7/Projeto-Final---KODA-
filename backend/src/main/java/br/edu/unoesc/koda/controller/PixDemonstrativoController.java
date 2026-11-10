@@ -9,7 +9,6 @@ import java.util.Map;
 import javax.imageio.ImageIO;
 
 import org.springframework.http.CacheControl;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -73,7 +72,7 @@ public class PixDemonstrativoController {
             return ResponseEntity.ok()
                     .cacheControl(CacheControl.noStore())
                     .body(Map.of(
-                            "pedidoId", pix.token().isBlank() ? 0 : pedidoId,
+                            "pedidoId", pedidoId,
                             "status", pix.status(),
                             "token", pix.token(),
                             "url", pix.url(),
@@ -162,7 +161,7 @@ public class PixDemonstrativoController {
             </script></body></html>
             """.replace("__TOKEN__", token);
         return ResponseEntity.ok()
-                .header(HttpHeaders.REFERRER_POLICY, "no-referrer")
+                .header("Referrer-Policy", "no-referrer")
                 .cacheControl(CacheControl.noStore())
                 .contentType(MediaType.parseMediaType("text/html; charset=UTF-8"))
                 .body(pagina);
