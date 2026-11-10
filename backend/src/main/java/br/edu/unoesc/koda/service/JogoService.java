@@ -1,22 +1,21 @@
 
 package br.edu.unoesc.koda.service;
 
-import java.util.List;
 import java.math.BigDecimal;
 import java.text.Normalizer;
+import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.UUID;
 
-import org.springframework.transaction.annotation.Transactional;
-import java.util.Optional;
-
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.edu.unoesc.koda.model.Jogo;
 import br.edu.unoesc.koda.repository.JogoRepository;
 
 /**
- * Servico responsavel pelas consultas ao catalogo
+ * Servico responsavel pelas consultas e gestao do catalogo
  * de jogos digitais da plataforma KODA.
  *
  * Integra a camada de controle da aplicacao
@@ -73,6 +72,13 @@ public class JogoService {
     /**
      * Cadastra um novo jogo e sua categoria em uma unica transacao.
      * O slug recebe sufixo aleatorio para preservar a unicidade do banco.
+     * @param titulo titulo valido do jogo
+     * @param descricao descricao do novo jogo
+     * @param preco preco nao negativo com duas casas decimais no maximo
+     * @param imagemUrl URL HTTPS ou caminho local /capas/, opcional
+     * @param categoriaId identificador de categoria ja existente
+     * @return jogo ativo cadastrado
+     * @throws IllegalArgumentException caso os dados sejam invalidos
      */
     @Transactional
     public Jogo cadastrarJogo(String titulo, String descricao, BigDecimal preco,
@@ -109,6 +115,8 @@ public class JogoService {
 
     /**
      * Remove o jogo apenas do catalogo ativo, mantendo jogos ja comprados.
+     * @param id identificador do jogo ativo
+     * @throws IllegalArgumentException se nao encontrado ou ja desativado
      */
     @Transactional
     public void desativarJogo(Long id) {
