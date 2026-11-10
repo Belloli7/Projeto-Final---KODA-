@@ -464,3 +464,7 @@ A equipe consultou repositórios acadêmicos como referência de **estrutura de 
 UNOESC — São Miguel do Oeste · 2026/02
 
 </div>
+
+### Novas capas e descrições dos seis jogos (09/11/2026)
+
+O frontend utiliza as descrições e gêneros enviados pela equipe para Nebula Drift, Forja do Norte, Chrono Circuit, Noite no Farol, Pixel Valley e Lendas do Eclipse em [`frontend koda/src/catalogoVisual.ts`](frontend%20koda/src/catalogoVisual.ts). As capas verticais devem ser adicionadas à pasta `frontend koda/public/capas` com os nomes registrados no [README do frontend](frontend%20koda/README.md). Para sincronizar também a API/PostgreSQL, execute o script idempotente [`sql/12_capas_descricoes_jogos.sql`](sql/12_capas_descricoes_jogos.sql) em sua base existente.

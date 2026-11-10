@@ -42,3 +42,20 @@ O JWT fica **somente em memória** durante o uso do site. Atualizar ou fechar a 
 Estas telas foram publicadas em 09/11/2026 e **ainda exigem teste integrado local**. Com a API e o PostgreSQL em execução, confira: cadastro → login → adicionar jogos → criar pedido → gerar boleto demonstrativo → simular pagamento do boleto → visualizar o histórico e a biblioteca. Para o perfil ADMIN, teste a verificação de autorização com uma conta ADMIN preparada no banco; contas CLIENTE não têm esse privilégio.
 
 Se `npm` apresentar erro de execução de `npm.ps1` no PowerShell, use `npm.cmd` como indicado acima, sem alterar a política de execução do sistema.
+
+## Capas e descricoes atualizadas (09/11/2026)
+
+As **seis capas enviadas pela equipe** sao retratos na proporcao 2:3. O frontend utiliza arquivos locais em `public/capas/` (as imagens binárias devem ser adicionadas ao repositório) e preserva a visibilidade dos titulos. Os novos generos e descricoes completos dos seis jogos estão em [`src/catalogoVisual.ts`](src/catalogoVisual.ts); essa apresentação é aplicada ao catálogo, detalhes e biblioteca sem modificar IDs ou preços recebidos da API.
+
+| Jogo | Gênero exibido | Arquivo da capa |
+|---|---|---|
+| Nebula Drift | Aventura espacial | `public/capas/nebula_drift.jpeg` |
+| Forja do Norte | RPG / Fantasia medieval | `public/capas/forja_do_norte.jpeg` |
+| Chrono Circuit | Corrida futurista / Ação | `public/capas/chrono_circuit.jpeg` |
+| Noite no Farol | Terror / Investigação | `public/capas/noite_no_farol.jpeg` |
+| Pixel Valley | Simulação / Construção | `public/capas/pixel_valley.jpeg` |
+| Lendas do Eclipse | RPG / Aventura | `public/capas/lendas_do_eclipse.jpeg` |
+
+**Para disponibilizar as capas:** copie os seis arquivos `.jpeg` fornecidos pela equipe para `frontend koda/public/capas/` com os nomes listados e envie-os ao GitHub. Enquanto o arquivo não for colocado nessa pasta, a capa não aparecerá no navegador.
+
+**Para atualizar também os dados do PostgreSQL já existente:** execute [`sql/12_capas_descricoes_jogos.sql`](../sql/12_capas_descricoes_jogos.sql) no DBeaver (banco `koda`). Isso atualiza descrições e caminhos de imagem da API; não altera preços, IDs nem as categorias SQL originais. Os gêneros de apresentação podem ser mais específicos que as categorias técnicas do banco.

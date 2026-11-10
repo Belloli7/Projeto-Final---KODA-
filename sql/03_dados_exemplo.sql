@@ -9,7 +9,7 @@
 INSERT INTO jogo (titulo, slug, descricao, preco)
 VALUES (
     'Nebula Drift', 'nebula-drift',
-    'Jogo de aventura espacial.', 79.90
+    'Explore os confins de uma galáxia desconhecida, pilote naves futuristas e descubra os segredos escondidos entre estrelas e nebulosas. Enfrente perigos cósmicos, explore planetas misteriosos e embarque em uma aventura onde cada descoberta pode mudar o destino do universo.', 79.90
 )
 ON CONFLICT (slug) DO NOTHING;
 
@@ -17,15 +17,15 @@ ON CONFLICT (slug) DO NOTHING;
 INSERT INTO jogo (titulo, slug, descricao, preco)
 VALUES
     ('Forja do Norte', 'forja-do-norte',
-     'Jogo de RPG em um reino de gelo.', 119.90),
+     'Em um reino dominado pelo gelo e por antigas lendas, um guerreiro precisa enfrentar criaturas poderosas e desvendar os mistérios de uma civilização esquecida. Forje armas lendárias, explore fortalezas congeladas e escreva sua própria história nas terras implacáveis do Norte.', 119.90),
     ('Chrono Circuit', 'chrono-circuit',
-     'Jogo de corrida futurista.', 59.90),
+     'Prepare-se para corridas eletrizantes em cidades futuristas iluminadas por neon. Assuma o controle de veículos de alta tecnologia, enfrente pilotos habilidosos e desafie os limites da velocidade em circuitos repletos de adrenalina. Aqui, cada milésimo de segundo pode decidir a vitória.', 59.90),
     ('Noite no Farol', 'noite-no-farol',
-     'Jogo de terror e investigação.', 39.90),
+     'Uma ilha isolada, um farol abandonado e acontecimentos que ninguém consegue explicar. Durante uma noite de tempestade, você precisará investigar desaparecimentos misteriosos, encontrar pistas e sobreviver aos segredos que se escondem na escuridão. Mas cuidado: talvez você não esteja sozinho.', 39.90),
     ('Pixel Valley', 'pixel-valley',
-     'Jogo de simulação e construção.', 49.90),
+     'Deixe a correria para trás e comece uma nova vida em um vale cheio de possibilidades. Construa sua casa, cultive plantações, cuide dos animais e transforme um pequeno terreno em uma comunidade próspera. Explore paisagens encantadoras e crie seu próprio paraíso, bloco por bloco.', 49.90),
     ('Lendas do Eclipse', 'lendas-do-eclipse',
-     'Jogo de RPG e aventura.', 99.90)
+     'Quando um eclipse ancestral mergulha o reino em uma escuridão misteriosa, antigas forças despertam e ameaçam destruir o equilíbrio do mundo. Explore terras esquecidas, enfrente criaturas lendárias e descubra o poder de uma magia perdida. O destino do reino está em suas mãos.', 99.90)
 ON CONFLICT (slug) DO NOTHING;
 
 -- PASSO 3: as seis categorias (confirmadas pela equipe).

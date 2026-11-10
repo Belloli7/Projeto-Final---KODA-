@@ -506,3 +506,38 @@ button:disabled { opacity: .52; cursor: not-allowed; }
 .perfil-form input { width: 100%; background: #11101b; border: 1px solid #615078; border-radius: 10px; color: #fff; font: inherit; padding: 13px 15px; }
 .perfil-form input:focus { outline: 2px solid #906cfa; outline-offset: 1px; }
 .perfil-form p { margin: 0; }
+
+/* Capas verticais originais fornecidas pela equipe (proporcao 2:3).
+   Mantem os titulos dos posters visiveis em vez de corta-los. */
+.jogo-capa {
+  aspect-ratio: 2 / 3;
+  min-height: 0;
+  justify-content: flex-end;
+}
+.jogo-imagem {
+  object-fit: cover;
+  object-position: center center;
+}
+.jogo-capa span {
+  max-width: 100%;
+  border-radius: 8px;
+  background: rgba(11, 9, 25, .82);
+  backdrop-filter: blur(4px);
+  overflow-wrap: anywhere;
+}
+.jogo-info p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  min-height: 5.7em;
+}
+.modal-detalhe .detalhe-capa {
+  width: min(260px, 100%);
+  max-height: none;
+  aspect-ratio: 2 / 3;
+  margin-inline: auto;
+  object-fit: contain;
+  background: #171322;
+}

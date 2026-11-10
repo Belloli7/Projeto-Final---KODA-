@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { requisicao } from './api'
 import type { Jogo, Pedido, Sessao, Perfil } from './api'
+import { capaDoJogo, personalizarJogo } from './catalogoVisual'
 import './App.css'
 
 type Pagina = 'inicio' | 'catalogo' | 'carrinho' | 'pedidos' | 'biblioteca' | 'admin' | 'perfil'
@@ -24,15 +25,7 @@ function criarBoletoDemonstrativo(pedido: Pedido): BoletoDemonstrativo {
     referencia: 'KODA-DEMO-' + String(pedido.id).padStart(6, '0'),
   }
 }
-const capas: Record<string, string> = {
-  'nebula drift': '/nebula_drift.png',
-  'pixel valley': '/pixel%20valley.png',
-  'chrono circuit': '/chrono_circuit.png',
-  'forja do norte': '/forja_do_norte.png',
-  'lendas do eclipse': '/lendas_do_eclipse.png',
-  'noite no farol': '/noite_no_farol.png',
-}
-const capa = (j: Jogo) => capas[j.titulo.trim().toLocaleLowerCase('pt-BR')] ?? j.imagemUrl
+const capa = capaDoJogo
 const dinheiro = (v: string | number) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const mensagem = (e: unknown) => e instanceof Error ? e.message : 'Ocorreu um erro inesperado.'
 
@@ -72,7 +65,7 @@ function App() {
   useEffect(() => {
     let ativo = true
     requisicao<Jogo[]>('/jogos')
-      .then((lista) => { if (ativo) setJogos(lista) })
+      .then((lista) => { if (ativo) setJogos(lista.map(personalizarJogo)) })
       .catch((e: unknown) => { if (ativo) setErroCatalogo(mensagem(e)) })
       .finally(() => { if (ativo) setCarregando(false) })
     return () => { ativo = false }
@@ -87,7 +80,7 @@ function App() {
       requisicao<Pedido[]>('/pedidos', {}, sessao.token),
       requisicao<Jogo[]>('/biblioteca', {}, sessao.token),
     ]).then(([lista, adquiridos]) => {
-      if (ativo) { setPedidos(lista); setBiblioteca(adquiridos) }
+      if (ativo) { setPedidos(lista); setBiblioteca(adquiridos.map(personalizarJogo)) }
     }).catch((e: unknown) => {
       if (ativo) setErroDados(mensagem(e))
     }).finally(() => { if (ativo) setCarregandoDados(false) })
@@ -164,7 +157,7 @@ function App() {
     setDetalhe(null)
     setErroDetalhe('')
     try {
-      setDetalhe(await requisicao<Jogo>('/jogos/' + id))
+      setDetalhe(personalizarJogo(await requisicao<Jogo>('/jogos/' + id)))
     } catch (e: unknown) {
       setErroDetalhe(mensagem(e))
     } finally {
@@ -218,7 +211,7 @@ function App() {
           requisicao<Jogo[]>('/biblioteca', {}, sessao.token),
         ])
         setPedidos(lista)
-        setBiblioteca(adquiridos)
+        setBiblioteca(adquiridos.map(personalizarJogo))
         setErroDados('')
       } catch (e: unknown) {
         setErroDados('Pagamento aprovado, mas a atualização falhou: ' + mensagem(e))
