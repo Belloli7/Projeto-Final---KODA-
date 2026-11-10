@@ -17,7 +17,7 @@ O frontend implementa telas para os **RF01 a RF09**. Os **RF10 a RF12** são req
 
 1. Inicie o PostgreSQL e o backend Spring Boot na porta **8080**.
 2. No terminal, entre na pasta `frontend koda`.
-3. Instale dependências: `npm.cmd install` (PowerShell do Windows) ou `npm install`.
+3. Instale as dependências a partir de `package-lock.json`: `npm.cmd ci` (PowerShell do Windows) ou `npm ci`.
 4. Inicie: `npm.cmd run dev` (PowerShell) ou `npm run dev`.
 5. Abra **http://localhost:5500/**.
 
@@ -31,7 +31,7 @@ Após criar um pedido como CLIENTE, abra **Meus pedidos → Gerar boleto demonst
 
 Qualquer usuário que concluir o cadastro pode, após fazer login, acessar **Meu perfil**, editar **Nome de cadastro** e **Apelido (nickname)** e clicar em **Salvar alterações**. O nome pode ter 2 a 120 caracteres, e o apelido é opcional, com 3 a 32 caracteres (letras, números, `_`, `-`, `.`). Exemplo: **João Pedro** como nome e **PedrinhoMatadordePorco** como apelido. Se o apelido ficar vazio, o sistema mostra o nome. O e-mail e as credenciais não mudam; os dados ficam no PostgreSQL e reaparecem no próximo login.
 
-**Banco existente:** no DBeaver, conectado ao banco `koda` como administrador, execute o [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql), **mesmo que já tenha criado a coluna `apelido` manualmente**, para garantir o GRANT de atualização de `nome` e `apelido` quando aplicável. É seguro executar o script mais de uma vez; não é preciso mudar cada conta. Reinicie o backend Java após atualizar os arquivos com `git pull origin main`. A API responde ao `PATCH /api/usuarios/me` com o perfil atualizado. Se aparecer HTTP 403, verifique primeiro se o Spring Boot está rodando o código mais recente e se a conta tem perfil CLIENTE ou ADMIN.
+**Banco existente:** no DBeaver, conectado ao banco `koda` como administrador, execute o [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql), **mesmo que já tenha criado a coluna `apelido` manualmente**, Para um banco recém-criado por `01_tabelas.sql`, a coluna já existe e o script 11 complementa as permissões; para garantir o GRANT de atualização de `nome` e `apelido` quando aplicável. É seguro executar o script mais de uma vez; não é preciso mudar cada conta. Reinicie o backend Java após atualizar os arquivos com `git pull origin main`. A API responde ao `PATCH /api/usuarios/me` com o perfil atualizado. Se aparecer HTTP 403, verifique primeiro se o Spring Boot está rodando o código mais recente e se a conta tem perfil CLIENTE ou ADMIN.
 
 ## Autenticação e segurança
 
@@ -43,9 +43,9 @@ As telas ampliadas foram publicadas em 09/11/2026. A equipe **relatou testes loc
 
 Se `npm` apresentar erro de execução de `npm.ps1` no PowerShell, use `npm.cmd` como indicado acima, sem alterar a política de execução do sistema.
 
-## Capas e descricoes atualizadas (09/11/2026)
+## Capas e descrições atualizadas (09/11/2026)
 
-As **seis capas enviadas pela equipe** são retratos na proporção 2:3 e **já estão versionadas** no GitHub em `public/capas/`. O frontend utiliza esses arquivos locais e preserva a visibilidade dos títulos. Os novos generos e descricoes completos dos seis jogos estão em [`src/catalogoVisual.ts`](src/catalogoVisual.ts); essa apresentação é aplicada ao catálogo, detalhes e biblioteca sem modificar IDs ou preços recebidos da API.
+As **seis capas enviadas pela equipe** são retratos na proporção 2:3 e **já estão versionadas** no GitHub em `public/capas/`. O frontend utiliza esses arquivos locais e preserva a visibilidade dos títulos. Os novos gêneros e descrições completos dos seis jogos estão em [`src/catalogoVisual.ts`](src/catalogoVisual.ts); essa apresentação é aplicada ao catálogo, detalhes e biblioteca sem modificar IDs ou preços recebidos da API.
 
 | Jogo | Gênero exibido | Arquivo da capa |
 |---|---|---|
