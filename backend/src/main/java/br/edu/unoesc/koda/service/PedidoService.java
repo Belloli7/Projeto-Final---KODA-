@@ -149,6 +149,25 @@ public class PedidoService {
     }
 
     /**
+     * Cancela um pedido apenas se pertencer ao usuario JWT e estiver ABERTO.
+     * Nao estorna pagamentos ja aprovados; utiliza procedure transacional SQL.
+     */
+    @Transactional
+    public Pedido cancelarPedido(Long usuarioId, Long pedidoId) {
+        if (usuarioId == null || usuarioId <= 0 || pedidoId == null || pedidoId <= 0) {
+            throw new IllegalArgumentException("Usuario ou pedido invalido.");
+        }
+        Pedido pedido = repository.buscarPorIdEUsuario(pedidoId, usuarioId)
+                .orElseThrow(() -> new IllegalArgumentException("Pedido nao encontrado para esta conta."));
+        if (!"ABERTO".equals(pedido.getStatus())) {
+            throw new IllegalArgumentException("Somente pedidos abertos podem ser cancelados.");
+        }
+        repository.cancelarPedido(pedidoId);
+        return repository.buscarPorIdEUsuario(pedidoId, usuarioId)
+                .orElseThrow(() -> new IllegalStateException("Pedido cancelado nao encontrado."));
+    }
+
+    /**
      * Consulta o historico de pedidos de um cliente.
      *
      * Verifica se o identificador do usuario
