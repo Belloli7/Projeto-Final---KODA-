@@ -618,3 +618,12 @@ button:disabled { opacity: .52; cursor: not-allowed; }
 .admin-lista-jogos li strong { overflow-wrap: anywhere; }
 .admin-lista-jogos li small { color: #bcb1c9; }
 @media (max-width: 600px) { .admin-campos-lado { grid-template-columns: 1fr; } .acoes-pedido { width: 100%; } }
+
+/* Confirmacao automatica de QR lido no celular. */
+.pix-qr { width: min(290px, 90%); height: auto; image-rendering: crisp-edges; }
+.pix-visual small { font-size: 13px; color: #d9c9ed; }
+.pix-link code { display: block; margin-top: 7px; font-size: 12px; overflow-wrap: anywhere; color: #c9b5ef; user-select: all; }
+.pix-sucesso { min-height: 300px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; text-align: center; }
+.pix-sucesso h2 { margin: 4px 0; color: #a4f5cd; font-size: clamp(24px, 5vw, 34px); }
+.pix-sucesso p { margin: 0; }
+.pix-ok { display: grid; place-items: center; width: 90px; height: 90px; border-radius: 50%; color: #071e13; background: #9df3c7; font-size: 56px; font-weight: 800; }
