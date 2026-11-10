@@ -24,6 +24,8 @@ rectangle "KODA - React, API Java e PostgreSQL" {
     usecase "Consultar relatorios\nSQL" as UC10
     usecase "Consultar auditoria\nde pagamentos" as UC11
     usecase "Realizar backup\ne restauracao" as UC12
+    usecase "Cancelar pedido\nABERTO (API)" as UC13
+    usecase "Adicionar / desativar\njogos (ADMIN)" as UC14
 }
 
 Visitante --> UC01
@@ -37,17 +39,19 @@ Cliente --> UC05
 Cliente --> UC06
 Cliente --> UC07
 Cliente --> UC08
+Cliente --> UC13
 
 Admin --> UC02
 Admin --> UC09
+Admin --> UC14
 
 Auditor --> UC10
 Auditor --> UC11
 Operador --> UC12
 
 note bottom of UC06
-  O pagamento e uma requisicao
-  posterior a criacao do pedido.
+  Boleto e PIX sao visuais e ficticios.
+  Somente a API confirma pagamento.
 end note
 
 @enduml
