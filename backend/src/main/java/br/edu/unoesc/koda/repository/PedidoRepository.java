@@ -129,6 +129,14 @@ public class PedidoRepository {
     }
 
     /**
+     * Cancela um pedido aberto pela procedure existente do PostgreSQL.
+     * A verificacao de titularidade acontece previamente no servico.
+     */
+    public void cancelarPedido(Long pedidoId) {
+        jdbc.update("CALL sp_cancelar_pedido(?)", pedidoId);
+    }
+
+    /**
      * Adiciona um jogo ativo a um pedido aberto.
      *
      * O preco e consultado diretamente na tabela
