@@ -1,6 +1,8 @@
 
 package br.edu.unoesc.koda.config;
 
+import jakarta.servlet.DispatcherType;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -162,6 +164,10 @@ public class SecurityConfig {
             .httpBasic(basic -> basic.disable())
 
             .authorizeHttpRequests(auth -> auth
+
+                // Permitir o tratamento interno de erros (por exemplo, 404 de recurso estatico).
+                // Nao concede acesso a endpoints protegidos nas requisicoes normais.
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 
                 // Catalogo e verificacao publica da API
                 .requestMatchers(
