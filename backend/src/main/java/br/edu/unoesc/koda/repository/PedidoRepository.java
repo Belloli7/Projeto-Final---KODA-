@@ -131,6 +131,7 @@ public class PedidoRepository {
     /**
      * Cancela um pedido aberto pela procedure existente do PostgreSQL.
      * A verificacao de titularidade acontece previamente no servico.
+     * @param pedidoId identificador do pedido a cancelar
      */
     public void cancelarPedido(Long pedidoId) {
         jdbc.update("CALL sp_cancelar_pedido(?)", pedidoId);
