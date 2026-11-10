@@ -588,3 +588,33 @@ button:disabled { opacity: .52; cursor: not-allowed; }
   object-fit: contain;
   background: #171322;
 }
+
+
+/* PIX academico: QR ornamental que nao codifica chave ou cobranca real. */
+.acoes-pedido { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.btn-perigo { border-color: #87455d; color: #ffb7c7; }
+.btn-perigo:hover, .btn-perigo:focus-visible { background: #4a2637; border-color: #e986a6; color: #fff; }
+.modal-pix { width: min(100%, 520px); text-align: center; }
+.modal-pix .subtitle { display: inline-block; margin-top: 8px; }
+.modal-pix h2 { margin-bottom: 12px; }
+.modal-pix .texto-secundario { margin: 16px 0 0; text-align: left; }
+.pix-aviso { padding: 12px; background: #482637; border: 1px solid #a8657f; border-radius: 10px; color: #ffccd8 !important; font-size: 13px; font-weight: 700; }
+.pix-visual { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0; }
+.pix-qr { display: block; width: min(250px, 80%); height: auto; border: 8px solid #fff; border-radius: 10px; background: #fff; }
+.pix-visual strong { color: #c4a9ff; font-size: 27px; }
+.pix-visual span { color: #bcb1c9; font-size: 14px; }
+.pix-visual code { color: #e1d1ff; background: #30253e; border: 1px dashed #786493; padding: 10px 12px; border-radius: 7px; overflow-wrap: anywhere; }
+.admin-paineis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; gap: 20px; }
+.admin-paineis .painel { width: 100%; max-width: none; }
+.admin-paineis h2 { margin: 0 0 14px; font-size: 23px; }
+.admin-form input, .admin-form textarea, .admin-form select { width: 100%; min-width: 0; background: #14111b; border: 1px solid #574868; border-radius: 9px; padding: 13px 14px; color: white; font: inherit; font-size: 14px; }
+.admin-form textarea { resize: vertical; }
+.admin-form label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: #d6c9e5; }
+.admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus { outline: 2px solid #906cfa; outline-offset: 1px; }
+.admin-campos-lado { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.admin-lista-jogos { margin: 0; padding: 0; list-style: none; }
+.admin-lista-jogos li { padding: 12px 0; display: flex; gap: 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid #40334d; }
+.admin-lista-jogos li span { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.admin-lista-jogos li strong { overflow-wrap: anywhere; }
+.admin-lista-jogos li small { color: #bcb1c9; }
+@media (max-width: 600px) { .admin-campos-lado { grid-template-columns: 1fr; } .acoes-pedido { width: 100%; } }
