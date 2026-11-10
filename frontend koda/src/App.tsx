@@ -311,7 +311,6 @@ function App() {
         <nav aria-label="Navegação principal" className="menu-principal">
           <button className="nav-link" type="button" onClick={() => navegar('inicio')}>Início</button>
           <button className="nav-link" type="button" onClick={() => navegar('catalogo')}>Explorar</button>
-          <button className="nav-link" type="button" onClick={() => navegar('carrinho')}>Carrinho ({carrinho.length})</button>
           {sessao?.perfil === 'CLIENTE' && <>
             <button className="nav-link" type="button" onClick={() => navegar('pedidos')}>Meus pedidos</button>
             <button className="nav-link" type="button" onClick={() => navegar('biblioteca')}>Biblioteca</button>
@@ -322,12 +321,28 @@ function App() {
         </nav>
         <div className="cabecalho-acoes">
           {sessao ? <>
-            <span className="nome-usuario">{sessao.apelido || sessao.nome} · {sessao.perfil}</span>
+            <span className="nome-usuario"><span className="rotulo-perfil">{sessao.perfil.toLocaleLowerCase('pt-BR')}:</span> {sessao.apelido || sessao.nome}</span>
             <button className="btn-outline" type="button" onClick={sair}>Sair</button>
           </> : <>
             <button className="btn-outline" type="button" onClick={() => abrirConta('login')}>Entrar</button>
             <button className="btn-primary btn-small" type="button" onClick={() => abrirConta('cadastro')}>Criar conta</button>
           </>}
+          <button
+            className="botao-carrinho"
+            type="button"
+            aria-label={carrinho.length > 0
+              ? `Abrir carrinho com ${carrinho.length} ${carrinho.length === 1 ? 'jogo' : 'jogos'}`
+              : 'Abrir carrinho vazio'}
+            title="Abrir carrinho"
+            onClick={() => navegar('carrinho')}
+          >
+            <svg className="icone-carrinho" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 3h2l2.2 10.5a2 2 0 0 0 2 1.6h9.3a2 2 0 0 0 2-1.6L22 7H6" />
+              <circle cx="10" cy="21" r="1" />
+              <circle cx="19" cy="21" r="1" />
+            </svg>
+            {carrinho.length > 0 && <span className="contador-carrinho" aria-hidden="true">{carrinho.length}</span>}
+          </button>
         </div>
       </header>
 
