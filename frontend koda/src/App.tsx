@@ -86,6 +86,7 @@ function App() {
   const [abrindoDetalhe, setAbrindoDetalhe] = useState(false)
   const [erroDetalhe, setErroDetalhe] = useState('')
   const [modalDetalhe, setModalDetalhe] = useState(false)
+  const [detalheComprado, setDetalheComprado] = useState(false)
   const [adminStatus, setAdminStatus] = useState('')
   const [nomeEditado, setNomeEditado] = useState('')
   const [apelidoEditado, setApelidoEditado] = useState('')
@@ -207,6 +208,7 @@ function App() {
     }
   }
   async function abrirDetalhe(id: number) {
+    setDetalheComprado(false)
     setModalDetalhe(true)
     setAbrindoDetalhe(true)
     setDetalhe(null)
@@ -219,6 +221,15 @@ function App() {
       setAbrindoDetalhe(false)
     }
   }
+  function abrirDetalheDaBiblioteca(jogo: Jogo) {
+    // Nao consulta /jogos/{id}: jogos desativados continuam adquiridos.
+    setDetalheComprado(true)
+    setModalDetalhe(true)
+    setAbrindoDetalhe(false)
+    setErroDetalhe('')
+    setDetalhe(jogo)
+  }
+
   function adicionar(j: Jogo) {
     if (carrinho.some(item => item.id === j.id)) return
     setCarrinho(atual => [...atual, j])
@@ -386,7 +397,7 @@ function App() {
           <p>{j.descricao}</p>
           <strong>{dinheiro(j.preco)}</strong>
           <div className="acoes-jogo">
-            <button type="button" className="btn-outline" onClick={() => { void abrirDetalhe(j.id) }}>Detalhes</button>
+            <button type="button" className="btn-outline" onClick={() => { if (comprar) { void abrirDetalhe(j.id) } else { abrirDetalheDaBiblioteca(j) } }}>Detalhes</button>
             {comprar && <button type="button" className="btn-primary btn-small"
               disabled={carrinho.some(item => item.id === j.id)} onClick={() => adicionar(j)}>
               {carrinho.some(item => item.id === j.id) ? 'No carrinho' : 'Adicionar +'}
@@ -746,10 +757,12 @@ function App() {
             <h2>{detalhe.titulo}</h2>
             <p>{detalhe.descricao}</p>
             <strong className="preco-detalhe">{dinheiro(detalhe.preco)}</strong>
-            <button className="btn-primary" type="button" disabled={carrinho.some(j => j.id === detalhe.id)}
-              onClick={() => { adicionar(detalhe); setModalDetalhe(false) }}>
-              {carrinho.some(j => j.id === detalhe.id) ? 'No carrinho' : 'Adicionar ao carrinho'}
-            </button>
+            {detalheComprado
+              ? <p className="texto-secundario">Este jogo já faz parte da sua biblioteca.</p>
+              : <button className="btn-primary" type="button" disabled={carrinho.some(j => j.id === detalhe.id)}
+                  onClick={() => { adicionar(detalhe); setModalDetalhe(false) }}>
+                  {carrinho.some(j => j.id === detalhe.id) ? 'No carrinho' : 'Adicionar ao carrinho'}
+                </button>}
           </>}
         </section>
       </div>}
