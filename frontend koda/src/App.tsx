@@ -7,6 +7,8 @@ import './App.css'
 
 type Pagina = 'inicio' | 'catalogo' | 'carrinho' | 'pedidos' | 'biblioteca' | 'admin' | 'perfil'
 type ModoConta = 'login' | 'cadastro'
+type CategoriaAdmin = { id: number; nome: string }
+type PixDemonstrativo = { pedidoId: number; valor: number | string; referencia: string }
 type BoletoDemonstrativo = {
   pedidoId: number
   valor: number | string
@@ -25,6 +27,35 @@ function criarBoletoDemonstrativo(pedido: Pedido): BoletoDemonstrativo {
     referencia: 'KODA-DEMO-' + String(pedido.id).padStart(6, '0'),
   }
 }
+/** QR estritamente ilustrativo: padrao visual nao escaneavel, sem chave PIX. */
+function QrPixIlustrativo({ referencia }: { referencia: string }) {
+  const tamanho = 29
+  const semente = Array.from(referencia).reduce((valor, letra) => (Math.imul(valor, 33) ^ letra.charCodeAt(0)) >>> 0, 5381)
+  const marcadores = [[2, 2], [20, 2], [2, 20]]
+  function reservado(x: number, y: number) {
+    return marcadores.some(([mx, my]) => x >= mx - 1 && x <= mx + 7 && y >= my - 1 && y <= my + 7)
+  }
+  const pontos = Array.from({ length: tamanho * tamanho }, (_, i) => {
+    const x = i % tamanho
+    const y = Math.floor(i / tamanho)
+    const valor = (Math.imul((x + 1) * 1103515245 ^ semente, (y + 7) * 12345) >>> 15) & 1
+    return !reservado(x, y) && valor ? { x, y } : null
+  }).filter((ponto): ponto is { x: number; y: number } => ponto !== null)
+  return <svg className="pix-qr" role="img" aria-label="Representacao visual ficticia de um QR Code PIX, nao escaneavel"
+    viewBox="0 0 29 29" shapeRendering="crispEdges">
+    <rect width="29" height="29" fill="#fff" />
+    {pontos.map(ponto => <rect key={ponto.x + '-' + ponto.y} x={ponto.x} y={ponto.y} width="1" height="1" fill="#241b35" />)}
+    {marcadores.map(([x, y]) => <g key={x + '-' + y}>
+      <rect x={x} y={y} width="7" height="7" fill="#241b35" />
+      <rect x={x + 1} y={y + 1} width="5" height="5" fill="#fff" />
+      <rect x={x + 2} y={y + 2} width="3" height="3" fill="#241b35" />
+    </g>)}
+  </svg>
+}
+const criarPixDemonstrativo = (pedido: Pedido): PixDemonstrativo => ({
+  pedidoId: pedido.id, valor: pedido.valorTotal,
+  referencia: 'KODA-PIX-DEMO-' + String(pedido.id).padStart(6, '0'),
+})
 const capa = capaDoJogo
 const dinheiro = (v: string | number) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const mensagem = (e: unknown) => e instanceof Error ? e.message : 'Ocorreu um erro inesperado.'
@@ -61,6 +92,14 @@ function App() {
   const [salvandoPerfil, setSalvandoPerfil] = useState(false)
   const [erroPerfil, setErroPerfil] = useState('')
   const [boleto, setBoleto] = useState<BoletoDemonstrativo | null>(null)
+  const [pix, setPix] = useState<PixDemonstrativo | null>(null)
+  const [categoriasAdmin, setCategoriasAdmin] = useState<CategoriaAdmin[]>([])
+  const [tituloNovo, setTituloNovo] = useState('')
+  const [descricaoNova, setDescricaoNova] = useState('')
+  const [precoNovo, setPrecoNovo] = useState('')
+  const [imagemNova, setImagemNova] = useState('')
+  const [categoriaNova, setCategoriaNova] = useState('')
+  const [erroAdmin, setErroAdmin] = useState('')
 
   useEffect(() => {
     let ativo = true
@@ -84,6 +123,20 @@ function App() {
     }).catch((e: unknown) => {
       if (ativo) setErroDados(mensagem(e))
     }).finally(() => { if (ativo) setCarregandoDados(false) })
+    return () => { ativo = false }
+  }, [sessao])
+
+  useEffect(() => {
+    if (!sessao || sessao.perfil !== 'ADMIN') return
+    let ativo = true
+    requisicao<CategoriaAdmin[]>('/admin/categorias', {}, sessao.token)
+      .then(lista => {
+        if (ativo) {
+          setCategoriasAdmin(lista)
+          setCategoriaNova(atual => atual || (lista[0] ? String(lista[0].id) : ''))
+        }
+      })
+      .catch((e: unknown) => { if (ativo) setErroAdmin('Erro ao carregar categorias: ' + mensagem(e)) })
     return () => { ativo = false }
   }, [sessao])
 
@@ -116,6 +169,8 @@ function App() {
     setCarrinho([])
     setAdminStatus('')
     setBoleto(null)
+    setPix(null)
+    setCategoriasAdmin([])
     navegar('inicio')
     setAviso('Sessão encerrada.')
   }
@@ -205,6 +260,7 @@ function App() {
       await requisicao<{ status: string }>('/pedidos/' + id + '/pagamento', { method: 'POST' }, sessao.token)
       setAviso('Pagamento simulado aprovado! Confira sua biblioteca.')
       setBoleto(null)
+      setPix(null)
       try {
         const [lista, adquiridos] = await Promise.all([
           requisicao<Pedido[]>('/pedidos', {}, sessao.token),
@@ -222,6 +278,63 @@ function App() {
       setOperacao('')
     }
   }
+  async function cancelarPedido(id: number) {
+    if (!sessao || sessao.perfil !== 'CLIENTE' || operacao) return
+    if (!window.confirm('Cancelar o pedido #' + id + '? Esta operacao nao pode ser desfeita.')) return
+    setOperacao('cancelar-' + id)
+    try {
+      const atualizado = await requisicao<Pedido>('/pedidos/' + id + '/cancelar',
+        { method: 'POST' }, sessao.token)
+      setPedidos(atuais => atuais.map(p => p.id === id ? atualizado : p))
+      setBoleto(null)
+      setPix(null)
+      setAviso('Pedido #' + id + ' cancelado. Nenhum pagamento foi realizado.')
+    } catch (e: unknown) {
+      setAviso('Nao foi possivel cancelar: ' + mensagem(e))
+    } finally { setOperacao('') }
+  }
+
+  async function cadastrarJogo(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!sessao || sessao.perfil !== 'ADMIN' || operacao) return
+    setErroAdmin('')
+    setOperacao('admin-criar')
+    try {
+      const preco = Number(precoNovo.replace(',', '.'))
+      if (!Number.isFinite(preco) || preco < 0) throw new Error('Informe um preco valido.')
+      const jogo = await requisicao<Jogo>('/admin/jogos', {
+        method: 'POST',
+        body: JSON.stringify({
+          titulo: tituloNovo.trim(), descricao: descricaoNova.trim(),
+          preco, imagemUrl: imagemNova.trim(), categoriaId: Number(categoriaNova),
+        }),
+      }, sessao.token)
+      setJogos(anteriores => [...anteriores, personalizarJogo(jogo)]
+        .sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR')))
+      setTituloNovo('')
+      setDescricaoNova('')
+      setPrecoNovo('')
+      setImagemNova('')
+      setAviso('Jogo "' + jogo.titulo + '" cadastrado no catalogo.')
+    } catch (e: unknown) {
+      setErroAdmin(mensagem(e))
+    } finally { setOperacao('') }
+  }
+
+  async function desativarJogo(jogo: Jogo) {
+    if (!sessao || sessao.perfil !== 'ADMIN' || operacao) return
+    if (!window.confirm('Remover "' + jogo.titulo + '" do catalogo? Compras antigas serao preservadas.')) return
+    setOperacao('admin-remover-' + jogo.id)
+    setErroAdmin('')
+    try {
+      await requisicao<void>('/admin/jogos/' + jogo.id, { method: 'DELETE' }, sessao.token)
+      setJogos(anteriores => anteriores.filter(j => j.id !== jogo.id))
+      setAviso('Jogo retirado do catalogo. Historico de compras preservado.')
+    } catch (e: unknown) {
+      setErroAdmin(mensagem(e))
+    } finally { setOperacao('') }
+  }
+
   async function salvarPerfil(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!sessao || salvandoPerfil) return
@@ -394,13 +507,22 @@ function App() {
               <div><span className="texto-secundario">Pedido #{p.id}</span>
                 <h2>{dinheiro(p.valorTotal)}</h2>
                 <span className={'etiqueta-status ' + p.status.toLowerCase()}>{p.status}</span></div>
-              {p.status === 'ABERTO' && <button className="btn-primary btn-small" type="button"
-                disabled={Boolean(operacao)}
-                onClick={() => setBoleto(criarBoletoDemonstrativo(p))}>
-                Gerar boleto demonstrativo
-              </button>}
+              {p.status === 'ABERTO' && <div className="acoes-pedido">
+                <button className="btn-primary btn-small" type="button" disabled={Boolean(operacao)}
+                  onClick={() => { setPix(null); setBoleto(criarBoletoDemonstrativo(p)) }}>
+                  Boleto demonstrativo
+                </button>
+                <button className="btn-primary btn-small" type="button" disabled={Boolean(operacao)}
+                  onClick={() => { setBoleto(null); setPix(criarPixDemonstrativo(p)) }}>
+                  PIX simulado
+                </button>
+                <button className="btn-outline btn-perigo" type="button" disabled={Boolean(operacao)}
+                  onClick={() => { void cancelarPedido(p.id) }}>
+                  Cancelar pedido
+                </button>
+              </div>}
             </article>)}</div>
-            <p className="texto-secundario">Gere o boleto ilustrativo de um pedido aberto. Ao clicar em “Simular pagamento” dentro dele, a API confirma a compra fictícia. Nenhum documento gerado pode ser usado em bancos.</p>
+            <p className="texto-secundario">Escolha boleto ou PIX ilustrativo para simular a confirmação do pagamento, ou cancele um pedido ABERTO. PIX e boleto não são pagáveis. Pedidos PAGO não podem ser cancelados por esta função.</p>
           </>}
         </section>}
         {pagina === 'biblioteca' && <section className="pagina-interna">
@@ -456,17 +578,96 @@ function App() {
           <span className="subtitle">ACESSO RESTRITO</span>
           <h1>Área administrativa</h1>
           {sessao?.perfil !== 'ADMIN' ? <p>Acesso exclusivo de usuários ADMIN.</p> :
-            <div className="painel"><p>Verifique o acesso ao endpoint ADMIN. Este projeto ainda não possui CRUD administrativo de jogos.</p>
-              <button type="button" className="btn-primary" disabled={Boolean(operacao)} onClick={() => { void verificarAdmin() }}>
-                {operacao === 'admin' ? 'Verificando...' : 'Verificar autorização ADMIN'}
-              </button>
-              {adminStatus && <p className="texto-secundario" role="status">{adminStatus}</p>}
+            <div className="admin-paineis">
+              <div className="painel">
+                <h2>Gerenciar catálogo</h2>
+                <p className="texto-secundario">Adicione jogos usando uma categoria existente. Somente a API com JWT ADMIN pode realizar estas operações.</p>
+                <form className="form-conta admin-form" onSubmit={e => { void cadastrarJogo(e) }}>
+                  <label>Título do jogo
+                    <input value={tituloNovo} onChange={e => setTituloNovo(e.target.value)}
+                      minLength={3} maxLength={140} required placeholder="Ex.: Planeta Arcano" />
+                  </label>
+                  <label>Descrição
+                    <textarea value={descricaoNova} onChange={e => setDescricaoNova(e.target.value)}
+                      minLength={10} maxLength={5000} rows={4} required placeholder="Descreva o jogo..." />
+                  </label>
+                  <div className="admin-campos-lado">
+                    <label>Preço (R$)
+                      <input type="number" min="0" max="99999999.99" step="0.01" required
+                        value={precoNovo} onChange={e => setPrecoNovo(e.target.value)} placeholder="49.90" />
+                    </label>
+                    <label>Categoria
+                      <select required value={categoriaNova} onChange={e => setCategoriaNova(e.target.value)}>
+                        <option value="">Selecione...</option>
+                        {categoriasAdmin.map(c => <option key={c.id} value={c.id}>{c.nome}</option>)}
+                      </select>
+                    </label>
+                  </div>
+                  <label>Imagem (opcional)
+                    <input value={imagemNova} onChange={e => setImagemNova(e.target.value)}
+                      placeholder="https://exemplo.com/capa.jpeg ou /capas/arquivo.jpeg" />
+                  </label>
+                  <p className="texto-secundario">Para imagens locais, o arquivo precisa existir em public/capas antes de preparar a interface. Também é possível usar uma URL HTTPS.</p>
+                  {erroAdmin && <p className="mensagem-erro" role="alert">{erroAdmin}</p>}
+                  <button className="btn-primary" type="submit" disabled={Boolean(operacao) || !categoriasAdmin.length}>
+                    {operacao === 'admin-criar' ? 'Cadastrando...' : 'Adicionar jogo'}
+                  </button>
+                </form>
+              </div>
+              <div className="painel">
+                <h2>Jogos ativos</h2>
+                <p className="texto-secundario">Remover significa desativar o jogo. Os pedidos antigos e bibliotecas dos compradores são preservados.</p>
+                <ul className="admin-lista-jogos">
+                  {jogos.map(j => <li key={j.id}>
+                    <span><strong>{j.titulo}</strong><small>{dinheiro(j.preco)} · {j.categorias}</small></span>
+                    <button type="button" className="btn-outline btn-perigo"
+                      disabled={Boolean(operacao)} onClick={() => { void desativarJogo(j) }}>
+                      {operacao === 'admin-remover-' + j.id ? 'Removendo...' : 'Remover'}
+                    </button>
+                  </li>)}
+                </ul>
+                {jogos.length === 0 && <p className="texto-secundario">Não há jogos ativos.</p>}
+              </div>
+              <div className="painel">
+                <h2>Segurança</h2>
+                <button type="button" className="btn-primary" disabled={Boolean(operacao)}
+                  onClick={() => { void verificarAdmin() }}>
+                  {operacao === 'admin' ? 'Verificando...' : 'Verificar autorização ADMIN'}
+                </button>
+                {adminStatus && <p className="texto-secundario" role="status">{adminStatus}</p>}
+              </div>
             </div>}
         </section>}
       </main>
 
       <footer className="rodape"><span>K<span className="cor-acento">O</span>DA. · Projeto acadêmico UNOESC</span>
         <span>Compras e pagamentos exclusivamente simulados.</span></footer>
+
+      {pix && <div className="modal-fundo" role="presentation"
+        onMouseDown={e => { if (e.target === e.currentTarget && !operacao) setPix(null) }}>
+        <section className="modal-caixa modal-pix" role="dialog" aria-modal="true"
+          aria-label={'PIX demonstrativo do pedido ' + pix.pedidoId}>
+          <button type="button" className="fechar-modal" aria-label="Fechar PIX"
+            disabled={Boolean(operacao)} onClick={() => setPix(null)}>×</button>
+          <span className="subtitle">PAGAMENTO SIMULADO</span>
+          <h2>PIX demonstrativo</h2>
+          <p className="pix-aviso">QR ilustrativo, NÃO ESCANEÁVEL e SEM VALOR FINANCEIRO.</p>
+          <div className="pix-visual">
+            <QrPixIlustrativo referencia={pix.referencia} />
+            <strong>{dinheiro(pix.valor)}</strong>
+            <span>Pedido #{pix.pedidoId}</span>
+            <code>{pix.referencia}</code>
+          </div>
+          <p className="texto-secundario">Não existe chave PIX, código copia e cola bancário ou transferência. O desenho é apenas representativo. Para concluir a compra fictícia, clique no botão abaixo.</p>
+          <div className="boleto-acoes">
+            <button className="btn-outline" type="button" disabled={Boolean(operacao)} onClick={() => setPix(null)}>Voltar</button>
+            <button className="btn-primary btn-small" type="button" disabled={Boolean(operacao)}
+              onClick={() => { void pagar(pix.pedidoId) }}>
+              {operacao === 'pagar-' + pix.pedidoId ? 'Processando...' : 'Simular pagamento PIX'}
+            </button>
+          </div>
+        </section>
+      </div>}
 
       {boleto && <div className="modal-fundo" role="presentation"
         onMouseDown={e => { if (e.target === e.currentTarget && !operacao) setBoleto(null) }}>
