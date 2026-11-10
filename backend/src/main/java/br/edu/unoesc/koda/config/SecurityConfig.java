@@ -178,6 +178,7 @@ public class SecurityConfig {
                     "/",
                     "/index.html",
                     "/assets/**",
+                    "/capas/**",
                     "/*.png",
                     "/*.jpg",
                     "/*.jpeg",
