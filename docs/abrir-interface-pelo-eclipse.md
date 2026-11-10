@@ -1,8 +1,8 @@
 # Abrir a interface KODA somente pelo Eclipse
 
-O Spring Boot pode servir o **build estatico** da interface React na mesma porta da API (**8080**). Isso elimina a necessidade de manter o PowerShell e o Vite rodando quando o objetivo e **demonstrar o catalogo ja pronto**.
+O Spring Boot pode servir o **build estatico** da interface React na mesma porta da API (**8080**). Isso elimina a necessidade de manter o PowerShell e o Vite rodando quando o objetivo é **demonstrar a interface completa do KODA**, incluindo catálogo, contas, carrinho, pedidos, boleto fictício, histórico, biblioteca e perfil.
 
-## Preparacao inicial (uma vez, no computador)
+## Preparação inicial e após mudanças no frontend
 
 1. Atualize o projeto local com `git pull` (se ainda nao trouxe esta configuracao).
 2. Na pasta raiz `Projeto-Final---KODA-`, de **duplo clique** no arquivo [`PREPARAR-KODA-PARA-ECLIPSE.cmd`](../PREPARAR-KODA-PARA-ECLIPSE.cmd).
@@ -32,4 +32,4 @@ A forma de desenvolvimento continua disponivel, sem alteracoes: **React/Vite** e
 
 Apenas uma liberacao publica restrita a **GET da raiz e arquivos estaticos** em `SecurityConfig.java`, necessaria porque a politica atual nega todas as demais rotas. **Autenticacao JWT, permissoes CLIENTE/ADMIN, pagamentos, biblioteca e demais endpoints da API nao foram alterados.** O script de preparo e este documento tambem foram adicionados.
 
-**Validacao:** a geracao e a execucao no Windows/Eclipse ainda devem ser confirmadas na maquina da equipe; o script nao foi executado pelo assistente no ambiente Windows do usuario.
+**Validação histórica:** a equipe informou que a interface inicial funcionou no Windows/Eclipse; posteriormente relatou testes locais do fluxo de compra com API/PostgreSQL em 09/11/2026. O assistente não executou o script no computador da equipe. Após atualizar o GitHub, gere novamente o build com `PREPARAR-KODA-PARA-ECLIPSE.cmd` e confirme as telas atuais na porta 8080. Para bancos antigos, confira também as migrações [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) e [`sql/12_capas_descricoes_jogos.sql`](../sql/12_capas_descricoes_jogos.sql).
