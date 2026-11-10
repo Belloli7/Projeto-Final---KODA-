@@ -56,9 +56,9 @@ endif
 stop
 
 note right
-  O catalogo e exibido no React.
-  Pedido e pagamento sao operacoes
-  separadas da API Java.
+  O React cria pedidos e exibe boletos.
+  A API valida as operacoes de compra
+  e pagamento em chamadas separadas.
 end note
 
 @enduml

@@ -94,8 +94,8 @@ end
 
 note over PC,BD
   Os endpoints sao executados separadamente.
-  O React atual exibe o catalogo;
-  os pedidos e pagamentos sao acessados pela API.
+  O React permite criar pedidos e exibir boletos;
+  a API confirma pagamentos simulados.
 end note
 
 @enduml

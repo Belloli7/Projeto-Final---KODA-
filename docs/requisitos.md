@@ -2,7 +2,7 @@
 
 ## 1. Descrição do sistema
 
-O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos digitais. A interface React disponibiliza catálogo, pesquisa, filtros, detalhes dos jogos, cadastro e login, carrinho, pedidos, pagamento simulado, histórico, biblioteca e verificação de acesso ADMIN, consumindo os endpoints já existentes no backend. As novas telas estão publicadas no repositório e precisam de testes integrados locais. O backend em Java e Spring Boot oferece cadastro de usuários, autenticação, criação de pedidos, pagamento simulado e consulta à biblioteca digital. O PostgreSQL armazena os dados do sistema e executa consultas, relatórios e rotinas de integridade.
+O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos digitais. A interface React disponibiliza catálogo, pesquisa, filtros, detalhes dos jogos, cadastro e login, carrinho, pedidos, boleto demonstrativo e pagamento simulado, histórico, biblioteca, edição do próprio nome/nickname e verificação de acesso ADMIN. Essas telas consomem os endpoints do backend Java; a equipe informou que testou o funcionamento atual do site, inclusive o fluxo de compra. A documentação mantém os testes anteriores e não presume evidências específicas que ainda não foram anexadas. O backend em Java e Spring Boot oferece cadastro de usuários, autenticação, criação de pedidos, pagamento simulado e consulta à biblioteca digital. O PostgreSQL armazena os dados do sistema e executa consultas, relatórios e rotinas de integridade.
 
 ### Atores
 
@@ -80,7 +80,7 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 
 **Segurança:** o frontend não cria permissões por conta própria; as requisições protegidas usam JWT e as autorizações são aplicadas no Spring Security. O pagamento é exclusivamente simulado, sem dados de cartão. Relatórios gerenciais, auditoria e backup não foram expostos como endpoints públicos.
 
-**Validação:** as telas dos RF01–RF09 ainda precisam ser compiladas e testadas ponta a ponta no computador da equipe, com API e PostgreSQL em execução. Este registro não substitui testes executados.
+**Validação:** a equipe informou que executou a interface, confirmou as capas/descrições e testou o fluxo de compras, pagamento simulado e biblioteca com a API/PostgreSQL locais. O relato não substitui logs de testes, capturas atuais ou a avaliação dos professores; se necessário, registrar novas evidências no [plano de testes](plano-testes.md).
 
 ## 6. Personalização opcional de perfil
 

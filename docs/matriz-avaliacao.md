@@ -11,7 +11,7 @@
 
 | Nº | Peso | Critério oficial | Implementação e evidência no GitHub | Status |
 |:--:|:--:|---|---|:--:|
-| 1 | 1,0 | Implementação do projeto proposto | [Backend Java](../backend/); [frontend KODA](../frontend%20koda/) integrado ao endpoint público de catálogo; [captura dos seis jogos reais](evidencias/KODA-integracao-react-postgresql.webp) em 03/11/2026. Segundo orientação docente relatada pela equipe, a interface simples é aceitável, com foco no backend; os fluxos de login/compra/biblioteca são acessíveis pela API, não pelo React. [Requisitos do sistema](requisitos.md). | ✅ Implementação concluída e entregue; aguarda avaliação e nota da professora |
+| 1 | 1,0 | Implementação do projeto proposto | [Backend Java](../backend/); [frontend KODA](../frontend%20koda/) com catálogo, conta, carrinho, pedidos, boleto demonstrativo, pagamento simulado, histórico e biblioteca integrados à API; [requisitos](requisitos.md). A [captura de 03/11/2026](evidencias/KODA-integracao-react-postgresql.webp) documenta a versão anterior, somente com catálogo; a equipe informou que testou posteriormente as telas e o fluxo de compra atualizados, mas não foram incluídas novas capturas aqui. Segundo orientação docente relatada, a interface simples seria aceitável, com foco no backend. | ✅ Implementação concluída no acompanhamento; aguarda avaliação e nota da professora |
 | 2 | 1,0 | Encapsulamento, herança e polimorfismo | [Usuario, Cliente e Administrador](../backend/src/main/java/br/edu/unoesc/koda/model/) + [UsuarioPooTest](../backend/src/test/java/br/edu/unoesc/koda/model/UsuarioPooTest.java) e [UsuarioTest](../backend/src/test/java/br/edu/unoesc/koda/model/UsuarioTest.java); execução local registrada com 5 testes JUnit aprovados, 0 falhas e 0 erros | ✅ Concluído |
 | 3 | 1,0 | Documentação do código com **JavaDoc** | [JavaDoc gerado e versionado](../backend/docs/javadoc/index.html); geração registrada no Eclipse | ✅ Concluído |
 | 4 | 1,0 | Clareza, legibilidade, organização e convenções Java | [Revisão estática](programacao-ii-criterios-4-e-6.md): pacotes model, repository, service, controller e config; uso de construtores, nomenclatura e SQL parametrizado | ✅ Revisão concluída |
@@ -22,6 +22,8 @@
 | 10 | 1,0 | Média da avaliação dos colegas (**individual**) | Obrigação individual do enunciado; **não acompanhada nesta etapa**, por decisão da equipe | — Temporariamente desconsiderado |
 
 **Critério 8 — apresentação oral (1,0; individual):** exigência oficial ainda pendente, acompanhada separadamente dos nove itens acima. Os critérios 9 e 10 permanecem no enunciado original; apenas foram retirados do checklist operacional temporariamente. A conclusão técnica dos critérios 2–7 não elimina a necessidade de apresentação e integração do projeto.
+
+**Atualização documental de 09/11/2026:** a versão atual da interface React contempla RF01–RF09 (incluindo o fluxo de compra), com boleto somente demonstrativo e edição opcional do próprio nome/nickname; RF10–RF12 continuam atividades técnicas do PostgreSQL. As explicações dos cinco diagramas UML foram revisadas para eliminar referências à antiga interface limitada ao catálogo, **sem ampliar artificialmente os cenários de sequência, atividades, estados e classes**. A equipe informou testes locais do frontend; ainda não foram acrescentadas novas capturas desses fluxos na matriz. Os critérios técnicos mantêm o status anterior, sujeito à avaliação docente.
 
 ## Engenharia de Software I — 7 de 7 critérios concluídos no acompanhamento
 
@@ -62,7 +64,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 
 | Item obrigatório | Arquivo associado | O que falta |
 |---|---|---|
-| Telas do sistema | [Frontend KODA](../frontend%20koda/), [captura do catálogo integrado](evidencias/KODA-integracao-react-postgresql.webp), [outras imagens](imagens/) | Catálogo real registrado; outras telas/capturas somente conforme exigências finais do professor |
+| Telas do sistema | [Frontend KODA](../frontend%20koda/), [requisitos e mapeamento de telas](requisitos.md), [captura histórica do catálogo](evidencias/KODA-integracao-react-postgresql.webp) | React atual tem conta, carrinho, boleto simulado, pedidos e biblioteca; a equipe relatou teste local. A captura de 03/11 é anterior à ampliação; novas evidências visuais podem ser incluídas se exigidas na entrega |
 | Scripts de criação do banco | [SQL](../sql/) | Testes locais realizados; consolidar registros/prints para a entrega |
 | Diagrama do modelo relacional | [Modelo](modelo-relacional.md) | Conferência estática e 9 testes físicos detalhados concluídos; apreciação docente pendente |
 | Diagramas UML | [UML](uml/) | Revisar equivalência com requisitos e código |
@@ -111,7 +113,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 - [x] Registrar no planejamento a evolução do projeto por entregas verificáveis no histórico de commits.
 - [x] Documentar a divisão nominal das responsabilidades e próximas tarefas de Gabriel, Alex, Guilherme e Pedro.
 - [x] Registrar a organização informada pelo grupo de WhatsApp e publicar [Kanban de tarefas](kanban.md) e [quadro visual GitHub Projects](https://github.com/users/Belloli7/projects/1/views/1) com responsáveis, status atual e evidências de entregas no GitHub. Não há capturas das conversas nem registro histórico de movimentação de cartões; a suficiência dessa documentação será avaliada pela professora.
-- [x] Registrar orientação docente relatada pela equipe: **interface React simples aceita**, com foco na implementação de backend. Não foram exigidas telas de login, pedido, pagamento e biblioteca na orientação recebida; elas não foram adicionadas.
+- [x] Registrar orientação docente relatada pela equipe: **interface React simples aceita**, com foco na implementação de backend. Posteriormente, a equipe **ampliou a interface** com cadastro/login, perfil, carrinho, pedidos, boleto demonstrativo, pagamento simulado e biblioteca. A mudança foi implementada após a orientação inicial; não se deve confundir a captura antiga do catálogo com evidência das novas telas.
 - [ ] Preparar o artigo no modelo UNOESC/ABNT, com telas, scripts, diagramas, dicionário de dados, modelo de negócio e conclusões.
 - [ ] Realizar as apresentações orais exigidas no enunciado, conforme orientação dos professores.
 
