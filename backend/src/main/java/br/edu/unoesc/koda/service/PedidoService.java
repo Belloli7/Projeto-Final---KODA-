@@ -151,6 +151,10 @@ public class PedidoService {
     /**
      * Cancela um pedido apenas se pertencer ao usuario JWT e estiver ABERTO.
      * Nao estorna pagamentos ja aprovados; utiliza procedure transacional SQL.
+     * @param usuarioId identificador extraido do JWT
+     * @param pedidoId identificador do pedido a cancelar
+     * @return pedido atualizado com status CANCELADO
+     * @throws IllegalArgumentException quando pedido nao pertence ao cliente ou nao esta aberto
      */
     @Transactional
     public Pedido cancelarPedido(Long usuarioId, Long pedidoId) {
