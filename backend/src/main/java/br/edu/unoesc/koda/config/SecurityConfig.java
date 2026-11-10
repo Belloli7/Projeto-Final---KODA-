@@ -169,6 +169,11 @@ public class SecurityConfig {
                 // Nao concede acesso a endpoints protegidos nas requisicoes normais.
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 
+                // Link temporario do QR aberto pelo celular, sem JWT.
+                // O POST de confirmacao exige token secreto aleatorio, de uso unico.
+                .requestMatchers(HttpMethod.GET, "/pix-demo/*").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/pix-demo/*/confirmar").permitAll()
+
                 // Catalogo e verificacao publica da API
                 .requestMatchers(
                     HttpMethod.GET,
@@ -235,6 +240,10 @@ public class SecurityConfig {
                     HttpMethod.POST,
                     "/api/pedidos/*/pagamento"
                 ).hasRole("CLIENTE")
+
+                // Emissao e acompanhamento do QR somente pelo dono do pedido.
+                .requestMatchers(HttpMethod.POST, "/api/pedidos/*/pix-demo").hasRole("CLIENTE")
+                .requestMatchers(HttpMethod.GET, "/api/pedidos/*/pix-demo/*").hasRole("CLIENTE")
 
                 // Cancelamento simulado de pedido ainda ABERTO, pelo titular.
                 .requestMatchers(
