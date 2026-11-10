@@ -11,6 +11,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -93,6 +94,20 @@ public class PedidoController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(pedido);
+    }
+
+    /**
+     * Cancela o proprio pedido ainda ABERTO, sem estorno de compras pagas.
+     * @param jwt identificacao do cliente autenticado
+     * @param pedidoId ID do pedido a cancelar
+     * @return pedido com status CANCELADO
+     */
+    @PostMapping("/{pedidoId}/cancelar")
+    public ResponseEntity<Pedido> cancelarPedido(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long pedidoId) {
+        Long usuarioId = Long.valueOf(jwt.getSubject());
+        return ResponseEntity.ok(service.cancelarPedido(usuarioId, pedidoId));
     }
 
     /**
