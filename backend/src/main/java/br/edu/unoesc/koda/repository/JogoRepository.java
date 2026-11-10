@@ -97,6 +97,49 @@ public class JogoRepository {
         );
     }
 
+
+    /** Categoria existente para uso no cadastro administrativo. */
+    public record CategoriaDisponivel(Long id, String nome) {}
+
+    /** Lista as categorias ja cadastradas no PostgreSQL. */
+    public List<CategoriaDisponivel> listarCategorias() {
+        return jdbc.query("SELECT id, nome FROM categoria ORDER BY nome",
+                (rs, linha) -> new CategoriaDisponivel(
+                        rs.getLong("id"), rs.getString("nome")));
+    }
+
+    /** Verifica a existencia da categoria antes da insercao do jogo. */
+    public boolean categoriaExiste(Long categoriaId) {
+        Integer total = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM categoria WHERE id = ?",
+                Integer.class, categoriaId);
+        return total != null && total > 0;
+    }
+
+    /**
+     * Insere um jogo ativo e associa uma categoria existente.
+     * O servico invocador abre a transacao atomica.
+     */
+    public Jogo cadastrarJogo(String titulo, String slug, String descricao,
+            java.math.BigDecimal preco, String imagemUrl, Long categoriaId) {
+        Long id = jdbc.queryForObject("""
+                INSERT INTO jogo (titulo, slug, descricao, preco, imagem_url, ativo)
+                VALUES (?, ?, ?, ?, ?, TRUE) RETURNING id
+                """, Long.class, titulo, slug, descricao, preco, imagemUrl);
+        jdbc.update("INSERT INTO jogo_categoria (jogo_id, categoria_id) VALUES (?, ?)",
+                id, categoriaId);
+        return buscarAtivoPorId(id)
+                .orElseThrow(() -> new IllegalStateException("Jogo criado nao encontrado."));
+    }
+
+    /**
+     * Exclusao logica: mantem os itens de pedidos e a biblioteca historica.
+     * @return true quando o jogo ativo foi desativado.
+     */
+    public boolean desativarJogo(Long id) {
+        return jdbc.update("UPDATE jogo SET ativo = FALSE WHERE id = ? AND ativo = TRUE", id) == 1;
+    }
+
     /**
      * Busca um jogo ativo pelo identificador.
      *
