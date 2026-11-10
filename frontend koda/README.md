@@ -8,7 +8,7 @@ Interface oficial do projeto acadêmico KODA, desenvolvida com React 19, TypeScr
 - Detalhes de jogos obtidos por identificador da API.
 - Cadastro, login e edição do **nome e apelido** em **Meu perfil**, com autenticação JWT validada pelo backend. No cabeçalho, o perfil aparece como **`cliente: Nome`** (ou `admin: Nome`), exibindo o apelido configurado quando houver.
 - Carrinho de compras sem jogos repetidos, acessível por **ícone no canto superior direito**, com contador visível somente quando houver jogos (1, 2, ...); a API calcula o valor real do pedido.
-- Criação de pedidos, **boleto imprimível ou PIX visual fictício**, pagamento simulado, cancelamento de pedidos ABERTOS, histórico e biblioteca.
+- Criação de pedidos, **boleto imprimível ou PIX com QR escaneável de confirmação fictícia**, pagamento simulado, cancelamento de pedidos ABERTOS, histórico e biblioteca.
 - Área ADMIN com cadastro e desativação de jogos, protegida por JWT e regras do backend.
 - Verificação de acesso administrativo para contas com perfil ADMIN e consulta de categorias existentes.
 
@@ -26,7 +26,7 @@ O Vite encaminha as chamadas relativas `/api` ao backend em `http://localhost:80
 
 ## Boleto e PIX fictícios (RF06)
 
-Após criar um pedido como CLIENTE, abra **Meus pedidos → Boleto demonstrativo**. O documento mostra o número e o valor do pedido, o nome do usuário, uma data de vencimento ilustrativa (3 dias a partir da visualização) e uma referência no formato `KODA-DEMO-000001`. Ele pode ser impresso pelo navegador. **Não é boleto bancário real, não possui linha digitável nem código de barras válido e não pode ser pago.** O botão “Simular pagamento do boleto” faz uma requisição ao endpoint genérico já existente de pagamento, que confirma a compra fictícia no PostgreSQL. Apenas ver ou imprimir o documento não registra um pagamento. O backend não armazena o meio de pagamento “boleto”. A opção **PIX simulado** mostra um desenho de QR estritamente ornamental, **não escaneável**, sem chave PIX ou pagamento real; o botão de confirmação chama a mesma API genérica de pagamento.
+Após criar um pedido como CLIENTE, abra **Meus pedidos → Boleto demonstrativo**. O documento mostra o número e o valor do pedido, o nome do usuário, uma data de vencimento ilustrativa (3 dias a partir da visualização) e uma referência no formato `KODA-DEMO-000001`. Ele pode ser impresso pelo navegador. **Não é boleto bancário real, não possui linha digitável nem código de barras válido e não pode ser pago.** O botão “Simular pagamento do boleto” faz uma requisição ao endpoint genérico já existente de pagamento, que confirma a compra fictícia no PostgreSQL. Apenas ver ou imprimir o documento não registra um pagamento. O backend não armazena o meio de pagamento “boleto”. A opção **PIX simulado** gera um QR escaneável contendo um **link local temporário do próprio KODA**, não uma chave PIX bancária. A câmera do celular abre a página KODA, que confirma automaticamente a compra fictícia, exibe **OK** e retorna ao início em 1,5 segundo. O computador acompanha o pagamento pela API, mostra **PAGAMENTO REALIZADO** por 1 segundo e volta ao histórico de pedidos. Não existe transferência de dinheiro.
 
 ## Cancelamento e administração do catálogo
 
@@ -66,3 +66,11 @@ As **seis capas enviadas pela equipe** são retratos na proporção 2:3 e **já 
 **Capas disponibilizadas:** os seis arquivos `.jpeg` já foram enviados ao GitHub e a equipe confirmou sua exibição na interface em 09/11/2026. Para outro computador, basta atualizar o código com `git pull origin main` e iniciar o frontend; não é necessário reenviar manualmente as imagens.
 
 **Banco da equipe atualizado:** em 09/11/2026, a equipe confirmou no DBeaver as seis descrições novas e os caminhos `imagem_url` das capas em `public.jogo`. Para **outro banco PostgreSQL** que ainda contenha os registros antigos, execute [`sql/12_capas_descricoes_jogos.sql`](../sql/12_capas_descricoes_jogos.sql); ele não altera preços, IDs nem as categorias SQL originais. O script já está publicado no GitHub. Os gêneros de apresentação podem ser mais específicos que as categorias técnicas do banco.
+
+## PIX de demonstração: celular + computador (10/11/2026)
+
+O QR escaneável é gerado pelo **Spring Boot/ZXing**, não pelo navegador. Abra **Meus pedidos → PIX simulado** em um pedido ABERTO. O cliente pode usar tanto o frontend da porta 5500 quanto o da porta 8080. Leia o QR com um celular na **mesma rede Wi-Fi** que o computador. A página mobile mostra OK, confirma somente o pagamento **SIMULADO** via API e volta ao início. No PC, o status é consultado periodicamente; o aviso **PAGAMENTO REALIZADO** aparece por 1 segundo e o modal se fecha.
+
+O QR contém uma **URL de demonstração local**, não um QR PIX financeiro. Cada link possui token secreto aleatório de 256 bits e validade de 5 minutos. O pedido só pode ser emitido e acompanhado pelo usuário CLIENTE dono do pedido, com JWT. O link pode ser usado somente para confirmar uma compra fictícia e não deve ser compartilhado. Não é necessário modificar tabelas SQL para o QR; continua sendo utilizado o pagamento `SIMULADO` existente.
+
+Se o celular não abrir o endereço exibido abaixo do QR, confira **Windows Firewall**, a porta **8080**, a conexão ao mesmo Wi-Fi e o endereço IPv4 do computador (`ipconfig` no PowerShell). Para escolher manualmente o IP no Eclipse, use `-Dkoda.pix.base-url=http://SEU-IP:8080` em **Run Configurations → Arguments → VM arguments**, reinicie o backend e gere novo QR. Não exponha o servidor de desenvolvimento à internet.
