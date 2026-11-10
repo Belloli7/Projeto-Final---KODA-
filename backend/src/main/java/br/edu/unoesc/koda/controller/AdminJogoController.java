@@ -65,13 +65,22 @@ public class AdminJogoController {
         return ResponseEntity.noContent().build();
     }
 
-    /** Dados de criacao; o ID e o perfil nao sao definidos pelo navegador. */
+    /** Dados de criacao; o ID e o perfil nao sao definidos pelo navegador.
+     * @param titulo titulo do novo jogo
+     * @param descricao descricao completa
+     * @param preco valor monetario ficticio
+     * @param imagemUrl caminho da imagem opcional
+     * @param categoriaId identificador da categoria cadastrada
+     */
     public record NovoJogoRequest(
             String titulo, String descricao, BigDecimal preco,
             String imagemUrl, Long categoriaId) {
     }
 
-    /** Erros de validacao nao expõem detalhes internos do PostgreSQL. */
+    /** Erros de validacao nao expõem detalhes internos do PostgreSQL.
+     * @param erro excecao de validacao
+     * @return HTTP 400 com mensagem de validacao
+     */
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, String>> tratarErro(IllegalArgumentException erro) {
         return ResponseEntity.badRequest().body(Map.of("erro", erro.getMessage()));
