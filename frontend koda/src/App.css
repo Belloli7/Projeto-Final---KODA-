@@ -396,8 +396,53 @@ h1 span {
 .menu-principal { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .nav-link { appearance: none; font: inherit; font-size: 14px; background: transparent; color: #aaa7ba; border: 1px solid transparent; border-radius: 9px; padding: 8px 10px; cursor: pointer; }
 .nav-link:hover, .nav-link:focus-visible { color: #e5d8ff; background: #242032; border-color: #3c3157; }
-.cabecalho-acoes { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cabecalho-acoes { display: flex; gap: 10px; align-items: center; justify-content: flex-end; flex-wrap: wrap; margin-left: auto; }
 .nome-usuario { font-size: 12px; color: #bba7ff; }
+.rotulo-perfil { color: #d3bfff; }
+.botao-carrinho {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  margin-left: 4px;
+  padding: 0;
+  color: #e1d5ff;
+  background: #231d33;
+  border: 1px solid #544674;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.botao-carrinho:hover,
+.botao-carrinho:focus-visible {
+  background: #302541;
+  border-color: #aa8dff;
+  color: #fff;
+}
+.botao-carrinho:focus-visible { outline: 2px solid #c4a6ff; outline-offset: 3px; }
+.icone-carrinho { display: block; width: 24px; height: 24px; }
+.contador-carrinho {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  color: #fff;
+  background: #885bee;
+  border: 2px solid #101017;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 button { font-family: inherit; }
 button:disabled { opacity: .52; cursor: not-allowed; }
 .btn-primary { border: 0; cursor: pointer; font-size: 14px; }
