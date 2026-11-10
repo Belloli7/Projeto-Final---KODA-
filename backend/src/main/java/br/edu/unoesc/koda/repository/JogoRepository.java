@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 import br.edu.unoesc.koda.model.Jogo;
 
 /**
- * Repositorio responsavel pelas consultas ao
+ * Repositorio responsavel pelas consultas e alteracoes do
  * catalogo de jogos da plataforma KODA.
  *
  * Utiliza Spring JDBC para acessar o PostgreSQL
@@ -98,17 +98,25 @@ public class JogoRepository {
     }
 
 
-    /** Categoria existente para uso no cadastro administrativo. */
+    /** Categoria existente para uso no cadastro administrativo.
+     * @param id identificador da categoria
+     * @param nome nome exibido no formulario
+     */
     public record CategoriaDisponivel(Long id, String nome) {}
 
-    /** Lista as categorias ja cadastradas no PostgreSQL. */
+    /** Lista as categorias ja cadastradas no PostgreSQL.
+     * @return categorias existentes
+     */
     public List<CategoriaDisponivel> listarCategorias() {
         return jdbc.query("SELECT id, nome FROM categoria ORDER BY nome",
                 (rs, linha) -> new CategoriaDisponivel(
                         rs.getLong("id"), rs.getString("nome")));
     }
 
-    /** Verifica a existencia da categoria antes da insercao do jogo. */
+    /** Verifica a existencia da categoria antes da insercao do jogo.
+     * @param categoriaId identificador da categoria
+     * @return true se a categoria existe
+     */
     public boolean categoriaExiste(Long categoriaId) {
         Integer total = jdbc.queryForObject(
                 "SELECT COUNT(*) FROM categoria WHERE id = ?",
@@ -119,6 +127,13 @@ public class JogoRepository {
     /**
      * Insere um jogo ativo e associa uma categoria existente.
      * O servico invocador abre a transacao atomica.
+     * @param titulo nome do jogo
+     * @param slug identificador textual unico
+     * @param descricao texto descritivo
+     * @param preco preco do jogo
+     * @param imagemUrl imagem opcional
+     * @param categoriaId categoria vinculada
+     * @return jogo criado
      */
     public Jogo cadastrarJogo(String titulo, String slug, String descricao,
             java.math.BigDecimal preco, String imagemUrl, Long categoriaId) {
@@ -134,6 +149,7 @@ public class JogoRepository {
 
     /**
      * Exclusao logica: mantem os itens de pedidos e a biblioteca historica.
+     * @param id identificador do jogo
      * @return true quando o jogo ativo foi desativado.
      */
     public boolean desativarJogo(Long id) {
