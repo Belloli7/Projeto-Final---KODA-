@@ -48,7 +48,7 @@ As tarefas abaixo também foram registradas como **Issues** em 08/11/2026. As is
 |---|---|---|---|
 | Implementar a API Java | Pedro | Endpoints, serviços e repositórios presentes | [backend](../backend/) e [testes](plano-testes.md) |
 | Criar banco e regras SQL | Pedro | Modelo, tabelas, triggers, procedures e permissões presentes | [scripts](../sql/) e [modelo relacional](modelo-relacional.md) |
-| Desenvolver o catálogo React | Gabriel | Interface com jogos, busca, filtros e capas | [frontend](../frontend%20koda/) |
+| Desenvolver a interface React | Gabriel | Catálogo, busca, filtros, capas JPEG, conta, perfil, carrinho, pedidos, boleto demonstrativo, histórico e biblioteca | [frontend](../frontend%20koda/) |
 | Integrar catálogo à API e ao banco | Gabriel e Pedro | Catálogo consultando seis jogos reais | [captura](evidencias/KODA-integracao-react-postgresql.webp) |
 | Elaborar diagramas UML | Gabriel, com revisão da equipe | Cinco diagramas publicados e alinhados ao código | [arquivos UML](uml/) e [casos de uso](casos-de-uso.md) |
 | Organizar README e documentação | Gabriel e equipe | Documentação acessível e vinculada aos artefatos | [README](../README.md) e [requisitos](requisitos.md) |
