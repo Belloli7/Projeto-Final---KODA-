@@ -230,7 +230,7 @@ As interfaces para **RF01–RF09** incluem cadastro, login JWT, catálogo, detal
 
 Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQL/VIEWs, auditoria por trigger e backup/restore. Não existem endpoints administrativos correspondentes no backend; por isso, não foram adicionadas telas ou botões de administração de banco ao site.
 
-**Pagamento demonstrativo:** para um pedido `ABERTO`, o cliente escolhe **Boleto demonstrativo** (imprimível, sem linha digitável) ou **PIX simulado** (QR ornamental, não escaneável e sem chave PIX). Nenhum deles é pagável; ao clicar em **Simular pagamento**, ambos usam `POST /api/pedidos/{id}/pagamento`, que confirma apenas uma compra fictícia. A API e o PostgreSQL registram `SIMULADO`, não uma modalidade bancária.
+**Pagamento demonstrativo:** para um pedido `ABERTO`, o cliente escolhe **Boleto demonstrativo** (imprimível, sem linha digitável) ou **PIX simulado com QR escaneável**. O QR abre uma página do próprio KODA no celular e confirma a compra **apenas fictícia**, sem chave PIX, banco ou transferência de dinheiro. O celular exibe **OK** e retorna ao início; a tela do computador detecta a confirmação por consulta periódica à API, apresenta **PAGAMENTO REALIZADO** por 1 segundo e fecha a janela. O boleto conserva o botão manual que usa `POST /api/pedidos/{id}/pagamento`. O PIX usa `POST /api/pedidos/{id}/pix-demo`, `GET /api/pedidos/{id}/pix-demo/{token}`, `GET /pix-demo/{token}` e `POST /api/pix-demo/{token}/confirmar`. Ambos confirmam somente pagamentos `SIMULADO` no PostgreSQL.
 
 **Validação informada pela equipe (09/11/2026):** os fluxos de catálogo, compra, boleto demonstrativo, pagamento simulado e biblioteca foram testados localmente com API e PostgreSQL. Não foi executada nesta revisão uma compilação Vite independente nem foram anexadas novas capturas das telas completas; as verificações locais relatadas não equivalem a um relatório formal de testes ou à avaliação docente.
 
@@ -239,7 +239,7 @@ Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQ
 - **Cliente:** em **Meus pedidos**, pode clicar em **Cancelar pedido** somente quando o pedido estiver `ABERTO`. A rota autenticada `POST /api/pedidos/{id}/cancelar` valida o dono do pedido por JWT e chama `sp_cancelar_pedido`. A compra `PAGO` não pode ser cancelada nem estornada.
 - **Administrador:** entrando com uma conta de perfil `ADMIN`, acessa **Admin** para consultar categorias, **adicionar jogo** e **remover jogo do catálogo**. As rotas `GET /api/admin/categorias`, `POST /api/admin/jogos` e `DELETE /api/admin/jogos/{id}` exigem JWT ADMIN. Remover é desativar (`jogo.ativo=FALSE`), preservando pedidos e bibliotecas antigas. A criação usa categoria SQL existente e imagem local já disponível ou URL HTTPS; **não há upload de capa nem edição de jogo pelo navegador**.
 - **Permissões SQL:** execute [`sql/13_admin_catalogo.sql`](sql/13_admin_catalogo.sql) uma vez no banco `koda` com administrador do PostgreSQL, **depois de** [`sql/07_permissoes.sql`](sql/07_permissoes.sql). O script concede INSERT de jogos e associação de categorias, além de UPDATE restrito a `ativo`; não libera UPDATE direto de pedidos/pagamentos.
-- **Documentação:** [RF13 e RF14](docs/requisitos.md), [UC13 e UC14](docs/casos-de-uso.md). A implementação foi adicionada em 10/11/2026; **é necessário testar os fluxos novos localmente e regenerar o JavaDoc antes da entrega final**, pois classes e métodos Java públicos foram acrescentados.
+- **Documentação:** [RF13 e RF14](docs/requisitos.md), [UC13 e UC14](docs/casos-de-uso.md). **É necessário testar os fluxos novos localmente e regenerar o JavaDoc antes da entrega final**, pois classes e métodos Java públicos foram acrescentados.
 
 ## Meu perfil — nome e nickname editáveis
 
@@ -482,3 +482,14 @@ A equipe consultou repositórios acadêmicos como referência de **estrutura de 
 UNOESC — São Miguel do Oeste · 2026/02
 
 </div>
+
+### PIX simulado por QR escaneável entre computador e celular
+
+**Uso:** com o Spring Boot rodando na porta 8080, crie um pedido aberto como CLIENTE e vá em **Meus pedidos → PIX simulado**. O backend gera um QR real de URL (biblioteca ZXing). Leia com a câmera do celular **conectado à mesma rede Wi-Fi do computador**. No navegador do celular, a página do KODA confirma a simulação, mostra **OK** e redireciona para o início após 1,5 segundo. No computador, a tela consulta o estado a cada 700 ms; após a confirmação no PostgreSQL, mostra **PAGAMENTO REALIZADO** por 1 segundo e fecha o modal, mantendo o histórico atualizado e o jogo na biblioteca.
+
+- **Não é PIX financeiro:** o QR contém apenas um endereço HTTP de demonstração local, **não um código BR Code**, e não aceita pagamento bancário. A confirmação aciona o serviço e as procedures já existentes para o pagamento acadêmico.
+- **Segurança da simulação:** a geração e a consulta de status exigem JWT do CLIENTE dono do pedido. O link do celular contém um token aleatório de 256 bits, válido por 5 minutos, e o servidor só confirma o pagamento fictício uma vez. Não publique o QR nem o link. Após reiniciar o backend, os tokens pendentes expiram por perda da memória.
+- **Conectividade:** o endereço no QR deve apontar ao IP da rede local do computador, **não a `localhost` no celular**. O backend tenta encontrar automaticamente esse IP. Se ele escolher o IP errado, no Eclipse abra **Run Configurations → Arguments → VM arguments** e informe `-Dkoda.pix.base-url=http://SEU-IP-DA-REDE:8080`, substituindo pelo IPv4 informado por `ipconfig`. Reinicie o Java e gere novo QR. O Windows Firewall deve permitir conexões locais à porta 8080 na rede privada. **Nunca exponha a porta 8080 na internet para esta demonstração.**
+- **Porta 5500:** o React também funciona no Vite, mas o QR sempre aponta ao backend na porta **8080**, acessível pelo celular. O React usa a API normalmente pelo proxy local.
+
+**Teste integrado em celular e PC ainda pendente:** o código e os testes JUnit foram publicados no GitHub, mas não foi executado aqui no computador da equipe. Confira [os cenários de testes](docs/plano-testes.md) e atualize a documentação JavaDoc após validação.
