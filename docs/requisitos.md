@@ -2,13 +2,13 @@
 
 ## 1. Descrição do sistema
 
-O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos digitais. A interface React disponibiliza catálogo, pesquisa, filtros, detalhes dos jogos, cadastro e login, carrinho, pedidos, boleto demonstrativo e pagamento simulado, histórico, biblioteca, edição do próprio nome/nickname e verificação de acesso ADMIN. Essas telas consomem os endpoints do backend Java; a equipe informou que testou o funcionamento atual do site, inclusive o fluxo de compra. A documentação mantém os testes anteriores e não presume evidências específicas que ainda não foram anexadas. O backend em Java e Spring Boot oferece cadastro de usuários, autenticação, criação de pedidos, pagamento simulado e consulta à biblioteca digital. O PostgreSQL armazena os dados do sistema e executa consultas, relatórios e rotinas de integridade.
+O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos digitais. A interface React disponibiliza catálogo, pesquisa, filtros, detalhes dos jogos, cadastro e login, carrinho, pedidos, boleto e PIX estritamente demonstrativos, pagamento simulado, cancelamento de pedidos abertos, histórico, biblioteca, edição do próprio nome/nickname e gestão de jogos por ADMIN. Essas telas consomem os endpoints do backend Java; a equipe informou que testou o funcionamento atual do site, inclusive o fluxo de compra. A documentação mantém os testes anteriores e não presume evidências específicas que ainda não foram anexadas. O backend em Java e Spring Boot oferece cadastro de usuários, autenticação, criação de pedidos, pagamento simulado e consulta à biblioteca digital. O PostgreSQL armazena os dados do sistema e executa consultas, relatórios e rotinas de integridade.
 
 ### Atores
 
 - Visitante: consulta os jogos disponíveis e cadastra sua conta.
-- Cliente: realiza login, cria pedidos, simula pagamentos e consulta seus pedidos e jogos adquiridos.
-- Administrador: autentica-se com perfil ADMIN e acessa a rota administrativa de verificação de autorização.
+- Cliente: realiza login, cria e cancela pedidos abertos, simula pagamentos por boleto ou PIX visual e consulta seus pedidos e jogos adquiridos.
+- Administrador: autentica-se com perfil ADMIN, verifica a autorização e adiciona/desativa jogos do catálogo.
 - Auditor técnico: consulta os registros de auditoria e os relatórios autorizados no PostgreSQL.
 - Operador técnico: executa a configuração de acesso, backup e restauração da base de dados.
 
@@ -21,13 +21,15 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 | RF03 | Consultar catálogo de jogos | O sistema deve listar jogos ativos cadastrados no banco de dados e permitir pesquisa por texto e filtragem por categoria no catálogo React. |
 | RF04 | Consultar dados de um jogo | O sistema deve disponibilizar a consulta de um jogo ativo pelo identificador, retornando título, descrição, preço, imagem e categorias. |
 | RF05 | Registrar pedidos | O sistema deve permitir que o cliente autenticado crie pedidos com um ou mais jogos ativos, registrando os itens e calculando o valor total. |
-| RF06 | Realizar pagamento simulado | O sistema deve validar o pedido e executar a confirmação de pagamento simulado, atualizando o estado do pagamento e do pedido. |
+| RF06 | Realizar pagamento simulado | O sistema deve validar o pedido e executar a confirmação de pagamento simulado, atualizando o estado do pagamento e do pedido. O React disponibiliza boleto ou PIX visual, ambos não pagáveis e vinculados à mesma API genérica. |
 | RF07 | Consultar biblioteca digital | O sistema deve registrar os jogos de pedidos pagos na biblioteca do cliente e permitir a consulta dos títulos adquiridos. |
 | RF08 | Consultar histórico de pedidos | O sistema deve disponibilizar ao cliente autenticado a lista de seus pedidos, contendo identificador, valor total e situação. |
 | RF09 | Verificar acesso administrativo | O sistema deve disponibilizar uma rota de verificação de acesso exclusiva para usuários autenticados com perfil ADMIN. |
 | RF10 | Consultar relatórios gerenciais | O banco de dados deve disponibilizar relatórios de vendas, faturamento e jogos mais vendidos por meio de consultas SQL com JOINs e VIEWs. |
 | RF11 | Registrar auditoria de pagamentos | O banco de dados deve registrar eventos de inserção e alteração de status de pagamentos, incluindo operação, estados e usuário do banco. |
 | RF12 | Realizar backup e restauração | O sistema deve contar com procedimentos documentados para gerar backup do PostgreSQL e restaurar os dados em uma base de teste. |
+| RF13 | Cancelar pedido aberto | Um CLIENTE autenticado pode cancelar apenas um pedido próprio ABERTO usando a procedure de cancelamento; pagamentos já aprovados não são estornados. |
+| RF14 | Gerenciar jogos do catálogo | Um ADMIN autenticado pode cadastrar jogos com uma categoria existente e desativar jogos do catálogo sem apagar compras anteriores. |
 
 ## 3. Requisitos não funcionais
 
@@ -55,11 +57,13 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 | RN04 | O valor do pedido e do pagamento deve corresponder à soma dos preços registrados nos itens. |
 | RN05 | Um pagamento só pode ser aprovado quando estiver PENDENTE e o pedido estiver ABERTO. |
 | RN06 | A confirmação do pagamento deve alterar o pedido para PAGO e registrar os jogos na biblioteca do cliente sem duplicidade. |
-| RN07 | O cancelamento de um pedido por stored procedure deve ser permitido apenas para pedidos ABERTOS. |
+| RN07 | O cancelamento de um pedido por stored procedure, inclusive pela API do titular, deve ser permitido apenas para pedidos ABERTOS. |
 | RN08 | As consultas de pedidos e da biblioteca devem considerar a identidade do cliente autenticado. |
-| RN09 | O acesso à rota administrativa de verificação deve ser autorizado somente para usuários com perfil ADMIN. |
+| RN09 | O acesso às rotas administrativas de verificação e gestão do catálogo deve ser autorizado somente para usuários com perfil ADMIN. |
+| RN10 | Excluir um jogo do catálogo é uma desativação lógica (`jogo.ativo = FALSE`), preservando itens de pedidos e bibliotecas. |
+| RN11 | O QR PIX é estritamente ilustrativo e não escaneável, sem chave PIX, código de cobrança, confirmação financeira ou integração bancária. |
 
-## 5. Correspondência entre requisitos e frontend (09/11/2026)
+## 5. Correspondência entre requisitos e frontend (10/11/2026)
 
 | Requisito | Interface adicionada | Operação de backend |
 |---|---|---|
@@ -75,8 +79,16 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 | RF10 | Sem tela web: relatórios técnicos executados no PostgreSQL | `sql/08_relatorios.sql`, `sql/04_views.sql` |
 | RF11 | Sem tela web: trigger registra auditoria automaticamente | `sql/05_triggers.sql` |
 | RF12 | Sem tela web: procedimento de backup/restore com ferramentas de administração | `docs/backup-restore.md`, `scripts/` |
+| RF13 | Botão Cancelar pedido no histórico de pedidos ABERTOS | `POST /api/pedidos/{id}/cancelar` → `sp_cancelar_pedido` |
+| RF14 | Formulário e lista de jogos para ADMIN | `GET /api/admin/categorias`, `POST /api/admin/jogos`, `DELETE /api/admin/jogos/{id}` |
 
 **Boleto de demonstração:** a interface mostra valor retornado pela API, pedido, pagador, vencimento ilustrativo e referência `KODA-DEMO-...`, com opção de impressão. Não existe linha digitável, código de barras bancário, cobrança financeira ou integração com instituições financeiras. A visualização não altera o status do pedido. Somente ao clicar em “Simular pagamento do boleto” a API de pagamento fictício existente é acionada. O backend registra o pagamento simulado genérico, **não** o meio bancário boleto.
+
+**PIX de demonstração:** o QR é uma figura ornamental, não codifica um BR Code e não pode ser escaneado para pagar. O botão de simulação aciona exatamente a mesma API de pagamento genérico do boleto, e o PostgreSQL registra apenas `SIMULADO`.
+
+**Cancelamento:** o botão aparece apenas nos pedidos `ABERTO`. A API valida que o pedido pertence ao titular JWT, executa `sp_cancelar_pedido` e mantém `PAGO` intocável. Não há estorno bancário.
+
+**Administração:** o formulário usa categorias já cadastradas, URL HTTPS opcional ou arquivo local existente e preço validado no Java; a exclusão é lógica. O perfil ADMIN é verificado pelo Spring Security. A instalação com papel `koda_api` requer `sql/13_admin_catalogo.sql` além das permissões existentes.
 
 **Segurança:** o frontend não cria permissões por conta própria; as requisições protegidas usam JWT e as autorizações são aplicadas no Spring Security. O pagamento é exclusivamente simulado, sem dados de cartão. Relatórios gerenciais, auditoria e backup não foram expostos como endpoints públicos.
 
@@ -88,7 +100,13 @@ Como ampliação do perfil autenticado (RF02), **qualquer conta cadastrada** pod
 
 **Banco existente:** executar [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) no banco `koda` e reiniciar o Spring Boot atualizado. Mesmo se a coluna já tiver sido adicionada manualmente, reexecutar o script garante os privilégios de `UPDATE (nome, apelido)` para `koda_operacao`, quando esse grupo existe. **Não há configuração manual por novo usuário.** Essa extensão não substitui os 12 requisitos funcionais originalmente documentados.
 
-## 7. Documentação relacionada
+## 7. Melhorias de pagamento e administração (10/11/2026)
+
+As extensões RF13 e RF14 são posteriores aos doze requisitos acadêmicos originais; não alteram a numeração RF01–RF12. O painel ADMIN não é um CRUD completo: oferece **cadastro e desativação** de jogos e consulta das categorias existentes, sem edição de jogo nem upload de imagem pelo navegador. A API não exclui fisicamente jogos.
+
+O PIX é uma simulação visual sem QR bancário funcional. O cancelamento utiliza a procedure SQL já documentada, mas agora também é acessível pelo endpoint autenticado do cliente. O script adicional [`sql/13_admin_catalogo.sql`](../sql/13_admin_catalogo.sql) concede INSERT e UPDATE limitado ao catálogo para `koda_operacao`, mantendo a API sem UPDATE direto de pedidos. **O novo frontend, as novas APIs e o script 13 ainda precisam de teste integrado e evidências locais; o histórico de testes anteriores não comprova essas extensões.**
+
+## 8. Documentação relacionada
 
 - [Backend Java e controladores REST](../backend/src/main/java/br/edu/unoesc/koda/controller/)
 - [Interface React](../frontend%20koda/src/App.tsx)
