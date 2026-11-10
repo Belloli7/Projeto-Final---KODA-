@@ -113,7 +113,7 @@ As regras de negócio são aplicadas pelos serviços Java e pelas rotinas SQL do
 | **Modelagem** | PlantUML, Mermaid e Visual Paradigm | Diagramas UML, modelagem de software e banco de dados |
 | **Gestão** | Git e GitHub | Versionamento, colaboração e documentação |
 
-Estas são as tecnologias **adotadas inicialmente pela equipe**, sujeitas a revisão durante o desenvolvimento acadêmico.
+Esta é a **stack da versão atual do repositório**, conferida em 09/11/2026. O Java 17 é a versão mínima configurada; a equipe também relatou execução local com Java 21.
 
 ## Arquitetura
 
@@ -121,7 +121,7 @@ O sistema utiliza uma arquitetura web em camadas. O navegador acessa a API via H
 
 ```mermaid
 flowchart LR
-    A["Navegador<br/>HTML, CSS e JavaScript"] -->|HTTP / JSON| B["API Java<br/>Spring Boot"]
+    A["Navegador<br/>React, TypeScript e Vite"] -->|HTTP / JSON| B["API Java<br/>Spring Boot"]
     B --> C["Persistência<br/>Spring JDBC"]
     C --> D[("PostgreSQL")]
 ```
@@ -196,7 +196,9 @@ Projeto-Final---KODA-/
 │   ├── 07_permissoes.sql
 │   ├── 08_relatorios.sql
 │   ├── 09_testes.sql
-│   └── 10_validar_modelo.sql
+│   ├── 10_validar_modelo.sql
+│   ├── 11_apelido_usuario.sql
+│   └── 12_capas_descricoes_jogos.sql
 ├── scripts/
 │   ├── backup.sh
 │   └── restore.sh
@@ -219,7 +221,7 @@ Projeto-Final---KODA-/
 └── README.md
 ```
 
-## Novas telas do frontend React — 09/11/2026
+## Interface React atual — 09/11/2026
 
 Foram adicionadas interfaces para os requisitos **RF01 a RF09**: cadastro, login JWT, catálogo, detalhes de cada jogo, carrinho sem jogos repetidos, criação de pedido, confirmação de pagamento **exclusivamente simulado**, histórico, biblioteca e verificação da autorização ADMIN. A API Spring Boot continua responsável pelas validações e regras de acesso; o token JWT permanece apenas na memória da página (é necessário entrar novamente ao atualizar o navegador).
 
@@ -237,7 +239,7 @@ Qualquer usuário que se cadastrar ou entrar com uma conta existente (CLIENTE ou
 - `PATCH /api/usuarios/me`: altera nome e apelido **somente da própria conta**, com JSON `{"nome":"João Pedro","apelido":"PedrinhoMatadordePorco"}`. Enviar apelido vazio restaura a exibição do nome. Requisições antigas contendo apenas `apelido` continuam aceitas.
 - O e-mail, o hash da senha, o ID e o perfil CLIENTE/ADMIN **não podem ser alterados por essa operação**. Não existe edição de outras contas.
 
-**Instalação no banco existente:** execute [`sql/11_apelido_usuario.sql`](sql/11_apelido_usuario.sql) no banco `koda` com uma conexão administrativa, **mesmo se você já adicionou a coluna manualmente**. O script é repetível: preserva contas e pedidos e concede `UPDATE (nome, apelido)` ao grupo `koda_operacao`, caso ele exista. Não é necessário executar nada para cada novo cliente. O modelo contém 9 tabelas e 48 colunas; os testes físicos feitos quando eram 47 colunas são históricos e precisam ser repetidos após a migração.
+**Bancos existentes:** execute [`sql/11_apelido_usuario.sql`](sql/11_apelido_usuario.sql) no banco `koda` com uma conexão administrativa, **mesmo se você já adicionou a coluna manualmente**. Para bancos criados do zero, `sql/01_tabelas.sql` já inclui a coluna `apelido`; o script 11 continua seguro e garante as permissões adicionais após o script 07. O script é repetível: preserva contas e pedidos e concede `UPDATE (nome, apelido)` ao grupo `koda_operacao`, caso ele exista. Não é necessário executar nada para cada novo cliente. O modelo contém 9 tabelas e 48 colunas; os testes físicos feitos quando eram 47 colunas são históricos e precisam ser repetidos após a migração.
 
 ## Instalação e execução
 
@@ -260,7 +262,7 @@ cd Projeto-Final---KODA-
 
 ### 2. Preparar o PostgreSQL
 
-Os scripts devem ser executados **na ordem numérica**. Primeiro, cria-se o banco usando a conexão administrativa; depois, os demais scripts rodam dentro de `koda`.
+Em uma **instalação nova**, execute o script 00 para criar o banco e, dentro de `koda`, os scripts 01 a 08, seguidos de 11 (migração/permissões de perfil) e 12 (capas e descrições dos jogos). Os scripts 09 e 10 são **de testes e validação**, e devem ser executados separadamente, quando apropriado. Para um banco **já existente**, não recrie as tabelas: aplique somente as migrações necessárias (11 e 12) com os privilégios adequados.
 
 <details>
 <summary><strong>Exibir todos os comandos de criação pelo psql</strong></summary>
@@ -275,6 +277,8 @@ psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/05_triggers.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/06_procedures.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/07_permissoes.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/08_relatorios.sql
+psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/11_apelido_usuario.sql
+psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/12_capas_descricoes_jogos.sql
 ```
 
 </details>
@@ -313,6 +317,7 @@ No Windows PowerShell, as variáveis podem ser definidas com `$env:DB_HOST="loca
 | `POST` | `/api/usuarios` | Cadastrar cliente |
 | `POST` | `/api/usuarios/login` | Autenticar e obter token JWT |
 | `GET` | `/api/usuarios/me` | Consultar usuário autenticado |
+| `PATCH` | `/api/usuarios/me` | Editar o próprio nome e nickname |
 | `GET` | `/api/pedidos` | Consultar pedidos do cliente |
 | `POST` | `/api/pedidos` | Criar pedido para os jogos selecionados |
 | `POST` | `/api/pedidos/{pedidoId}/pagamento` | Simular pagamento |
@@ -334,13 +339,13 @@ npm.cmd run dev -- --port 5500 --strictPort
 
 No macOS/Linux, use `npm ci` e `npm run dev -- --port 5500 --strictPort` (sem `.cmd`). Depois, abra **http://localhost:5500/**.
 
-**Por que a porta 5500?** O controlador Java de jogos permite CORS para `http://localhost:5500` e `http://127.0.0.1:5500`. A porta padrão 5173 do Vite ainda não está liberada no backend. A interface solicita `GET http://localhost:8080/api/jogos` e apresenta título, descrição, preço e categorias dos jogos ativos do PostgreSQL.
+**Por que a porta 5500?** O Vite está configurado em `frontend koda/vite.config.ts` para iniciar na porta **5500** e encaminhar as chamadas relativas `/api` para `http://localhost:8080` via proxy de desenvolvimento. Por exemplo, o navegador acessa `/api/jogos` na origem do frontend e o Vite repassa a chamada ao Spring Boot. Quando servido pelo Java na porta 8080, não é preciso esse proxy.
 
-**Conferência da integração:** acesse **http://localhost:8080/api/jogos** e compare com a página do catálogo. Os seis jogos foram exibidos pela equipe em 03/11/2026; veja [a captura inicial](docs/evidencias/KODA-integracao-react-postgresql.webp) e [o print com as seis capas](docs/evidencias/koda_1200_20.webp). Mesmo quando `imagemUrl` do banco está `null`, o React associa **capas PNG locais em `frontend koda/public/`** aos títulos cadastrados. Se a capa não carregar, o CSS mantém o fundo do card como apresentação alternativa.
+**Conferência da integração:** acesse **http://localhost:8080/api/jogos** e compare os dados da API com o catálogo. As [capturas de 03/11/2026](docs/evidencias/KODA-integracao-react-postgresql.webp) e [a imagem dos seis jogos](docs/evidencias/koda_1200_20.webp) representam a **versão anterior** do site. As seis capas **atuais** são arquivos `.jpeg` em [`frontend koda/public/capas/`](frontend%20koda/public/capas/), vinculados por título em [`catalogoVisual.ts`](frontend%20koda/src/catalogoVisual.ts), mesmo se `imagemUrl` vier `null` da API. Os textos e gêneros exibidos também são atualizados por esse arquivo; os dados persistidos podem ser sincronizados com o [script SQL 12](sql/12_capas_descricoes_jogos.sql).
 
 **Falha de integração:** se a API falhar, o React exibe a mensagem **“API indisponível. Não foi possível carregar os jogos.”**. Confira PostgreSQL, API Java em `8080` e o modo de execução usado.
 
-**Interface oficial:** a pasta [`frontend koda/`](frontend%20koda/) contém o React, com seis capas PNG diretamente em `public/`. A interface inicial HTML/CSS/JS foi removida do repositório para manter uma única versão. O build gerado localmente em `backend/src/main/resources/static/` é ignorado pelo Git e deve ser recompilado após alterações na interface.
+**Interface oficial:** a pasta [`frontend koda/`](frontend%20koda/) contém o React e as **seis capas JPEG já publicadas** em `public/capas/`. A interface inicial HTML/CSS/JS foi removida do repositório para manter uma única versão. O build gerado localmente em `backend/src/main/resources/static/` é ignorado pelo Git e deve ser recompilado após alterações na interface.
 
 ### 5. Backup e restauração
 
@@ -361,7 +366,9 @@ Há scripts de apoio em [`scripts/`](scripts/), e a equipe também documentou ex
 | [`07_permissoes.sql`](sql/07_permissoes.sql) | Usuários, grupos e privilégios |
 | [`08_relatorios.sql`](sql/08_relatorios.sql) | Consultas e relatórios |
 | [`09_testes.sql`](sql/09_testes.sql) | Cenários de testes SQL |
-| [`10_validar_modelo.sql`](sql/10_validar_modelo.sql) | Verificação física do modelo instalado |
+| [`10_validar_modelo.sql`](sql/10_validar_modelo.sql) | Verificação física do modelo instalado (somente leitura) |
+| [`11_apelido_usuario.sql`](sql/11_apelido_usuario.sql) | Migração compatível do apelido e permissões de edição de perfil |
+| [`12_capas_descricoes_jogos.sql`](sql/12_capas_descricoes_jogos.sql) | Atualizar descrições e caminhos das seis capas no PostgreSQL |
 
 </details>
 
@@ -421,7 +428,7 @@ A organização do trabalho segue os materiais já existentes, sem pastas adicio
 | Banco de Dados II | [SQL](sql/) · [modelo relacional](docs/modelo-relacional.md) · [dez prints em evidências](docs/evidencias/BDII/README.md) |
 | Engenharia de Software I | [Casos de uso](docs/casos-de-uso.md) · [diagramas UML](docs/uml/) · [planejamento](docs/planejamento.md) · [Kanban](docs/kanban.md) |
 | Execuções e resultados de testes | [Plano de testes](docs/plano-testes.md) |
-| Catálogo React integrado ao PostgreSQL | [Interface oficial](frontend%20koda/) · [captura com seis jogos reais](docs/evidencias/KODA-integracao-react-postgresql.webp) |
+| Interface React e integração com PostgreSQL | [Frontend atual](frontend%20koda/) · [captura histórica do catálogo](docs/evidencias/KODA-integracao-react-postgresql.webp) · [capas atuais](frontend%20koda/public/capas/) · [guia de validação](frontend%20koda/README.md) |
 | Modelo de negócio e artigo | [Requisitos](docs/requisitos.md) · [roteiro do artigo UNOESC/ABNT](docs/artigo/roteiro-artigo.md) |
 
 O enunciado oficial também prevê apresentações orais e avaliações individuais. Seus status e o andamento de todas as demais tarefas ficam concentrados **somente na matriz**, sem checklists paralelos.
@@ -464,7 +471,3 @@ A equipe consultou repositórios acadêmicos como referência de **estrutura de 
 UNOESC — São Miguel do Oeste · 2026/02
 
 </div>
-
-### Novas capas e descrições dos seis jogos (09/11/2026)
-
-O frontend utiliza as descrições e gêneros enviados pela equipe para Nebula Drift, Forja do Norte, Chrono Circuit, Noite no Farol, Pixel Valley e Lendas do Eclipse em [`frontend koda/src/catalogoVisual.ts`](frontend%20koda/src/catalogoVisual.ts). As capas verticais devem ser adicionadas à pasta `frontend koda/public/capas` com os nomes registrados no [README do frontend](frontend%20koda/README.md). Para sincronizar também a API/PostgreSQL, execute o script idempotente [`sql/12_capas_descricoes_jogos.sql`](sql/12_capas_descricoes_jogos.sql) em sua base existente.
