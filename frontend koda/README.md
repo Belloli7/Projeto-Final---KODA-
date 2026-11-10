@@ -6,8 +6,8 @@ Interface oficial do projeto acadêmico KODA, desenvolvida com React 19, TypeScr
 
 - Catálogo de jogos com pesquisa, filtros por categoria e capas locais.
 - Detalhes de jogos obtidos por identificador da API.
-- Cadastro, login e edição do **nome e apelido** em **Meu perfil**, com autenticação JWT validada pelo backend.
-- Carrinho de compras sem jogos repetidos; a API calcula o valor real do pedido.
+- Cadastro, login e edição do **nome e apelido** em **Meu perfil**, com autenticação JWT validada pelo backend. No cabeçalho, o perfil aparece como **`cliente: Nome`** (ou `admin: Nome`), exibindo o apelido configurado quando houver.
+- Carrinho de compras sem jogos repetidos, acessível por **ícone no canto superior direito**, com contador visível somente quando houver jogos (1, 2, ...); a API calcula o valor real do pedido.
 - Criação de pedidos, **boleto de demonstração imprimível**, pagamento simulado, histórico de pedidos e biblioteca digital.
 - Verificação de acesso administrativo para contas com perfil ADMIN.
 
