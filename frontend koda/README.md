@@ -39,13 +39,13 @@ O JWT fica **somente em memória** durante o uso do site. Atualizar ou fechar a 
 
 ## Validação da interface
 
-Estas telas foram publicadas em 09/11/2026 e **ainda exigem teste integrado local**. Com a API e o PostgreSQL em execução, confira: cadastro → login → adicionar jogos → criar pedido → gerar boleto demonstrativo → simular pagamento do boleto → visualizar o histórico e a biblioteca. Para o perfil ADMIN, teste a verificação de autorização com uma conta ADMIN preparada no banco; contas CLIENTE não têm esse privilégio.
+As telas ampliadas foram publicadas em 09/11/2026. A equipe **relatou testes locais positivos** do catálogo, compra, boleto demonstrativo, pagamento fictício e biblioteca com API/PostgreSQL; os testes não foram reexecutados independentemente nem foram anexadas novas capturas completas. Para reproduzir a demonstração: cadastro → login → adicionar jogos → criar pedido → gerar boleto demonstrativo → simular pagamento do boleto → visualizar histórico e biblioteca. Para o perfil ADMIN, teste a verificação de autorização com uma conta ADMIN preparada no banco; contas CLIENTE não têm esse privilégio.
 
 Se `npm` apresentar erro de execução de `npm.ps1` no PowerShell, use `npm.cmd` como indicado acima, sem alterar a política de execução do sistema.
 
 ## Capas e descricoes atualizadas (09/11/2026)
 
-As **seis capas enviadas pela equipe** sao retratos na proporcao 2:3. O frontend utiliza arquivos locais em `public/capas/` (as imagens binárias devem ser adicionadas ao repositório) e preserva a visibilidade dos titulos. Os novos generos e descricoes completos dos seis jogos estão em [`src/catalogoVisual.ts`](src/catalogoVisual.ts); essa apresentação é aplicada ao catálogo, detalhes e biblioteca sem modificar IDs ou preços recebidos da API.
+As **seis capas enviadas pela equipe** são retratos na proporção 2:3 e **já estão versionadas** no GitHub em `public/capas/`. O frontend utiliza esses arquivos locais e preserva a visibilidade dos títulos. Os novos generos e descricoes completos dos seis jogos estão em [`src/catalogoVisual.ts`](src/catalogoVisual.ts); essa apresentação é aplicada ao catálogo, detalhes e biblioteca sem modificar IDs ou preços recebidos da API.
 
 | Jogo | Gênero exibido | Arquivo da capa |
 |---|---|---|
@@ -56,6 +56,6 @@ As **seis capas enviadas pela equipe** sao retratos na proporcao 2:3. O frontend
 | Pixel Valley | Simulação / Construção | `public/capas/pixel_valley.jpeg` |
 | Lendas do Eclipse | RPG / Aventura | `public/capas/lendas_do_eclipse.jpeg` |
 
-**Para disponibilizar as capas:** copie os seis arquivos `.jpeg` fornecidos pela equipe para `frontend koda/public/capas/` com os nomes listados e envie-os ao GitHub. Enquanto o arquivo não for colocado nessa pasta, a capa não aparecerá no navegador.
+**Capas disponibilizadas:** os seis arquivos `.jpeg` já foram enviados ao GitHub e a equipe confirmou sua exibição na interface em 09/11/2026. Para outro computador, basta atualizar o código com `git pull origin main` e iniciar o frontend; não é necessário reenviar manualmente as imagens.
 
-**Para atualizar também os dados do PostgreSQL já existente:** execute [`sql/12_capas_descricoes_jogos.sql`](../sql/12_capas_descricoes_jogos.sql) no DBeaver (banco `koda`). Isso atualiza descrições e caminhos de imagem da API; não altera preços, IDs nem as categorias SQL originais. Os gêneros de apresentação podem ser mais específicos que as categorias técnicas do banco.
+**Banco da equipe atualizado:** em 09/11/2026, a equipe confirmou no DBeaver as seis descrições novas e os caminhos `imagem_url` das capas em `public.jogo`. Para **outro banco PostgreSQL** que ainda contenha os registros antigos, execute [`sql/12_capas_descricoes_jogos.sql`](../sql/12_capas_descricoes_jogos.sql); ele não altera preços, IDs nem as categorias SQL originais. O script já está publicado no GitHub. Os gêneros de apresentação podem ser mais específicos que as categorias técnicas do banco.

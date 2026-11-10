@@ -35,7 +35,7 @@ O projeto foi idealizado como trabalho integrado de três disciplinas da Ciênci
 
 | Camada | Funcionalidades |
 |---|---|
-| React | Catálogo e detalhes de jogos, cadastro e login, carrinho, criação de pedidos, pagamento simulado, histórico de compras, biblioteca e verificação de acesso ADMIN — interfaces adicionadas, ainda pendentes de teste integrado local |
+| React | Catálogo e detalhes de jogos, cadastro/login, edição de nome e nickname, carrinho, criação de pedidos, boleto demonstrativo, pagamento simulado, histórico, biblioteca e verificação de acesso ADMIN. A equipe relatou testes locais dos fluxos de compra e biblioteca em 09/11/2026; evidências antigas do catálogo não comprovam sozinhas as novas telas. |
 | API Java / Spring Boot | Consulta de jogos, cadastro de clientes, autenticação JWT, permissões CLIENTE/ADMIN, verificação de acesso administrativo, pedidos, pagamento simulado e biblioteca digital |
 | PostgreSQL | Modelo relacional, relatórios com JOINs e VIEWs, auditoria, stored procedures, triggers, usuários e grupos, backup e restauração |
 
@@ -227,7 +227,7 @@ Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQ
 
 **Boleto demonstrativo:** após criar um pedido, o cliente pode visualizar e imprimir um documento com valor, vencimento ilustrativo e referência no formato `KODA-DEMO-...`. **Não é boleto bancário, não tem código de barras ou linha digitável válida e não pode ser pago.** O botão “Simular pagamento do boleto” chama o endpoint genérico já existente `POST /api/pedidos/{id}/pagamento`, que confirma a compra fictícia e libera a biblioteca. O backend não registra um meio de pagamento bancário específico nem confirma boletos reais.
 
-**Validação pendente:** as novas telas foram publicadas, mas não foi executada aqui uma compilação Vite nem o fluxo completo com o PostgreSQL da equipe. Essas verificações devem ser feitas localmente antes da apresentação.
+**Validação informada pela equipe (09/11/2026):** os fluxos de catálogo, compra, boleto demonstrativo, pagamento simulado e biblioteca foram testados localmente com API e PostgreSQL. Não foi executada nesta revisão uma compilação Vite independente nem foram anexadas novas capturas das telas completas; as verificações locais relatadas não equivalem a um relatório formal de testes ou à avaliação docente.
 
 ## Meu perfil — nome e nickname editáveis
 
@@ -241,7 +241,7 @@ Qualquer usuário que se cadastrar ou entrar com uma conta existente (CLIENTE ou
 
 ## Instalação e execução
 
-A execução local requer o **PostgreSQL** e o **Spring Boot**. Em desenvolvimento o frontend chama caminhos relativos `/api`, encaminhados pelo proxy do Vite em `localhost:5500` para o Spring Boot em `localhost:8080`. Quando compilado no backend, `/api` é servido na mesma origem. A interface React pode ser apresentada de duas formas: (a) **build estático servido pelo próprio Java em `http://localhost:8080/`**, após preparação inicial; ou (b) Vite em `http://localhost:5500/` para desenvolvimento. A equipe relatou demonstração do catálogo na porta 8080 em 03/11/2026, com [captura](docs/evidencias/koda_1200_20.webp). As novas telas de conta, compras e biblioteca ainda precisam de teste integrado local.
+A execução local requer o **PostgreSQL** e o **Spring Boot**. Em desenvolvimento o frontend chama caminhos relativos `/api`, encaminhados pelo proxy do Vite em `localhost:5500` para o Spring Boot em `localhost:8080`. Quando compilado no backend, `/api` é servido na mesma origem. A interface React pode ser apresentada de duas formas: (a) **build estático servido pelo próprio Java em `http://localhost:8080/`**, após preparação inicial; ou (b) Vite em `http://localhost:5500/` para desenvolvimento. A equipe relatou demonstração do catálogo na porta 8080 em 03/11/2026, com [captura](docs/evidencias/koda_1200_20.webp), e testes posteriores do frontend ampliado, incluindo compra, pagamento fictício e biblioteca, em 09/11/2026. A captura de 03/11 retrata uma etapa anterior do projeto.
 
 ### Pré-requisitos
 

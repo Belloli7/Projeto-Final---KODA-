@@ -15,7 +15,7 @@ Em 08/11/2026, as atividades foram organizadas retrospectivamente em um **[Kanba
 | 2. Modelagem | Modelo normalizado e dicionário | Tabelas e chaves coerentes |
 | 3. Banco | Scripts, índices, views, procedures, triggers e perfis | Testes SQL reproduzíveis |
 | 4. Backend | Consultas de jogos, cadastro, JWT, pedidos, pagamento, biblioteca e JavaDoc | Endpoints implementados e testes registrados; **não inclui CRUD de jogos por ADMIN** |
-| 5. Interface | Catálogo React com busca, filtros e capas | Catálogo consumindo dados reais da API; professora aceita interface simples segundo relato de 05/11/2026 |
+| 5. Interface | React com catálogo, capas, cadastro/login, carrinho, pedidos, boleto fictício, biblioteca e perfil | Catálogo e fluxos principais consumindo API Java/PostgreSQL; equipe relatou testes positivos locais em 09/11/2026 |
 | 6. ES I | 5 tipos de diagramas e planejamento | Diagramas correspondem à implementação |
 | 7. Entrega | README, artigo UNOESC/ABNT, capturas e ensaio | Checklist validado e revisado |
 
@@ -50,7 +50,7 @@ Esta tabela registra atividades previstas e critérios de aceite. O [quadro Kanb
 | Confirmar o método de acompanhamento e registrar tarefas e prazos | Equipe | Método realmente usado, tarefas, responsáveis e prazos documentados |
 | Conferir casos de uso, requisitos e cinco diagramas UML | Gabriel, com revisão da equipe | Modelos coerentes com os fluxos da entrega e eventuais diferenças registradas |
 | Manter diagrama de classes coerente com o backend | Gabriel, com suporte técnico de Pedro | SVG e PlantUML reproduzem as classes Java existentes |
-| Revisar e demonstrar o catálogo React existente | Gabriel (interface), Pedro (API e banco) | Seis jogos reais e capas na interface; orientação docente relatada de interface simples |
+| Demonstrar a interface React atual | Gabriel (interface), Pedro (API e banco) | Seis jogos reais, capas, conta, carrinho, pedidos, boleto simulado e biblioteca conectados à API; resultados reais da equipe sem inventar novas capturas |
 | Conferir o escopo final dos requisitos com a implementação | Equipe, conforme disponibilidade | RF09 descrito como verificação de acesso ADMIN e RF10 como consultas SQL; demais funcionalidades descritas conforme o código |
 | Preparar artigo no formato UNOESC/ABNT | Alex e Guilherme | Introdução, metodologia, resultados, conclusão e referências revisados |
 | Verificar backend, banco de dados e testes de integração | Pedro, com colaboração da equipe | Cenários funcionais e de erro registrados |
@@ -83,6 +83,7 @@ O [Kanban atual](kanban.md) reúne as entregas e atividades pendentes com base n
 | 21/10/2026 | Elaboração de diagramas de casos de uso, sequência, atividades, estados e classes | [Fontes PlantUML](uml/) · [documentação UML](diagrama-classes.md) · histórico de commits |
 | 27–28/10/2026 | Backend Java, testes JUnit, geração de JavaDoc, revisão de documentação e evidências extras | [Backend](../backend/) · [plano de testes](plano-testes.md) · [evidências](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
 | 03/11/2026 | Gabriel publicou interface React; equipe demonstrou localmente catálogo com seis jogos reais e capas via Spring Boot/PostgreSQL; interface incorporada à `main` e publicada na pasta `frontend koda` | [Interface React](../frontend%20koda/) · [print com capas](evidencias/koda_1200_20.webp) · [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) |
+| 09/11/2026 | Frontend ampliado com cadastro/login, carrinho, pedidos, boleto ilustrativo, pagamento fictício, biblioteca e edição de perfil; capas e descrições novas publicadas no GitHub e conferidas no PostgreSQL local; equipe relatou testes positivos da interface | [Frontend](../frontend%20koda/) · [requisitos](requisitos.md) · [plano de testes](plano-testes.md) · [atualização SQL](../sql/12_capas_descricoes_jogos.sql) |
 
 **O que isso comprova:** entregas reais, versionamento e divisão de responsabilidades. A equipe também relatou organização pelo WhatsApp, sem fornecer prints. O Kanban publicado em 08/11/2026 é um registro atual e retrospectivo; ele não demonstra movimentação histórica de cartões, prazos cumpridos ou reuniões não documentadas. Esses acontecimentos não são inventados.
 
@@ -90,7 +91,7 @@ A metodologia fica documentada pela **divisão de tarefas informada, pelo uso re
 
 ## Revisão documental de escopo (05/11/2026)
 
-Conforme orientação relatada da professora de Programação II, **não serão adicionadas telas React só para repetir a API**, já que a interface pode ser simples e o foco da avaliação está no backend. Os [requisitos](requisitos.md) identificam a diferença entre recursos implementados e funcionalidades inicialmente imaginadas, com **RF09 correspondente à rota de verificação ADMIN** e **RF10 correspondente aos relatórios SQL**. Isso não altera o histórico das entregas; a organização visual atual está registrada no [Kanban](kanban.md).
+Em 05/11/2026, a equipe relatou a orientação de que **uma interface simples seria aceitável**, com foco no backend. Em 09/11/2026, entretanto, a interface foi ampliada voluntariamente para exibir cadastro, login, carrinho, pedidos, boleto demonstrativo, pagamento fictício, biblioteca e edição de perfil. Os [requisitos](requisitos.md) registram os fluxos implementados: **RF09 corresponde à verificação ADMIN** e **RF10 aos relatórios SQL**, sem CRUD administrativo de jogos ou tela de relatórios. O histórico e as responsabilidades não devem ser reescritos retroativamente; o acompanhamento visual está no [Kanban](kanban.md).
 
 ## Roteiro para apresentação oral
 
