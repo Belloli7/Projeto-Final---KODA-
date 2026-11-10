@@ -515,8 +515,10 @@ button:disabled { opacity: .52; cursor: not-allowed; }
   justify-content: flex-end;
 }
 .jogo-imagem {
-  object-fit: cover;
+  /* Mostra os posters completos, inclusive os que tem proporcao 3:4. */
+  object-fit: contain;
   object-position: center center;
+  background: #120e21;
 }
 .jogo-capa span {
   max-width: 100%;
