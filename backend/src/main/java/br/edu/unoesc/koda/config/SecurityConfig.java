@@ -236,6 +236,12 @@ public class SecurityConfig {
                     "/api/pedidos/*/pagamento"
                 ).hasRole("CLIENTE")
 
+                // Cancelamento simulado de pedido ainda ABERTO, pelo titular.
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/pedidos/*/cancelar"
+                ).hasRole("CLIENTE")
+
                 // Area exclusiva dos administradores
                 .requestMatchers("/api/admin/**")
                 .hasRole("ADMIN")
