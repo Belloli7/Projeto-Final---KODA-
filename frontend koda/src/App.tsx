@@ -27,6 +27,31 @@ function criarBoletoDemonstrativo(pedido: Pedido): BoletoDemonstrativo {
     referencia: 'KODA-DEMO-' + String(pedido.id).padStart(6, '0'),
   }
 }
+/** QR estritamente ilustrativo: padrao visual nao escaneavel, sem chave PIX. */
+function QrPixIlustrativo({ referencia }: { referencia: string }) {
+  const tamanho = 29
+  const semente = Array.from(referencia).reduce((valor, letra) => (Math.imul(valor, 33) ^ letra.charCodeAt(0)) >>> 0, 5381)
+  const marcadores = [[2, 2], [20, 2], [2, 20]]
+  function reservado(x: number, y: number) {
+    return marcadores.some(([mx, my]) => x >= mx - 1 && x <= mx + 7 && y >= my - 1 && y <= my + 7)
+  }
+  const pontos = Array.from({ length: tamanho * tamanho }, (_, i) => {
+    const x = i % tamanho
+    const y = Math.floor(i / tamanho)
+    const valor = (Math.imul((x + 1) * 1103515245 ^ semente, (y + 7) * 12345) >>> 15) & 1
+    return !reservado(x, y) && valor ? { x, y } : null
+  }).filter((ponto): ponto is { x: number; y: number } => ponto !== null)
+  return <svg className="pix-qr" role="img" aria-label="Representacao visual ficticia de um QR Code PIX, nao escaneavel"
+    viewBox="0 0 29 29" shapeRendering="crispEdges">
+    <rect width="29" height="29" fill="#fff" />
+    {pontos.map(ponto => <rect key={ponto.x + '-' + ponto.y} x={ponto.x} y={ponto.y} width="1" height="1" fill="#241b35" />)}
+    {marcadores.map(([x, y]) => <g key={x + '-' + y}>
+      <rect x={x} y={y} width="7" height="7" fill="#241b35" />
+      <rect x={x + 1} y={y + 1} width="5" height="5" fill="#fff" />
+      <rect x={x + 2} y={y + 2} width="3" height="3" fill="#241b35" />
+    </g>)}
+  </svg>
+}
 const criarPixDemonstrativo = (pedido: Pedido): PixDemonstrativo => ({
   pedidoId: pedido.id, valor: pedido.valorTotal,
   referencia: 'KODA-PIX-DEMO-' + String(pedido.id).padStart(6, '0'),
@@ -637,13 +662,14 @@ function App() {
             disabled={Boolean(operacao)} onClick={() => setPix(null)}>×</button>
           <span className="subtitle">PAGAMENTO SIMULADO</span>
           <h2>PIX demonstrativo</h2>
-          <p className="pix-aviso">PIX fictício, sem QR Code e sem movimentação de dinheiro.</p>
+          <p className="pix-aviso">QR Code apenas ilustrativo: NÃO ESCANEÁVEL e SEM VALOR FINANCEIRO.</p>
           <div className="pix-visual">
+            <QrPixIlustrativo referencia={pix.referencia} />
             <strong>{dinheiro(pix.valor)}</strong>
             <span>Pedido #{pix.pedidoId}</span>
             <code>{pix.referencia}</code>
           </div>
-          <p className="texto-secundario">Não é necessário usar celular ou ler QR Code. Esta é uma compra acadêmica fictícia, sem chave PIX, banco ou transferência. Clique no botão abaixo para confirmar o pagamento simulado.</p>
+          <p className="texto-secundario">O QR Code é apenas uma representação visual, sem dados que possam ser usados para pagamento. Não é necessário usar celular. Clique no botão abaixo para confirmar o pagamento fictício dentro do KODA.</p>
           <div className="boleto-acoes">
             <button className="btn-outline" type="button" disabled={Boolean(operacao)} onClick={() => setPix(null)}>Voltar</button>
             <button className="btn-primary btn-small" type="button" disabled={Boolean(operacao)}
