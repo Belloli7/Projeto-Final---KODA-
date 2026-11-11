@@ -94,7 +94,7 @@ end
 
 note over PC,BD
   Os endpoints sao executados separadamente.
-  O React permite criar pedidos e exibir boletos;
+  O React permite criar pedidos, boleto e PIX visual;
   a API confirma pagamentos simulados.
 end note
 
