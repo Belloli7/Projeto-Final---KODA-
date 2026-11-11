@@ -74,7 +74,7 @@ public class JogoService {
      * O slug recebe sufixo aleatorio para preservar a unicidade do banco.
      * @param titulo titulo valido do jogo
      * @param descricao descricao do novo jogo
-     * @param preco preco nao negativo com duas casas decimais no maximo
+     * @param preco preco minimo de R$ 0,01 com duas casas decimais no maximo
      * @param imagemUrl URL HTTPS ou caminho local /capas/, opcional
      * @param categoriaId identificador de categoria ja existente
      * @return jogo ativo cadastrado
@@ -89,8 +89,9 @@ public class JogoService {
         if (descricao == null || descricao.trim().length() < 10 || descricao.trim().length() > 5000) {
             throw new IllegalArgumentException("Descricao deve ter de 10 a 5000 caracteres.");
         }
-        if (preco == null || preco.signum() < 0 || preco.scale() > 2 || preco.compareTo(new BigDecimal("99999999.99")) > 0) {
-            throw new IllegalArgumentException("Informe um preco valido com ate duas casas decimais.");
+        if (preco == null || preco.compareTo(new BigDecimal("0.01")) < 0
+                || preco.scale() > 2 || preco.compareTo(new BigDecimal("99999999.99")) > 0) {
+            throw new IllegalArgumentException("Informe um preco entre R$ 0,01 e R$ 99.999.999,99, com ate duas casas decimais.");
         }
         if (categoriaId == null || categoriaId <= 0 || !repository.categoriaExiste(categoriaId)) {
             throw new IllegalArgumentException("Selecione uma categoria existente.");
