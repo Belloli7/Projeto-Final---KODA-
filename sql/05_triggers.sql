@@ -12,7 +12,7 @@ RETURNS TRIGGER
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = pg_catalog, pg_temp
-AS $
+AS $auditoria$
 BEGIN
     INSERT INTO public.auditoria_pagamento
         (pagamento_id, operacao,
@@ -28,7 +28,7 @@ BEGIN
 
     RETURN NEW;
 END;
-$$;
+$auditoria$;
 
 DROP TRIGGER IF EXISTS tg_auditar_pagamento ON pagamento;
 
