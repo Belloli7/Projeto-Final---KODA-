@@ -227,7 +227,7 @@ Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os reg
 
 | ID | Cenário de verificação | Resultado esperado |
 |---|---|---|
-| N01 | CLIENTE cria pedido ABERTO e abre PIX simulado | Exibe número e valor do pedido, sem QR Code; pedido permanece ABERTO até clicar no botão |
+| N01 | CLIENTE cria pedido ABERTO e abre PIX simulado | Exibe QR Code demonstrativo não escaneável, número e valor do pedido; pedido permanece ABERTO até clicar no botão |
 | N02 | CLIENTE confirma PIX demonstrativo | POST /api/pedidos/{id}/pagamento retorna sucesso; pedido PAGO; jogo aparece na biblioteca |
 | N03 | CLIENTE cria outro pedido ABERTO e clica em Cancelar pedido | POST /api/pedidos/{id}/cancelar retorna status CANCELADO |
 | N04 | CLIENTE tenta cancelar pedido PAGO ou CANCELADO | API rejeita a solicitação; status e biblioteca não mudam |
