@@ -239,6 +239,7 @@ Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQ
 - **Cliente:** em **Meus pedidos**, pode clicar em **Cancelar pedido** somente quando o pedido estiver `ABERTO`. A rota autenticada `POST /api/pedidos/{id}/cancelar` valida o dono do pedido por JWT e chama `sp_cancelar_pedido`. A compra `PAGO` não pode ser cancelada nem estornada.
 - **Administrador:** entrando com uma conta de perfil `ADMIN`, acessa **Admin** para consultar categorias, **adicionar jogo** e **remover jogo do catálogo**. As rotas `GET /api/admin/categorias`, `POST /api/admin/jogos` e `DELETE /api/admin/jogos/{id}` exigem JWT ADMIN. Remover é desativar (`jogo.ativo=FALSE`), preservando pedidos e bibliotecas antigas. A criação usa categoria SQL existente e imagem local já disponível ou URL HTTPS; **não há upload de capa nem edição de jogo pelo navegador**.
 - **Permissões SQL:** execute [`sql/13_admin_catalogo.sql`](sql/13_admin_catalogo.sql) uma vez no banco `koda` com administrador do PostgreSQL, **depois de** [`sql/07_permissoes.sql`](sql/07_permissoes.sql). O script concede INSERT de jogos e associação de categorias, além de UPDATE restrito a `ativo`; não libera UPDATE direto de pedidos/pagamentos.
+- **Correção da auditoria:** em instalações existentes, aplique [`sql/14_auditoria_privilegios.sql`](sql/14_auditoria_privilegios.sql) como administrador no banco `koda`. A função passa a usar `SECURITY DEFINER` e caminho de busca restrito, sem conceder `INSERT` direto em `auditoria_pagamento` à API. **Pendente de execução no PostgreSQL local**; confirmar com um novo pagamento simulado usando `DB_USER=koda_api`.
 - **Conta ADMIN para demonstração:** o cadastro do site cria somente `CLIENTE`. Usando DBeaver, conectado ao banco de teste `koda` com uma conta administrativa, identifique **sua própria conta de teste** por `SELECT id, nome, email, perfil FROM public.usuario;` e atribua `ADMIN` com `UPDATE public.usuario SET perfil = 'ADMIN' WHERE LOWER(email) = LOWER('email-da-conta-de-teste@exemplo.com') RETURNING id, nome, email, perfil;`. Faça `COMMIT` se necessário, saia do site e entre novamente com a mesma senha: o JWT será recriado com perfil ADMIN. **Nunca inclua e-mails pessoais nem senhas nos scripts do GitHub.** Essa operação é de configuração do ambiente de teste, não uma funcionalidade pública do sistema.
 - **Situação dos testes informada pela equipe:** simulação de PIX e cancelamento de pedidos foram confirmados como funcionando localmente, ainda sem capturas ou logs de execução anexados ao GitHub. **Cadastro e remoção (desativação) de jogos no painel ADMIN também foram confirmados como funcionando no ambiente local**, conforme relato da equipe; o teste foi feito para verificar os botões administrativos, mas ainda faltam capturas e logs anexados ao GitHub. Para novos testes, use apenas jogos fictícios e não remova os seis jogos originais. Os testes negativos de autorização e estado dos pedidos também ainda precisam de evidência.
 - **Preço mínimo para novos jogos ADMIN:** o formulário e o `JogoService` exigem preço de **R$ 0,01 a R$ 99.999.999,99**, com no máximo duas casas decimais. Jogos a R$ 0,00 não podem ser cadastrados pela API, pois a rotina de pagamento simulado exige pedido com valor positivo. Esta regra não muda registros já existentes nem requer migração SQL; o banco mantém seu `CHECK (preco >= 0)` original, e a validação mais restritiva ocorre no backend.
@@ -275,7 +276,7 @@ cd Projeto-Final---KODA-
 
 ### 2. Preparar o PostgreSQL
 
-Em uma **instalação nova**, execute o script 00 para criar o banco e, dentro de `koda`, os scripts 01 a 08, seguidos de 11 (migração/permissões de perfil), 12 (capas e descrições dos jogos) e 13 (permissões de gestão ADMIN). Os scripts 09 e 10 são **de testes e validação**, e devem ser executados separadamente, quando apropriado. Para um banco **já existente**, não recrie as tabelas: aplique somente as migrações necessárias (11, 12 e 13) com os privilégios adequados.
+Em uma **instalação nova**, execute o script 00 para criar o banco e, dentro de `koda`, os scripts 01 a 08, seguidos de 11 (migração/permissões de perfil), 12 (capas e descrições dos jogos), 13 (permissões de gestão ADMIN) e 14 (correção da função de auditoria). Os scripts 09 e 10 são **de testes e validação**, e devem ser executados separadamente, quando apropriado. Para um banco **já existente**, não recrie as tabelas: aplique somente as migrações necessárias (11, 12, 13 e 14) com os privilégios adequados.
 
 <details>
 <summary><strong>Exibir todos os comandos de criação pelo psql</strong></summary>
@@ -293,6 +294,7 @@ psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/08_relatorios.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/11_apelido_usuario.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/12_capas_descricoes_jogos.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/13_admin_catalogo.sql
+psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/14_auditoria_privilegios.sql
 ```
 
 </details>
@@ -383,6 +385,8 @@ Há scripts de apoio em [`scripts/`](scripts/), e a equipe também documentou ex
 | [`10_validar_modelo.sql`](sql/10_validar_modelo.sql) | Verificação física do modelo instalado (somente leitura) |
 | [`11_apelido_usuario.sql`](sql/11_apelido_usuario.sql) | Migração compatível do apelido e permissões de edição de perfil |
 | [`12_capas_descricoes_jogos.sql`](sql/12_capas_descricoes_jogos.sql) | Atualizar descrições e caminhos das seis capas no PostgreSQL |
+| [`13_admin_catalogo.sql`](sql/13_admin_catalogo.sql) | Autorizar cadastro/desativação de jogos pelo ADMIN |
+| [`14_auditoria_privilegios.sql`](sql/14_auditoria_privilegios.sql) | Proteger a trigger de auditoria sem conceder INSERT direto à API |
 
 </details>
 

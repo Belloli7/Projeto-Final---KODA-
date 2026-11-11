@@ -1,10 +1,11 @@
 # Segurança e política de acesso inicial
 
-Arquivo: [07_permissoes.sql](../sql/07_permissoes.sql).
+Arquivos: [07_permissoes.sql](../sql/07_permissoes.sql), [05_triggers.sql](../sql/05_triggers.sql) e [14_auditoria_privilegios.sql](../sql/14_auditoria_privilegios.sql).
 
 - **koda_consulta / koda_leitor:** SELECT em catálogo.
 - **koda_operacao / koda_api:** SELECT nas tabelas operacionais; INSERT em contas, pedidos, itens e pagamentos; edição limitada de campos de conta; EXECUTE nas procedures aprovadas.
 - **koda_auditoria / koda_auditor:** SELECT nas views gerenciais e auditoria.
+- **Auditoria por trigger:** `koda_api` não recebe `INSERT` direto em `auditoria_pagamento`. A função `fn_auditar_pagamento()` utiliza `SECURITY DEFINER` com proprietário confiável e `search_path` restrito para registrar automaticamente os eventos.
 - **Nenhuma senha** é armazenada no Git; configurar por meio de `\password` no psql.
 - O usuário PostgreSQL que gerencia migrações deve ser separado do usuário usado pela API.
 
@@ -28,3 +29,9 @@ Conecte-se como `koda_leitor` e tente executar `SELECT * FROM jogo` (permitido) 
 Os UPDATEs negativos usaram um ID inexistente para não atingir dados reais e o SGBD bloqueou a execução pela ausência de privilégio. Os privilégios `INSERT` e `EXECUTE` do `koda_api` foram inspecionados no catálogo, mas **não** exercitados por esse login em uma transação real. Estes cenários demonstram uma política **acadêmica** de privilégios; não significam proteção pronta para internet/produção.
 
 As senhas não devem constar do README, scripts SQL, screenshots ou commits. Reprodução e saídas resumidas: [plano de testes](plano-testes.md).
+
+## Diagnóstico e correção preparada — 11/11/2026
+
+A consulta local enviada pela equipe confirmou `has_table_privilege('koda_api', 'public.auditoria_pagamento', 'INSERT') = false`. Esse resultado deve permanecer **false**: apenas a trigger é responsável pela escrita da auditoria. Como a definição anterior usava as permissões do invocador, existe risco de falha ao efetuar pagamento quando o Spring Boot conectar como `koda_api`.
+
+O script [14_auditoria_privilegios.sql](../sql/14_auditoria_privilegios.sql) substitui apenas a definição da função, preservando triggers e dados, verifica o proprietário, configura `SECURITY DEFINER`, restringe `search_path` e revoga EXECUTE de `PUBLIC`. A função precisa pertencer a um usuário confiável com permissão de INSERT na auditoria. **Execução e teste real no DBeaver ainda dependem da equipe**, não acontecem automaticamente com o commit.

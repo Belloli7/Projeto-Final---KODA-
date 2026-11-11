@@ -53,6 +53,17 @@ ORDER BY table_name;
 
 Resultado relatado pela equipe: criação das três views com êxito no DBeaver. A verificação de conteúdo dos relatórios com pedidos pagos **ainda não foi executada**.
 
+## Corrigir a auditoria em banco existente (11/11/2026)
+
+A equipe mostrou que `koda_api` não possui `INSERT` direto em `auditoria_pagamento`, o que é desejável. Para evitar falha da antiga trigger ao executar como essa conta:
+
+1. Atualize o GitHub e abra conexão **administrativa** no banco `koda`, verificando `SELECT current_database(), current_user;`.
+2. Execute **todo** o arquivo [14_auditoria_privilegios.sql](../sql/14_auditoria_privilegios.sql) pelo DBeaver com **Alt+X**. Se auto-commit estiver desligado, confirme a transação.
+3. Na consulta de verificação, espere `security_definer=true`, `search_path=pg_catalog, pg_temp`, `api_insert_direto=false` e trigger `tg_auditar_pagamento` existente/habilitada.
+4. Como teste de integração, realize uma **nova compra simulada** com o backend efetivamente conectado como `koda_api` (configuração local `DB_USER`) e consulte o registro resultante na auditoria com conta autorizada.
+
+A migração não recria tabelas, triggers ou compras antigas, nem concede escrita direta na auditoria à API. A publicação no GitHub não substitui a execução local.
+
 ## Triggers criadas no DBeaver
 
 A equipe executou separadamente, com **Ctrl+Enter**, as funções `fn_auditar_pagamento()` e `fn_liberar_jogos_biblioteca()`, e criou as triggers `tg_auditar_pagamento` e `tg_liberar_biblioteca`. A consulta a `pg_trigger` retornou **os dois nomes**.

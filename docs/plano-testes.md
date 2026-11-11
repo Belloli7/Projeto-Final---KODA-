@@ -1,5 +1,10 @@
 # Plano de testes e evidências — KODA
 
+## Diagnóstico da trigger de auditoria — 11/11/2026
+
+Captura recebida do DBeaver: `has_table_privilege('koda_api', 'public.auditoria_pagamento', 'INSERT') = false`. A conta da API não deve receber escrita direta na auditoria; a função anterior, sem `SECURITY DEFINER`, poderia falhar ao registrar eventos quando o backend se conectasse como `koda_api`. Publicado o script de migração [`14_auditoria_privilegios.sql`](../sql/14_auditoria_privilegios.sql) com definição segura da função. **Pendente:** execução real da migração pela equipe e teste de pagamento simulado com a conexão `koda_api`. O assistente não executou alterações no banco local.
+
+
 **Status (20/10/2026):** validação acadêmica de BDII concluída nos cenários relatados pela equipe; dez capturas dos resultados locais foram publicadas em 26/10/2026 na [pasta BDII](evidencias/BDII/README.md); o log integral da restauração ainda não foi localizado. O assistente não executou o PostgreSQL localmente.
 
 ## Resumo do progresso de Banco de Dados II — 20/10/2026

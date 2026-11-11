@@ -204,6 +204,10 @@ GRANT SELECT
 ON auditoria_pagamento
 TO koda_auditoria;
 
+-- Intencional: koda_api nao recebe INSERT em auditoria_pagamento.
+-- A trigger usa SECURITY DEFINER (05, ou migracao 14 em banco existente).
+-- Nao conceder escrita direta no historico para koda_operacao.
+
 SELECT
     has_table_privilege(
         'koda_auditor',
