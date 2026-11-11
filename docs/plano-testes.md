@@ -1,14 +1,21 @@
 # Plano de testes e evidências — KODA
 
+## Últimos resultados locais — 11/11/2026
+
+A equipe confirmou login ADMIN e CLIENTE, criação e pagamento de pedido simulado com `DB_USER=koda_api`, pedido `PAGO` no histórico e jogos adquiridos na Biblioteca. A auditoria do pagamento **15** retornou `INSERT` (`PENDENTE`) e `UPDATE` (`PENDENTE` → `APROVADO`) sob `usuario_banco=koda_api`. Uma captura mostrou o histórico com pedidos `PAGO` e `CANCELADO`; ela não demonstra cancelamento posterior de pedido já pago. A migração 15 retornou `true, true, true, false, true, true`.
+
+A equipe executou Maven `test` em **11/11/2026 às 11h58**: **20 testes, 0 falhas, 0 erros, 0 ignorados, BUILD SUCCESS**. O JavaDoc atualizado foi gerado e publicado em 11/11. A geração mais recente retornou `BUILD SUCCESS` com **100 avisos** de documentação. As capturas recentes, os testes negativos complementares e a verificação física de 48 colunas ainda não foram incorporados a uma nova rodada de evidências versionadas. O assistente não executou o PostgreSQL/Maven/Vite do computador da equipe.
+
+
 ## Correcao de permissao no fluxo de criacao de pedidos — 11/11/2026
 
 Revisao do codigo: `PedidoRepository.atualizarTotal()` faz `UPDATE pedido.valor_total` apos inserir itens; a politica `07_permissoes.sql` antiga nao concedia UPDATE dessa coluna para `koda_api`. Corrigidos os grants de novas instalacoes e criada a migracao [15_permissoes_api_pedidos.sql](../sql/15_permissoes_api_pedidos.sql) para o banco existente. O script 05 teve sua abertura `AS $` da funcao de auditoria corrigida para novas instalacoes, sem necessidade de reexecutar triggers no banco existente.
 
-**Pendente:** executar a migracao 15 no PostgreSQL local e validar com `DB_USER=koda_api` no Eclipse; conferir pedido criado, pagamento simulado, biblioteca e auditoria. Nao houve execucao remota de testes locais ou alteracao de dados pelo assistente.
+**Concluído localmente em 11/11/2026:** migração 15 aplicada, privilégios conferidos e compra simulada validada sob `koda_api`. Não houve alteração do banco local pelo assistente.
 
 ## Diagnóstico da trigger de auditoria — 11/11/2026
 
-Captura recebida do DBeaver: `has_table_privilege('koda_api', 'public.auditoria_pagamento', 'INSERT') = false`. A conta da API não deve receber escrita direta na auditoria; a função anterior, sem `SECURITY DEFINER`, poderia falhar ao registrar eventos quando o backend se conectasse como `koda_api`. Publicado o script de migração [`14_auditoria_privilegios.sql`](../sql/14_auditoria_privilegios.sql) com definição segura da função. **Pendente:** execução real da migração pela equipe e teste de pagamento simulado com a conexão `koda_api`. O assistente não executou alterações no banco local.
+Diagnóstico original: `has_table_privilege('koda_api', 'public.auditoria_pagamento', 'INSERT') = false`. Esse `false` permanece intencional. A migração [14](../sql/14_auditoria_privilegios.sql) foi aplicada pela equipe em 11/11/2026; o DBeaver confirmou proprietário `postgres`, `security_definer=true`, `search_path=pg_catalog, pg_temp` e trigger ativa. O pagamento 15 comprovou INSERT/UPDATE na auditoria sob `koda_api`, sem escrita direta do papel na tabela.
 
 
 **Status (20/10/2026):** validação acadêmica de BDII concluída nos cenários relatados pela equipe; dez capturas dos resultados locais foram publicadas em 26/10/2026 na [pasta BDII](evidencias/BDII/README.md); o log integral da restauração ainda não foi localizado. O assistente não executou o PostgreSQL localmente.
@@ -29,13 +36,13 @@ Captura recebida do DBeaver: `has_table_privilege('koda_api', 'public.auditoria_
 
 **Resultado confirmado por captura enviada pela equipe nesta conversa:** execução Maven `test` pelo Eclipse, no projeto `backend`, com **20 testes executados, 0 falhas, 0 erros e 0 ignorados**, encerrando com **`BUILD SUCCESS`**. A captura mostra resultados positivos de `JogoServiceAdminTest`, `PedidoServiceCancelamentoTest` e `UsuarioServiceApelidoTest`, entre outras classes da suíte. A alteração do preço mínimo do cadastro ADMIN já estava versionada antes dessa execução.
 
-**Limite da evidência:** o resultado foi lido no print apresentado na conversa. O arquivo PNG **ainda não foi anexado à pasta de evidências do repositório**; não equivale a execução independente pelo assistente. A geração e publicação do JavaDoc atualizado continuam pendentes.
+**Limite da evidência:** o resultado foi lido no print apresentado na conversa. O arquivo PNG **ainda não foi anexado à pasta de evidências do repositório**; não equivale a execução independente pelo assistente. A geração e publicação do JavaDoc atualizado foram posteriormente concluídas em 11/11/2026.
 
 ## Geração local do JavaDoc — 10/11/2026 às 23h57 (horário de Brasília)
 
 **Confirmado por captura de tela enviada pela equipe:** o Maven `javadoc:javadoc`, executado pelo Eclipse no projeto `backend`, terminou com **`BUILD SUCCESS`** e **29 avisos (`warnings`)**. Os avisos não impediram a geração, mas devem ser revisados para melhorar a qualidade da documentação.
 
-**Status de publicação:** esta captura comprova geração **local** do JavaDoc, não o envio dos novos arquivos HTML ao GitHub. A versão de `backend/docs/javadoc/` no repositório permanece anterior às operações de catálogo ADMIN, até que a equipe copie os arquivos recém-gerados de `backend/target/reports/apidocs/` (ou diretório indicado pelo Maven) para `backend/docs/javadoc/`, faça commit e envie ao remoto. A imagem desta execução ainda não foi anexada como arquivo de evidência.
+**Atualização histórica:** o JavaDoc inicialmente pendente foi regenerado e publicado em 11/11/2026 em [`backend/docs/javadoc/`](../backend/docs/javadoc/index.html). A versão mais recente gerou 100 avisos de documentação, mas `BUILD SUCCESS`. A captura da geração inicial permanece histórica.
 
 ## Complemento de Programação II — 28/10/2026
 

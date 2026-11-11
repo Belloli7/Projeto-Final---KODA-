@@ -14,8 +14,8 @@ Em 08/11/2026, as atividades foram organizadas retrospectivamente em um **[Kanba
 | 1. Requisitos | Escopo, RF/RNF, casos de uso | Revisado pelos 4 integrantes |
 | 2. Modelagem | Modelo normalizado e dicionário | Tabelas e chaves coerentes |
 | 3. Banco | Scripts, índices, views, procedures, triggers e perfis | Testes SQL reproduzíveis |
-| 4. Backend | Consultas de jogos, cadastro, JWT, pedidos, pagamento, biblioteca e JavaDoc | Endpoints implementados e testes registrados; **não inclui CRUD de jogos por ADMIN** |
-| 5. Interface | React com catálogo, capas, cadastro/login, carrinho, pedidos, boleto fictício, biblioteca e perfil | Catálogo e fluxos principais consumindo API Java/PostgreSQL; equipe relatou testes positivos locais em 09/11/2026 |
+| 4. Backend | Consultas de jogos, cadastro, JWT, pedidos, pagamento, biblioteca e JavaDoc | Endpoints implementados e testes registrados; **inclui cadastro e desativação lógica de jogos por ADMIN, não um CRUD completo** |
+| 5. Interface | React com catálogo, capas, cadastro/login, carrinho, pedidos, boleto fictício, biblioteca e perfil | Catálogo e fluxos consumindo API Java/PostgreSQL; equipe relatou validação local de compra, biblioteca e auditoria com `koda_api` em 11/11/2026 |
 | 6. ES I | 5 tipos de diagramas e planejamento | Diagramas correspondem à implementação |
 | 7. Entrega | README, artigo UNOESC/ABNT, capturas e ensaio | Checklist validado e revisado |
 

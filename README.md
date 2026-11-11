@@ -43,6 +43,8 @@ Conforme orientação da professora relatada pela equipe em **05/11/2026**, a in
 
 ## Acompanhamento do projeto
 
+**Revisão integrada de 11/11/2026:** os requisitos RF01–RF14, RNF01–RNF11 e RN01–RN13 foram confrontados com React, Java/Spring Boot, PostgreSQL e os cinco diagramas UML. A equipe demonstrou localmente login ADMIN/CLIENTE, compra simulada e biblioteca, migrações 14/15 e auditoria do pagamento 15 sob `koda_api`. A suíte Java foi executada localmente com **20 testes, 0 falhas e 0 erros**, e o JavaDoc atualizado está publicado. Permanecem pendentes novas evidências no GitHub, alguns testes negativos, a revalidação física das 48 colunas, o artigo UNOESC/ABNT e as apresentações individuais. A revisão não substitui a avaliação dos professores nem constituiu execução independente dos testes.
+
 A **[matriz de avaliação](docs/matriz-avaliacao.md)** é o único painel atualizado de progresso dos critérios de **Programação II, Engenharia de Software I e Banco de Dados II**, incluindo o checklist final e as pendências da entrega. O README apresenta o projeto e aponta para seus materiais, sem reproduzir tabelas de status.
 
 **Documentação e comprovações:** [código e testes Java](backend/) · [documentação JavaDoc](backend/docs/javadoc/index.html) · [requisitos](docs/requisitos.md) · [UML](docs/uml/) · [scripts SQL](sql/) · [planejamento](docs/planejamento.md) · [plano de testes](docs/plano-testes.md) · [evidências de BDII](docs/evidencias/BDII/README.md) · [evidências das funcionalidades extras](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) · [captura da integração React–Java–PostgreSQL](docs/evidencias/KODA-integracao-react-postgresql.webp).
@@ -88,7 +90,7 @@ Consulte [os requisitos do sistema](docs/requisitos.md) e a [matriz de avaliaç�
 | RNF08 | Backup e restore documentados e reproduzíveis |
 | RNF09 | GitHub e documentação consistente em Markdown |
 | RNF10 | Evidências de POO, SQL e funcionalidades |
-| RNF11 | Diagramas UML e artigo no modelo UNOESC/ABNT |
+| RNF11 | Documentação técnica: requisitos, UML, modelo relacional, dicionário de dados, SQL e README |
 
 ### Regras de negócio centrais
 
@@ -115,7 +117,7 @@ As regras de negócio são aplicadas pelos serviços Java e pelas rotinas SQL do
 | **Modelagem** | PlantUML, Mermaid e Visual Paradigm | Diagramas UML, modelagem de software e banco de dados |
 | **Gestão** | Git e GitHub | Versionamento, colaboração e documentação |
 
-Esta é a **stack da versão atual do repositório**, conferida em 09/11/2026. O Java 17 é a versão mínima configurada; a equipe também relatou execução local com Java 21.
+Esta é a **stack da versão atual do repositório**, revisada em 11/11/2026. O Java 17 é a versão mínima configurada; a equipe também relatou execução local com Java 21.
 
 ## Arquitetura
 
@@ -201,7 +203,9 @@ Projeto-Final---KODA-/
 │   ├── 10_validar_modelo.sql
 │   ├── 11_apelido_usuario.sql
 │   ├── 12_capas_descricoes_jogos.sql
-│   └── 13_admin_catalogo.sql
+│   ├── 13_admin_catalogo.sql
+│   ├── 14_auditoria_privilegios.sql
+│   └── 15_permissoes_api_pedidos.sql
 ├── scripts/
 │   ├── backup.sh
 │   └── restore.sh
@@ -224,7 +228,7 @@ Projeto-Final---KODA-/
 └── README.md
 ```
 
-## Interface React atual — 10/11/2026
+## Interface React atual — 11/11/2026
 
 As interfaces para **RF01–RF09** incluem cadastro, login JWT, catálogo, detalhes, carrinho sem repetições, pedidos, confirmação **exclusivamente simulada** por boleto ou PIX visual, histórico, biblioteca e autorização ADMIN. As extensões **RF13 e RF14** acrescentam cancelamento de pedido aberto e gestão do catálogo pelo ADMIN. A API Spring Boot continua responsável pelas validações e regras de acesso; o token JWT permanece apenas na memória da página (é necessário entrar novamente ao atualizar o navegador).
 
@@ -232,18 +236,18 @@ Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQ
 
 **Pagamento demonstrativo:** para um pedido `ABERTO`, o cliente escolhe **Boleto demonstrativo** (imprimível, sem linha digitável) ou **PIX simulado** (QR decorativo não escaneável, sem leitura pelo celular ou chave PIX). Nenhum deles é pagável; ao clicar em **Simular pagamento**, ambos usam `POST /api/pedidos/{id}/pagamento`, que confirma apenas uma compra fictícia. A API e o PostgreSQL registram `SIMULADO`, não uma modalidade bancária.
 
-**Validação informada pela equipe (09/11/2026):** os fluxos de catálogo, compra, boleto demonstrativo, pagamento simulado e biblioteca foram testados localmente com API e PostgreSQL. Em 10/11/2026, a equipe também mostrou o painel ADMIN carregado com seis jogos e a resposta `Acesso administrativo autorizado.`; esse registro foi apresentado na conversa, mas a captura ainda não foi publicada nos arquivos de evidência do GitHub. Não foi executada nesta revisão uma compilação Vite independente nem foram anexadas novas capturas das telas completas; as verificações locais relatadas não equivalem a um relatório formal de testes ou à avaliação docente.
+**Validação atualizada (11/11/2026):** a equipe confirmou login ADMIN e CLIENTE, pedido pago, jogos na Biblioteca e auditoria do pagamento 15 com eventos `INSERT/PENDENTE` e `UPDATE/PENDENTE → APROVADO` sob `usuario_banco=koda_api`. A migração 15 retornou `true, true, true, false, true, true` nas seis verificações. A captura de Meus pedidos foi compartilhada na conversa, mas ainda não anexada ao GitHub. O assistente não executou testes do PostgreSQL nem compilação Vite independente.
 
 ## Cancelamento de pedidos e gestão ADMIN (extensões RF13–RF14)
 
 - **Cliente:** em **Meus pedidos**, pode clicar em **Cancelar pedido** somente quando o pedido estiver `ABERTO`. A rota autenticada `POST /api/pedidos/{id}/cancelar` valida o dono do pedido por JWT e chama `sp_cancelar_pedido`. A compra `PAGO` não pode ser cancelada nem estornada.
 - **Administrador:** entrando com uma conta de perfil `ADMIN`, acessa **Admin** para consultar categorias, **adicionar jogo** e **remover jogo do catálogo**. As rotas `GET /api/admin/categorias`, `POST /api/admin/jogos` e `DELETE /api/admin/jogos/{id}` exigem JWT ADMIN. Remover é desativar (`jogo.ativo=FALSE`), preservando pedidos e bibliotecas antigas. A criação usa categoria SQL existente e imagem local já disponível ou URL HTTPS; **não há upload de capa nem edição de jogo pelo navegador**.
-- **Permissões SQL:** execute [`sql/13_admin_catalogo.sql`](sql/13_admin_catalogo.sql) uma vez no banco `koda` com administrador do PostgreSQL, **depois de** [`sql/07_permissoes.sql`](sql/07_permissoes.sql). O script concede INSERT de jogos e associação de categorias, além de UPDATE restrito a `ativo`; não libera UPDATE direto de pedidos/pagamentos.
-- **Correção da auditoria:** em instalações existentes, aplique [`sql/14_auditoria_privilegios.sql`](sql/14_auditoria_privilegios.sql) como administrador no banco `koda`. A função passa a usar `SECURITY DEFINER` e caminho de busca restrito, sem conceder `INSERT` direto em `auditoria_pagamento` à API. **Pendente de execução no PostgreSQL local**; confirmar com um novo pagamento simulado usando `DB_USER=koda_api`.
+- **Permissões SQL:** execute [`sql/13_admin_catalogo.sql`](sql/13_admin_catalogo.sql) uma vez no banco `koda` com administrador do PostgreSQL, **depois de** [`sql/07_permissoes.sql`](sql/07_permissoes.sql). O script concede INSERT de jogos e associação de categorias, além de UPDATE restrito a `jogo.ativo`; a migração 15 concede somente `UPDATE (pedido.valor_total)` e mantém sem acesso direto a `pedido.status` e `pagamento.status`.
+- **Correção da auditoria:** em instalações existentes, aplique [`sql/14_auditoria_privilegios.sql`](sql/14_auditoria_privilegios.sql) como administrador no banco `koda`. A função passa a usar `SECURITY DEFINER` e caminho de busca restrito, sem conceder `INSERT` direto em `auditoria_pagamento` à API. **Aplicada e testada no banco local da equipe em 11/11/2026**; outras instalações ainda precisam aplicar a migração, quando necessário.
 - **Conta ADMIN para demonstração:** o cadastro do site cria somente `CLIENTE`. Usando DBeaver, conectado ao banco de teste `koda` com uma conta administrativa, identifique **sua própria conta de teste** por `SELECT id, nome, email, perfil FROM public.usuario;` e atribua `ADMIN` com `UPDATE public.usuario SET perfil = 'ADMIN' WHERE LOWER(email) = LOWER('email-da-conta-de-teste@exemplo.com') RETURNING id, nome, email, perfil;`. Faça `COMMIT` se necessário, saia do site e entre novamente com a mesma senha: o JWT será recriado com perfil ADMIN. **Nunca inclua e-mails pessoais nem senhas nos scripts do GitHub.** Essa operação é de configuração do ambiente de teste, não uma funcionalidade pública do sistema.
 - **Situação dos testes informada pela equipe:** simulação de PIX e cancelamento de pedidos foram confirmados como funcionando localmente, ainda sem capturas ou logs de execução anexados ao GitHub. **Cadastro e remoção (desativação) de jogos no painel ADMIN também foram confirmados como funcionando no ambiente local**, conforme relato da equipe; o teste foi feito para verificar os botões administrativos, mas ainda faltam capturas e logs anexados ao GitHub. Para novos testes, use apenas jogos fictícios e não remova os seis jogos originais. Os testes negativos de autorização e estado dos pedidos também ainda precisam de evidência.
 - **Preço mínimo para novos jogos ADMIN:** o formulário e o `JogoService` exigem preço de **R$ 0,01 a R$ 99.999.999,99**, com no máximo duas casas decimais. Jogos a R$ 0,00 não podem ser cadastrados pela API, pois a rotina de pagamento simulado exige pedido com valor positivo. Esta regra não muda registros já existentes nem requer migração SQL; o banco mantém seu `CHECK (preco >= 0)` original, e a validação mais restritiva ocorre no backend.
-- **Documentação:** [RF13 e RF14](docs/requisitos.md), [UC13 e UC14](docs/casos-de-uso.md). A implementação foi adicionada em 10/11/2026; **é necessário registrar os testes pendentes e regenerar o JavaDoc antes da entrega final**, pois classes e métodos Java públicos foram acrescentados.
+- **Documentação:** [RF13 e RF14](docs/requisitos.md), [UC13 e UC14](docs/casos-de-uso.md). A implementação foi adicionada em 10/11/2026; **o JavaDoc atualizado já foi regenerado e publicado; ainda faltam evidências recentes e testes negativos**, pois classes e métodos Java públicos foram acrescentados.
 
 ## Meu perfil — nome e nickname editáveis
 
@@ -276,7 +280,7 @@ cd Projeto-Final---KODA-
 
 ### 2. Preparar o PostgreSQL
 
-Em uma **instalação nova**, execute o script 00 para criar o banco e, dentro de `koda`, os scripts 01 a 08, seguidos de 11 (migração/permissões de perfil), 12 (capas e descrições dos jogos), 13 (permissões de gestão ADMIN) e 14 (correção da função de auditoria). Os scripts 09 e 10 são **de testes e validação**, e devem ser executados separadamente, quando apropriado. Para um banco **já existente**, não recrie as tabelas: aplique somente as migrações necessárias (11, 12, 13 e 14) com os privilégios adequados.
+Em uma **instalação nova**, execute o script 00 para criar o banco e, dentro de `koda`, os scripts 01 a 08 e depois 11 a 15 (perfil, capas, ADMIN, auditoria e valor total dos pedidos). Os scripts 09 e 10 são de **testes e validação**. Para um banco existente, não recrie tabelas: aplique somente as migrações de 11 a 15 que ainda faltarem. Use `postgres` para administração/migrações e `koda_api` para executar o backend.
 
 <details>
 <summary><strong>Exibir todos os comandos de criação pelo psql</strong></summary>
@@ -302,7 +306,7 @@ psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/15_permissoes_api_pedidos.sql
 
 **Usando DBeaver:** a equipe pode executar cada script pelo cliente SQL. Consulte o [guia com instruções de execução](docs/execucao-dbeaver.md), com atenção ao banco selecionado e ao uso de `Alt+X` / `Ctrl+Enter`.
 
-**Permissões:** ao conectar como `koda_api`, o backend precisa de `UPDATE (valor_total)` em `pedido`. Em bancos ja existentes, execute somente [a migracao 15](sql/15_permissoes_api_pedidos.sql) como administrador no banco `koda`; ela nao libera UPDATE de status. `07_permissoes.sql` exige privilégios para criar usuários e grupos. As senhas de `koda_leitor`, `koda_api` e `koda_auditor` devem ser configuradas localmente por um administrador com `\password nome_do_usuario` no **psql**; este comando não é SQL para DBeaver. Não publique senhas no Git.
+**Permissões:** o backend com `koda_api` precisa de `UPDATE (valor_total)` em `pedido`. O script [15](sql/15_permissoes_api_pedidos.sql) corrige esse privilégio em bases existentes sem permitir alteração direta do status. A migração [14](sql/14_auditoria_privilegios.sql) protege a auditoria sem conceder INSERT direto ao usuário da API. **Ambas já foram aplicadas e validadas no banco local da equipe em 11/11/2026**, mas não são aplicadas automaticamente em outros ambientes. As senhas de roles PostgreSQL são locais, nunca versionadas.
 
 Para conferir o modelo sem alterá-lo, use [10_validar_modelo.sql](sql/10_validar_modelo.sql), conectado ao banco `koda`. O [plano de testes](docs/plano-testes.md) registra os resultados de validação local.
 
@@ -314,15 +318,15 @@ Configure as variáveis de ambiente indicadas em [`.env.example`](.env.example) 
 export DB_HOST=localhost
 export DB_PORT=5432
 export DB_NAME=koda
-export DB_USER=postgres
-export DB_PASSWORD="sua_senha_local"
+export DB_USER=koda_api
+export DB_PASSWORD="senha_local_do_koda_api"
 # Também defina JWT_SECRET com uma chave local segura de 32 bytes em Base64.
 
 cd backend
 mvn spring-boot:run
 ```
 
-No Windows PowerShell, as variáveis podem ser definidas com `$env:DB_HOST="localhost"` e assim por diante. Não inclua senhas reais em commits.
+No Eclipse, configure `DB_USER=koda_api`, `DB_PASSWORD` e `JWT_SECRET` em **Run Configurations → KodaApplication → Environment**. Reserve `postgres` para a administração do DBeaver; não use o superusuário como conta da API. No PowerShell, as variáveis podem ser definidas com `$env:DB_HOST="localhost"` e assim por diante. Nunca publique senhas ou chaves no Git.
 
 **Endpoints principais da API:**
 

@@ -53,6 +53,10 @@ ORDER BY table_name;
 
 Resultado relatado pela equipe: criação das três views com êxito no DBeaver. A verificação de conteúdo dos relatórios com pedidos pagos **ainda não foi executada**.
 
+## Migrações 14 e 15 validadas no banco da equipe — 11/11/2026
+
+A equipe informou execução das migrações no banco `koda`. A função de auditoria foi conferida com proprietário `postgres`, `SECURITY DEFINER`, `search_path` restrito, sem INSERT direto para `koda_api` e trigger habilitada. A migração 15 retornou `true, true, true, false, true, true`. Na compra realizada pela API como `koda_api`, o pagamento **15** gerou auditoria `INSERT` (`PENDENTE`) e `UPDATE` (`PENDENTE` → `APROVADO`) com `usuario_banco=koda_api`. **Não é necessário reaplicar as migrações no banco atual apenas para comprovar esse teste**; as instruções seguintes servem para outras instalações.
+
 ## Criar pedidos com DB_USER=koda_api (11/11/2026)
 
 Para o backend completar a criacao de pedidos, execute a migracao especifica de permissoes:

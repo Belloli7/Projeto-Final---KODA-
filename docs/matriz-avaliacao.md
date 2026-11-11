@@ -3,7 +3,13 @@
 **Fonte:** Enunciado UNOESC, semestre **2026/02**, disciplinas **Programação II, Engenharia de Software I e Banco de Dados II**.  
 **Painel único de acompanhamento do projeto:** esta matriz é o único lugar para consultar o **progresso dos critérios das três disciplinas**. Contém os **24 critérios não orais** (Programação II: 9; Engenharia de Software I: 7; Banco de Dados II: 8), os links das implementações, testes e documentações existentes e o checklist final. O [README principal](../README.md) serve como entrada e documentação do projeto; [docs/planejamento.md](planejamento.md) detalha o método e o plano de atividades, e [docs/evidencias/](evidencias/) guarda os prints. **Não criar pastas por critério nem manter outras tabelas de progresso por disciplina.**
 
-**Última revisão documental:** 10/11/2026, com requisitos, interface atual e descrições dos diagramas alinhados ao sistema implementado e registro de que os sete critérios técnicos de Programação II foram concluídos pela equipe e aguardam somente avaliação e nota docente. Banco de Dados II permanece com os oito critérios técnicos concluídos. **Legenda:** ✅ = concluído no acompanhamento interno, com arquivos ou resultados registrados; 🟡 = parcialmente atendido / necessita conferência; ⏳ = pendente; — = temporariamente fora do acompanhamento. A matriz não substitui o enunciado original nem representa nota atribuída.
+**Última revisão documental: 11/11/2026.** A revisão confrontou os requisitos com o frontend, backend, banco e diagramas e incorporou os testes locais recentes. Os critérios assinalados como concluídos representam o acompanhamento interno, não notas docentes.
+
+## Validação integrada da implementação — 11/11/2026
+
+Foram confrontados **RF01–RF14, RNF01–RNF11 e RN01–RN13** com React, Spring Boot, PostgreSQL e cinco diagramas UML (casos de uso, sequência, atividades, estados e classes). Os diagramas de sequência e atividades cobrem deliberadamente o fluxo de compra/pagamento, não todas as funcionalidades. A equipe informou **20 testes Maven aprovados (0 falhas e 0 erros)** e JavaDoc publicado. No PostgreSQL local, confirmou permissões da migração 15 (`true, true, true, false, true, true`) e pagamento **15** auditado por `koda_api` nos eventos INSERT/UPDATE, além de login ADMIN/CLIENTE, histórico e biblioteca.
+
+**Ainda não comprovado integralmente:** novos prints no repositório, testes negativos adicionais, reexecução do verificador físico de 48 colunas após `usuario.apelido`, artigo final UNOESC/ABNT, apresentações e resultados da avaliação docente. A revisão foi estática e depende das saídas locais informadas pela equipe. A matriz reproduz os critérios documentados no projeto; a aderência final ao enunciado e modelo oficial precisa ser conferida pela equipe com os professores.
 
 ## Programação II — 9 critérios acompanhados (sem apresentação oral)
 
@@ -23,7 +29,7 @@
 
 **Critério 8 — apresentação oral (1,0; individual):** exigência oficial ainda pendente, acompanhada separadamente dos nove itens acima. Os critérios 9 e 10 permanecem no enunciado original; apenas foram retirados do checklist operacional temporariamente. A conclusão técnica dos critérios 2–7 não elimina a necessidade de apresentação e integração do projeto.
 
-**Atualização documental de 10/11/2026:** o React contempla RF01–RF09 e amplia o projeto com RF13 (cancelamento de pedido ABERTO pelo titular) e RF14 (cadastro/desativação lógica de jogos por ADMIN), além de QR PIX ornamental não escaneável no pagamento fictício. RF10–RF12 continuam atividades técnicas do PostgreSQL. Os novos endpoints, testes unitários escritos e permissões SQL foram versionados, **com verificação local do login ADMIN e da rota de autorização exibida pela equipe em 10/11/2026**, mas **a equipe já relatou funcionamento local do PIX por botão e do cancelamento de pedidos** (sem capturas ou logs publicados), e **a equipe também confirmou cadastro e remoção de jogos pelo painel ADMIN no ambiente local**; a preservação da biblioteca de compras anteriores, os cenários negativos e o registro de evidências ainda estão pendentes; é necessário testar e regenerar JavaDoc para classes/métodos novos. As explicações dos cinco diagramas UML foram revisadas para eliminar referências à antiga interface limitada ao catálogo, **mantendo sequência e atividades limitados ao fluxo de compra/pagamento e atualizando classes e estados para refletir as operações implementadas**. A equipe informou testes locais do frontend; uma captura do painel ADMIN autorizado foi compartilhada na conversa em 10/11/2026, mas ainda não foi acrescentada como arquivo à pasta de evidências do GitHub. Os critérios técnicos mantêm o status anterior, sujeito à avaliação docente.
+**Registro histórico de 10/11/2026 (com atualização em 11/11):** React, backend e scripts abrangem RF01–RF14, incluindo cancelamento de pedido ABERTO, CRUD parcial do catálogo ADMIN, PIX visual não escaneável e procedimentos SQL. Os cinco diagramas foram revisados para refletir os fluxos implementados. O JavaDoc atualizado está publicado e a equipe relatou testes integrados com `koda_api`; permanecem pendentes evidências recentes e testes negativos adicionais.
 
 ## Engenharia de Software I — 7 de 7 critérios concluídos no acompanhamento
 
@@ -48,10 +54,10 @@
 
 | Nº | Peso | Critério oficial | Evidências já disponíveis | Status |
 |:--:|:--:|---|---|---|
-| 1 | 1,0 | Modelo lógico relacional desenhado e **normalizado** | [Modelo de 9 tabelas](modelo-relacional.md), [dicionário](dicionario-de-dados.md), justificativa 1FN/2FN/3FN e [9 testes detalhados](../sql/10_validar_modelo.sql) concluídos no DBeaver sem divergências; 9 tabelas, 47 colunas, 9 PK, 9 FK, 7 UNIQUE, 10 CHECK | ✅ Validado no cenário local |
+| 1 | 1,0 | Modelo lógico relacional desenhado e **normalizado** | [Modelo de 9 tabelas](modelo-relacional.md), [dicionário](dicionario-de-dados.md), justificativa 1FN/2FN/3FN e [9 testes detalhados](../sql/10_validar_modelo.sql) concluídos no DBeaver sem divergências; 9 tabelas, **48 colunas atuais** (os testes físicos históricos foram realizados com 47), 9 PK, 9 FK, 7 UNIQUE e 10 CHECK | ✅ Validado no cenário local |
 | 2 | 1,0 | SQLs de relatórios usando **junções e views** | [JOINs/relatórios](../sql/08_relatorios.sql) e [3 views](../sql/04_views.sql); vendas/faturamento conferidos após compra paga e cancelada | ✅ Implementado e testado |
 | 3 | 1,0 | Scripts de banco/tabelas, **índices, views, constraints** | [Criação do banco](../sql/00_criar_banco.sql), [9 tabelas](../sql/01_tabelas.sql), [índices](../sql/02_indices.sql), [3 views](../sql/04_views.sql); FK/UNIQUE/CHECK testadas com erros esperados | ✅ Implementado e testado no cenário local |
-| 4 | 1,0 | Políticas de acesso: **usuários, grupos e privilégios** | [3 grupos e 3 usuários](../sql/07_permissoes.sql), [políticas](politicas-de-acesso.md); logins reais via psql; `koda_leitor` SELECT jogo permitido/pedido negado; `koda_api` SELECT pedido permitido/UPDATE negado; `koda_auditor` SELECT auditoria e VIEW permitido/SELECT pedido e UPDATE pagamento negados | ✅ Testes autenticados concluídos |
+| 4 | 1,0 | Políticas de acesso: **usuários, grupos e privilégios** | [3 grupos e 3 usuários](../sql/07_permissoes.sql), [políticas](politicas-de-acesso.md); logins reais via psql; `koda_leitor` SELECT jogo permitido/pedido negado; `koda_api` INSERT em pedidos/pagamentos e UPDATE restrito a `pedido.valor_total` validado em 11/11 (sem UPDATE direto de status); `koda_auditor` SELECT auditoria e VIEW permitido/SELECT pedido e UPDATE pagamento negados | ✅ Testes autenticados concluídos |
 | 5 | 1,0 | **2+ triggers** para integridade ou auditoria | [Auditoria de pagamento e liberação de biblioteca](../sql/05_triggers.sql); eventos INSERT/UPDATE e biblioteca conferidos nos cenários | ✅ Implementado e testado |
 | 6 | 1,0 | **2 stored procedures** para regras do sistema | [Confirmar pagamento e cancelar pedido](../sql/06_procedures.sql); sucesso e erros esperados para IDs inexistentes, confirmação repetida e cancelamento de pago | ✅ Implementado e testado |
 | 7 | 1,0 | Políticas e configuração de **backup e restore** | [Política e instruções](backup-restore.md); backup Custom e restauração confirmados no banco separado `koda_restauracao` com dados, 3 views, 2 triggers e 2 procedures | ✅ Backup e restore testados; [prints BD08–BD10](evidencias/BDII/README.md) publicados; conferir log integral |
@@ -76,7 +82,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 **Pendente:** aplicar o modelo de artigo oficial da trilha UNOESC e confirmar sua conformidade ABNT.  
 **Observação:** pesos originais dos critérios acompanhados, sem redistribuição. O critério de apresentação oral foi omitido deste acompanhamento por solicitação da equipe; as exigências oficiais permanecem conforme o enunciado e devem ser confirmadas com os professores.
 
-## Checklist final de validação — atualizado em 03/11/2026
+## Checklist final de validação — revisado em 11/11/2026
 
 **Legenda:** [x] = entregue, implementado ou demonstrado conforme o escopo e as evidências registrados; [ ] = pendente de conclusão ou conferência. Não corresponde à atribuição de nota pelos docentes.
 
@@ -92,7 +98,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 - [x] **Critério 1 — Implementação do projeto proposto:** projeto desenvolvido e entregue pela equipe, com backend Java, PostgreSQL e catálogo React integrado. A avaliação da professora determinará a nota, não a conclusão da implementação. [Requisitos entregues](requisitos.md).
 - [ ] **Critério 8 — Apresentação oral individual:** preparar e realizar quando solicitado pela professora.
 
-**Critérios 9 e 10 de Programação II:** temporariamente desconsiderados neste checklist, a pedido da equipe; seguem como obrigações individuais do enunciado oficial. **Não houve uma nova execução de testes nesta revisão documental**; os resultados acima se baseiam nos arquivos publicados e nas capturas de execuções locais anteriores.
+**Critérios 9 e 10 de Programação II:** temporariamente desconsiderados neste checklist, a pedido da equipe; seguem como obrigações individuais do enunciado oficial. A equipe informou uma nova execução local Maven com 20 testes aprovados em 11/11/2026. O assistente não executou testes; os resultados baseiam-se nos arquivos e saídas locais compartilhadas.
 
 ### Banco de Dados II — oito critérios técnicos concluídos
 
