@@ -140,7 +140,7 @@ Todas as FKs acima são `NOT NULL` e utilizam `ON DELETE RESTRICT`, conforme `sq
 
 ## Evolução de perfil (09/11/2026)
 
-A tabela `usuario` ganhou a coluna opcional `apelido VARCHAR(32)`, totalizando agora **48 colunas em 9 tabelas**. O nome original (`usuario.nome`) permanece inalterado. A validação de tamanho e caracteres é feita pelo serviço Java; a coluna não acrescenta PK, FK, UNIQUE nem CHECK. Para bases já criadas, execute [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) antes de iniciar o backend atualizado. O [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql) agora verifica a nova coluna; a execução local após essa alteração ainda precisa ser feita.
+A tabela `usuario` ganhou a coluna opcional `apelido VARCHAR(32)`, totalizando agora **48 colunas em 9 tabelas**. O nome original (`usuario.nome`) permanece inalterado. A validação de tamanho e caracteres é feita pelo serviço Java; a coluna não acrescenta PK, FK, UNIQUE nem CHECK. Para bases já criadas, execute [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) antes de iniciar o backend atualizado. Conferimos no banco local o modelo atualizado com **9 tabelas e 48 colunas** após a inclusão de `usuario.apelido`. O [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql) está atualizado para o novo esquema; os nove resultados detalhados apresentados abaixo são históricos, anteriores à migração.
 
 ## Resultado da conferência
 
@@ -148,7 +148,7 @@ Na revisão estática de **20/10/2026**, foi feita uma comparação cruzada entr
 
 **Validação física detalhada que realizamos no DBeaver, em 20/10/2026:** além das contagens de **9 tabelas, 47 colunas, 9 PK, 9 FK, 7 UNIQUE e 10 CHECK**, foram executados os **9 testes somente de leitura de [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql)** contra o banco `koda`. Os testes 1–3 e 5–8 retornaram **zero divergências**; o teste 4 retornou **OK** para os quatro tipos de restrição; o teste 9 listou **10 CHECKs**, comparados ao SQL de criação sem diferenças identificadas.
 
-**Nota:** as contagens de **47 colunas** registradas acima são resultados históricos de 20/10/2026, antes da inclusão de `apelido`. O esquema vigente após a migração terá **48 colunas**. Os resultados da execução anterior não comprovam a migração nem a nova coluna.
+**Nota:** as contagens de **47 colunas** registradas acima são resultados históricos de 20/10/2026, antes da inclusão de `apelido`. O esquema vigente após a migração tem **48 colunas, conferidas no PostgreSQL local**. Os resultados anteriores de 47 colunas não comprovam por si só essa alteração; a contagem atual foi confirmada em uma conferência posterior da equipe.
 
 **Conclusão da conferência:** o diagrama, o dicionário, o script SQL e as propriedades físicas verificadas coincidem no cenário testado. As consultas não alteraram os dados. A justificativa de normalização está documentada acima e continua sujeita à apreciação acadêmica do professor. Realizamos a execução no PostgreSQL local; a revisão documental não corresponde a uma nova execução dos testes do banco. Ver [registro detalhado dos nove testes](plano-testes.md#complemento-de-validação-física-do-modelo--20102026).
 

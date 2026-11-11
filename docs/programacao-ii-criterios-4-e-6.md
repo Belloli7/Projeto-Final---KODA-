@@ -10,7 +10,7 @@
 - **Encapsulamento e nomes:** entidades como `Usuario`, `Jogo`, `Pedido`, `Pagamento` e `ItemPedido` utilizam atributos privados e métodos de acesso; classes e métodos têm nomes que indicam responsabilidades, como `criarPedido`, `realizarPagamento`, `listarPorUsuario` e `gerarToken`.
 - **Injeção de dependências:** controllers, services e repositories recebem colaboradores pelos construtores, em vez de instanciá-los dentro dos métodos de negócio.
 - **Regras e persistência:** métodos em `PedidoService` e `PagamentoService` usam `@Transactional`; acesso aos dados utiliza `JdbcTemplate` e SQL parametrizado.
-- **Documentação:** JavaDoc gerado em [`backend/docs/javadoc/index.html`](../backend/docs/javadoc/index.html), com comentários de classes, construtores e operações. Conforme saída apresentada no Eclipse, a geração mais recente terminou sem warnings, e os 3 testes da classe `UsuarioPooTest` passaram.
+- **Documentação:** JavaDoc gerado em [`backend/docs/javadoc/index.html`](../backend/docs/javadoc/index.html), com comentários de classes, construtores e operações. A geração inicial registrada no Eclipse e os três testes de `UsuarioPooTest` foram concluídos. Posteriormente, o JavaDoc foi regenerado e publicado em 11/11/2026 com `BUILD SUCCESS` e **100 avisos** de documentação; a suíte Maven mais recente teve **20 testes aprovados, sem falhas ou erros**.
 
 **Arquivos de referência:** [model](../backend/src/main/java/br/edu/unoesc/koda/model/), [repository](../backend/src/main/java/br/edu/unoesc/koda/repository/), [service](../backend/src/main/java/br/edu/unoesc/koda/service/), [controller](../backend/src/main/java/br/edu/unoesc/koda/controller/) e [config](../backend/src/main/java/br/edu/unoesc/koda/config/).
 
@@ -47,7 +47,7 @@ Essas observações são de **manutenibilidade**, não falhas de compilação id
 
 ## Limites e próximos passos
 
-- O **frontend esteve intencionalmente fora da revisão estática original (27/10)**. Posteriormente, demonstramos o catálogo React integrado ao backend e ao PostgreSQL e registramos a orientação docente de que **uma interface simples é suficiente**, desde que o backend seja avaliado. A API não possui CRUD de jogos por ADMIN (RF09) nem endpoints de relatórios (RF10, disponível somente em SQL). Consulte [requisitos revisados](requisitos.md); isso não invalida as dez evidências do critério 6.
+- O **frontend esteve intencionalmente fora da revisão estática original (27/10)**. Posteriormente, demonstramos o catálogo React integrado ao backend e ao PostgreSQL e registramos a orientação docente de que **uma interface simples é suficiente**, desde que o backend seja avaliado. RF09 é a verificação de autorização ADMIN, e a extensão RF14 implementa **cadastro e desativação lógica de jogos**, sem edição ou exclusão física (não é um CRUD completo). RF10 corresponde aos relatórios SQL, sem endpoints de relatórios na API. Consulte [requisitos revisados](requisitos.md); isso não invalida as dez evidências do critério 6.
 - A revisão do critério 4 é **estática**, baseada nas classes publicadas; organização adequada não equivale a nota garantida.
 - O critério 6 tem **implementação verificável no código e dez evidências PNG publicadas**; a apresentação pode utilizar as capturas existentes.
-- Já apresentamos saída Maven com **5 testes aprovados, 0 falhas, 0 erros e `BUILD SUCCESS`** em 27/10/2026. Uma nova execução limpa próxima à entrega é opcional para confirmar o estado atual, sem alterar o código.
+- Em 27/10/2026 registramos **5 testes aprovados**. A execução mais recente, em **11/11/2026**, terminou com **20 testes, 0 falhas, 0 erros e `BUILD SUCCESS`**. Esses resultados já foram conferidos localmente; não é necessário repetir a suíte apenas para atualizar a documentação.
