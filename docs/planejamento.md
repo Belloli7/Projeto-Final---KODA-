@@ -4,9 +4,9 @@ Este documento registra as responsabilidades, o planejamento e as entregas do pr
 
 ## Metodologia de organização e acompanhamento
 
-A equipe informou que **organizou e distribuiu as atividades pelo grupo de WhatsApp**, atribuindo frentes de trabalho aos integrantes. As responsabilidades e os resultados constam neste documento; o [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) e os arquivos publicados fornecem evidências das entregas. Não foram disponibilizadas capturas das conversas, portanto a utilização do WhatsApp é um **relato da equipe**, não uma comprovação direta do conteúdo das mensagens.
+A equipe organizou e distribuiu as atividades por meio de um grupo de WhatsApp, definindo as responsabilidades de cada integrante e acompanhando o desenvolvimento do projeto. Registramos neste documento as etapas do trabalho e a divisão de tarefas. Os arquivos publicados no repositório e o [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) permitem acompanhar as entregas realizadas.
 
-Em 08/11/2026, as atividades foram organizadas retrospectivamente em um **[Kanban documental no GitHub](kanban.md)**, com colunas **A fazer → Em andamento → Concluído**. O quadro retrata entregas realizadas e atividades restantes e passa a servir de acompanhamento atual; não se apresenta como um histórico de cartões movimentados desde o início do desenvolvimento.
+Para visualizar as atividades, organizamos o [quadro Kanban](kanban.md) em 08/11/2026, com as colunas **A fazer → Em andamento → Concluído**. O quadro reúne as entregas já realizadas e as tarefas restantes, servindo de apoio ao acompanhamento final do projeto. Como foi estruturado após o início do desenvolvimento, não representa movimentações dos cartões desde as primeiras etapas.
 
 ## Fases
 | Fase | Entregas | Critério de pronto |
