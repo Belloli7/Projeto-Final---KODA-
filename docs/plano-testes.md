@@ -20,6 +20,12 @@
 
 **Limite da evidência:** o resultado foi lido no print apresentado na conversa. O arquivo PNG **ainda não foi anexado à pasta de evidências do repositório**; não equivale a execução independente pelo assistente. A geração e publicação do JavaDoc atualizado continuam pendentes.
 
+## Geração local do JavaDoc — 10/11/2026 às 23h57 (horário de Brasília)
+
+**Confirmado por captura de tela enviada pela equipe:** o Maven `javadoc:javadoc`, executado pelo Eclipse no projeto `backend`, terminou com **`BUILD SUCCESS`** e **29 avisos (`warnings`)**. Os avisos não impediram a geração, mas devem ser revisados para melhorar a qualidade da documentação.
+
+**Status de publicação:** esta captura comprova geração **local** do JavaDoc, não o envio dos novos arquivos HTML ao GitHub. A versão de `backend/docs/javadoc/` no repositório permanece anterior às operações de catálogo ADMIN, até que a equipe copie os arquivos recém-gerados de `backend/target/reports/apidocs/` (ou diretório indicado pelo Maven) para `backend/docs/javadoc/`, faça commit e envie ao remoto. A imagem desta execução ainda não foi anexada como arquivo de evidência.
+
 ## Complemento de Programação II — 28/10/2026
 
 **Critérios 2 a 7:** registrados como concluídos no acompanhamento interno. POO demonstrada em `Usuario`, `Cliente`, `Administrador` e nos testes `UsuarioPooTest` e `UsuarioTest`; JavaDoc gerado; código Java organizado por responsabilidades; persistência demonstrada em PostgreSQL; e os **dez prints reais do critério 6** publicados em [evidências das funcionalidades extras](evidencias/evidencias%20-%20funcionalidades%20extras/README.md), incluindo respostas HTTP 401, 403, pagamento aprovado e negado, biblioteca e auditoria. O histórico Git encontra-se disponível.
