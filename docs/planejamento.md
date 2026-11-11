@@ -19,16 +19,16 @@ Em 08/11/2026, as atividades foram organizadas retrospectivamente em um **[Kanba
 | 6. ES I | 5 tipos de diagramas e planejamento | Diagramas correspondem à implementação |
 | 7. Entrega | README, artigo UNOESC/ABNT, capturas e ensaio | Checklist validado e revisado |
 
-## Divisão de responsabilidades — registrada em 28/10/2026 e complementada em 03/11/2026
+## Divisão de responsabilidades — atualizada pela equipe em 11/11/2026
 
-A divisão inicial foi registrada em 28/10/2026. Em 03/11/2026 foi confirmado, por commit e teste local relatado pela equipe, que **Gabriel desenvolveu a interface React** e que o catálogo foi executado com a API Java e o PostgreSQL. A tabela distingue contribuições já relatadas das atividades futuras sugeridas: não é prova de uso de um quadro Kanban nem de validação individual por cada integrante.
+A distribuição abaixo foi informada pela equipe em 11/11/2026 e substitui as atribuições apresentadas anteriormente. É uma **divisão de responsabilidades do projeto**, não uma afirmação de autoria exclusiva de cada arquivo ou commit. O histórico de commits e de entregas permanece como evidência separada: Gabriel publicou a interface React na branch `frontend-gabriel` em 03/11/2026, e a equipe demonstrou a integração local do catálogo com Java e PostgreSQL.
 
-| Integrante | Contribuição informada / evidenciada | Próxima atividade sugerida |
+| Integrante | Responsabilidades informadas pela equipe | Próxima atividade sugerida |
 |---|---|---|
-| **Gabriel Klein** | README, diagramas UML e [frontend React](../frontend%20koda/) (commit de 03/11/2026 na branch original `frontend-gabriel`) | Revisar a coerência dos diagramas com a demonstração final e conferir o visual da interface |
-| **Alex De Bortoli** | Trabalho acadêmico UNOESC/ABNT, em conjunto com Guilherme | Consolidar introdução, objetivos, metodologia e referências do artigo |
-| **Guilherme Bertol** | Trabalho acadêmico UNOESC/ABNT, em conjunto com Alex | Consolidar resultados, discussão, conclusão e evidências do artigo |
-| **Pedro Belloli** | Backend Java e banco PostgreSQL; execução local da API e do catálogo integrado relatada em 03/11/2026 | Conferir a demonstração do catálogo real e apoiar os testes finais, se necessários |
+| **Gabriel Klein** | [Frontend React](../frontend%20koda/) e backend Java | Revisar a interface, os endpoints e a integração entre frontend e backend |
+| **Pedro Belloli** | [Banco de dados PostgreSQL](../sql/) e backend Java | Apoiar testes SQL, persistência e validações de integração |
+| **Alex De Bortoli** | Artigo acadêmico UNOESC/ABNT e diagramas UML | Revisar os diagramas e o texto acadêmico, em conjunto com Guilherme |
+| **Guilherme Bertol** | Artigo acadêmico UNOESC/ABNT, diagramas UML e [README](../README.md) | Consolidar o artigo, conferir os diagramas e revisar o README |
 
 **Responsabilidades comuns:** revisar o sistema integrado, validar a entrega acadêmica, conferir as evidências e preparar a apresentação individual. As atividades futuras ficam sujeitas à disponibilidade, ao conhecimento técnico e aos ajustes combinados pela equipe. Não foram atribuídos prazos fictícios.
 
@@ -48,13 +48,13 @@ Esta tabela registra atividades previstas e critérios de aceite. O [quadro Kanb
 | Atividade prevista | Frente responsável | Critério de aceite |
 |---|---|---|
 | Confirmar o método de acompanhamento e registrar tarefas e prazos | Equipe | Método realmente usado, tarefas, responsáveis e prazos documentados |
-| Conferir casos de uso, requisitos e cinco diagramas UML | Gabriel, com revisão da equipe | Modelos coerentes com os fluxos da entrega e eventuais diferenças registradas |
-| Manter diagrama de classes coerente com o backend | Gabriel, com suporte técnico de Pedro | SVG e PlantUML reproduzem as classes Java existentes |
-| Demonstrar a interface React atual | Gabriel (interface), Pedro (API e banco) | Seis jogos reais, capas, conta, carrinho, pedidos, boleto simulado e biblioteca conectados à API; resultados reais da equipe sem inventar novas capturas |
+| Conferir casos de uso, requisitos e cinco diagramas UML | Alex e Guilherme, com revisão da equipe | Modelos coerentes com os fluxos da entrega e eventuais diferenças registradas |
+| Manter diagrama de classes coerente com o backend | Alex e Guilherme, com suporte técnico de Gabriel e Pedro | SVG e PlantUML reproduzem as classes Java existentes |
+| Demonstrar a interface React atual | Gabriel (frontend e backend), Pedro (backend e banco) | Seis jogos reais, capas, conta, carrinho, pedidos, boleto simulado e biblioteca conectados à API; resultados reais da equipe sem inventar novas capturas |
 | Conferir o escopo final dos requisitos com a implementação | Equipe, conforme disponibilidade | RF09 descrito como verificação de acesso ADMIN e RF10 como consultas SQL; demais funcionalidades descritas conforme o código |
 | Preparar artigo no formato UNOESC/ABNT | Alex e Guilherme | Introdução, metodologia, resultados, conclusão e referências revisados |
-| Verificar backend, banco de dados e testes de integração | Pedro, com colaboração da equipe | Cenários funcionais e de erro registrados |
-| Reunir evidências de planejamento e versionamento | Equipe, com apoio documental de Gabriel | Registros reais e links verificáveis, sem inventar quadro ou reuniões |
+| Verificar backend, banco de dados e testes de integração | Gabriel e Pedro | Cenários funcionais e de erro registrados |
+| Reunir evidências de planejamento e versionamento | Equipe, com organização do README por Guilherme | Registros reais e links verificáveis, sem inventar quadro ou reuniões |
 | Preparar a apresentação oral individual | Cada integrante | Cada integrante explica sua contribuição, os diagramas e a situação do projeto |
 
 ### Registro de cada tarefa

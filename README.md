@@ -473,21 +473,14 @@ A pasta [`docs/evidencias/`](docs/evidencias/) permanece dedicada a capturas e r
 
 ## Equipe
 
-| Integrante | Contribuição informada pela equipe |
+| Integrante | Responsabilidades informadas pela equipe (11/11/2026) |
 |---|---|
-| Alex De Bortoli | Trabalho acadêmico no formato UNOESC/ABNT, em conjunto com Guilherme |
-| Gabriel Klein | README, diagramas UML e desenvolvimento da interface React do KODA |
-| Guilherme Bertol | Trabalho acadêmico no formato UNOESC/ABNT, em conjunto com Alex |
-| Pedro Belloli | Backend Java, PostgreSQL e execução local da integração com o catálogo React |
+| Gabriel Klein | Frontend e backend |
+| Pedro Belloli | Banco de dados PostgreSQL e backend |
+| Alex De Bortoli | Artigo acadêmico e diagramas UML |
+| Guilherme Bertol | Artigo acadêmico, diagramas UML e README |
 
 A [distribuição de atividades e próximos trabalhos](docs/planejamento.md) detalha as frentes da equipe. As atribuições acima não substituem a comprovação da metodologia de acompanhamento exigida em Engenharia de Software I.
-
-### Referências de organização
-
-A equipe consultou repositórios acadêmicos como referência de **estrutura de documentação e organização**, sem utilizar esses exemplos como substitutos da modelagem própria do KODA:
-
-- [Projeto-Final — Lu1srh](https://github.com/Lu1srh/Projeto-Final)
-- [BD2 Exemplo Hotel — robersonjfa](https://github.com/robersonjfa/bd2-exemplo-hotel)
 
 ---
 
