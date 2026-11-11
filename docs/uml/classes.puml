@@ -1,17 +1,16 @@
 @startuml
-title KODA - Diagrama de Classes (backend implementado)
+skinparam linetype ortho
+title KODA - Diagrama de Classes 
 
 left to right direction
 skinparam shadowing false
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
-skinparam linetype polyline
-skinparam nodesep 35
-skinparam ranksep 50
+
 hide empty members
 
-' Modelo Java realmente presente no backend em 28/10/2026
-package "Modelo Java - Implementado" {
+package "Modelo Java" {
+
   abstract class Usuario {
     - id: Long
     - nome: String
@@ -20,9 +19,7 @@ package "Modelo Java - Implementado" {
     + getId(): Long
     + getNome(): String
     + getEmail(): String
-    + setNome(nome: String): void
-    + setEmail(email: String): void
-    {abstract} + getPerfil(): String
+    + getPerfil(): String
   }
 
   class Cliente {
@@ -47,11 +44,6 @@ package "Modelo Java - Implementado" {
     - usuarioId: Long
     - status: String
     - valorTotal: BigDecimal
-    --
-    + getId(): Long
-    + getUsuarioId(): Long
-    + getStatus(): String
-    + getValorTotal(): BigDecimal
   }
 
   class ItemPedido {
@@ -59,10 +51,6 @@ package "Modelo Java - Implementado" {
     - pedidoId: Long
     - jogoId: Long
     - precoUnitario: BigDecimal
-    --
-    + getPedidoId(): Long
-    + getJogoId(): Long
-    + getPrecoUnitario(): BigDecimal
   }
 
   class Pagamento {
@@ -71,75 +59,123 @@ package "Modelo Java - Implementado" {
     - formaPagamento: String
     - valor: BigDecimal
     - status: String
-    --
-    + getPedidoId(): Long
-    + getValor(): BigDecimal
-    + getStatus(): String
   }
 
   Usuario <|-- Cliente
   Usuario <|-- Administrador
 }
 
-' Camadas implementadas; Biblioteca NAO e uma classe de model Java.
-package "Servicos e Repositorios - Implementados" {
-  class PedidoService {
-    - repository: PedidoRepository
-    + criarPedido(...): Pedido
-    + listarPedidos(usuarioId: Long): List<Pedido>
-  }
-  class PedidoRepository {
-    - jdbc: JdbcTemplate
+package "Controllers" {
+
+  class PedidoController {
+    + criarPedido(...): ResponseEntity
+    + listarPedidos(...): ResponseEntity
+    + cancelarPedido(...): ResponseEntity
   }
 
-  class PagamentoService {
-    - pagamentoRepository: PagamentoRepository
-    - pedidoRepository: PedidoRepository
-    + realizarPagamento(...): Long
-  }
-  class PagamentoRepository {
-    - jdbc: JdbcTemplate
-  }
-
-  class BibliotecaService {
-    - repository: BibliotecaRepository
-    + listarJogos(usuarioId: Long): List<Jogo>
-  }
-  class BibliotecaRepository {
-    - jdbc: JdbcTemplate
-    + listarPorUsuario(usuarioId: Long): List<Jogo>
+  class AdminJogoController {
+    + listarCategorias(): List
+    + cadastrar(...): ResponseEntity
+    + desativar(id: Long): ResponseEntity
   }
 }
 
-' Vinculos conceituais implementados por campos de ID e pelo banco;
-' NAO sao referencias a outros objetos Java.
-Cliente ..> Pedido : usuarioId (no banco)
+package "Services" {
+
+  class PedidoService {
+    + criarPedido(...): Pedido
+    + listarPedidos(usuarioId: Long): List
+    + cancelarPedido(usuarioId: Long, pedidoId: Long): Pedido
+  }
+
+  class PagamentoService {
+    + realizarPagamento(pedidoId: Long, usuarioId: Long): Long
+  }
+
+  class BibliotecaService {
+    + listarJogos(usuarioId: Long): List
+  }
+
+  class JogoService {
+    + listar(): List
+    + buscarPorId(id: long): Optional
+    + listarCategorias(): List
+    + cadastrarJogo(...): Jogo
+    + desativarJogo(id: Long): void
+  }
+}
+
+package "Repositories" {
+
+  class PedidoRepository {
+    + criarPedido(usuarioId: Long): Long
+    + adicionarJogo(...): int
+    + atualizarTotal(pedidoId: Long): int
+    + listarPorUsuario(usuarioId: Long): List
+    + buscarPorIdEUsuario(...): Optional
+    + cancelarPedido(pedidoId: Long): void
+  }
+
+  class PagamentoRepository {
+    + criarPagamentoPendente(...): Optional
+    + confirmarPagamento(pagamentoId: Long): void
+  }
+
+  class BibliotecaRepository {
+    + listarPorUsuario(usuarioId: Long): List
+  }
+
+  class JogoRepository {
+    + listarAtivos(): List
+    + buscarAtivoPorId(id: long): Optional
+    + listarCategorias(): List
+    + categoriaExiste(id: Long): boolean
+    + cadastrarJogo(...): Jogo
+    + desativarJogo(id: Long): boolean
+  }
+}
+
+PedidoController --> PedidoService
+AdminJogoController --> JogoService
+
+PedidoService --> PedidoRepository
+PagamentoService --> PagamentoRepository
+PagamentoService --> PedidoRepository
+BibliotecaService --> BibliotecaRepository
+JogoService --> JogoRepository
+
+Cliente ..> Pedido : usuarioId
 Pedido ..> ItemPedido : pedidoId
 Pedido ..> Pagamento : pedidoId
 ItemPedido ..> Jogo : jogoId
 
-PedidoService --> PedidoRepository : usa
-PagamentoService --> PagamentoRepository : usa
-PagamentoService --> PedidoRepository : consulta
-BibliotecaService --> BibliotecaRepository : usa
-
 PedidoRepository ..> Pedido : mapeia
 PagamentoRepository ..> Pagamento : mapeia
 BibliotecaRepository ..> Jogo : retorna
+JogoRepository ..> Jogo : gerencia
+
+note bottom of AdminJogoController
+  Acesso exclusivo ADMIN por JWT.
+  Adicionar jogo cria registro no banco.
+  Remover jogo significa desativar.
+  Compras anteriores sao preservadas.
+end note
+
+note bottom of PedidoService
+  Cancelamento permitido apenas
+  para pedido proprio ABERTO.
+  Utiliza sp_cancelar_pedido.
+end note
+
+note bottom of PagamentoService
+  Pagamento exclusivamente simulado.
+  PIX e boleto usam a mesma API.
+  QR PIX apenas ilustrativo.
+end note
 
 note bottom of BibliotecaRepository
-  Biblioteca e uma TABELA no PostgreSQL.
-  No backend Java, a consulta utiliza
-  BibliotecaService e BibliotecaRepository.
+  Biblioteca e uma tabela PostgreSQL.
   Nao existe classe model Biblioteca.
 end note
 
-legend bottom
-  |= Notacao |= Leitura |
-  | + / - | Metodo publico / atributo privado |
-  | Generalizacao | Heranca de Usuario |
-  | Dependencia pontilhada | Relacao por ID ou mapeamento |
-  | Seta continua | Uso de repository por service |
-  | Todas as classes exibidas | Presentes no backend Java |
-endlegend
 @enduml
