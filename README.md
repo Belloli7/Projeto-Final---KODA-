@@ -477,7 +477,7 @@ A pasta [`docs/evidencias/`](docs/evidencias/) permanece dedicada a capturas e r
 |---|---|
 | Gabriel Klein | Frontend e backend |
 | Pedro Belloli | Banco de dados PostgreSQL e backend |
-| Alex De Bortoli | Artigo acadêmico e diagramas UML |
+| Alex De Bortoli | Artigo acadêmico, diagramas UML e README |
 | Guilherme Bertol | Artigo acadêmico, diagramas UML e README |
 
 A [distribuição de atividades e próximos trabalhos](docs/planejamento.md) detalha as frentes da equipe. As atribuições acima não substituem a comprovação da metodologia de acompanhamento exigida em Engenharia de Software I.

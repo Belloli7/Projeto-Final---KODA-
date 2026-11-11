@@ -27,7 +27,7 @@ A distribuição abaixo foi informada pela equipe em 11/11/2026 e substitui as a
 |---|---|---|
 | **Gabriel Klein** | [Frontend React](../frontend%20koda/) e backend Java | Revisar a interface, os endpoints e a integração entre frontend e backend |
 | **Pedro Belloli** | [Banco de dados PostgreSQL](../sql/) e backend Java | Apoiar testes SQL, persistência e validações de integração |
-| **Alex De Bortoli** | Artigo acadêmico UNOESC/ABNT e diagramas UML | Revisar os diagramas e o texto acadêmico, em conjunto com Guilherme |
+| **Alex De Bortoli** | Artigo acadêmico UNOESC/ABNT, diagramas UML e [README](../README.md) | Revisar os diagramas, o texto acadêmico e o README em conjunto com Guilherme |
 | **Guilherme Bertol** | Artigo acadêmico UNOESC/ABNT, diagramas UML e [README](../README.md) | Consolidar o artigo, conferir os diagramas e revisar o README |
 
 **Responsabilidades comuns:** revisar o sistema integrado, validar a entrega acadêmica, conferir as evidências e preparar a apresentação individual. As atividades futuras ficam sujeitas à disponibilidade, ao conhecimento técnico e aos ajustes combinados pela equipe. Não foram atribuídos prazos fictícios.
@@ -54,7 +54,7 @@ Esta tabela registra atividades previstas e critérios de aceite. O [quadro Kanb
 | Conferir o escopo final dos requisitos com a implementação | Equipe, conforme disponibilidade | RF09 descrito como verificação de acesso ADMIN e RF10 como consultas SQL; demais funcionalidades descritas conforme o código |
 | Preparar artigo no formato UNOESC/ABNT | Alex e Guilherme | Introdução, metodologia, resultados, conclusão e referências revisados |
 | Verificar backend, banco de dados e testes de integração | Gabriel e Pedro | Cenários funcionais e de erro registrados |
-| Reunir evidências de planejamento e versionamento | Equipe, com organização do README por Guilherme | Registros reais e links verificáveis, sem inventar quadro ou reuniões |
+| Reunir evidências de planejamento e versionamento | Equipe, com organização do README por Alex e Guilherme | Registros reais e links verificáveis, sem inventar quadro ou reuniões |
 | Preparar a apresentação oral individual | Cada integrante | Cada integrante explica sua contribuição, os diagramas e a situação do projeto |
 
 ### Registro de cada tarefa

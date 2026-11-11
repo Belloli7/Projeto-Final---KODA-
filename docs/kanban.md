@@ -20,7 +20,7 @@ Este quadro Kanban foi **organizado posteriormente, em 08/11/2026** e teve as at
 | — | — | **Integração e demonstração do catálogo** — Gabriel e Pedro · [evidência](evidencias/KODA-integracao-react-postgresql.webp) |
 | — | — | **Diagramas UML e casos de uso** — Alex e Guilherme, com revisão da equipe · [diagramas](uml/) |
 | — | — | **Requisitos e documentação do sistema** — equipe · [requisitos](requisitos.md) |
-| — | — | **README técnico** — Guilherme, com contribuições da equipe · [README](../README.md) |
+| — | — | **README técnico** — Alex e Guilherme, com contribuições da equipe · [README](../README.md) |
 | — | — | **Quadro Kanban atual e registro da organização** — equipe · [planejamento](planejamento.md) |
 
 *Sem atividade especificamente confirmada na coluna “Em andamento” na data de criação deste quadro. As tarefas pendentes poderão ser movimentadas quando a equipe informar o início e a conclusão de cada uma.*
@@ -51,7 +51,7 @@ As tarefas abaixo também foram registradas como **Issues** em 08/11/2026. As is
 | Desenvolver a interface React | Gabriel | Catálogo, busca, filtros, capas JPEG, conta, perfil, carrinho, pedidos, boleto demonstrativo, histórico e biblioteca | [frontend](../frontend%20koda/) |
 | Integrar catálogo à API e ao banco | Gabriel e Pedro | Catálogo consultando seis jogos reais | [captura](evidencias/KODA-integracao-react-postgresql.webp) |
 | Elaborar diagramas UML | Alex e Guilherme, com revisão da equipe | Cinco diagramas publicados e alinhados ao código | [arquivos UML](uml/) e [casos de uso](casos-de-uso.md) |
-| Organizar README e documentação | Guilherme e equipe | Documentação acessível e vinculada aos artefatos | [README](../README.md) e [requisitos](requisitos.md) |
+| Organizar README e documentação | Alex, Guilherme e equipe | Documentação acessível e vinculada aos artefatos | [README](../README.md) e [requisitos](requisitos.md) |
 | Consolidar artigo acadêmico | Alex e Guilherme | Texto final revisado no modelo UNOESC/ABNT | [roteiro de elaboração](artigo/roteiro-artigo.md) |
 | Preparar apresentações orais | Cada integrante | Apresentações preparadas e realizadas | [roteiro](planejamento.md#roteiro-para-apresentação-oral) |
 | Conferir a entrega integrada | Equipe | Links, arquivos e critérios finais conferidos | [matriz de avaliação](matriz-avaliacao.md) |
