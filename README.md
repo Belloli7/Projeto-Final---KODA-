@@ -473,7 +473,7 @@ A pasta [`docs/evidencias/`](docs/evidencias/) permanece dedicada a capturas e r
 
 ## Equipe
 
-| Integrante | Responsabilidades informadas pela equipe (11/11/2026) |
+| Integrante | Responsabilidades informadas pela equipe |
 |---|---|
 | Gabriel Klein | Frontend e backend |
 | Pedro Belloli | Banco de dados PostgreSQL e backend |
