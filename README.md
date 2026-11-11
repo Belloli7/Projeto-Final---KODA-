@@ -47,6 +47,8 @@ Conforme orientação da professora relatada pela equipe em **05/11/2026**, a in
 
 A **[matriz de avaliação](docs/matriz-avaliacao.md)** é o único painel atualizado de progresso dos critérios de **Programação II, Engenharia de Software I e Banco de Dados II**, incluindo o checklist final e as pendências da entrega. O README apresenta o projeto e aponta para seus materiais, sem reproduzir tabelas de status.
 
+**Capturas atuais da interface (11/11/2026):** [galeria com oito telas do KODA](docs/evidencias/koda-interface-2026-11-11/README.md) — catálogo, pedidos, carrinho, boleto e PIX demonstrativos, pagamento, biblioteca e painel ADMIN.
+
 **Documentação e comprovações:** [código e testes Java](backend/) · [documentação JavaDoc](backend/docs/javadoc/index.html) · [requisitos](docs/requisitos.md) · [UML](docs/uml/) · [scripts SQL](sql/) · [planejamento](docs/planejamento.md) · [plano de testes](docs/plano-testes.md) · [evidências de BDII](docs/evidencias/BDII/README.md) · [evidências das funcionalidades extras](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) · [captura da integração React–Java–PostgreSQL](docs/evidencias/KODA-integracao-react-postgresql.webp).
 
 As capturas demonstram resultados locais de testes da equipe; nenhuma nota docente é inferida dessas evidências.

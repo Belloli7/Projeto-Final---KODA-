@@ -1,5 +1,7 @@
 # Plano de testes e evidências — KODA
 
+**Capturas atuais da interface (11/11/2026):** [oito imagens do fluxo React/Spring Boot](evidencias/koda-interface-2026-11-11/README.md) ilustram catálogo, carrinho, pedido #54 ABERTO, boleto/PIX fictícios, pagamento #54 PAGO, biblioteca e painel ADMIN. As capturas documentam a interface; os testes de integração, autorização e persistência são descritos separadamente neste arquivo.
+
 ## Últimos resultados locais — 11/11/2026
 
 A equipe confirmou login ADMIN e CLIENTE, criação e pagamento de pedido simulado com `DB_USER=koda_api`, pedido `PAGO` no histórico e jogos adquiridos na Biblioteca. A auditoria do pagamento **15** retornou `INSERT` (`PENDENTE`) e `UPDATE` (`PENDENTE` → `APROVADO`) sob `usuario_banco=koda_api`. Uma captura mostrou o histórico com pedidos `PAGO` e `CANCELADO`; ela não demonstra cancelamento posterior de pedido já pago. A migração 15 retornou `true, true, true, false, true, true`.

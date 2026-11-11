@@ -3,13 +3,15 @@
 **Fonte:** Enunciado UNOESC, semestre **2026/02**, disciplinas **Programação II, Engenharia de Software I e Banco de Dados II**.  
 **Painel único de acompanhamento do projeto:** esta matriz é o único lugar para consultar o **progresso dos critérios das três disciplinas**. Contém os **24 critérios não orais** (Programação II: 9; Engenharia de Software I: 7; Banco de Dados II: 8), os links das implementações, testes e documentações existentes e o checklist final. O [README principal](../README.md) serve como entrada e documentação do projeto; [docs/planejamento.md](planejamento.md) detalha o método e o plano de atividades, e [docs/evidencias/](evidencias/) guarda os prints. **Não criar pastas por critério nem manter outras tabelas de progresso por disciplina.**
 
+**Evidências visuais adicionadas em 11/11/2026:** [oito capturas atuais do catálogo, carrinho, histórico, simulação de pagamentos, biblioteca e painel ADMIN](evidencias/koda-interface-2026-11-11/README.md). As capturas documentam os estados visuais e não substituem os testes Java, API e PostgreSQL.
+
 **Última revisão documental: 11/11/2026.** A revisão confrontou os requisitos com o frontend, backend, banco e diagramas e incorporou os testes locais recentes. Os critérios assinalados como concluídos representam o acompanhamento interno, não notas docentes.
 
 ## Validação integrada da implementação — 11/11/2026
 
 Foram confrontados **RF01–RF14, RNF01–RNF11 e RN01–RN13** com React, Spring Boot, PostgreSQL e cinco diagramas UML (casos de uso, sequência, atividades, estados e classes). Os diagramas de sequência e atividades cobrem deliberadamente o fluxo de compra/pagamento, não todas as funcionalidades. A equipe informou **20 testes Maven aprovados (0 falhas e 0 erros)** e JavaDoc publicado. No PostgreSQL local, confirmou permissões da migração 15 (`true, true, true, false, true, true`) e pagamento **15** auditado por `koda_api` nos eventos INSERT/UPDATE, além de login ADMIN/CLIENTE, histórico e biblioteca.
 
-**Ainda não comprovado integralmente:** novos prints no repositório, testes negativos adicionais, reexecução do verificador físico de 48 colunas após `usuario.apelido`, artigo final UNOESC/ABNT, apresentações e resultados da avaliação docente. A revisão foi estática e depende das saídas locais informadas pela equipe. A matriz reproduz os critérios documentados no projeto; a aderência final ao enunciado e modelo oficial precisa ser conferida pela equipe com os professores.
+**Ainda não comprovado integralmente:** alguns testes negativos adicionais, reexecução do verificador físico de 48 colunas após `usuario.apelido`, artigo final UNOESC/ABNT, apresentações e resultados da avaliação docente. A revisão foi estática e depende das saídas locais informadas pela equipe. A matriz reproduz os critérios documentados no projeto; a aderência final ao enunciado e modelo oficial precisa ser conferida pela equipe com os professores.
 
 ## Programação II — 9 critérios acompanhados (sem apresentação oral)
 
