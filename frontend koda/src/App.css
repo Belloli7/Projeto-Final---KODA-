@@ -590,7 +590,7 @@ button:disabled { opacity: .52; cursor: not-allowed; }
 }
 
 
-/* PIX academico: QR ornamental que nao codifica chave ou cobranca real. */
+/* PIX academico: confirmacao manual sem QR ou cobranca real. */
 .acoes-pedido { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .btn-perigo { border-color: #87455d; color: #ffb7c7; }
 .btn-perigo:hover, .btn-perigo:focus-visible { background: #4a2637; border-color: #e986a6; color: #fff; }
