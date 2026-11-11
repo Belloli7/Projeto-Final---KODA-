@@ -22,11 +22,11 @@ bash scripts/restore.sh backups/arquivo.dump
 
 **Risco:** o restore usa `--clean --if-exists`, removendo objetos existentes do banco de destino. Não executar em banco com dados importantes. Validar integridade com contagens e consultas de relatório após a restauração.
 
-## Execução local informada pela equipe — 20/10/2026
+## Nossa execução local — 20/10/2026
 
-A equipe realizou backup **Custom** do banco original `koda` pelo DBeaver (via `pg_dump`) e restaurou o arquivo em um **banco separado `koda_restauracao`** (via `pg_restore`). A conclusão de restauração foi informada às **15:55:46 (GMT-03:00)**.
+Realizamos backup **Custom** do banco original `koda` pelo DBeaver (via `pg_dump`) e restaurou o arquivo em um **banco separado `koda_restauracao`** (via `pg_restore`). Registramos a conclusão da restauração às **15:55:46 (GMT-03:00)**.
 
-Foram conferidos no banco restaurado: **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**. Os testes foram executados pela equipe, não pelo assistente.
+Foram conferidos no banco restaurado: **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**. Esses resultados correspondem aos testes que realizamos no nosso ambiente local.
 
 **Ainda pendente:** revisar o log completo do `pg_restore` para possíveis avisos e preservar capturas e evidências para a apresentação. Não enviar o arquivo de backup ao GitHub; o dump de um único banco também não inclui senhas e roles globais do cluster PostgreSQL.
 
