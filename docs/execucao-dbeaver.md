@@ -94,7 +94,7 @@ Executamos individualmente as Stored Procedures `sp_confirmar_pagamento(bigint)`
 
 - `sp_confirmar_pagamento`: valida situação e valores do pedido/pagamento; aprova o pagamento e atualiza o pedido para pago.
 - `sp_cancelar_pedido`: permite cancelar somente pedidos abertos e cancela pagamentos pendentes vinculados.
-- As consultas `to_regprocedure(...)` e `information_schema.routines` estão incluídas no [script 06](../sql/06_procedures.sql), que contém o código informado como funcional por nós.
+- As consultas `to_regprocedure(...)` e `information_schema.routines` estão incluídas no [script 06](../sql/06_procedures.sql), que contém o código validado em nossos testes locais.
 
 **Atualização 20/10/2026:** validamos `CALL sp_confirmar_pagamento(1)` (pedido PAGO, pagamento APROVADO e biblioteca liberada) e `CALL sp_cancelar_pedido(2)` (pedido e pagamento CANCELADOS). Na sequência, também registramos testes de erro, duplicidade e privilégios em sessões reais, descritos no [plano de testes](plano-testes.md).
 
@@ -140,7 +140,7 @@ Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drif
 
 Realizamos a exportação pelo assistente **Dump do PostgreSQL** do DBeaver, com opção de **backup completo** e formato **Custom**. Captura do log mostrou as nove tabelas exportadas e `Tarefa 'Dump do PostgreSQL' completa` às **15:38:15 (GMT-03:00)**.
 
-**Atualização:** arquivo `C:\\Users\\USUARIO\\dump-koda-202610201538.backup` encontrado por nós no Windows. O banco `koda_restauracao` foi criado como destino separado. A restauração foi iniciada nele com formato **Custom**, sem `DROP` e sem `CREATE DATABASE`. O print da conclusão mostra `pg_restore` criando ACLs e **"Tarefa 'Restauração do PostgreSQL' completa" às 15:55:46 (GMT-03:00)**.
+**Atualização:** localizamos o arquivo `C:\\Users\\USUARIO\\dump-koda-202610201538.backup` no Windows. O banco `koda_restauracao` foi criado como destino separado. A restauração foi iniciada nele com formato **Custom**, sem `DROP` e sem `CREATE DATABASE`. O print da conclusão mostra `pg_restore` criando ACLs e **"Tarefa 'Restauração do PostgreSQL' completa" às 15:55:46 (GMT-03:00)**.
 
 **Dados e objetos restaurados validados:** executamos consultas no `koda_restauracao` e confirmamos `current_database()` com esse nome, **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**. Essas verificações sustentam o teste acadêmico de backup/restore. **Pendente:** revisar o log completo para eventuais avisos/erros; as consultas confirmam presença dos objetos, não execução funcional das procedures no banco restaurado.
 
