@@ -17,7 +17,7 @@
 1. O cliente envia `POST /api/pedidos` com os IDs dos jogos selecionados.
 2. O backend verifica a autenticação e valida os jogos, incluindo duplicidades e disponibilidade.
 3. Para dados válidos, o PostgreSQL cria pedido `ABERTO`, registra os itens e atualiza o total; o backend retorna HTTP 201. Dados inválidos produzem resposta HTTP 400.
-4. Posteriormente, no React, o cliente pode visualizar/imprimir um **boleto fictício ou tela de PIX simulado sem QR Code** e clicar no respectivo botão de confirmação simulada. Somente essa ação envia `POST /api/pedidos/{pedidoId}/pagamento`.
+4. Posteriormente, no React, o cliente pode visualizar/imprimir um **boleto fictício ou PIX com QR Code decorativo não escaneável** e clicar no respectivo botão de confirmação simulada. Somente essa ação envia `POST /api/pedidos/{pedidoId}/pagamento`.
 5. O backend confere o titular do pedido e seu estado `ABERTO`.
 6. O banco cria o pagamento `PENDENTE`, registra o evento de auditoria e executa `sp_confirmar_pagamento`.
 7. Se estados, itens e valores estiverem válidos, o pagamento se torna `APROVADO`, o pedido se torna `PAGO` e as triggers registram auditoria e liberam os jogos na biblioteca. O backend responde HTTP 200.
