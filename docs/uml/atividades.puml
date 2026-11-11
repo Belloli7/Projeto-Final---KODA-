@@ -56,7 +56,7 @@ endif
 stop
 
 note right
-  O React cria pedidos e exibe boletos.
+  React: pedido, boleto e PIX visual.
   A API valida as operacoes de compra
   e pagamento em chamadas separadas.
 end note
