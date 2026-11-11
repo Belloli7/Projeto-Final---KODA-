@@ -63,6 +63,7 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 | RN10 | Excluir um jogo do catálogo é uma desativação lógica (`jogo.ativo = FALSE`), preservando itens de pedidos e bibliotecas. |
 | RN11 | O PIX é exclusivamente demonstrativo: exibe QR Code ornamental não escaneável, sem chave PIX, código de cobrança, confirmação financeira ou integração bancária. |
 | RN12 | O cadastro pela interface cria sempre uma conta CLIENTE. O perfil ADMIN deve ser atribuído por responsável autorizado no PostgreSQL, apenas a uma conta de teste sob seu controle; o usuário deve sair e entrar novamente para receber JWT com o novo perfil. |
+| RN13 | O cadastro de jogos pelo ADMIN exige preço entre R$ 0,01 e R$ 99.999.999,99, com até duas casas decimais, para impedir pedidos de valor zero que não possam ser pagos pelo fluxo simulado atual. A API valida essa regra independentemente do navegador. |
 
 ## 5. Correspondência entre requisitos e frontend (10/11/2026)
 
@@ -89,7 +90,7 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 
 **Cancelamento:** o botão aparece apenas nos pedidos `ABERTO`. A API valida que o pedido pertence ao titular JWT, executa `sp_cancelar_pedido` e mantém `PAGO` intocável. Não há estorno bancário.
 
-**Administração:** o formulário usa categorias já cadastradas, URL HTTPS opcional ou arquivo local existente e preço validado no Java; a exclusão é lógica. O perfil ADMIN é verificado pelo Spring Security. A instalação com papel `koda_api` requer `sql/13_admin_catalogo.sql` além das permissões existentes. Para conferir o painel, a conta de teste precisa ter `usuario.perfil = 'ADMIN'` no banco `koda`; o cadastro público gera somente `CLIENTE`. A alteração autorizada de perfil no banco requer novo login para emitir outro JWT; o formulário do site não promove contas.
+**Administração:** o formulário usa categorias já cadastradas, URL HTTPS opcional ou arquivo local existente e preço validado no Java (**mínimo R$ 0,01 e máximo R$ 99.999.999,99, até duas casas decimais**); a exclusão é lógica. O perfil ADMIN é verificado pelo Spring Security. A instalação com papel `koda_api` requer `sql/13_admin_catalogo.sql` além das permissões existentes. Para conferir o painel, a conta de teste precisa ter `usuario.perfil = 'ADMIN'` no banco `koda`; o cadastro público gera somente `CLIENTE`. A alteração autorizada de perfil no banco requer novo login para emitir outro JWT; o formulário do site não promove contas.
 
 **Segurança:** o frontend não cria permissões por conta própria; as requisições protegidas usam JWT e as autorizações são aplicadas no Spring Security. O pagamento é exclusivamente simulado, sem dados de cartão. Relatórios gerenciais, auditoria e backup não foram expostos como endpoints públicos.
 
