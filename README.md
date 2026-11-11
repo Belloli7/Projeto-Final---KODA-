@@ -295,13 +295,14 @@ psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/11_apelido_usuario.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/12_capas_descricoes_jogos.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/13_admin_catalogo.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/14_auditoria_privilegios.sql
+psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/15_permissoes_api_pedidos.sql
 ```
 
 </details>
 
 **Usando DBeaver:** a equipe pode executar cada script pelo cliente SQL. Consulte o [guia com instruções de execução](docs/execucao-dbeaver.md), com atenção ao banco selecionado e ao uso de `Alt+X` / `Ctrl+Enter`.
 
-**Permissões:** `07_permissoes.sql` exige privilégios para criar usuários e grupos. As senhas de `koda_leitor`, `koda_api` e `koda_auditor` devem ser configuradas localmente por um administrador com `\password nome_do_usuario` no **psql**; este comando não é SQL para DBeaver. Não publique senhas no Git.
+**Permissões:** ao conectar como `koda_api`, o backend precisa de `UPDATE (valor_total)` em `pedido`. Em bancos ja existentes, execute somente [a migracao 15](sql/15_permissoes_api_pedidos.sql) como administrador no banco `koda`; ela nao libera UPDATE de status. `07_permissoes.sql` exige privilégios para criar usuários e grupos. As senhas de `koda_leitor`, `koda_api` e `koda_auditor` devem ser configuradas localmente por um administrador com `\password nome_do_usuario` no **psql**; este comando não é SQL para DBeaver. Não publique senhas no Git.
 
 Para conferir o modelo sem alterá-lo, use [10_validar_modelo.sql](sql/10_validar_modelo.sql), conectado ao banco `koda`. O [plano de testes](docs/plano-testes.md) registra os resultados de validação local.
 
@@ -387,6 +388,7 @@ Há scripts de apoio em [`scripts/`](scripts/), e a equipe também documentou ex
 | [`12_capas_descricoes_jogos.sql`](sql/12_capas_descricoes_jogos.sql) | Atualizar descrições e caminhos das seis capas no PostgreSQL |
 | [`13_admin_catalogo.sql`](sql/13_admin_catalogo.sql) | Autorizar cadastro/desativação de jogos pelo ADMIN |
 | [`14_auditoria_privilegios.sql`](sql/14_auditoria_privilegios.sql) | Proteger a trigger de auditoria sem conceder INSERT direto à API |
+| [`15_permissoes_api_pedidos.sql`](sql/15_permissoes_api_pedidos.sql) | Permitir que a API atualize apenas `pedido.valor_total` ao criar pedidos |
 
 </details>
 

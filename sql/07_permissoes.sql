@@ -163,6 +163,10 @@ GRANT INSERT
 ON usuario, pedido, item_pedido, pagamento
 TO koda_operacao;
 
+-- PedidoRepository atualiza o total depois de inserir os itens.
+-- Nao concede UPDATE de status nem de outros campos de pedido.
+GRANT UPDATE (valor_total) ON pedido TO koda_operacao;
+
 GRANT UPDATE (nome, email, senha_hash, apelido)
 ON usuario
 TO koda_operacao;
@@ -184,11 +188,8 @@ SELECT
         'INSERT'
     ) AS criar_pedidos,
 
-    has_table_privilege(
-        'koda_api',
-        'public.pedido',
-        'UPDATE'
-    ) AS alterar_pedidos_diretamente;
+    has_column_privilege('koda_api', 'public.pedido', 'valor_total', 'UPDATE') AS atualizar_valor_total,
+    has_column_privilege('koda_api', 'public.pedido', 'status', 'UPDATE') AS alterar_status_diretamente;
 
 -- 7. Conceder acesso as views e auditoria.
 GRANT USAGE ON SCHEMA public

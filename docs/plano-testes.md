@@ -1,5 +1,11 @@
 # Plano de testes e evidências — KODA
 
+## Correcao de permissao no fluxo de criacao de pedidos — 11/11/2026
+
+Revisao do codigo: `PedidoRepository.atualizarTotal()` faz `UPDATE pedido.valor_total` apos inserir itens; a politica `07_permissoes.sql` antiga nao concedia UPDATE dessa coluna para `koda_api`. Corrigidos os grants de novas instalacoes e criada a migracao [15_permissoes_api_pedidos.sql](../sql/15_permissoes_api_pedidos.sql) para o banco existente. O script 05 teve sua abertura `AS $` da funcao de auditoria corrigida para novas instalacoes, sem necessidade de reexecutar triggers no banco existente.
+
+**Pendente:** executar a migracao 15 no PostgreSQL local e validar com `DB_USER=koda_api` no Eclipse; conferir pedido criado, pagamento simulado, biblioteca e auditoria. Nao houve execucao remota de testes locais ou alteracao de dados pelo assistente.
+
 ## Diagnóstico da trigger de auditoria — 11/11/2026
 
 Captura recebida do DBeaver: `has_table_privilege('koda_api', 'public.auditoria_pagamento', 'INSERT') = false`. A conta da API não deve receber escrita direta na auditoria; a função anterior, sem `SECURITY DEFINER`, poderia falhar ao registrar eventos quando o backend se conectasse como `koda_api`. Publicado o script de migração [`14_auditoria_privilegios.sql`](../sql/14_auditoria_privilegios.sql) com definição segura da função. **Pendente:** execução real da migração pela equipe e teste de pagamento simulado com a conexão `koda_api`. O assistente não executou alterações no banco local.

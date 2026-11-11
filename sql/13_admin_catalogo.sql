@@ -15,12 +15,13 @@ GRANT INSERT, UPDATE (ativo) ON TABLE public.jogo TO koda_operacao;
 GRANT INSERT ON TABLE public.jogo_categoria TO koda_operacao;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO koda_operacao;
 
--- Consulta de conferência (a API nao recebe UPDATE direto de pedidos).
+-- Conferencia do acesso ao catalogo e do UPDATE restrito a valor_total do pedido.
 SELECT
     has_table_privilege('koda_api', 'public.jogo', 'INSERT') AS pode_inserir_jogos,
     has_column_privilege('koda_api', 'public.jogo', 'ativo', 'UPDATE') AS pode_desativar_jogos,
     has_table_privilege('koda_api', 'public.jogo_categoria', 'INSERT') AS pode_vincular_categoria,
-    has_table_privilege('koda_api', 'public.pedido', 'UPDATE') AS pode_alterar_pedido_diretamente;
+    has_column_privilege('koda_api', 'public.pedido', 'valor_total', 'UPDATE') AS pode_atualizar_total_pedido,
+    has_column_privilege('koda_api', 'public.pedido', 'status', 'UPDATE') AS pode_alterar_status_pedido;
 
 -- Para testar a area ADMIN, promover apenas uma conta de teste propria e
 -- autorizada com credenciais de administrador do banco. Nao versionar emails

@@ -1,5 +1,9 @@
 # Segurança e política de acesso inicial
 
+## Atualizacao de pedidos com koda_api — 11/11/2026
+
+O backend executa INSERT em `pedido` e `item_pedido` e depois `UPDATE pedido SET valor_total = ...`. A politica original concedia INSERT, mas nao UPDATE em `pedido.valor_total`, causando falha na criacao de pedidos ao usar `DB_USER=koda_api`. O script de instalacao `07_permissoes.sql` foi corrigido. Para **bancos existentes**, executar [15_permissoes_api_pedidos.sql](../sql/15_permissoes_api_pedidos.sql) como administrador no banco `koda`. Apenas `UPDATE (valor_total)` e concedido ao grupo `koda_operacao`, sem UPDATE direto em `pedido.status`. A migracao nao altera dados e pode ser repetida. A publicacao no GitHub nao altera o banco local; o teste integrado continua pendente.
+
 Arquivos: [07_permissoes.sql](../sql/07_permissoes.sql), [05_triggers.sql](../sql/05_triggers.sql) e [14_auditoria_privilegios.sql](../sql/14_auditoria_privilegios.sql).
 
 - **koda_consulta / koda_leitor:** SELECT em catálogo.

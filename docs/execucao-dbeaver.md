@@ -53,6 +53,18 @@ ORDER BY table_name;
 
 Resultado relatado pela equipe: criação das três views com êxito no DBeaver. A verificação de conteúdo dos relatórios com pedidos pagos **ainda não foi executada**.
 
+## Criar pedidos com DB_USER=koda_api (11/11/2026)
+
+Para o backend completar a criacao de pedidos, execute a migracao especifica de permissoes:
+
+1. Atualize o projeto com `git pull origin main`.
+2. Abra o DBeaver com a conexao **postgres** no banco **koda** e confira `SELECT current_database(), current_user;`.
+3. Abra [15_permissoes_api_pedidos.sql](../sql/15_permissoes_api_pedidos.sql) e execute **todo o arquivo com Alt+X**. Confirme a transacao, se necessario.
+4. Confira: `criar_pedido=true`, `criar_item=true`, `atualizar_valor_total=true`, `alterar_status_diretamente=false`, `criar_pagamento=true` e `confirmar_pagamento=true`.
+5. Mantenha no Eclipse **DB_USER=koda_api** e a senha dessa conta, reinicie o backend uma vez e teste pedido/pagamento simulados com conta CLIENTE.
+
+A migracao so concede UPDATE na coluna `pedido.valor_total` e nao modifica os pedidos existentes. Nao execute scripts de recriacao de tabelas para esta correcao.
+
 ## Corrigir a auditoria em banco existente (11/11/2026)
 
 A equipe mostrou que `koda_api` não possui `INSERT` direto em `auditoria_pagamento`, o que é desejável. Para evitar falha da antiga trigger ao executar como essa conta:
