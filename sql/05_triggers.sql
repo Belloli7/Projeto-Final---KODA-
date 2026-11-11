@@ -5,12 +5,16 @@
 -- Os DROP TRIGGER IF EXISTS permitem executar este script novamente sem erro de duplicidade.
 
 -- TRIGGER 1: historico de INSERT/UPDATE do pagamento.
-CREATE OR REPLACE FUNCTION fn_auditar_pagamento()
+-- SECURITY DEFINER + search_path restrito: a API nao recebe INSERT na auditoria.
+-- Em base ja instalada, executar somente sql/14_auditoria_privilegios.sql.
+CREATE OR REPLACE FUNCTION public.fn_auditar_pagamento()
 RETURNS TRIGGER
 LANGUAGE plpgsql
-AS $$
+SECURITY DEFINER
+SET search_path = pg_catalog, pg_temp
+AS $
 BEGIN
-    INSERT INTO auditoria_pagamento
+    INSERT INTO public.auditoria_pagamento
         (pagamento_id, operacao,
          status_anterior, status_novo, usuario_banco)
     VALUES
@@ -32,7 +36,10 @@ CREATE TRIGGER tg_auditar_pagamento
 AFTER INSERT OR UPDATE OF status
 ON pagamento
 FOR EACH ROW
-EXECUTE FUNCTION fn_auditar_pagamento();
+EXECUTE FUNCTION public.fn_auditar_pagamento();
+
+-- Acesso direto revogado: apenas a trigger registra auditoria com seu dono confiavel.
+REVOKE ALL ON FUNCTION public.fn_auditar_pagamento() FROM PUBLIC;
 
 -- Conferir a primeira trigger.
 SELECT
