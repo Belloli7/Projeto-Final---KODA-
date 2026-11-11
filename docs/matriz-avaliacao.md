@@ -15,7 +15,7 @@ Foram confrontados **RF01–RF14, RNF01–RNF11 e RN01–RN13** com React, Sprin
 
 ## Programação II — 9 critérios acompanhados (sem apresentação oral)
 
-**Atualização de 08/11/2026:** os 7 dos 7 critérios técnicos (1–7) estão registrados como concluídos e entregues pela equipe; a aprovação e a nota pertencem à avaliação da professora. Recebemos a orientação de que a **professora considera aceitável uma interface simples, priorizando o backend**. O catálogo React já apresenta seis jogos reais do PostgreSQL, com [captura e capas](evidencias/koda_1200_20.webp), e também foi aberto pela porta 8080 após o preparo para Eclipse. No entanto, **RF09 continua a verificação de acesso ADMIN e RF10 continua a representar relatórios SQL**; foi adicionada uma extensão RF14 de cadastro/desativação lógica de jogos no painel ADMIN, com funcionamento básico de adicionar/remover posteriormente confirmado em nossos testes locais, ainda sem capturas ou logs anexados. A classificação acadêmica cabe à professora.
+**Atualização de 08/11/2026:** os 7 dos 7 critérios técnicos (1–7) estão registrados como concluídos e entregues por nós; a aprovação e a nota pertencem à avaliação da professora. Recebemos a orientação de que a **professora considera aceitável uma interface simples, priorizando o backend**. O catálogo React já apresenta seis jogos reais do PostgreSQL, com [captura e capas](evidencias/koda_1200_20.webp), e também foi aberto pela porta 8080 após o preparo para Eclipse. No entanto, **RF09 continua a verificação de acesso ADMIN e RF10 continua a representar relatórios SQL**; foi adicionada uma extensão RF14 de cadastro/desativação lógica de jogos no painel ADMIN, com funcionamento básico de adicionar/remover posteriormente confirmado em nossos testes locais, ainda sem capturas ou logs anexados. A classificação acadêmica cabe à professora.
 
 | Nº | Peso | Critério oficial | Implementação e evidência no GitHub | Status |
 |:--:|:--:|---|---|:--:|
@@ -26,8 +26,8 @@ Foram confrontados **RF01–RF14, RNF01–RNF11 e RN01–RN13** com React, Sprin
 | 5 | 1,0 | Persistência dos dados | [Spring JDBC e repositórios](../backend/src/main/java/br/edu/unoesc/koda/repository/), [SQL](../sql/), [testes BDII](evidencias/BDII/README.md) e [capturas de pedido/biblioteca](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) demonstram leitura e escrita no PostgreSQL | ✅ Concluído no acompanhamento |
 | 6 | 1,0 | Acréscimo de outros recursos/funcionalidades | [JWT, CLIENTE/ADMIN, BCrypt, pagamento simulado e biblioteca](programacao-ii-criterios-4-e-6.md) · [10 capturas PNG publicadas](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) | ✅ Concluído e evidenciado |
 | 7 | 1,0 | Versionamento do código utilizando GitHub | [Histórico de commits da main](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) | ✅ Concluído no acompanhamento da equipe |
-| 9 | 1,0 | Autoavaliação (**individual**) | Obrigação individual do enunciado; **não acompanhada nesta etapa**, por decisão da equipe | — Temporariamente desconsiderado |
-| 10 | 1,0 | Média da avaliação dos colegas (**individual**) | Obrigação individual do enunciado; **não acompanhada nesta etapa**, por decisão da equipe | — Temporariamente desconsiderado |
+| 9 | 1,0 | Autoavaliação (**individual**) | Obrigação individual do enunciado; **não acompanhada nesta etapa**, por decisão do grupo | — Temporariamente desconsiderado |
+| 10 | 1,0 | Média da avaliação dos colegas (**individual**) | Obrigação individual do enunciado; **não acompanhada nesta etapa**, por decisão do grupo | — Temporariamente desconsiderado |
 
 **Critério 8 — apresentação oral (1,0; individual):** exigência oficial ainda pendente, acompanhada separadamente dos nove itens acima. Os critérios 9 e 10 permanecem no enunciado original; apenas foram retirados do checklist operacional temporariamente. A conclusão técnica dos critérios 2–7 não elimina a necessidade de apresentação e integração do projeto.
 
@@ -39,12 +39,12 @@ Foram confrontados **RF01–RF14, RNF01–RNF11 e RN01–RN13** com React, Sprin
 
 | Nº | Peso | Critério oficial | Onde demonstrar / tarefa | Status |
 |:--:|:--:|---|---|:--:|
-| 1 | 1,0 | Modelos de casos de uso conforme requisitos | [Casos de uso UC01–UC14](casos-de-uso.md), [fonte PlantUML](uml/casos-de-uso.puml), [diagrama SVG](imagens/casos-de-uso-koda.svg), rastreabilidade RF01–RF14 e cinco atores (12 originais + 2 extensões); artefato produzido e conferido pela equipe | ✅ Diagrama e documentação concluídos; avaliação docente pendente |
+| 1 | 1,0 | Modelos de casos de uso conforme requisitos | [Casos de uso UC01–UC14](casos-de-uso.md), [fonte PlantUML](uml/casos-de-uso.puml), [diagrama SVG](imagens/casos-de-uso-koda.svg), rastreabilidade RF01–RF14 e cinco atores (12 originais + 2 extensões); artefato que produzimos e conferimos | ✅ Diagrama e documentação concluídos; avaliação docente pendente |
 | 2 | 1,0 | Diagramas de sequência | [SVG](imagens/koda-diagrama-de-sequencia.svg), [PlantUML](uml/sequencia.puml) e [documentação](diagrama-sequencia.md) do fluxo real de criação de pedido e posterior pagamento via API, com alternativas de sucesso/falha | ✅ SVG e PlantUML atualizados conforme controllers e serviços |
 | 3 | 1,0 | Diagramas de atividades | [SVG](imagens/koda-diagrama-de-atividades.svg), [PlantUML](uml/atividades.puml) e [descrição](diagrama-atividades.md): fluxo da API em duas requisições, com raias e caminhos de sucesso/erro | ✅ SVG e PlantUML atualizados conforme backend |
 | 4 | 1,0 | Diagramas de estado | [SVG atualizado](imagens/koda-diagrama-de-estados.svg), [PlantUML atualizado](uml/estados.puml), [documentação](diagrama-estados.md) e vínculo com procedures e regras RN03–RN07; `ABERTO` já contém itens registrados | ✅ Diagrama revisto conforme código; avaliação docente pendente |
 | 5 | 1,0 | Diagrama de classes | [SVG atualizado](imagens/koda-diagrama-de-classes.svg), [PlantUML atualizado](uml/classes.puml) e [documentação revisada](diagrama-classes.md): modelo Java real, operações ADMIN de jogos, cancelamento de pedidos, pagamento fictício e Biblioteca por serviço/repositório | ✅ Diagrama atualizado conforme o código |
-| 6 | 1,5 | **Metodologia de planejamento de atividades** | [Kanban visual no GitHub Projects](https://github.com/users/Belloli7/projects/1/views/1), [Kanban documentado](kanban.md), [divisão de responsabilidades](planejamento.md) e [commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/). Organização via WhatsApp informada pela equipe; 5 cartões concluídos e 3 tarefas futuras a acompanhar | ✅ Kanban visual e metodologia documentados; avaliação docente pendente |
+| 6 | 1,5 | **Metodologia de planejamento de atividades** | [Kanban visual no GitHub Projects](https://github.com/users/Belloli7/projects/1/views/1), [Kanban documentado](kanban.md), [divisão de responsabilidades](planejamento.md) e [commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/). Nossa organização via WhatsApp; 5 cartões concluídos e 3 tarefas futuras a acompanhar | ✅ Kanban visual e metodologia documentados; avaliação docente pendente |
 | 7 | 1,0 | Versionamento Git e GitHub | [Histórico de commits da branch main](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/), com arquivos de código e documentação versionados | ✅ Versionamento comprovado no repositório; sem atribuir participação individual |
 
 **Apresentação oral:** o enunciado também prevê 1,0 ponto individual para Engenharia de Software I. Preparação e roteiro constam em [planejamento](planejamento.md); a apresentação ainda deve ser realizada. Os oito itens de ESI listados no enunciado somam 8,5 pontos; confirmar com a professora como se compõe a nota total. Este item permanece fora dos 24 critérios técnicos/documentais contados nesta matriz.
@@ -72,7 +72,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 
 | Item obrigatório | Arquivo associado | O que falta |
 |---|---|---|
-| Telas do sistema | [Frontend KODA](../frontend%20koda/), [requisitos e mapeamento de telas](requisitos.md), [captura histórica do catálogo](evidencias/KODA-integracao-react-postgresql.webp) | React atual tem conta, carrinho, boleto simulado, pedidos e biblioteca; a equipe relatou teste local. A captura de 03/11 é anterior à ampliação; novas evidências visuais podem ser incluídas se exigidas na entrega |
+| Telas do sistema | [Frontend KODA](../frontend%20koda/), [requisitos e mapeamento de telas](requisitos.md), [captura histórica do catálogo](evidencias/KODA-integracao-react-postgresql.webp) | React atual tem conta, carrinho, boleto simulado, pedidos e biblioteca; registramos testes locais. A captura de 03/11 é anterior à ampliação; novas evidências visuais podem ser incluídas se exigidas na entrega |
 | Scripts de criação do banco | [SQL](../sql/) | Testes locais realizados; consolidar registros/prints para a entrega |
 | Diagrama do modelo relacional | [Modelo](modelo-relacional.md) | Conferência estática e 9 testes físicos detalhados concluídos; apreciação docente pendente |
 | Diagramas UML | [UML](uml/) | Revisar equivalência com requisitos e código |
@@ -82,7 +82,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 | Conclusões do projeto | [Roteiro de artigo](artigo/roteiro-artigo.md) | Redigir após implementação e resultados |
 
 **Pendente:** aplicar o modelo de artigo oficial da trilha UNOESC e confirmar sua conformidade ABNT.  
-**Observação:** pesos originais dos critérios acompanhados, sem redistribuição. O critério de apresentação oral foi omitido deste acompanhamento por solicitação da equipe; as exigências oficiais permanecem conforme o enunciado e devem ser confirmadas com os professores.
+**Observação:** pesos originais dos critérios acompanhados, sem redistribuição. O critério de apresentação oral foi omitido deste acompanhamento por decisão do grupo; as exigências oficiais permanecem conforme o enunciado e devem ser confirmadas com os professores.
 
 ## Checklist final de validação — revisado em 11/11/2026
 
@@ -97,10 +97,10 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 - [x] **Critério 6 — Funcionalidades extras:** JWT, CLIENTE/ADMIN, BCrypt, pagamento e biblioteca documentados com [10 evidências PNG](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) publicadas.
 - [x] **Critério 7 — Versionamento:** código e documentação versionados no GitHub; histórico de commits acessível.
 - [x] **Integração do catálogo demonstrada:** catálogo React exibiu seis jogos reais do PostgreSQL via Spring Boot na porta 8080; [captura publicada](evidencias/KODA-integracao-react-postgresql.webp) em 03/11/2026.
-- [x] **Critério 1 — Implementação do projeto proposto:** projeto desenvolvido e entregue pela equipe, com backend Java, PostgreSQL e catálogo React integrado. A avaliação da professora determinará a nota, não a conclusão da implementação. [Requisitos entregues](requisitos.md).
+- [x] **Critério 1 — Implementação do projeto proposto:** projeto que desenvolvemos e entregamos, com backend Java, PostgreSQL e catálogo React integrado. A avaliação da professora determinará a nota, não a conclusão da implementação. [Requisitos entregues](requisitos.md).
 - [ ] **Critério 8 — Apresentação oral individual:** preparar e realizar quando solicitado pela professora.
 
-**Critérios 9 e 10 de Programação II:** temporariamente desconsiderados neste checklist, a pedido da equipe; seguem como obrigações individuais do enunciado oficial. Registramos uma nova execução local Maven com 20 testes aprovados em 11/11/2026. Os resultados se baseiam nos arquivos publicados e nas saídas obtidas durante nossos testes locais.
+**Critérios 9 e 10 de Programação II:** temporariamente desconsiderados neste checklist, por decisão do grupo; seguem como obrigações individuais do enunciado oficial. Registramos uma nova execução local Maven com 20 testes aprovados em 11/11/2026. Os resultados se baseiam nos arquivos publicados e nas saídas obtidas durante nossos testes locais.
 
 ### Banco de Dados II — oito critérios técnicos concluídos
 
@@ -125,4 +125,4 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 - [ ] Preparar o artigo no modelo UNOESC/ABNT, com telas, scripts, diagramas, dicionário de dados, modelo de negócio e conclusões.
 - [ ] Realizar as apresentações orais exigidas no enunciado, conforme orientação dos professores.
 
-**Limites do checklist:** este checklist faz parte exclusivamente da matriz central de progresso. Os itens assinalados como concluídos se baseiam em artefatos e registros de testes da equipe, não em uma nova execução independente. A integração **do catálogo** foi demonstrada localmente e registrada em captura. Os 7 critérios técnicos de Programação II, os 7 critérios acompanhados de Engenharia de Software I e os 8 de Banco de Dados II estão concluídos no acompanhamento da equipe; a atribuição de notas, as apresentações e as avaliações individuais permanecem sob responsabilidade dos professores e estudantes. Para a entrega integrada, o artigo acadêmico permanece pendente; o Kanban e a metodologia foram documentados, sujeitos à avaliação docente.
+**Limites do checklist:** este checklist faz parte exclusivamente da matriz central de progresso. Os itens assinalados como concluídos se baseiam em artefatos e registros dos nossos testes, não em uma nova execução independente. A integração **do catálogo** foi demonstrada localmente e registrada em captura. Os 7 critérios técnicos de Programação II, os 7 critérios acompanhados de Engenharia de Software I e os 8 de Banco de Dados II estão concluídos no acompanhamento da equipe; a atribuição de notas, as apresentações e as avaliações individuais permanecem sob responsabilidade dos professores e estudantes. Para a entrega integrada, o artigo acadêmico permanece pendente; o Kanban e a metodologia foram documentados, sujeitos à avaliação docente.

@@ -15,10 +15,10 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 
 | Ordem | Arquivo | O que faz | Situação dos nossos testes |
 |---|---|---|---|
-| 00 | [00_criar_banco.sql](../sql/00_criar_banco.sql) | Cria database `koda` (executar no database `postgres`) | ✅ Equipe informou criação |
+| 00 | [00_criar_banco.sql](../sql/00_criar_banco.sql) | Cria database `koda` (executar no database `postgres`) | ✅ Registramos a criação |
 | 01 | [01_tabelas.sql](../sql/01_tabelas.sql) | Cria as 9 tabelas e constraints | ✅ Consulta mostrou 9 tabelas, segundo execução local |
-| 02 | [02_indices.sql](../sql/02_indices.sql) | Cria índices adicionais | ✅ Equipe informou sucesso |
-| 03 | [03_dados_exemplo.sql](../sql/03_dados_exemplo.sql) | Insere 6 jogos fictícios, categorias e vínculos | ✅ Equipe informou 6 jogos, 6 categorias e 7 vínculos exibidos no DBeaver |
+| 02 | [02_indices.sql](../sql/02_indices.sql) | Cria índices adicionais | ✅ Registramos a execução bem-sucedida |
+| 03 | [03_dados_exemplo.sql](../sql/03_dados_exemplo.sql) | Insere 6 jogos fictícios, categorias e vínculos | ✅ Conferimos 6 jogos, 6 categorias e 7 vínculos no DBeaver |
 | 04 | [04_views.sql](../sql/04_views.sql) | Cria views de relatórios | ✅ Equipe confirmou que as 3 views foram criadas no DBeaver |
 | 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ✅ Equipe confirmou as duas funções e as duas triggers no DBeaver; falta testar comportamento |
 | 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ✅ Equipe confirmou a criação das 2 procedures; testes funcionais pendentes |
