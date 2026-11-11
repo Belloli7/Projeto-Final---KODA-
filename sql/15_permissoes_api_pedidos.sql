@@ -31,5 +31,7 @@ SELECT
     has_table_privilege('koda_api', 'public.pagamento', 'INSERT') AS criar_pagamento,
     has_function_privilege('koda_api', 'public.sp_confirmar_pagamento(bigint)', 'EXECUTE') AS confirmar_pagamento;
 
--- Teste real pendente: conta CLIENTE cria pedido, confirma pagamento
--- simulado e verifica biblioteca e auditoria (usuario_banco=koda_api).
+-- Teste integrado realizado em 11/11/2026: conta CLIENTE criou e pagou
+-- pedido simulado com koda_api; conferidos historico, biblioteca e auditoria
+-- INSERT/UPDATE do pagamento 15 com usuario_banco=koda_api.
+-- Consulte docs/plano-testes.md; este script nao executa a compra.

@@ -1,11 +1,13 @@
 -- KODA | 06_procedures.sql
 -- Duas Stored Procedures exigidas em Banco de Dados II (PostgreSQL).
--- Codigo de criacao e consultas de conferencia confirmados pela equipe no DBeaver.
+-- Codigo de criacao e consultas de conferencia confirmados no DBeaver.
 -- Execute uma procedure inteira por vez (incluindo $$;) ou use Alt+X no arquivo inteiro.
--- Criacao e testes com pedidos ficticios ja registrados pela equipe no DBeaver.
+-- Criacao e testes com pedidos ficticios registrados no DBeaver.
 -- Os cenarios documentados incluem confirmacao, cancelamento e recusas esperadas.
 -- Ver: docs/plano-testes.md e docs/evidencias/BDII/README.md.
--- Nao houve nova execucao de testes nesta revisao documental (05/11/2026).
+-- Historico: confirmacao, cancelamento e rejeicoes testados em 20/10/2026.
+-- O fluxo de pagamento foi novamente validado com koda_api em 11/11/2026.
+-- Consulte docs/plano-testes.md para distinguir os cenarios e as evidencias.
 
 -- PROCEDURE 1: confirmar pagamento de pedido aberto, com itens e valores corretos.
 CREATE OR REPLACE PROCEDURE sp_confirmar_pagamento(
