@@ -475,7 +475,7 @@ A pasta [`docs/evidencias/`](docs/evidencias/) permanece dedicada a capturas e r
 
 | Integrante | Responsabilidades informadas pela equipe |
 |---|---|
-| Gabriel Klein | Frontend e backend |
+| Gabriel Klein | Frontend React e backend |
 | Pedro Belloli | Banco de dados PostgreSQL e backend |
 | Alex De Bortoli | Artigo acadêmico, diagramas UML e README |
 | Guilherme Bertol | Artigo acadêmico, diagramas UML e README |
