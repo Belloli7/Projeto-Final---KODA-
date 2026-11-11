@@ -19,14 +19,14 @@
 
 A documentação deste repositório fornece material-base. Inclua somente resultados realmente executados, imagens reais e verificações realizadas.
 
-## Delimitação do relato acadêmico (revisão 09/11/2026)
+## Delimitação do relato acadêmico (atualizada em 11/11/2026)
 
 - Descrever a **interface React atual** com catálogo, capas, pesquisa, filtros, detalhes, cadastro/login, carrinho, pedidos, boleto demonstrativo, pagamento fictício, histórico, biblioteca e edição de nome/nickname; todas essas funções de aplicação consomem a API Java/Spring Boot e o PostgreSQL. Distinguir os testes que realizamos localmente das etapas comprovadas por capturas já publicadas.
-- Descrever **RF09 como verificação de acesso administrativo**, realizada na rota `GET /api/admin/status`.
-- Descrever **RF10 como relatórios SQL executáveis em DBeaver/psql**.
+- Descrever **RF09 como verificação de acesso administrativo**, realizada na rota `GET /api/admin/status`, e **RF14** como cadastro/desativação de jogos pelo ADMIN, sem edição ou exclusão física.
+- Descrever **RF10 como relatórios SQL executáveis em DBeaver/psql**, e **RF13** como cancelamento de pedido `ABERTO` pelo titular.
 - Apresentar os **cinco diagramas UML** com as explicações atualizadas. Os de sequência e atividades representam o **cenário específico de criação de pedido e pagamento**: o React aciona duas requisições HTTP separadas, e o boleto é somente uma visualização fictícia, sem cobrança real. A edição de perfil é um complemento documentado, não uma etapa desse fluxo. Consulte [requisitos](../requisitos.md) e [casos de uso](../casos-de-uso.md).
 - Em Banco de Dados II, apresentar os testes **que realizamos localmente** e suas capturas reais, sem afirmar que foram repetidos em outra execução.
 - Conforme a orientação que recebemos da professora de Programação II, é aceitável uma **interface simples com foco no backend**. Não transformar essa informação em aprovação formal de todos os critérios.
-- Registrar os testes locais de catálogo, compra, boleto simulado e biblioteca que realizamos em 09/11/2026, deixando claro que as capturas publicadas anteriormente mostram sobretudo o catálogo antigo e testes da API/SQL; não transformar relatos em evidências visuais inexistentes.
+- Registrar os testes locais e as [oito capturas atuais da interface publicadas em 11/11/2026](../evidencias/koda-interface-2026-11-11/README.md), além das evidências anteriores de API e PostgreSQL. Diferenciar os estados visuais demonstrados pelas imagens dos resultados das rotas e do banco, sem inventar testes ou capturas adicionais.
 - A conclusão deve relatar resultados reais e limitações; **não inventar** referências acadêmicas, dados, reuniões Kanban ou testes.
-- Ainda precisamos **redigir e revisar o artigo completo em Markdown no README principal**, com modelo UNOESC e orientações ABNT; este roteiro não é o artigo final.
+- Ainda precisamos **redigir e revisar o artigo completo em Markdown no README principal**, com modelo UNOESC e orientações ABNT; este roteiro não é o artigo final. Incluir a evolução do modelo para **48 colunas**, cuja contagem foi conferida localmente, preservando o histórico dos nove testes detalhados de quando o banco possuía 47 colunas.

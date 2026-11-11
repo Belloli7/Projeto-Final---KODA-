@@ -82,11 +82,11 @@ A migração não recria tabelas, triggers ou compras antigas, nem concede escri
 
 ## Triggers criadas no DBeaver
 
-Executamos separadamente, com **Ctrl+Enter**, as funções `fn_auditar_pagamento()` e `fn_liberar_jogos_biblioteca()`, e criou as triggers `tg_auditar_pagamento` e `tg_liberar_biblioteca`. A consulta a `pg_trigger` retornou **os dois nomes**.
+Executamos separadamente, com **Ctrl+Enter**, as funções `fn_auditar_pagamento()` e `fn_liberar_jogos_biblioteca()` e criamos as triggers `tg_auditar_pagamento` e `tg_liberar_biblioteca`. A consulta a `pg_trigger` retornou **os dois nomes**.
 
 O script [05_triggers.sql](../sql/05_triggers.sql) agora reúne exatamente esses comandos, com `DROP TRIGGER IF EXISTS` para permitir reexecução sem duplicidade, além das consultas de conferência.
 
-**Atualização 20/10/2026:** auditoria de INSERT/UPDATE confirmada para a aprovação do pagamento 1 e para o cancelamento do pagamento vinculado ao pedido 2; liberação de Nebula Drift na biblioteca também confirmada. Faltam testes de proteção contra alterações não autorizadas.
+**Atualização 20/10/2026:** confirmamos auditoria de INSERT/UPDATE no pagamento 1 e no cancelamento do pagamento do pedido 2, além da liberação de Nebula Drift na biblioteca. Posteriormente, também testamos permissões negadas em sessões autenticadas e, em 11/11/2026, a auditoria do pagamento 15 executado por `koda_api`; consulte [plano de testes](plano-testes.md).
 
 ## Procedures criadas no DBeaver
 
@@ -96,7 +96,7 @@ Executamos individualmente as Stored Procedures `sp_confirmar_pagamento(bigint)`
 - `sp_cancelar_pedido`: permite cancelar somente pedidos abertos e cancela pagamentos pendentes vinculados.
 - As consultas `to_regprocedure(...)` e `information_schema.routines` estão incluídas no [script 06](../sql/06_procedures.sql), que contém o código informado como funcional por nós.
 
-**Atualização 20/10/2026:** `CALL sp_confirmar_pagamento(1)` foi confirmado: pedido PAGO, pagamento APROVADO e Nebula Drift liberado. `CALL sp_cancelar_pedido(2)` também foi confirmado: pedido 2 e pagamento vinculado CANCELADOS. Faltam cenários de erro, duplicidade e verificação de privilégios em sessões reais.
+**Atualização 20/10/2026:** validamos `CALL sp_confirmar_pagamento(1)` (pedido PAGO, pagamento APROVADO e biblioteca liberada) e `CALL sp_cancelar_pedido(2)` (pedido e pagamento CANCELADOS). Na sequência, também registramos testes de erro, duplicidade e privilégios em sessões reais, descritos no [plano de testes](plano-testes.md).
 
 ## Permissões criadas no DBeaver
 
@@ -112,7 +112,7 @@ Confirmamos as seguintes verificações em 07, agora registradas em [07_permisso
 - Privilégio `EXECUTE` das duas procedures concedido ao grupo de operação e negado ao leitor no teste de catálogo.
 - Em 20/10/2026, confirmamos via `has_function_privilege` o resultado `true, true, false` para `koda_api` confirmar, `koda_api` cancelar e `koda_leitor` confirmar, respectivamente. Não equivale a um teste de sessão autenticada.
 
-**Faltam:** configuração privada de senhas, teste real de login com as três contas (além da checagem das ACLs), revisão da segurança da aplicação e execução funcional de pagamentos para validar procedures e triggers.
+**Atualização dos testes:** configuramos as senhas localmente e confirmamos o login dos três usuários PostgreSQL via `psql`, com operações permitidas/negadas. As procedures, triggers e o pagamento simulado também foram exercitados, inclusive com `koda_api` em 11/11/2026. Essas verificações acadêmicas não equivalem a uma auditoria completa de segurança para produção.
 
 ## Relatórios com JOIN e VIEW
 
@@ -128,13 +128,13 @@ Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drif
 
 **Consulta à biblioteca após o cancelamento:** confirmamos que apenas **Nebula Drift** foi exibido e que **Pixel Valley** não foi liberado.
 
-**Teste de constraints (20/10/2026):** consulta às restrições da tabela `pedido` retornou linhas; executamos um bloco `DO` para tentar inserir pedido com `valor_total = -10.00` e recebeu `TESTE APROVADO: valor negativo bloqueado!`, confirmando o funcionamento do `CHECK`. O teste não deixa dados inválidos persistidos.
+**Teste de constraints (20/10/2026):** consulta às restrições da tabela `pedido` retornou linhas; executamos um bloco `DO` para tentar inserir pedido com `valor_total = -10.00` e recebemos `TESTE APROVADO: valor negativo bloqueado!`, confirmando o funcionamento do `CHECK`. O teste não deixa dados inválidos persistidos.
 
 **Teste de UNIQUE (20/10/2026):** confirmamos a mensagem `TESTE APROVADO: pagamento duplicado bloqueado!` ao tentar `INSERT INTO pagamento (pedido_id, valor) VALUES (1, 79.90)` em bloco `DO` com tratamento de `unique_violation`. Nenhum pagamento duplicado foi gravado.
 
 **Teste de FOREIGN KEY (20/10/2026):** confirmamos a mensagem `TESTE APROVADO: chave estrangeira bloqueou o pedido inexistente!` ao tentar inserir item com `pedido_id = -9999`; o erro `foreign_key_violation` foi tratado no bloco `DO` e o registro inválido não persistiu.
 
-**Pendências:** cenários de erro, testes de permissões e backup/restore. Guardar capturas para apresentação. Mais detalhes em [plano-testes.md](plano-testes.md).
+**Atualização posterior:** os cenários de erro, os testes autenticados de privilégios e o backup/restore foram executados e documentados nas seções seguintes e em [plano-testes.md](plano-testes.md). As capturas já publicadas podem ser utilizadas na apresentação.
 
 ## Backup do banco `koda` (20/10/2026)
 

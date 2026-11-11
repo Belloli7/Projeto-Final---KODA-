@@ -75,10 +75,10 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 
 | ID | Verificação | Esperado | Rubrica associada | Resultado |
 |:--:|---|---|---|:--:|
-| T01 | Cadastro/login e controle de acesso | Cadastro válido, e-mail repetido rejeitado e área admin protegida | PII-01, RNF05/06 | ⏳ |
+| T01 | Cadastro/login e controle de acesso | Cadastro válido, e-mail repetido rejeitado e área admin protegida | PII-01, RNF05/06 | 🟡 Login ADMIN/CLIENTE e bloqueios HTTP 401/403 registrados; teste específico de cadastro com e-mail duplicado não está individualizado nas evidências |
 | T02 | Catálogo, busca e detalhes | Consultas GET válidas e erro para jogo inexistente | PII-01/05 | 🟡 Consulta `GET /api/jogos` + catálogo React demonstrados em 03/11/2026; falta comprovar teste de ID inexistente, responsividade e fluxos adicionais exigidos |
 | T03 | Carrinho e pedido | Um ou mais itens, total consistente, preço histórico preservado | PII-01, BDII-03 | ✅ Fluxo positivo de carrinho/pedido testado localmente; [capturas atuais](evidencias/koda-interface-2026-11-11/README.md) mostram carrinho e pedidos, e testes SQL documentam persistência. Outros casos de erro são complementares |
-| T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | 🟡 Parcial: pedido 1 PAGO/pagamento APROVADO e biblioteca liberada; pedido 2/pagamento CANCELADO; procedures rejeitaram IDs inexistentes (-9999), cancelamento do pedido pago (1) e confirmação repetida do pagamento aprovado (1); demais cenários de erro pendentes |
+| T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | ✅ Fluxos principais e testes negativos documentados: pedido 1 PAGO/APROVADO com biblioteca liberada, pedido 2 CANCELADO, IDs inexistentes bloqueados, cancelamento de pago negado e confirmação repetida recusada; cenários integrados adicionais podem complementar a cobertura |
 | T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | ✅ INSERT/UPDATE de pagamentos 1 e 2 confirmados; acesso direto do auditor a UPDATE pagamento negado no psql; não é teste de todos os caminhos da API |
 | T06 | Relatórios | JOINs e VIEWs refletem totais dos pedidos pagos | BDII-02 | ✅ Cenário simples confirmado por nós: JOIN de categorias (7 linhas), 3 VIEWs após compra e faturamento preservado em 1 pedido/R$ 79,90 após cancelamento |
 | T07 | Constraints/índices | Scripts criam esquema; FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | ✅ 9/9 verificações detalhadas do modelo aprovadas por nós no DBeaver, incluindo PK/FK/UNIQUE/CHECK e DEFAULT; testes negativos de CHECK, UNIQUE e FK aprovados; índices informados como criados |
@@ -86,7 +86,7 @@ Para cada caso anotar: identificação, data, responsável, pré-condições, da
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ✅ Validação acadêmica do cenário: backup Custom restaurado em `koda_restauracao`; 6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 procedures confirmados por consultas; revisar log completo antes de declarar ausência de avisos |
 | T10 | Testes Java e JavaDoc | `mvn test` e geração de JavaDoc | PII-02/03/04 | ✅ Histórico: 5 testes aprovados em 27/10. **Última execução Maven (11/11): 20 testes, 0 falhas, 0 erros, `BUILD SUCCESS`**; JavaDoc atualizado publicado em `backend/docs/javadoc/` |
 | T11 | Responsividade/acessibilidade | Interfaces usam teclado, funcionam em desktop/mobile | RNF07 | ⏳ |
-| T12 | Coerência documental | RF, UML, banco, artigo e README correspondentes à entrega | ESI-01–07, BDII-08 | 🟡 Textos dos diagramas, requisitos e README revisados em 09/11 para a interface atual; artigo UNOESC/ABNT e conferência final da entrega ainda pendentes |
+| T12 | Coerência documental | RF, UML, banco, artigo e README correspondentes à entrega | ESI-01–07, BDII-08 | 🟡 Requisitos, diagramas, testes e README técnico revisados até 11/11; artigo UNOESC/ABNT e conferência final da entrega permanecem em aberto |
 
 Comandos sugeridos, **não executados nem validados aqui**:
 
@@ -125,7 +125,7 @@ Revisados os arquivos `docs/modelo-relacional.md` e `docs/dicionario-de-dados.md
 - Criado pedido **ID 1**, status `ABERTO`, valor total **79,90**.
 - Adicionado jogo **Nebula Drift** (ID 1) como item por **79,90**.
 - Criado pagamento fictício **ID 1**, status `PENDENTE`.
-- Trigger `tg_auditar_pagamento`: equipe confirmou os eventos `INSERT` (NULL → PENDENTE) e `UPDATE` (PENDENTE → APROVADO) para o pagamento 1.
+- Trigger `tg_auditar_pagamento`: confirmamos os eventos `INSERT` (NULL → PENDENTE) e `UPDATE` (PENDENTE → APROVADO) para o pagamento 1.
 - `CALL sp_confirmar_pagamento(1)`: equipe confirmou pedido `PAGO` e pagamento `APROVADO`.
 - Trigger `tg_liberar_biblioteca`: equipe confirmou **Nebula Drift na biblioteca** do cliente fictício via JOIN.
 - Views `vw_faturamento_mensal`, `vw_jogos_mais_vendidos` e `vw_vendas_detalhadas`: equipe confirmou um pedido pago, o jogo Nebula Drift e a receita de R$ 79,90.
@@ -152,16 +152,16 @@ ORDER BY unidades_vendidas DESC;
 
 **Teste de erro da Stored Procedure de confirmação (20/10/2026):** executamos no PostgreSQL `DO $$` com `CALL sp_confirmar_pagamento(-9999)` e conferência da mensagem de erro `Pagamento -9999 nao existe.`. Foi confirmado o NOTICE `TESTE APROVADO: pagamento inexistente bloqueado!`. Teste negativo não alterou pedidos/pagamentos existentes e foi acrescentado a `sql/09_testes.sql`.
 
-**Teste negativo da procedure de cancelamento (20/10/2026):** executamos bloco `DO $$` com `CALL sp_cancelar_pedido(-9999)` e confirmou o NOTICE `TESTE APROVADO: pedido inexistente bloqueado!`. A procedure rejeitou o ID inexistente e o teste não alterou os pedidos válidos. Registrado em `sql/09_testes.sql`.
+**Teste negativo da procedure de cancelamento (20/10/2026):** executamos bloco `DO $` com `CALL sp_cancelar_pedido(-9999)` e confirmamos o NOTICE `TESTE APROVADO: pedido inexistente bloqueado!`. A procedure rejeitou o ID inexistente e o teste não alterou os pedidos válidos. Registrado em `sql/09_testes.sql`.
 
 **Teste de pedido pago (20/10/2026):** confirmamos no DBeaver a mensagem `TESTE APROVADO: cancelamento de pedido pago bloqueado!` ao executar bloco `DO $$` com `CALL sp_cancelar_pedido(1)`. O pedido 1 já estava pago e a procedure impediu o cancelamento. Código adicionado como teste 15 em `sql/09_testes.sql`.
 
-**Teste de confirmação repetida (20/10/2026):** registramos sucesso ao executar bloco `DO $$` com `CALL sp_confirmar_pagamento(1)` e tratamento do erro `Pagamento e pedido precisam estar pendente e aberto.`. Confirmou a mensagem `TESTE APROVADO: confirmação repetida bloqueada!`; o pagamento 1 já estava aprovado. Código registrado no teste 16 do `sql/09_testes.sql`.
+**Teste de confirmação repetida (20/10/2026):** registramos sucesso ao executar bloco `DO $$` com `CALL sp_confirmar_pagamento(1)` e tratamento do erro `Pagamento e pedido precisam estar pendente e aberto.`. Confirmamos a mensagem `TESTE APROVADO: confirmação repetida bloqueada!`; o pagamento 1 já estava aprovado. Código registrado no teste 16 do `sql/09_testes.sql`.
 
 **Cenário de cancelamento fictício:**
 - Criado pedido **ID 2**, com **Pixel Valley** (jogo ID 5) e valor **R$ 49,90**.
 - Inserido pagamento pendente vinculado ao pedido 2.
-- Executado `CALL sp_cancelar_pedido(2)`; equipe confirmou pedido e pagamento no status `CANCELADO`.
+- Executado `CALL sp_cancelar_pedido(2)`; confirmamos pedido e pagamento no status `CANCELADO`.
 - Consulta à auditoria do pagamento do pedido 2 mostrou `INSERT` (NULL → PENDENTE) e `UPDATE` (PENDENTE → CANCELADO).
 - Após o cancelamento, consultamos `vw_faturamento_mensal` e confirmamos **1 pedido pago** e **faturamento R$ 79,90**: o pedido cancelado não foi somado.
 - Consulta à biblioteca do cliente após o cancelamento: apareceu **somente Nebula Drift**; **Pixel Valley não apareceu**, conforme nossa conferência.
@@ -250,7 +250,7 @@ Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os reg
 
 ## Complemento — nome e nickname de qualquer conta
 
-**A executar localmente:** criar duas contas novas com nomes diferentes, fazer login em cada uma e usar **Meu perfil → Nome de cadastro e Apelido → Salvar alterações**. O endpoint `PATCH /api/usuarios/me` deve atualizar somente a conta identificada pelo JWT, sem aceitar um ID fornecido pelo cliente. Conferir após logout/login que nome e nickname persistem. Testar apelido vazio, nome com menos de 2 caracteres, nome acima de 120 caracteres, apelido com espaços, apelido acima de 32 caracteres e tentativa sem token. Confirmar que e-mail, senha e perfil permanecem inalterados. O script `sql/11_apelido_usuario.sql` deve ser reexecutado de forma segura para conceder privilégios de atualização quando aplicável. A implementação foi adicionada, mas este cenário **não está declarado como executado por nós**.
+**Roteiro complementar sem registro de execução manual específico:** criar duas contas novas com nomes diferentes, fazer login em cada uma e usar **Meu perfil → Nome de cadastro e Apelido → Salvar alterações**. O endpoint `PATCH /api/usuarios/me` deve atualizar somente a conta identificada pelo JWT, sem aceitar um ID fornecido pelo cliente. Conferir após logout/login que nome e nickname persistem. Testar apelido vazio, nome com menos de 2 caracteres, nome acima de 120 caracteres, apelido com espaços, apelido acima de 32 caracteres e tentativa sem token. Confirmar que e-mail, senha e perfil permanecem inalterados. O script `sql/11_apelido_usuario.sql` deve ser reexecutado de forma segura para conceder privilégios de atualização quando aplicável. A implementação foi adicionada, mas este cenário **não está declarado como executado por nós**.
 
 
 ## Cenários novos — PIX por botão, cancelamento e jogos ADMIN (10/11/2026)

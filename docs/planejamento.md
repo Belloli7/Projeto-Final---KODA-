@@ -19,7 +19,7 @@ Para visualizar as atividades, organizamos o [quadro Kanban](kanban.md) em 08/11
 | 2. Modelagem | Modelo normalizado e dicionário | Tabelas e chaves coerentes |
 | 3. Banco | Scripts, índices, views, procedures, triggers e perfis | Testes SQL reproduzíveis |
 | 4. Backend | Consultas de jogos, cadastro, JWT, pedidos, pagamento, biblioteca e JavaDoc | Endpoints implementados e testes registrados; **inclui cadastro e desativação lógica de jogos por ADMIN, não um CRUD completo** |
-| 5. Interface | React com catálogo, capas, cadastro/login, carrinho, pedidos, boleto fictício, biblioteca e perfil | Catálogo e fluxos consumindo API Java/PostgreSQL; registramos a validação local de compra, biblioteca e auditoria com `koda_api` em 11/11/2026 |
+| 5. Interface | React com catálogo, capas, cadastro/login, carrinho, pedidos, boleto/PIX demonstrativos, cancelamento, biblioteca, perfil e gestão ADMIN | Fluxos consumindo API Java/PostgreSQL; registramos compra, biblioteca e auditoria com `koda_api` em 11/11/2026 |
 | 6. ES I | 5 tipos de diagramas e planejamento | Diagramas correspondem à implementação |
 | 7. Entrega | README, artigo UNOESC/ABNT, capturas e ensaio | Checklist validado e revisado |
 
@@ -88,6 +88,8 @@ O [Kanban atual](kanban.md) reúne as entregas e atividades pendentes com base n
 | 27–28/10/2026 | Backend Java, testes JUnit, geração de JavaDoc, revisão de documentação e evidências extras | [Backend](../backend/) · [plano de testes](plano-testes.md) · [evidências](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
 | 03/11/2026 | Gabriel publicou interface React; demonstramos localmente o catálogo com seis jogos reais e capas via Spring Boot/PostgreSQL; interface incorporada à `main` e publicada na pasta `frontend koda` | [Interface React](../frontend%20koda/) · [print com capas](evidencias/koda_1200_20.webp) · [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) |
 | 09/11/2026 | Frontend ampliado com cadastro/login, carrinho, pedidos, boleto ilustrativo, pagamento fictício, biblioteca e edição de perfil; capas e descrições novas publicadas no GitHub e conferidas no PostgreSQL local; registramos testes positivos da interface | [Frontend](../frontend%20koda/) · [requisitos](requisitos.md) · [plano de testes](plano-testes.md) · [atualização SQL](../sql/12_capas_descricoes_jogos.sql) |
+| 10–11/11/2026 | Ampliação do painel ADMIN, PIX demonstrativo e cancelamento; revisões de requisitos/UML, testes Maven aprovados, migrações de permissões, auditoria com `koda_api` e conferência local das 48 colunas | [Requisitos](requisitos.md) · [plano de testes](plano-testes.md) · [modelo relacional](modelo-relacional.md) |
+| 11/11/2026 | Publicação de oito capturas atuais do catálogo, carrinho, pedidos, pagamentos demonstrativos, biblioteca e painel ADMIN | [Galeria da interface](evidencias/koda-interface-2026-11-11/README.md) |
 
 **O que podemos comprovar:** os arquivos e commits registram entregas e versionamento. Utilizamos o WhatsApp para organizar as atividades, mas não incluímos capturas das conversas neste repositório. Criamos o Kanban em 08/11/2026 para representar a situação das tarefas naquela data e acompanhar as etapas seguintes; por isso, não o apresentamos como histórico de movimentações anteriores, prazos cumpridos ou reuniões que não documentamos.
 
@@ -95,7 +97,7 @@ Documentamos nossa metodologia com a **divisão de tarefas, a comunicação pelo
 
 ## Revisão documental de escopo (05/11/2026)
 
-Em 05/11/2026, recebemos a orientação de que **uma interface simples seria aceitável**, com foco no backend. Em 09/11/2026, ampliamos voluntariamente a interface para exibir cadastro, login, carrinho, pedidos, boleto demonstrativo, pagamento fictício, biblioteca e edição de perfil. Os [requisitos](requisitos.md) registram os fluxos implementados: **RF09 corresponde à verificação ADMIN** e **RF10 aos relatórios SQL**, sem CRUD administrativo de jogos ou tela de relatórios. O histórico e as responsabilidades não devem ser reescritos retroativamente; o acompanhamento visual está no [Kanban](kanban.md).
+Em 05/11/2026, recebemos a orientação de que **uma interface simples seria aceitável**, com foco no backend. Em 09/11/2026, ampliamos voluntariamente a interface para exibir cadastro, login, carrinho, pedidos, boleto demonstrativo, pagamento fictício, biblioteca e edição de perfil. Os [requisitos](requisitos.md) registram os fluxos implementados: **RF09 corresponde à verificação ADMIN** e **RF10 aos relatórios SQL**, com **cadastro e desativação de jogos pelo ADMIN (RF14), mas sem CRUD completo**, e sem tela de relatórios SQL. O histórico e as responsabilidades não devem ser reescritos retroativamente; o acompanhamento visual está no [Kanban](kanban.md).
 
 ## Roteiro para apresentação oral
 
