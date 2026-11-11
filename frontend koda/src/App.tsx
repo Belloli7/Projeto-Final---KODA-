@@ -8,15 +8,7 @@ import './App.css'
 type Pagina = 'inicio' | 'catalogo' | 'carrinho' | 'pedidos' | 'biblioteca' | 'admin' | 'perfil'
 type ModoConta = 'login' | 'cadastro'
 type CategoriaAdmin = { id: number; nome: string }
-type PixDemonstrativo = {
-  pedidoId: number
-  token: string
-  url: string
-  qrImagem: string
-  status: 'PENDENTE' | 'REALIZADO'
-  validadeSegundos: number
-  valor: number | string
-}
+type PixDemonstrativo = { pedidoId: number; valor: number | string; referencia: string }
 type BoletoDemonstrativo = {
   pedidoId: number
   valor: number | string
@@ -35,7 +27,10 @@ function criarBoletoDemonstrativo(pedido: Pedido): BoletoDemonstrativo {
     referencia: 'KODA-DEMO-' + String(pedido.id).padStart(6, '0'),
   }
 }
-/** O QR Code escaneavel e gerado pelo backend com ZXing e um link temporario. */
+const criarPixDemonstrativo = (pedido: Pedido): PixDemonstrativo => ({
+  pedidoId: pedido.id, valor: pedido.valorTotal,
+  referencia: 'KODA-PIX-DEMO-' + String(pedido.id).padStart(6, '0'),
+})
 const capa = capaDoJogo
 const dinheiro = (v: string | number) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const mensagem = (e: unknown) => e instanceof Error ? e.message : 'Ocorreu um erro inesperado.'
@@ -74,8 +69,6 @@ function App() {
   const [erroPerfil, setErroPerfil] = useState('')
   const [boleto, setBoleto] = useState<BoletoDemonstrativo | null>(null)
   const [pix, setPix] = useState<PixDemonstrativo | null>(null)
-  const [pixConfirmado, setPixConfirmado] = useState(false)
-  const [erroPix, setErroPix] = useState('')
   const [categoriasAdmin, setCategoriasAdmin] = useState<CategoriaAdmin[]>([])
   const [tituloNovo, setTituloNovo] = useState('')
   const [descricaoNova, setDescricaoNova] = useState('')
@@ -122,62 +115,6 @@ function App() {
       .catch((e: unknown) => { if (ativo) setErroAdmin('Erro ao carregar categorias: ' + mensagem(e)) })
     return () => { ativo = false }
   }, [sessao])
-
-  // O computador acompanha a confirmacao no celular; somente o JWT do
-  // proprietario pode consultar o status. A confirmacao ocorre no backend.
-  useEffect(() => {
-    if (!pix || !sessao || sessao.perfil !== 'CLIENTE') return
-    let ativo = true
-    let ocupado = false
-    let concluido = false
-    const conferir = async () => {
-      if (!ativo || ocupado || concluido) return
-      ocupado = true
-      try {
-        const resposta = await requisicao<{ status: string }>(
-          '/pedidos/' + pix.pedidoId + '/pix-demo/' + pix.token, {}, sessao.token)
-        if (!ativo) return
-        if (resposta.status === 'REALIZADO') {
-          concluido = true
-          setErroPix('')
-          setPixConfirmado(true)
-          setPedidos(atuais => atuais.map(p =>
-            p.id === pix.pedidoId ? { ...p, status: 'PAGO' } : p))
-          void Promise.all([
-            requisicao<Pedido[]>('/pedidos', {}, sessao.token),
-            requisicao<Jogo[]>('/biblioteca', {}, sessao.token),
-          ]).then(([lista, adquiridos]) => {
-            if (ativo) {
-              setPedidos(lista)
-              setBiblioteca(adquiridos.map(personalizarJogo))
-              setErroDados('')
-            }
-          }).catch((e: unknown) => {
-            if (ativo) setErroDados('Pagamento confirmado; atualize a biblioteca: ' + mensagem(e))
-          })
-          window.setTimeout(() => {
-            if (ativo) {
-              setPix(null)
-              setPixConfirmado(false)
-            }
-          }, 1000)
-        } else if (resposta.status === 'EXPIRADO') {
-          concluido = true
-          setErroPix('QR expirado. Feche esta janela e gere um novo.')
-        } else if (resposta.status === 'ERRO') {
-          concluido = true
-          setErroPix('Nao foi possivel concluir o pagamento demonstrativo. Gere outro pedido ou tente novamente.')
-        }
-      } catch (e: unknown) {
-        if (ativo) setErroPix('Falha ao verificar pagamento: ' + mensagem(e))
-      } finally {
-        ocupado = false
-      }
-    }
-    const intervalo = window.setInterval(() => { void conferir() }, 700)
-    void conferir()
-    return () => { ativo = false; window.clearInterval(intervalo) }
-  }, [pix, sessao])
 
   const categorias = ['Todos', ...new Set(jogos.flatMap(j => (j.categorias || '').split(',').map(g => g.trim()).filter(Boolean)))]
   const filtrados = jogos.filter(j =>
@@ -301,23 +238,6 @@ function App() {
       setOperacao('')
     }
   }
-  async function abrirPix(pedido: Pedido) {
-    if (!sessao || sessao.perfil !== 'CLIENTE' || operacao) return
-    setOperacao('gerar-pix-' + pedido.id)
-    setErroPix('')
-    setPixConfirmado(false)
-    try {
-      const novo = await requisicao<Omit<PixDemonstrativo, 'valor'>>(
-        '/pedidos/' + pedido.id + '/pix-demo', { method: 'POST' }, sessao.token)
-      setBoleto(null)
-      setPix({ ...novo, valor: pedido.valorTotal })
-    } catch (e: unknown) {
-      setAviso('Erro ao gerar QR PIX demonstrativo: ' + mensagem(e))
-    } finally {
-      setOperacao('')
-    }
-  }
-
   async function pagar(id: number) {
     if (!sessao || sessao.perfil !== 'CLIENTE' || operacao) return
     setOperacao('pagar-' + id)
@@ -579,7 +499,7 @@ function App() {
                   Boleto demonstrativo
                 </button>
                 <button className="btn-primary btn-small" type="button" disabled={Boolean(operacao)}
-                  onClick={() => { void abrirPix(p) }}>
+                  onClick={() => { setBoleto(null); setPix(criarPixDemonstrativo(p)) }}>
                   PIX simulado
                 </button>
                 <button className="btn-outline btn-perigo" type="button" disabled={Boolean(operacao)}
@@ -588,7 +508,7 @@ function App() {
                 </button>
               </div>}
             </article>)}</div>
-            <p className="texto-secundario">Escolha boleto ou PIX ilustrativo para simular a confirmação do pagamento, ou cancele um pedido ABERTO. PIX e boleto não são pagáveis. Pedidos PAGO não podem ser cancelados por esta função.</p>
+            <p className="texto-secundario">Escolha boleto ou PIX demonstrativo para simular a confirmação do pagamento diretamente no KODA, ou cancele um pedido ABERTO. PIX e boleto não são pagáveis. Pedidos PAGO não podem ser cancelados por esta função.</p>
           </>}
         </section>}
         {pagina === 'biblioteca' && <section className="pagina-interna">
@@ -709,33 +629,28 @@ function App() {
       <footer className="rodape"><span>K<span className="cor-acento">O</span>DA. · Projeto acadêmico UNOESC</span>
         <span>Compras e pagamentos exclusivamente simulados.</span></footer>
 
-      {pix && <div className="modal-fundo" role="presentation">
+      {pix && <div className="modal-fundo" role="presentation"
+        onMouseDown={e => { if (e.target === e.currentTarget && !operacao) setPix(null) }}>
         <section className="modal-caixa modal-pix" role="dialog" aria-modal="true"
           aria-label={'PIX demonstrativo do pedido ' + pix.pedidoId}>
-          {pixConfirmado ? <div className="pix-sucesso" role="status" aria-live="assertive">
-            <span className="pix-ok">✓</span>
-            <h2>PAGAMENTO REALIZADO</h2>
-            <p>Simulação confirmada! Retornando em 1 segundo.</p>
-          </div> : <>
-            <button type="button" className="fechar-modal" aria-label="Fechar PIX"
-              onClick={() => { setPix(null); setErroPix('') }}>×</button>
-            <span className="subtitle">SIMULAÇÃO ACADÊMICA</span>
-            <h2>PIX com QR Code</h2>
-            <p className="pix-aviso">QR escaneável para simular uma compra. NÃO é um PIX bancário e não transfere dinheiro.</p>
-            <div className="pix-visual">
-              <img className="pix-qr" src={pix.qrImagem} alt="QR Code escaneável do PIX demonstrativo do KODA" />
-              <strong>{dinheiro(pix.valor)}</strong>
-              <span>Pedido #{pix.pedidoId}</span>
-              <small>Aguardando a leitura pelo celular...</small>
-            </div>
-            <p className="texto-secundario">Abra a câmera do celular e leia o QR Code. O celular precisa estar na mesma rede Wi-Fi que o computador. Ao abrir o link, ele mostrará OK e retornará ao início; o pagamento será confirmado automaticamente aqui.</p>
-            <p className="texto-secundario pix-link">Endereço gerado para o celular: <code>{pix.url}</code></p>
-            <p className="texto-secundario">Este código expira em {Math.round(pix.validadeSegundos / 60)} minutos. Não compartilhe a imagem: o link permite confirmar uma compra fictícia.</p>
-            {erroPix && <p className="mensagem-erro" role="alert">{erroPix}</p>}
-            <div className="boleto-acoes">
-              <button className="btn-outline" type="button" onClick={() => { setPix(null); setErroPix('') }}>Fechar</button>
-            </div>
-          </>}
+          <button type="button" className="fechar-modal" aria-label="Fechar PIX"
+            disabled={Boolean(operacao)} onClick={() => setPix(null)}>×</button>
+          <span className="subtitle">PAGAMENTO SIMULADO</span>
+          <h2>PIX demonstrativo</h2>
+          <p className="pix-aviso">PIX fictício, sem QR Code e sem movimentação de dinheiro.</p>
+          <div className="pix-visual">
+            <strong>{dinheiro(pix.valor)}</strong>
+            <span>Pedido #{pix.pedidoId}</span>
+            <code>{pix.referencia}</code>
+          </div>
+          <p className="texto-secundario">Não é necessário usar celular ou ler QR Code. Esta é uma compra acadêmica fictícia, sem chave PIX, banco ou transferência. Clique no botão abaixo para confirmar o pagamento simulado.</p>
+          <div className="boleto-acoes">
+            <button className="btn-outline" type="button" disabled={Boolean(operacao)} onClick={() => setPix(null)}>Voltar</button>
+            <button className="btn-primary btn-small" type="button" disabled={Boolean(operacao)}
+              onClick={() => { void pagar(pix.pedidoId) }}>
+              {operacao === 'pagar-' + pix.pedidoId ? 'Processando...' : 'Simular pagamento PIX'}
+            </button>
+          </div>
         </section>
       </div>}
 
