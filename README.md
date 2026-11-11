@@ -480,7 +480,7 @@ A pasta [`docs/evidencias/`](docs/evidencias/) permanece dedicada a capturas e r
 | Alex De Bortoli | Artigo acadêmico, diagramas UML e README |
 | Guilherme Bertol | Artigo acadêmico, diagramas UML e README |
 
-A [distribuição de atividades e próximos trabalhos](docs/planejamento.md) detalha as frentes da equipe. As atribuições acima não substituem a comprovação da metodologia de acompanhamento exigida em Engenharia de Software I.
+A divisão de responsabilidades e o planejamento das atividades da equipe estão documentados no arquivo [Planejamento de atividades](docs/planejamento.md), juntamente com o acompanhamento das tarefas e das entregas realizadas.
 
 ---
 
