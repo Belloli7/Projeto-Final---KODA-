@@ -50,8 +50,8 @@ Auditor --> UC11
 Operador --> UC12
 
 note bottom of UC06
-  Boleto e PIX sao visuais e ficticios.
-  Somente a API confirma pagamento.
+  O QR PIX e apenas ilustrativo.
+  O botao chama a API de pagamento ficticio.
 end note
 
 @enduml
