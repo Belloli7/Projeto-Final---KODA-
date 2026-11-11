@@ -223,17 +223,17 @@ Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os reg
 
 ## Cenários novos — PIX por botão, cancelamento e jogos ADMIN (10/11/2026)
 
-**Status: parcialmente verificado pela equipe.** Em 10/11/2026, o painel ADMIN foi aberto no computador da equipe, com seis jogos ativos visíveis, e a verificação de autorização exibiu `Acesso administrativo autorizado.` conforme captura enviada na conversa. Essa imagem ainda não foi publicada como arquivo de evidência no GitHub e não confirma a execução dos botões de adicionar/remover jogos. Os demais cenários abaixo ainda exigem validação integrada, logs e capturas. Use dados de teste, nunca pedidos históricos ou usuários reais.
+**Status: parcialmente verificado pela equipe.** Em 10/11/2026, o painel ADMIN foi aberto no computador da equipe, com seis jogos ativos visíveis, e a verificação de autorização exibiu `Acesso administrativo autorizado.` conforme captura enviada na conversa. Em atualização posterior, a equipe confirmou verbalmente que **simular PIX e cancelar pedidos estão funcionando** no ambiente local; essa declaração respalda os fluxos básicos N01–N03, mas ainda não há capturas ou logs desses testes anexados ao GitHub. **Adicionar e desativar jogos pelo ADMIN continuam sem teste integrado informado** (N06–N07), assim como os cenários negativos N04–N05, N08–N09 e N12. Use apenas dados fictícios de teste, nunca remova os seis jogos originais para validar N07.
 
 | ID | Cenário de verificação | Resultado esperado |
 |---|---|---|
-| N01 | CLIENTE cria pedido ABERTO e abre PIX simulado | Exibe QR Code demonstrativo não escaneável, número e valor do pedido; pedido permanece ABERTO até clicar no botão |
-| N02 | CLIENTE confirma PIX demonstrativo | POST /api/pedidos/{id}/pagamento retorna sucesso; pedido PAGO; jogo aparece na biblioteca |
-| N03 | CLIENTE cria outro pedido ABERTO e clica em Cancelar pedido | POST /api/pedidos/{id}/cancelar retorna status CANCELADO |
+| N01 | CLIENTE cria pedido ABERTO e abre PIX simulado | Exibe QR Code demonstrativo não escaneável, número e valor do pedido; pedido permanece ABERTO até clicar no botão. **Fluxo básico informado como funcionando pela equipe; sem captura anexada.** |
+| N02 | CLIENTE confirma PIX demonstrativo | POST /api/pedidos/{id}/pagamento retorna sucesso; pedido PAGO; jogo aparece na biblioteca. **Confirmação manual do PIX informada como funcionando pela equipe; resultados específicos de API/biblioteca não anexados.** |
+| N03 | CLIENTE cria outro pedido ABERTO e clica em Cancelar pedido | POST /api/pedidos/{id}/cancelar retorna status CANCELADO. **Cancelamento informado como funcionando pela equipe; sem log anexado.** |
 | N04 | CLIENTE tenta cancelar pedido PAGO ou CANCELADO | API rejeita a solicitação; status e biblioteca não mudam |
 | N05 | CLIENTE tenta cancelar pedido de outra conta | API rejeita operação; nenhuma alteração no banco |
-| N06 | ADMIN cadastra jogo com título, descrição, preço e categoria existentes | POST /api/admin/jogos retorna HTTP 201 e o jogo aparece no catálogo |
-| N07 | ADMIN desativa jogo de teste e consulta a biblioteca de comprador anterior | Jogo desaparece do catálogo ativo; pedido e biblioteca anteriores continuam preservados |
+| N06 | ADMIN cadastra jogo com título, descrição, preço e categoria existentes | POST /api/admin/jogos retorna HTTP 201 e o jogo aparece no catálogo. **PENDENTE: criar somente um jogo fictício de teste, ex.: KODA Teste ADMIN, e conferir no catálogo após atualizar.** |
+| N07 | ADMIN desativa jogo de teste e consulta a biblioteca de comprador anterior | Jogo desaparece do catálogo ativo; pedido e biblioteca anteriores continuam preservados. **PENDENTE: desativar exclusivamente o jogo de teste de N06 (não um dos seis originais); conferir sumiço do catálogo. Preservação de compras anteriores exige teste separado com jogo comprado.** |
 | N08 | CLIENTE ou visitante tenta acessar rotas /api/admin/jogos | HTTP 403 com CLIENTE e HTTP 401 sem JWT |
 | N09 | Cadastro ADMIN com categoria inexistente, imagem inválida ou preço negativo | API rejeita os dados sem criar jogo |
 | N10 | Verificação de privilégios do papel koda_api depois de sql/13_admin_catalogo.sql | INSERT/UPDATE(ativo) em jogo permitidos; UPDATE direto em pedido/pagamento continua negado |
@@ -242,4 +242,4 @@ Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os reg
 
 Executar `./mvnw test` caso haja wrapper Maven; em instalações Eclipse com Maven instalado, usar `mvn test` na pasta `backend`. Também é possível executar os testes JUnit em `backend/src/test/java/br/edu/unoesc/koda/service/` pelo Eclipse.
 
-**Arquivos de teste adicionados:** `PedidoServiceCancelamentoTest.java` e `JogoServiceAdminTest.java`. Os testes usam mocks e não alteram o PostgreSQL; a avaliação integrada de N01–N10 e N12 ainda é necessária; N11 possui comprovação visual compartilhada na conversa, mas sem evidência publicada no repositório. Após validar o Java, regenerar o JavaDoc e publicar o diretório `backend/docs/javadoc` atualizado.
+**Arquivos de teste adicionados:** `PedidoServiceCancelamentoTest.java` e `JogoServiceAdminTest.java`. Os testes usam mocks e não alteram o PostgreSQL. A equipe relatou resultado positivo nos fluxos básicos de PIX e cancelamento (N01–N03), mas ainda precisa arquivar evidências. N06–N07 (adicionar/remover jogo), N04–N05 e N08–N09/N12 (cenários negativos) continuam sem validação integrada informada. N11 possui comprovação visual compartilhada na conversa, mas sem evidência publicada no repositório. Após validar o Java, regenerar o JavaDoc e publicar o diretório `backend/docs/javadoc` atualizado.
