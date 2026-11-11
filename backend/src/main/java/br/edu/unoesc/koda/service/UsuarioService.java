@@ -6,67 +6,19 @@ import br.edu.unoesc.koda.repository.UsuarioRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-/**
- * Servico responsavel pelas regras de negocio
- * de cadastro e autenticacao dos usuarios do KODA.
- *
- * Realiza a validacao dos dados informados
- * pelos clientes durante o cadastro.
- *
- * Utiliza BCrypt para proteger as senhas
- * antes de armazenar seus hashes no PostgreSQL.
- *
- * Tambem verifica as credenciais utilizadas
- * no login e retorna os dados do usuario
- * autenticado, sem expor sua senha.
- */
+/** Valida cadastro, login e edição do perfil do usuário. */
 @Service
 public class UsuarioService {
 
     private final UsuarioRepository repository;
     private final BCryptPasswordEncoder encoder;
 
-    /**
-     * Inicializa o servico de usuarios.
-     *
-     * Recebe o repositorio responsavel
-     * pelo acesso aos usuarios no PostgreSQL
-     * e inicializa o codificador BCrypt.
-     *
-     * @param repository repositorio de usuarios
-     */
     public UsuarioService(UsuarioRepository repository) {
 
         this.repository = repository;
         this.encoder = new BCryptPasswordEncoder();
     }
 
-    /**
-     * Valida os dados e cadastra um novo cliente.
-     *
-     * Verifica se o nome possui pelo menos
-     * dois caracteres, se o email apresenta
-     * formato valido e se a senha possui
-     * pelo menos oito caracteres.
-     *
-     * Remove espacos das extremidades do nome
-     * e do email e converte o email para letras
-     * minusculas.
-     *
-     * Verifica se o email ja esta cadastrado.
-     *
-     * Antes de salvar os dados, protege a senha
-     * utilizando o algoritmo BCrypt.
-     *
-     * O usuario e registrado com perfil CLIENTE.
-     *
-     * @param nome nome informado pelo cliente
-     * @param email endereco de email do cliente
-     * @param senha senha original informada no cadastro
-     * @return identificador do cliente cadastrado
-     * @throws IllegalArgumentException quando os dados
-     *         forem invalidos ou o email ja existir
-     */
     public Long cadastrarCliente(
             String nome,
             String email,
@@ -109,19 +61,6 @@ public class UsuarioService {
         );
     }
 
-    /**
-     * Representa os dados de um usuario autenticado.
-     *
-     * Contem apenas as informacoes necessarias
-     * para identificar o usuario no sistema.
-     *
-     * Nao inclui a senha original nem seu hash.
-     *
-     * @param id identificador do usuario
-     * @param nome nome do usuario
-     * @param email endereco de email
-     * @param perfil perfil CLIENTE ou ADMIN
-     */
     public record UsuarioAutenticado(
             Long id,
             String nome,
@@ -130,26 +69,7 @@ public class UsuarioService {
             String apelido
     ) {}
 
-    /**
-     * Autentica um usuario cadastrado no KODA.
-     *
-     * Consulta os dados do usuario pelo email
-     * informado e verifica a senha utilizando
-     * o codificador BCrypt.
-     *
-     * Quando as credenciais estao corretas,
-     * retorna os dados do usuario autenticado.
-     *
-     * A geracao do token JWT e realizada
-     * por outro componente do sistema.
-     *
-     * @param email endereco informado no login
-     * @param senha senha informada no login
-     * @return dados do usuario autenticado,
-     *         sem incluir informacoes da senha
-     * @throws IllegalArgumentException quando
-     *         o email ou a senha forem invalidos
-     */
+    /** As senhas são verificadas com BCrypt, sem expor o hash. */
     public UsuarioAutenticado autenticar(
             String email,
             String senha) {
@@ -185,18 +105,11 @@ public class UsuarioService {
         );
     }
 
-    /**
-     * Consulta o perfil persistido para o usuario indicado pelo JWT.
-     */
     public UsuarioRepository.DadosPerfil consultarPerfil(Long usuarioId) {
         return repository.buscarPerfilPorId(usuarioId)
                 .orElseThrow(() -> new IllegalArgumentException("Usuario nao encontrado."));
     }
 
-    /**
-     * Atualiza o nome de cadastro e o apelido do proprio usuario.
-     * Operacao atomica: nenhum dado de outras contas pode ser enviado como ID.
-     */
     public UsuarioRepository.DadosPerfil atualizarPerfil(Long usuarioId, String nome, String apelido) {
         if (nome == null || nome.trim().length() < 2 || nome.trim().length() > 120) {
             throw new IllegalArgumentException("O nome deve ter entre 2 e 120 caracteres.");
@@ -221,10 +134,6 @@ public class UsuarioService {
         return consultarPerfil(usuarioId);
     }
 
-    /**
-     * Permite substituir ou limpar o apelido, sem alterar o nome de cadastro.
-     * Mantido para compatibilidade com clientes que enviam apenas apelido.
-     */
     public UsuarioRepository.DadosPerfil alterarApelido(Long usuarioId, String apelido) {
         if (apelido == null) {
             throw new IllegalArgumentException("Informe o campo apelido.");
