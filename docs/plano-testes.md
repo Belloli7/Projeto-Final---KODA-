@@ -14,6 +14,12 @@
 
 **Evidência de entrega:** dez capturas reais dos testes estão em [evidências BDII](evidencias/BDII/README.md), sem publicar o arquivo de backup. Ainda é necessário conferir o log integral da restauração, se disponível, e obter avaliação docente. **O assistente não teve acesso nem executou o PostgreSQL local.** As confirmações vieram das saídas e respostas da equipe na conversa.
 
+## Execução atualizada dos testes Java — 10/11/2026 às 23h50 (horário de Brasília)
+
+**Resultado confirmado por captura enviada pela equipe nesta conversa:** execução Maven `test` pelo Eclipse, no projeto `backend`, com **20 testes executados, 0 falhas, 0 erros e 0 ignorados**, encerrando com **`BUILD SUCCESS`**. A captura mostra resultados positivos de `JogoServiceAdminTest`, `PedidoServiceCancelamentoTest` e `UsuarioServiceApelidoTest`, entre outras classes da suíte. A alteração do preço mínimo do cadastro ADMIN já estava versionada antes dessa execução.
+
+**Limite da evidência:** o resultado foi lido no print apresentado na conversa. O arquivo PNG **ainda não foi anexado à pasta de evidências do repositório**; não equivale a execução independente pelo assistente. A geração e publicação do JavaDoc atualizado continuam pendentes.
+
 ## Complemento de Programação II — 28/10/2026
 
 **Critérios 2 a 7:** registrados como concluídos no acompanhamento interno. POO demonstrada em `Usuario`, `Cliente`, `Administrador` e nos testes `UsuarioPooTest` e `UsuarioTest`; JavaDoc gerado; código Java organizado por responsabilidades; persistência demonstrada em PostgreSQL; e os **dez prints reais do critério 6** publicados em [evidências das funcionalidades extras](evidencias/evidencias%20-%20funcionalidades%20extras/README.md), incluindo respostas HTTP 401, 403, pagamento aprovado e negado, biblioteca e auditoria. O histórico Git encontra-se disponível.
