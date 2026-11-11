@@ -118,7 +118,7 @@ Confirmamos as seguintes verificações em 07, agora registradas em [07_permisso
 
 - Executamos no DBeaver a consulta de catálogo com `JOIN` entre `jogo`, `jogo_categoria` e `categoria`, retornando **7 linhas** (incluindo o jogo com duas categorias). Essa consulta foi incluída em [08_relatorios.sql](../sql/08_relatorios.sql).
 - Confirmamos as três views após a compra de Nebula Drift: faturamento mensal (1 pedido/R$ 79,90), jogos mais vendidos (1 unidade/R$ 79,90) e vendas detalhadas (cliente e jogo). Após o cancelamento do pedido 2 de Pixel Valley, o faturamento **permaneceu em 1 pedido e R$ 79,90**.
-- Consulta à biblioteca confirmou que Pixel Valley não foi liberado após cancelamento; próximo passo: testar constraints, controles de acesso e backup/restore.
+- Consulta à biblioteca confirmou que Pixel Valley não foi liberado após cancelamento. Na sequência do desenvolvimento, também concluímos os testes de constraints, controles de acesso e backup/restore, documentados nas seções seguintes.
 
 ## Cenário de compra fictícia informado como validado (20/10/2026)
 
@@ -126,7 +126,7 @@ Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drif
 
 **Segundo cenário que validamos (20/10/2026):** pedido 2 de Pixel Valley, R$ 49,90, com item e pagamento pendente. Executamos `CALL sp_cancelar_pedido(2)` e confirmamos os status CANCELADO tanto no pedido quanto no pagamento. A auditoria exibiu INSERT (PENDENTE) e UPDATE (PENDENTE → CANCELADO). Nova consulta à view de faturamento manteve **1 pedido pago, R$ 79,90**.
 
-**Consulta à biblioteca após o cancelamento:** equipe confirmou que apenas **Nebula Drift** foi exibido e que **Pixel Valley** não foi liberado.
+**Consulta à biblioteca após o cancelamento:** confirmamos que apenas **Nebula Drift** foi exibido e que **Pixel Valley** não foi liberado.
 
 **Teste de constraints (20/10/2026):** consulta às restrições da tabela `pedido` retornou linhas; executamos um bloco `DO` para tentar inserir pedido com `valor_total = -10.00` e recebeu `TESTE APROVADO: valor negativo bloqueado!`, confirmando o funcionamento do `CHECK`. O teste não deixa dados inválidos persistidos.
 
