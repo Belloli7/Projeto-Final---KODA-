@@ -221,14 +221,14 @@ Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os reg
 **A executar localmente:** criar duas contas novas com nomes diferentes, fazer login em cada uma e usar **Meu perfil → Nome de cadastro e Apelido → Salvar alterações**. O endpoint `PATCH /api/usuarios/me` deve atualizar somente a conta identificada pelo JWT, sem aceitar um ID fornecido pelo cliente. Conferir após logout/login que nome e nickname persistem. Testar apelido vazio, nome com menos de 2 caracteres, nome acima de 120 caracteres, apelido com espaços, apelido acima de 32 caracteres e tentativa sem token. Confirmar que e-mail, senha e perfil permanecem inalterados. O script `sql/11_apelido_usuario.sql` deve ser reexecutado de forma segura para conceder privilégios de atualização quando aplicável. A implementação foi adicionada, mas este cenário **não está declarado como executado pela equipe**.
 
 
-## Cenários novos — PIX ilustrativo, cancelamento e jogos ADMIN (10/11/2026)
+## Cenários novos — PIX por botão, cancelamento e jogos ADMIN (10/11/2026)
 
 **Status: a executar pela equipe.** O código, as rotas e os testes unitários foram versionados, mas ainda não há logs ou capturas provando a execução integrada destas novas funcionalidades. Use dados de teste, nunca pedidos históricos ou usuários reais.
 
 | ID | Cenário de verificação | Resultado esperado |
 |---|---|---|
-| N01 | CLIENTE cria pedido ABERTO e abre PIX simulado | Exibe QR escaneável com link local temporário (não BR Code), número e valor; pedido permanece ABERTO até leitura |
-| N02 | Cliente lê QR no celular na mesma rede Wi-Fi | Celular abre página KODA, efetua POST `/api/pix-demo/{token}/confirmar`, mostra OK por 1,5 segundo e retorna ao início; desktop mostra PAGAMENTO REALIZADO por 1 segundo e fecha modal; pedido fica PAGO e jogo aparece na biblioteca |
+| N01 | CLIENTE cria pedido ABERTO e abre PIX simulado | Exibe número e valor do pedido, sem QR Code; pedido permanece ABERTO até clicar no botão |
+| N02 | CLIENTE confirma PIX demonstrativo | POST /api/pedidos/{id}/pagamento retorna sucesso; pedido PAGO; jogo aparece na biblioteca |
 | N03 | CLIENTE cria outro pedido ABERTO e clica em Cancelar pedido | POST /api/pedidos/{id}/cancelar retorna status CANCELADO |
 | N04 | CLIENTE tenta cancelar pedido PAGO ou CANCELADO | API rejeita a solicitação; status e biblioteca não mudam |
 | N05 | CLIENTE tenta cancelar pedido de outra conta | API rejeita operação; nenhuma alteração no banco |
@@ -237,14 +237,7 @@ Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os reg
 | N08 | CLIENTE ou visitante tenta acessar rotas /api/admin/jogos | HTTP 403 com CLIENTE e HTTP 401 sem JWT |
 | N09 | Cadastro ADMIN com categoria inexistente, imagem inválida ou preço negativo | API rejeita os dados sem criar jogo |
 | N10 | Verificação de privilégios do papel koda_api depois de sql/13_admin_catalogo.sql | INSERT/UPDATE(ativo) em jogo permitidos; UPDATE direto em pedido/pagamento continua negado |
-| N11 | Scanner do celular sem acesso a IP/porta 8080 do PC | Mostrar falha de conexão; conferir Wi-Fi, firewall e endereço IPv4, sem alterar pagamento |
-| N12 | Token de QR expirado, desconhecido ou digitado incorretamente | Rejeitar confirmação sem pagamento; gerar novo QR |
-| N13 | Reabrir no celular link QR já confirmado | Não gerar pagamento duplicado; status continua REALIZADO |
-| N14 | JWT de outro cliente tenta ler status do QR | A API nega a consulta; dados de outras contas permanecem protegidos |
 
 Executar `./mvnw test` caso haja wrapper Maven; em instalações Eclipse com Maven instalado, usar `mvn test` na pasta `backend`. Também é possível executar os testes JUnit em `backend/src/test/java/br/edu/unoesc/koda/service/` pelo Eclipse.
 
 **Arquivos de teste adicionados:** `PedidoServiceCancelamentoTest.java` e `JogoServiceAdminTest.java`. Os testes usam mocks e não alteram o PostgreSQL; a avaliação integrada de N01–N10 ainda é necessária. Após validar o Java, regenerar o JavaDoc e publicar o diretório `backend/docs/javadoc` atualizado.
-
-
-**Nova implementação do PIX (10/11/2026):** o QR é agora realmente escaneável como URL local. A biblioteca ZXing foi adicionada ao `backend/pom.xml`. A verificação de status pelo desktop exige JWT; a confirmação mobile utiliza um token de 256 bits válido por cinco minutos. **Esses testes ainda não foram executados localmente; registrar evidências da execução antes da entrega.**
