@@ -1,4 +1,4 @@
-# 🎯 Matriz de Avaliação — Trabalho Final Integrado KODA
+# Matriz de Avaliação — Trabalho Final Integrado KODA
 
 **Fonte:** Enunciado UNOESC, semestre **2026/02**, disciplinas **Programação II, Engenharia de Software I e Banco de Dados II**.  
 **Painel único de acompanhamento do projeto:** esta matriz é o único lugar para consultar o **progresso dos critérios das três disciplinas**. Contém os **24 critérios não orais** (Programação II: 9; Engenharia de Software I: 7; Banco de Dados II: 8), os links das implementações, testes e documentações existentes e o checklist final. O [README principal](../README.md) serve como entrada e documentação do projeto; [docs/planejamento.md](planejamento.md) detalha o método e o plano de atividades, e [docs/evidencias/](evidencias/) guarda os prints. **Não criar pastas por critério nem manter outras tabelas de progresso por disciplina.**
