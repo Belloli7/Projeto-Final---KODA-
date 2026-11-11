@@ -9,44 +9,16 @@ import org.springframework.stereotype.Repository;
 
 import br.edu.unoesc.koda.model.Jogo;
 
-/**
- * Repositorio responsavel pela consulta da biblioteca
- * de jogos adquiridos pelos clientes da plataforma KODA.
- *
- * Utiliza Spring JDBC para acessar o PostgreSQL
- * e recuperar os jogos pertencentes a cada usuario.
- *
- * Os dados sao obtidos das tabelas biblioteca,
- * jogo, jogo_categoria e categoria.
- *
- * Os resultados sao convertidos em objetos Jogo,
- * utilizados pela API da plataforma.
- */
+/** Consulta os jogos comprados na tabela biblioteca do PostgreSQL. */
 @Repository
 public class BibliotecaRepository {
 
     private final JdbcTemplate jdbc;
 
-    /**
-     * Inicializa o repositorio da biblioteca.
-     *
-     * O JdbcTemplate e fornecido pelo Spring
-     * por meio da injecao de dependencias.
-     *
-     * @param jdbc ferramenta utilizada para
-     *             consultar o banco PostgreSQL
-     */
     public BibliotecaRepository(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }
 
-    /**
-     * Converte os resultados das consultas SQL
-     * em objetos da classe Jogo.
-     *
-     * Cada objeto contem o identificador, titulo,
-     * descricao, preco, imagem e categorias do jogo.
-     */
     private static final RowMapper<Jogo> MAPPER =
             (rs, linha) -> new Jogo(
                     rs.getLong("id"),
@@ -57,31 +29,7 @@ public class BibliotecaRepository {
                     rs.getString("categorias")
             );
 
-    /**
-     * Lista os jogos adquiridos por um usuario.
-     *
-     * A consulta relaciona a biblioteca do cliente
-     * com os jogos e suas respectivas categorias.
-     *
-     * Os jogos sao ordenados pela data de aquisicao,
-     * do mais recente para o mais antigo.
-     *
-     * As categorias de cada jogo sao agrupadas
-     * em uma unica informacao textual.
-     *
-     * A consulta utiliza um parametro SQL para
-     * filtrar os resultados pelo identificador
-     * do usuario.
-     *
-     * O identificador do usuario deve ser obtido
-     * do JWT validado pelo Spring Security,
-     * na camada Controller.
-     *
-     * @param usuarioId identificador do cliente
-     *                  proprietario da biblioteca
-     * @return lista dos jogos adquiridos pelo cliente,
-     *         ou lista vazia quando nao houver jogos
-     */
+    /** A consulta retorna jogos do usuário autenticado, mesmo após desativação no catálogo. */
     public List<Jogo> listarPorUsuario(Long usuarioId) {
 
         String sql = """
