@@ -19,14 +19,14 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 | 01 | [01_tabelas.sql](../sql/01_tabelas.sql) | Cria as 9 tabelas e constraints | ✅ Consulta mostrou 9 tabelas, segundo execução local |
 | 02 | [02_indices.sql](../sql/02_indices.sql) | Cria índices adicionais | ✅ Registramos a execução bem-sucedida |
 | 03 | [03_dados_exemplo.sql](../sql/03_dados_exemplo.sql) | Insere 6 jogos fictícios, categorias e vínculos | ✅ Conferimos 6 jogos, 6 categorias e 7 vínculos no DBeaver |
-| 04 | [04_views.sql](../sql/04_views.sql) | Cria views de relatórios | ✅ Equipe confirmou que as 3 views foram criadas no DBeaver |
-| 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ✅ Equipe confirmou as duas funções e as duas triggers no DBeaver; falta testar comportamento |
-| 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ✅ Equipe confirmou a criação das 2 procedures; testes funcionais pendentes |
-| 07 | [07_permissoes.sql](../sql/07_permissoes.sql) | Cria roles e concede privilégios (requer administrador do banco) | ✅ Equipe confirmou criação de 3 grupos, 3 usuários, vínculos e GRANT/REVOKE no DBeaver; login real ainda não testado |
-| 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Executa SELECTs de relatórios com JOINs e VIEWs | ✅ Equipe confirmou JOIN de jogos/categorias (7 linhas), relatórios das 3 VIEWs após compra e faturamento após cancelamento |
-| 09 | [09_testes.sql](../sql/09_testes.sql) | Consulta resultados dos cenários, testa constraints com DO e confere privilégios | ✅ Testes SQL informados por nós em 20/10/2026; histórico de INSERT/CALL apenas comentado; login real ainda não testado |
+| 04 | [04_views.sql](../sql/04_views.sql) | Cria views de relatórios | ✅ Confirmamos 3 views criadas e os relatórios consultados |
+| 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ✅ Confirmamos 2 triggers e seus eventos nos testes locais de auditoria e biblioteca |
+| 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ✅ Confirmamos 2 procedures e testes de confirmação/cancelamento, incluindo rejeições esperadas |
+| 07 | [07_permissoes.sql](../sql/07_permissoes.sql) | Cria roles e concede privilégios (requer administrador do banco) | ✅ Criamos 3 grupos e 3 usuários; registramos GRANT/REVOKE e logins reais via psql |
+| 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Executa SELECTs de relatórios com JOINs e VIEWs | ✅ Conferimos JOIN de jogos/categorias (7 linhas) e 3 views após compra/cancelamento |
+| 09 | [09_testes.sql](../sql/09_testes.sql) | Consulta resultados dos cenários, testa constraints com DO e confere privilégios | ✅ Executamos testes SQL em 20/10/2026; INSERT/CALL históricos ficaram comentados para não repetir operações, e os logins reais via psql também foram registrados |
 
-**Sobre o status dos testes:** os resultados marcados como sucesso correspondem às **execuções que realizamos no DBeaver**, não a uma nova rodada de testes nesta revisão. Ainda faltam testes reprodutíveis e evidências para a entrega.
+**Sobre o status dos testes:** os resultados marcados como sucesso correspondem às **execuções que realizamos no DBeaver**, não a uma nova rodada de testes nesta revisão. O plano de testes e as pastas de evidências já reúnem os cenários executados. Os testes detalhados históricos foram realizados com 47 colunas; após a migração de apelido, conferimos no banco local o total atualizado de **48 colunas**.
 
 ## Conferência de jogos e categorias
 
@@ -51,7 +51,7 @@ WHERE table_schema = 'public'
 ORDER BY table_name;
 ```
 
-Resultado dos nossos testes: criação das três views com êxito no DBeaver. A verificação de conteúdo dos relatórios com pedidos pagos **ainda não foi executada**.
+Resultado dos nossos testes: criamos as três views e conferimos seu conteúdo após a compra simulada e o cancelamento. A view de faturamento preservou **1 pedido pago e R$ 79,90** no cenário acadêmico de 20/10/2026.
 
 ## Migrações 14 e 15 validadas em nosso banco — 11/11/2026
 
@@ -90,7 +90,7 @@ O script [05_triggers.sql](../sql/05_triggers.sql) agora reúne exatamente esses
 
 ## Procedures criadas no DBeaver
 
-Executamos individualmente as Stored Procedures `sp_confirmar_pagamento(bigint)` e `sp_cancelar_pedido(bigint)` e confirmou seus nomes com consultas ao catálogo PostgreSQL.
+Executamos individualmente as Stored Procedures `sp_confirmar_pagamento(bigint)` e `sp_cancelar_pedido(bigint)` e confirmamos seus nomes com consultas ao catálogo PostgreSQL.
 
 - `sp_confirmar_pagamento`: valida situação e valores do pedido/pagamento; aprova o pagamento e atualiza o pedido para pago.
 - `sp_cancelar_pedido`: permite cancelar somente pedidos abertos e cancela pagamentos pendentes vinculados.
@@ -124,7 +124,7 @@ Confirmamos as seguintes verificações em 07, agora registradas em [07_permisso
 
 Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drift**, valor **R$ 79,90**; pagamento **1** inserido como PENDENTE, com auditoria de INSERT confirmada. `CALL sp_confirmar_pagamento(1)` foi executado e o pedido ficou **PAGO**, com pagamento **APROVADO**. Consulta à biblioteca confirmou a liberação do jogo.
 
-**Segundo cenário que validamos (20/10/2026):** pedido 2 de Pixel Valley, R$ 49,90, com item e pagamento pendente. Executamos `CALL sp_cancelar_pedido(2)` e confirmou os status CANCELADO tanto no pedido quanto no pagamento. A auditoria exibiu INSERT (PENDENTE) e UPDATE (PENDENTE → CANCELADO). Nova consulta à view de faturamento manteve **1 pedido pago, R$ 79,90**.
+**Segundo cenário que validamos (20/10/2026):** pedido 2 de Pixel Valley, R$ 49,90, com item e pagamento pendente. Executamos `CALL sp_cancelar_pedido(2)` e confirmamos os status CANCELADO tanto no pedido quanto no pagamento. A auditoria exibiu INSERT (PENDENTE) e UPDATE (PENDENTE → CANCELADO). Nova consulta à view de faturamento manteve **1 pedido pago, R$ 79,90**.
 
 **Consulta à biblioteca após o cancelamento:** equipe confirmou que apenas **Nebula Drift** foi exibido e que **Pixel Valley** não foi liberado.
 
@@ -142,7 +142,7 @@ Realizamos a exportação pelo assistente **Dump do PostgreSQL** do DBeaver, com
 
 **Atualização:** arquivo `C:\\Users\\USUARIO\\dump-koda-202610201538.backup` encontrado por nós no Windows. O banco `koda_restauracao` foi criado como destino separado. A restauração foi iniciada nele com formato **Custom**, sem `DROP` e sem `CREATE DATABASE`. O print da conclusão mostra `pg_restore` criando ACLs e **"Tarefa 'Restauração do PostgreSQL' completa" às 15:55:46 (GMT-03:00)**.
 
-**Dados e objetos restaurados validados:** executamos consultas no `koda_restauracao` e confirmou `current_database()` com esse nome, **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**. Essas verificações sustentam o teste acadêmico de backup/restore. **Pendente:** revisar o log completo para eventuais avisos/erros; as consultas confirmam presença dos objetos, não execução funcional das procedures no banco restaurado.
+**Dados e objetos restaurados validados:** executamos consultas no `koda_restauracao` e confirmamos `current_database()` com esse nome, **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**. Essas verificações sustentam o teste acadêmico de backup/restore. **Pendente:** revisar o log completo para eventuais avisos/erros; as consultas confirmam presença dos objetos, não execução funcional das procedures no banco restaurado.
 
 **Restauração segura:** criar base diferente, por exemplo `koda_restauracao`, e executar a restauração do formato Custom **somente nela**. Conferir tabelas, dados, views, triggers e procedures após concluir. O backup de um banco não inclui automaticamente os roles globais; o script `07_permissoes.sql` documenta sua criação.
 
