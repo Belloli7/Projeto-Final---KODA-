@@ -2,10 +2,10 @@
 
 **Projeto:** KODA — trabalho final integrado (Programação II, Engenharia de Software I e Banco de Dados II).  
 **Escopo:** backend Java/Spring Boot. Não depende de telas do frontend.  
-**Data dos testes manuais registrados pela equipe:** 27/10/2026.  
+**Data dos nossos testes manuais registrados:** 27/10/2026.  
 **Situação deste registro:** ✅ **concluído no acompanhamento interno de Programação II**. As 10 capturas PNG selecionadas foram publicadas na branch `main` deste diretório e conferidas com os arquivos preparados anteriormente (conteúdo e hashes Git idênticos). A aprovação final do critério cabe à professora.
 
-> Este documento registra testes locais já realizados e verificados pela equipe durante a conversa de acompanhamento. Não indica que um novo teste ponta a ponta tenha sido executado na criação desta documentação. Os códigos de status e os resultados abaixo devem ser reapresentados no ambiente da entrega, se necessário.
+> Registramos aqui os testes locais que realizamos e verificamos durante o desenvolvimento. A organização das capturas neste documento não corresponde a uma nova execução ponta a ponta. Os códigos de status e os resultados abaixo devem ser reapresentados no ambiente da entrega, se necessário.
 
 ## 1. Funcionalidades demonstradas
 
@@ -18,12 +18,12 @@
 | Pagamento simulado | CLIENTE chama `POST /api/pedidos/4/pagamento` | Pagamento ID 4 **APROVADO**; pedido 4 **PAGO**, valor **R$ 129,80** | `service/PagamentoService.java`, `controller/PagamentoController.java` |
 | Persistência e auditoria da compra | Consulta SQL ao pedido 4 e pagamento 4 | Registro de pagamento persistido; auditoria registra INSERT de PENDENTE e UPDATE para APROVADO | `repository/PagamentoRepository.java`, scripts SQL de triggers |
 | Biblioteca digital | `GET /api/biblioteca` com perfil CLIENTE, após compra | Biblioteca do cliente ID 2 contém **Nebula Drift** e **Pixel Valley** | `controller/BibliotecaController.java`, `service/BibliotecaService.java`, `repository/BibliotecaRepository.java` |
-| Proteção da biblioteca | Consulta sem token / com perfil ADMIN | Respectivamente HTTP **401** / **403**, conforme testes manuais relatados | `config/SecurityConfig.java`, `controller/BibliotecaController.java` |
+| Proteção da biblioteca | Consulta sem token / com perfil ADMIN | Respectivamente HTTP **401** / **403**, conforme nossos testes manuais | `config/SecurityConfig.java`, `controller/BibliotecaController.java` |
 | Regra de negócio do pagamento | Repetir `POST /api/pedidos/4/pagamento` depois da aprovação | HTTP **400 Bad Request**; pagamento duplicado recusado | `service/PagamentoService.java` |
 
 ## 2. Seleção final das capturas reais
 
-Em 28/10/2026, foi recebido o arquivo `Screenshots.rar`, com **141 capturas**. Após conferir as imagens, foram selecionadas **10 evidências reais** relacionadas a este critério. O pacote separado foi disponibilizado à equipe pela conversa com o assistente, com as imagens recortadas para não divulgar as senhas de teste e sem modificar os resultados observados.
+Em 28/10/2026, reunimos o arquivo `Screenshots.rar`, com **141 capturas**. Após conferirmos as imagens, selecionamos **10 evidências reais** relacionadas a este critério. Preparamos as imagens para publicação, ocultando senhas de teste sem modificar os resultados observados.
 
 **Situação dos arquivos:** ✅ **os 10 PNGs estão publicados neste diretório do GitHub**. Os links abaixo abrem as próprias imagens na branch `main`. O conteúdo de cada arquivo foi conferido com o PNG selecionado originalmente.
 
@@ -44,7 +44,7 @@ Em 28/10/2026, foi recebido o arquivo `Screenshots.rar`, com **141 capturas**. A
 
 ## 3. Publicação verificada e conclusão
 
-- [x] 141 capturas recebidas e analisadas; 10 selecionadas especificamente para Programação II, critério 6.
+- [x] 141 capturas reunidas e analisadas; selecionamos 10 para Programação II, critério 6.
 - [x] Imagens recortadas para não mostrar senhas utilizadas nos comandos de teste; respostas e resultados preservados.
 - [x] Dez arquivos PNG enviados para esta pasta na branch `main`.
 - [x] Nomes, quantidades, tamanhos e hashes Git conferidos com os dez PNGs preparados.

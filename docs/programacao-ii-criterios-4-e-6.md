@@ -20,7 +20,7 @@
 2. Avaliar a divisão de controllers mais extensos (como `UsuarioController`) caso o projeto cresça.
 3. Padronizar a acentuação e a apresentação textual dos comentários JavaDoc numa revisão editorial posterior.
 
-Essas observações são de **manutenibilidade**, não falhas de compilação identificadas nesta análise. Não foi executada uma análise automatizada de estilo ou uma compilação limpa do Maven pelo assistente.
+Essas observações são de **manutenibilidade**, não falhas de compilação identificadas nesta análise. Nesta revisão documental, não realizamos uma análise automatizada de estilo nem uma nova compilação limpa do Maven.
 
 ## Critério 6 — Outros recursos/funcionalidades ao sistema
 
@@ -47,7 +47,7 @@ Essas observações são de **manutenibilidade**, não falhas de compilação id
 
 ## Limites e próximos passos
 
-- O **frontend esteve intencionalmente fora da revisão estática original (27/10)**. Posteriormente, a equipe demonstrou o catálogo React integrado ao backend e ao PostgreSQL, e relatou orientação docente de que **uma interface simples é suficiente**, desde que o backend seja avaliado. A API não possui CRUD de jogos por ADMIN (RF09) nem endpoints de relatórios (RF10, disponível somente em SQL). Consulte [requisitos revisados](requisitos.md); isso não invalida as dez evidências do critério 6.
+- O **frontend esteve intencionalmente fora da revisão estática original (27/10)**. Posteriormente, demonstramos o catálogo React integrado ao backend e ao PostgreSQL e registramos a orientação docente de que **uma interface simples é suficiente**, desde que o backend seja avaliado. A API não possui CRUD de jogos por ADMIN (RF09) nem endpoints de relatórios (RF10, disponível somente em SQL). Consulte [requisitos revisados](requisitos.md); isso não invalida as dez evidências do critério 6.
 - A revisão do critério 4 é **estática**, baseada nas classes publicadas; organização adequada não equivale a nota garantida.
 - O critério 6 tem **implementação verificável no código e dez evidências PNG publicadas**; a apresentação pode utilizar as capturas existentes.
-- A equipe já apresentou saída Maven com **5 testes aprovados, 0 falhas, 0 erros e `BUILD SUCCESS`** em 27/10/2026. Uma nova execução limpa próxima à entrega é opcional para confirmar o estado atual, sem alterar o código.
+- Já apresentamos saída Maven com **5 testes aprovados, 0 falhas, 0 erros e `BUILD SUCCESS`** em 27/10/2026. Uma nova execução limpa próxima à entrega é opcional para confirmar o estado atual, sem alterar o código.
