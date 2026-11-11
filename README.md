@@ -230,7 +230,7 @@ As interfaces para **RF01–RF09** incluem cadastro, login JWT, catálogo, detal
 
 Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQL/VIEWs, auditoria por trigger e backup/restore. Não existem endpoints administrativos correspondentes no backend; por isso, não foram adicionadas telas ou botões de administração de banco ao site.
 
-**Pagamento demonstrativo:** para um pedido `ABERTO`, o cliente escolhe **Boleto demonstrativo** (imprimível, sem linha digitável) ou **PIX simulado** (sem QR Code, leitura pelo celular ou chave PIX). Nenhum deles é pagável; ao clicar em **Simular pagamento**, ambos usam `POST /api/pedidos/{id}/pagamento`, que confirma apenas uma compra fictícia. A API e o PostgreSQL registram `SIMULADO`, não uma modalidade bancária.
+**Pagamento demonstrativo:** para um pedido `ABERTO`, o cliente escolhe **Boleto demonstrativo** (imprimível, sem linha digitável) ou **PIX simulado** (QR decorativo não escaneável, sem leitura pelo celular ou chave PIX). Nenhum deles é pagável; ao clicar em **Simular pagamento**, ambos usam `POST /api/pedidos/{id}/pagamento`, que confirma apenas uma compra fictícia. A API e o PostgreSQL registram `SIMULADO`, não uma modalidade bancária.
 
 **Validação informada pela equipe (09/11/2026):** os fluxos de catálogo, compra, boleto demonstrativo, pagamento simulado e biblioteca foram testados localmente com API e PostgreSQL. Não foi executada nesta revisão uma compilação Vite independente nem foram anexadas novas capturas das telas completas; as verificações locais relatadas não equivalem a um relatório formal de testes ou à avaliação docente.
 
