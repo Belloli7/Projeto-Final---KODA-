@@ -33,6 +33,39 @@ class JogoServiceAdminTest {
     }
 
     @Test
+    void aceitaPrecoMinimoDeUmCentavo() {
+        JogoRepository repository = mock(JogoRepository.class);
+        JogoService service = new JogoService(repository);
+        BigDecimal precoMinimo = new BigDecimal("0.01");
+        when(repository.categoriaExiste(1L)).thenReturn(true);
+        when(repository.cadastrarJogo(eq("Jogo Minimo"), anyString(),
+                eq("Descricao completa do jogo"), eq(precoMinimo), isNull(), eq(1L)))
+                .thenReturn(new Jogo(78L, "Jogo Minimo", "Descricao completa do jogo",
+                        precoMinimo, null, "Acao"));
+
+        Jogo jogo = service.cadastrarJogo("Jogo Minimo", "Descricao completa do jogo",
+                precoMinimo, null, 1L);
+
+        assertEquals(0, precoMinimo.compareTo(jogo.getPreco()));
+        verify(repository).cadastrarJogo(eq("Jogo Minimo"), anyString(),
+                eq("Descricao completa do jogo"), eq(precoMinimo), isNull(), eq(1L));
+    }
+
+    @Test
+    void rejeitaPrecoZeroOuNegativo() {
+        JogoRepository repository = mock(JogoRepository.class);
+        JogoService service = new JogoService(repository);
+
+        for (String valor : new String[] {"0.00", "-0.01", "0.001"}) {
+            assertThrows(IllegalArgumentException.class, () -> service.cadastrarJogo(
+                    "Jogo Novo", "Descricao completa do jogo", new BigDecimal(valor),
+                    null, 1L));
+        }
+        verify(repository, never()).cadastrarJogo(anyString(), anyString(),
+                anyString(), any(), any(), anyLong());
+    }
+
+    @Test
     void rejeitaCategoriaInexistente() {
         JogoRepository repository = mock(JogoRepository.class);
         JogoService service = new JogoService(repository);
