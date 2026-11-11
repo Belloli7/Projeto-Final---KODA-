@@ -1,6 +1,6 @@
 # BDII — Evidências do Banco de Dados II (KODA)
 
-**Situação em 26/10/2026:** **10 de 10 capturas PNG recebidas, conferidas e publicadas no GitHub**. Esta pasta reúne evidências da execução local do PostgreSQL fornecidas pela equipe, complementando os [scripts SQL](../../../sql/), o [plano de testes](../../plano-testes.md) e a [matriz de avaliação](../../matriz-avaliacao.md).
+**Situação em 26/10/2026:** **10 de 10 capturas PNG reunidas, conferidas e publicadas no GitHub**. Esta pasta reúne evidências da execução local do PostgreSQL que produzimos durante os testes, complementando os [scripts SQL](../../../sql/), o [plano de testes](../../plano-testes.md) e a [matriz de avaliação](../../matriz-avaliacao.md).
 
 | Evidência | O que demonstra |
 |---|---|
@@ -17,7 +17,7 @@
 
 ## Como utilizar na entrega
 
-Os nomes `BD01` a `BD10` identificam os prints. O conteúdo é original das capturas da equipe no DBeaver, não uma simulação ou imagem gerada.
+Os nomes `BD01` a `BD10` identificam os prints. O conteúdo é original das capturas que realizamos no DBeaver, não uma simulação ou imagem gerada.
 
 **Limites da comprovação:**
 

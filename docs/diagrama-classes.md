@@ -1,6 +1,6 @@
 # Diagrama de classes — KODA
 
-**Critério 5 de Engenharia de Software I.** Atualizado em **10/11/2026** conforme as classes Java existentes na branch `main` e o SVG novo enviado pela equipe. O diagrama representa os modelos de domínio e os principais controllers, services e repositories usados no cadastro/desativação de jogos, pedidos, cancelamento, pagamento simulado e biblioteca. A atualização é documental: não altera o código Java ou React.
+**Critério 5 de Engenharia de Software I.** Atualizado em **10/11/2026** conforme as classes Java existentes na branch `main` e o SVG atualizado que publicamos. O diagrama representa os modelos de domínio e os principais controllers, services e repositories usados no cadastro/desativação de jogos, pedidos, cancelamento, pagamento simulado e biblioteca. A atualização é documental: não altera o código Java ou React.
 
 ![KODA — Diagrama de Classes Atualizado](imagens/koda-diagrama-de-classes.svg)
 
