@@ -4,7 +4,11 @@ Este documento registra as responsabilidades, o planejamento e as entregas do pr
 
 ## Metodologia de organização e acompanhamento
 
-A equipe organizou e distribuiu as atividades por meio de um grupo de WhatsApp, definindo as responsabilidades de cada integrante e acompanhando o desenvolvimento do projeto. Registramos neste documento as etapas do trabalho e a divisão de tarefas. Os arquivos publicados no repositório e o [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) permitem acompanhar as entregas realizadas.
+Organizamos e distribuímos as atividades do projeto por meio de um grupo no WhatsApp, que utilizamos como principal ferramenta de comunicação entre os integrantes. Por esse canal, definimos as responsabilidades de cada membro, dividimos as etapas de desenvolvimento, compartilhamos informações e acompanhamos o andamento das tarefas.
+
+Durante o desenvolvimento do projeto, utilizamos o grupo para esclarecer dúvidas, discutir decisões e alinhar as atividades, buscando manter todos os integrantes informados sobre o progresso do trabalho.
+
+Além disso, utilizamos o GitHub para armazenar os arquivos do projeto e registrar as alterações realizadas. O [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) permite acompanhar as atualizações feitas ao longo do desenvolvimento, enquanto os arquivos publicados apresentam os resultados do trabalho realizado pela equipe.
 
 Para visualizar as atividades, organizamos o [quadro Kanban](kanban.md) em 08/11/2026, com as colunas **A fazer → Em andamento → Concluído**. O quadro reúne as entregas já realizadas e as tarefas restantes, servindo de apoio ao acompanhamento final do projeto. Como foi estruturado após o início do desenvolvimento, não representa movimentações dos cartões desde as primeiras etapas.
 
@@ -15,15 +19,15 @@ Para visualizar as atividades, organizamos o [quadro Kanban](kanban.md) em 08/11
 | 2. Modelagem | Modelo normalizado e dicionário | Tabelas e chaves coerentes |
 | 3. Banco | Scripts, índices, views, procedures, triggers e perfis | Testes SQL reproduzíveis |
 | 4. Backend | Consultas de jogos, cadastro, JWT, pedidos, pagamento, biblioteca e JavaDoc | Endpoints implementados e testes registrados; **inclui cadastro e desativação lógica de jogos por ADMIN, não um CRUD completo** |
-| 5. Interface | React com catálogo, capas, cadastro/login, carrinho, pedidos, boleto fictício, biblioteca e perfil | Catálogo e fluxos consumindo API Java/PostgreSQL; equipe relatou validação local de compra, biblioteca e auditoria com `koda_api` em 11/11/2026 |
+| 5. Interface | React com catálogo, capas, cadastro/login, carrinho, pedidos, boleto fictício, biblioteca e perfil | Catálogo e fluxos consumindo API Java/PostgreSQL; registramos a validação local de compra, biblioteca e auditoria com `koda_api` em 11/11/2026 |
 | 6. ES I | 5 tipos de diagramas e planejamento | Diagramas correspondem à implementação |
 | 7. Entrega | README, artigo UNOESC/ABNT, capturas e ensaio | Checklist validado e revisado |
 
-## Divisão de responsabilidades — atualizada pela equipe em 11/11/2026
+## Divisão de responsabilidades — atualização de 11/11/2026
 
-A distribuição abaixo foi informada pela equipe em 11/11/2026 e substitui as atribuições apresentadas anteriormente. É uma **divisão de responsabilidades do projeto**, não uma afirmação de autoria exclusiva de cada arquivo ou commit. O histórico de commits e de entregas permanece como evidência separada: Gabriel publicou a interface React na branch `frontend-gabriel` em 03/11/2026, e a equipe demonstrou a integração local do catálogo com Java e PostgreSQL.
+Atualizamos nossa divisão de responsabilidades em 11/11/2026, substituindo as atribuições anteriores. Essa divisão indica as frentes de trabalho de cada integrante, sem atribuir autoria exclusiva de arquivos ou commits. Mantemos o histórico de entregas como registro separado: Gabriel publicou a interface React na branch `frontend-gabriel` em 03/11/2026, e demonstramos localmente a integração do catálogo com Java e PostgreSQL.
 
-| Integrante | Responsabilidades informadas pela equipe | Próxima atividade sugerida |
+| Integrante | Responsabilidades no projeto | Próxima atividade planejada |
 |---|---|---|
 | **Gabriel Klein** | [Frontend React](../frontend%20koda/) e backend Java | Revisar a interface, os endpoints e a integração entre frontend e backend |
 | **Pedro Belloli** | [Banco de dados PostgreSQL](../sql/) e backend Java | Apoiar testes SQL, persistência e validações de integração |
@@ -82,16 +86,16 @@ O [Kanban atual](kanban.md) reúne as entregas e atividades pendentes com base n
 | 20/10/2026 | Modelo físico, testes de permissões e regras do PostgreSQL, backup e restore | [Histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) · [evidências BDII](evidencias/BDII/README.md) |
 | 21/10/2026 | Elaboração de diagramas de casos de uso, sequência, atividades, estados e classes | [Fontes PlantUML](uml/) · [documentação UML](diagrama-classes.md) · histórico de commits |
 | 27–28/10/2026 | Backend Java, testes JUnit, geração de JavaDoc, revisão de documentação e evidências extras | [Backend](../backend/) · [plano de testes](plano-testes.md) · [evidências](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
-| 03/11/2026 | Gabriel publicou interface React; equipe demonstrou localmente catálogo com seis jogos reais e capas via Spring Boot/PostgreSQL; interface incorporada à `main` e publicada na pasta `frontend koda` | [Interface React](../frontend%20koda/) · [print com capas](evidencias/koda_1200_20.webp) · [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) |
-| 09/11/2026 | Frontend ampliado com cadastro/login, carrinho, pedidos, boleto ilustrativo, pagamento fictício, biblioteca e edição de perfil; capas e descrições novas publicadas no GitHub e conferidas no PostgreSQL local; equipe relatou testes positivos da interface | [Frontend](../frontend%20koda/) · [requisitos](requisitos.md) · [plano de testes](plano-testes.md) · [atualização SQL](../sql/12_capas_descricoes_jogos.sql) |
+| 03/11/2026 | Gabriel publicou interface React; demonstramos localmente o catálogo com seis jogos reais e capas via Spring Boot/PostgreSQL; interface incorporada à `main` e publicada na pasta `frontend koda` | [Interface React](../frontend%20koda/) · [print com capas](evidencias/koda_1200_20.webp) · [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) |
+| 09/11/2026 | Frontend ampliado com cadastro/login, carrinho, pedidos, boleto ilustrativo, pagamento fictício, biblioteca e edição de perfil; capas e descrições novas publicadas no GitHub e conferidas no PostgreSQL local; registramos testes positivos da interface | [Frontend](../frontend%20koda/) · [requisitos](requisitos.md) · [plano de testes](plano-testes.md) · [atualização SQL](../sql/12_capas_descricoes_jogos.sql) |
 
-**O que isso comprova:** entregas reais, versionamento e divisão de responsabilidades. A equipe também relatou organização pelo WhatsApp, sem fornecer prints. O Kanban publicado em 08/11/2026 é um registro atual e retrospectivo; ele não demonstra movimentação histórica de cartões, prazos cumpridos ou reuniões não documentadas. Esses acontecimentos não são inventados.
+**O que podemos comprovar:** os arquivos e commits registram entregas e versionamento. Utilizamos o WhatsApp para organizar as atividades, mas não incluímos capturas das conversas neste repositório. Criamos o Kanban em 08/11/2026 para representar a situação das tarefas naquela data e acompanhar as etapas seguintes; por isso, não o apresentamos como histórico de movimentações anteriores, prazos cumpridos ou reuniões que não documentamos.
 
-A metodologia fica documentada pela **divisão de tarefas informada, pelo uso relatado do WhatsApp, pelo histórico de entregas e pelo quadro Kanban atual**. A eventual atribuição de nota e a suficiência das evidências cabem à professora. O progresso oficial dos critérios continua registrado apenas na [matriz de avaliação](matriz-avaliacao.md).
+Documentamos nossa metodologia com a **divisão de tarefas, a comunicação pelo WhatsApp, o histórico de entregas e o quadro Kanban atual**. As evidências publicadas demonstram as entregas; as mensagens do grupo não foram anexadas. A avaliação e a atribuição de nota cabem à professora. Registramos o progresso dos critérios exclusivamente na [matriz de avaliação](matriz-avaliacao.md).
 
 ## Revisão documental de escopo (05/11/2026)
 
-Em 05/11/2026, a equipe relatou a orientação de que **uma interface simples seria aceitável**, com foco no backend. Em 09/11/2026, entretanto, a interface foi ampliada voluntariamente para exibir cadastro, login, carrinho, pedidos, boleto demonstrativo, pagamento fictício, biblioteca e edição de perfil. Os [requisitos](requisitos.md) registram os fluxos implementados: **RF09 corresponde à verificação ADMIN** e **RF10 aos relatórios SQL**, sem CRUD administrativo de jogos ou tela de relatórios. O histórico e as responsabilidades não devem ser reescritos retroativamente; o acompanhamento visual está no [Kanban](kanban.md).
+Em 05/11/2026, recebemos a orientação de que **uma interface simples seria aceitável**, com foco no backend. Em 09/11/2026, ampliamos voluntariamente a interface para exibir cadastro, login, carrinho, pedidos, boleto demonstrativo, pagamento fictício, biblioteca e edição de perfil. Os [requisitos](requisitos.md) registram os fluxos implementados: **RF09 corresponde à verificação ADMIN** e **RF10 aos relatórios SQL**, sem CRUD administrativo de jogos ou tela de relatórios. O histórico e as responsabilidades não devem ser reescritos retroativamente; o acompanhamento visual está no [Kanban](kanban.md).
 
 ## Roteiro para apresentação oral
 
@@ -102,7 +106,7 @@ Em 05/11/2026, a equipe relatou a orientação de que **uma interface simples se
 5. Mostrar como a equipe planejou as atividades e utilizou Git e GitHub.
 6. Demonstrar somente funcionalidades executadas e explicar as limitações e próximos passos.
 
-O enunciado atribui nota individual à apresentação. A equipe deve confirmar com a professora o formato, o tempo e os critérios de avaliação.
+O enunciado atribui nota individual à apresentação. Precisamos confirmar com a professora o formato, o tempo e os critérios de avaliação.
 
 ## Convenção de commits
 `docs: ...`, `feat: ...`, `fix: ...`, `test: ...`, `chore: ...`.

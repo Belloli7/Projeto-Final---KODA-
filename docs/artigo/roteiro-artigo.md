@@ -21,12 +21,12 @@ A documentação deste repositório fornece material-base. Inclua somente result
 
 ## Delimitação do relato acadêmico (revisão 09/11/2026)
 
-- Descrever a **interface React atual** com catálogo, capas, pesquisa, filtros, detalhes, cadastro/login, carrinho, pedidos, boleto demonstrativo, pagamento fictício, histórico, biblioteca e edição de nome/nickname; todas essas funções de aplicação consomem a API Java/Spring Boot e o PostgreSQL. Distinguir o que foi confirmado por testes locais relatados pela equipe do que está comprovado por capturas já publicadas.
+- Descrever a **interface React atual** com catálogo, capas, pesquisa, filtros, detalhes, cadastro/login, carrinho, pedidos, boleto demonstrativo, pagamento fictício, histórico, biblioteca e edição de nome/nickname; todas essas funções de aplicação consomem a API Java/Spring Boot e o PostgreSQL. Distinguir os testes que realizamos localmente das etapas comprovadas por capturas já publicadas.
 - Descrever **RF09 como verificação de acesso administrativo**, realizada na rota `GET /api/admin/status`.
 - Descrever **RF10 como relatórios SQL executáveis em DBeaver/psql**.
 - Apresentar os **cinco diagramas UML** com as explicações atualizadas. Os de sequência e atividades representam o **cenário específico de criação de pedido e pagamento**: o React aciona duas requisições HTTP separadas, e o boleto é somente uma visualização fictícia, sem cobrança real. A edição de perfil é um complemento documentado, não uma etapa desse fluxo. Consulte [requisitos](../requisitos.md) e [casos de uso](../casos-de-uso.md).
-- Em Banco de Dados II, citar os testes **relatados pela equipe** e suas capturas reais, sem insinuar que o assistente os executou novamente.
-- A professora de Programação II, conforme informação da equipe, admite **interface simples e foco no backend**. Não transformar essa informação em aprovação formal de todos os critérios.
-- Registrar que a equipe informou testes locais de catálogo, compra, boleto simulado e biblioteca em 09/11/2026, mas as capturas publicadas anteriormente mostram sobretudo o catálogo antigo e testes da API/SQL; não transformar relatos em evidências visuais inexistentes.
+- Em Banco de Dados II, apresentar os testes **que realizamos localmente** e suas capturas reais, sem afirmar que foram repetidos em outra execução.
+- Conforme a orientação que recebemos da professora de Programação II, é aceitável uma **interface simples com foco no backend**. Não transformar essa informação em aprovação formal de todos os critérios.
+- Registrar os testes locais de catálogo, compra, boleto simulado e biblioteca que realizamos em 09/11/2026, deixando claro que as capturas publicadas anteriormente mostram sobretudo o catálogo antigo e testes da API/SQL; não transformar relatos em evidências visuais inexistentes.
 - A conclusão deve relatar resultados reais e limitações; **não inventar** referências acadêmicas, dados, reuniões Kanban ou testes.
-- O artigo completo em Markdown no README principal **ainda precisa ser redigido e aprovado pela equipe**, com modelo UNOESC e orientações ABNT; este roteiro não é o artigo final.
+- Ainda precisamos **redigir e revisar o artigo completo em Markdown no README principal**, com modelo UNOESC e orientações ABNT; este roteiro não é o artigo final.

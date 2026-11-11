@@ -6,9 +6,9 @@
 
 ## Metodologia utilizada pela equipe
 
-Conforme informado pela equipe, a **distribuição e a coordenação das atividades ocorreram em um grupo de WhatsApp**. As responsabilidades foram registradas em [planejamento.md](planejamento.md), e a realização das entregas pode ser acompanhada pelos [commits do GitHub](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) e pelos arquivos do repositório.
+Organizamos e distribuímos as atividades em um **grupo de WhatsApp**, que utilizamos para dividir responsabilidades, esclarecer dúvidas e acompanhar o trabalho. Registramos as atribuições em [planejamento.md](planejamento.md) e versionamos as entregas no GitHub; os [commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) e os arquivos publicados permitem consultar o que foi entregue.
 
-O quadro Kanban foi organizado retrospectivamente com base nas entregas verificáveis e na divisão de responsabilidades informada pela equipe, para visualizar a situação atual e acompanhar o trabalho restante. Não representa um quadro utilizado desde o início do desenvolvimento, nem presume movimentações de cartões, prazos ou mensagens que não foram documentados.
+Organizamos o quadro Kanban em **08/11/2026**, a partir das entregas que já havíamos realizado e da divisão de responsabilidades definida pelo grupo. Passamos a utilizá-lo para visualizar as tarefas concluídas e acompanhar as pendências. Como o quadro foi criado após o início do projeto, não o apresentamos como um registro de movimentações de cartões desde as primeiras etapas. Também não incluímos prazos ou mensagens que não foram documentados.
 
 ## Quadro Kanban — situação atual
 
@@ -23,7 +23,7 @@ O quadro Kanban foi organizado retrospectivamente com base nas entregas verific�
 | — | — | **README técnico** — Alex e Guilherme, com contribuições da equipe · [README](../README.md) |
 | — | — | **Quadro Kanban atual e registro da organização** — equipe · [planejamento](planejamento.md) |
 
-*Sem atividade especificamente confirmada na coluna “Em andamento” na data de criação deste quadro. As tarefas pendentes poderão ser movimentadas quando a equipe informar o início e a conclusão de cada uma.*
+*Na criação do quadro, não registramos nenhuma atividade específica na coluna “Em andamento”. Podemos movimentar as tarefas pendentes conforme seu início e conclusão forem confirmados.*
 
 ## Cartões registrados no GitHub Issues
 
@@ -58,7 +58,7 @@ As tarefas abaixo também foram registradas como **Issues** no GitHub. As issues
 
 ## Como acompanhar as próximas etapas
 
-1. A equipe combina as atividades no grupo de WhatsApp, que foi o canal informado de organização.
+1. Combinamos e distribuímos as atividades em nosso grupo de WhatsApp.
 2. Os responsáveis realizam as tarefas e registram as entregas no GitHub.
 3. Quando uma tarefa pendente começar, seu cartão poderá passar de **A fazer** para **Em andamento**.
 4. Quando a entrega estiver finalizada e verificada, o cartão poderá passar para **Concluído**, com link para o arquivo ou commit correspondente.
