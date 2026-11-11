@@ -1,11 +1,11 @@
 @startuml
-
-title KODA - Diagrama de Estados: Ciclo de Vida do Pedido
+title KODA - Diagrama de Estados do Pedido
 
 skinparam shadowing false
+
 skinparam state {
-    BackgroundColor White
-    BorderColor Black
+  BackgroundColor White
+  BorderColor Black
 }
 
 state "ABERTO" as ABERTO
@@ -14,37 +14,43 @@ state "CANCELADO" as CANCELADO
 
 [*] --> ABERTO : Criar pedido
 
-ABERTO --> PAGO : Confirmar pagamento\n[Pagamento PENDENTE,\nitens e valores válidos]
+ABERTO --> PAGO : Confirmar pagamento simulado\n[Pagamento PENDENTE,\nitens e valores validos]
 
-ABERTO --> CANCELADO : Cancelar pedido\n[Pedido ABERTO]
+ABERTO --> CANCELADO : Cancelar pedido\n[Pedido ABERTO e pertence ao cliente]
 
 PAGO --> [*] : Compra finalizada
 CANCELADO --> [*] : Cancelamento finalizado
 
 note right of ABERTO
-Estado inicial do pedido.
+  Estado inicial do pedido.
 
-Permite adicionar itens.
+  Pedido criado com itens
+  registrados e total calculado.
 
-Se a confirmação falhar,
-o pedido permanece ABERTO.
+  Pode receber pagamento simulado
+  ou ser cancelado pelo titular.
+
+  Se o pagamento falhar,
+  o pedido permanece ABERTO.
 end note
 
 note right of PAGO
-Pagamento APROVADO.
+  Pagamento APROVADO.
 
-A trigger libera os jogos
-na biblioteca do cliente.
+  A trigger libera os jogos
+  na biblioteca do cliente.
 
-Não pode ser cancelado
-pela procedure de cancelamento.
+  Nao pode ser cancelado
+  pela procedure de cancelamento.
 end note
 
 note right of CANCELADO
-Pedido cancelado.
+  Pedido cancelado.
 
-Se houver pagamento PENDENTE,
-ele também será cancelado.
+  Se existir pagamento PENDENTE,
+  ele tambem sera cancelado.
+
+  Nao pode voltar para ABERTO.
 end note
 
 @enduml
