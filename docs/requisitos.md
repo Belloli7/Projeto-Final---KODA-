@@ -61,7 +61,7 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 | RN08 | As consultas de pedidos e da biblioteca devem considerar a identidade do cliente autenticado. |
 | RN09 | O acesso às rotas administrativas de verificação e gestão do catálogo deve ser autorizado somente para usuários com perfil ADMIN. |
 | RN10 | Excluir um jogo do catálogo é uma desativação lógica (`jogo.ativo = FALSE`), preservando itens de pedidos e bibliotecas. |
-| RN11 | O PIX é exclusivamente demonstrativo, sem QR Code, chave PIX, código de cobrança, confirmação financeira ou integração bancária. |
+| RN11 | O PIX é exclusivamente demonstrativo: exibe QR Code ornamental não escaneável, sem chave PIX, código de cobrança, confirmação financeira ou integração bancária. |
 
 ## 5. Correspondência entre requisitos e frontend (10/11/2026)
 
@@ -84,7 +84,7 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 
 **Boleto de demonstração:** a interface mostra valor retornado pela API, pedido, pagador, vencimento ilustrativo e referência `KODA-DEMO-...`, com opção de impressão. Não existe linha digitável, código de barras bancário, cobrança financeira ou integração com instituições financeiras. A visualização não altera o status do pedido. Somente ao clicar em “Simular pagamento do boleto” a API de pagamento fictício existente é acionada. O backend registra o pagamento simulado genérico, **não** o meio bancário boleto.
 
-**PIX de demonstração:** não há QR Code nem leitura pelo celular. O usuário clica em **Simular pagamento PIX**, que aciona a mesma API de pagamento fictício do boleto, e o PostgreSQL registra apenas `SIMULADO`.
+**PIX de demonstração:** o QR Code é apenas um desenho ilustrativo não escaneável, sem leitura pelo celular. O usuário clica em **Simular pagamento PIX**, que aciona a mesma API de pagamento fictício do boleto, e o PostgreSQL registra apenas `SIMULADO`.
 
 **Cancelamento:** o botão aparece apenas nos pedidos `ABERTO`. A API valida que o pedido pertence ao titular JWT, executa `sp_cancelar_pedido` e mantém `PAGO` intocável. Não há estorno bancário.
 
@@ -104,7 +104,7 @@ Como ampliação do perfil autenticado (RF02), **qualquer conta cadastrada** pod
 
 As extensões RF13 e RF14 são posteriores aos doze requisitos acadêmicos originais; não alteram a numeração RF01–RF12. O painel ADMIN não é um CRUD completo: oferece **cadastro e desativação** de jogos e consulta das categorias existentes, sem edição de jogo nem upload de imagem pelo navegador. A API não exclui fisicamente jogos.
 
-O PIX é uma simulação realizada por botão, sem QR Code ou operação bancária. O cancelamento utiliza a procedure SQL já documentada, mas agora também é acessível pelo endpoint autenticado do cliente. O script adicional [`sql/13_admin_catalogo.sql`](../sql/13_admin_catalogo.sql) concede INSERT e UPDATE limitado ao catálogo para `koda_operacao`, mantendo a API sem UPDATE direto de pedidos. **O novo frontend, as novas APIs e o script 13 ainda precisam de teste integrado e evidências locais; o histórico de testes anteriores não comprova essas extensões.**
+O PIX exibe um QR Code decorativo não escaneável e a simulação é realizada por botão, sem operação bancária. O cancelamento utiliza a procedure SQL já documentada, mas agora também é acessível pelo endpoint autenticado do cliente. O script adicional [`sql/13_admin_catalogo.sql`](../sql/13_admin_catalogo.sql) concede INSERT e UPDATE limitado ao catálogo para `koda_operacao`, mantendo a API sem UPDATE direto de pedidos. **O novo frontend, as novas APIs e o script 13 ainda precisam de teste integrado e evidências locais; o histórico de testes anteriores não comprova essas extensões.**
 
 ## 8. Documentação relacionada
 
