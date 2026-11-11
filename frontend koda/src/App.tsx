@@ -312,7 +312,9 @@ function App() {
     setOperacao('admin-criar')
     try {
       const preco = Number(precoNovo.replace(',', '.'))
-      if (!Number.isFinite(preco) || preco < 0) throw new Error('Informe um preco valido.')
+      if (!Number.isFinite(preco) || preco < 0.01 || preco > 99999999.99) {
+        throw new Error('Informe um preço entre R$ 0,01 e R$ 99.999.999,99.')
+      }
       const jogo = await requisicao<Jogo>('/admin/jogos', {
         method: 'POST',
         body: JSON.stringify({
@@ -604,7 +606,7 @@ function App() {
                   </label>
                   <div className="admin-campos-lado">
                     <label>Preço (R$)
-                      <input type="number" min="0" max="99999999.99" step="0.01" required
+                      <input type="number" min="0.01" max="99999999.99" step="0.01" required
                         value={precoNovo} onChange={e => setPrecoNovo(e.target.value)} placeholder="49.90" />
                     </label>
                     <label>Categoria
