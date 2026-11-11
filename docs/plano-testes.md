@@ -223,7 +223,7 @@ Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os reg
 
 ## Cenários novos — PIX por botão, cancelamento e jogos ADMIN (10/11/2026)
 
-**Status: a executar pela equipe.** O código, as rotas e os testes unitários foram versionados, mas ainda não há logs ou capturas provando a execução integrada destas novas funcionalidades. Use dados de teste, nunca pedidos históricos ou usuários reais.
+**Status: parcialmente verificado pela equipe.** Em 10/11/2026, o painel ADMIN foi aberto no computador da equipe, com seis jogos ativos visíveis, e a verificação de autorização exibiu `Acesso administrativo autorizado.` conforme captura enviada na conversa. Essa imagem ainda não foi publicada como arquivo de evidência no GitHub e não confirma a execução dos botões de adicionar/remover jogos. Os demais cenários abaixo ainda exigem validação integrada, logs e capturas. Use dados de teste, nunca pedidos históricos ou usuários reais.
 
 | ID | Cenário de verificação | Resultado esperado |
 |---|---|---|
@@ -237,7 +237,9 @@ Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os reg
 | N08 | CLIENTE ou visitante tenta acessar rotas /api/admin/jogos | HTTP 403 com CLIENTE e HTTP 401 sem JWT |
 | N09 | Cadastro ADMIN com categoria inexistente, imagem inválida ou preço negativo | API rejeita os dados sem criar jogo |
 | N10 | Verificação de privilégios do papel koda_api depois de sql/13_admin_catalogo.sql | INSERT/UPDATE(ativo) em jogo permitidos; UPDATE direto em pedido/pagamento continua negado |
+| N11 | Conta de teste promovida a ADMIN por responsável autorizado, logout/login, tela ADMIN e botão Verificar autorização | Painel administrativo carregado e API `/api/admin/status` responde com autorização. **Observado em captura compartilhada pela equipe em 10/11/2026; falta arquivar a evidência no GitHub.** |
+| N12 | Cadastro normal de novo usuário e tentativa de acessar funções ADMIN | Novo cadastro permanece CLIENTE; API recusa requisições administrativas sem JWT ADMIN |
 
 Executar `./mvnw test` caso haja wrapper Maven; em instalações Eclipse com Maven instalado, usar `mvn test` na pasta `backend`. Também é possível executar os testes JUnit em `backend/src/test/java/br/edu/unoesc/koda/service/` pelo Eclipse.
 
-**Arquivos de teste adicionados:** `PedidoServiceCancelamentoTest.java` e `JogoServiceAdminTest.java`. Os testes usam mocks e não alteram o PostgreSQL; a avaliação integrada de N01–N10 ainda é necessária. Após validar o Java, regenerar o JavaDoc e publicar o diretório `backend/docs/javadoc` atualizado.
+**Arquivos de teste adicionados:** `PedidoServiceCancelamentoTest.java` e `JogoServiceAdminTest.java`. Os testes usam mocks e não alteram o PostgreSQL; a avaliação integrada de N01–N10 e N12 ainda é necessária; N11 possui comprovação visual compartilhada na conversa, mas sem evidência publicada no repositório. Após validar o Java, regenerar o JavaDoc e publicar o diretório `backend/docs/javadoc` atualizado.
