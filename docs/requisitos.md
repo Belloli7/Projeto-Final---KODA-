@@ -62,6 +62,7 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 | RN09 | O acesso às rotas administrativas de verificação e gestão do catálogo deve ser autorizado somente para usuários com perfil ADMIN. |
 | RN10 | Excluir um jogo do catálogo é uma desativação lógica (`jogo.ativo = FALSE`), preservando itens de pedidos e bibliotecas. |
 | RN11 | O PIX é exclusivamente demonstrativo: exibe QR Code ornamental não escaneável, sem chave PIX, código de cobrança, confirmação financeira ou integração bancária. |
+| RN12 | O cadastro pela interface cria sempre uma conta CLIENTE. O perfil ADMIN deve ser atribuído por responsável autorizado no PostgreSQL, apenas a uma conta de teste sob seu controle; o usuário deve sair e entrar novamente para receber JWT com o novo perfil. |
 
 ## 5. Correspondência entre requisitos e frontend (10/11/2026)
 
@@ -72,7 +73,7 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 | RF03 | Catálogo, busca e filtro de gêneros | `GET /api/jogos` |
 | RF04 | Janela de detalhes do jogo | `GET /api/jogos/{id}` |
 | RF05 | Carrinho sem repetição e criação de pedido | `POST /api/pedidos` |
-| RF06 | Boleto demonstrativo visual para pedido aberto; botão para confirmar pagamento exclusivamente simulado | `POST /api/pedidos/{id}/pagamento` |
+| RF06 | Boleto demonstrativo imprimível ou PIX com QR ornamental não escaneável; cada opção confirma o pagamento fictício somente pelo respectivo botão | `POST /api/pedidos/{id}/pagamento` |
 | RF07 | Biblioteca do cliente autenticado | `GET /api/biblioteca` |
 | RF08 | Histórico de pedidos do cliente autenticado | `GET /api/pedidos` |
 | RF09 | Verificação de autorização do administrador | `GET /api/admin/status` |
@@ -88,11 +89,11 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 
 **Cancelamento:** o botão aparece apenas nos pedidos `ABERTO`. A API valida que o pedido pertence ao titular JWT, executa `sp_cancelar_pedido` e mantém `PAGO` intocável. Não há estorno bancário.
 
-**Administração:** o formulário usa categorias já cadastradas, URL HTTPS opcional ou arquivo local existente e preço validado no Java; a exclusão é lógica. O perfil ADMIN é verificado pelo Spring Security. A instalação com papel `koda_api` requer `sql/13_admin_catalogo.sql` além das permissões existentes.
+**Administração:** o formulário usa categorias já cadastradas, URL HTTPS opcional ou arquivo local existente e preço validado no Java; a exclusão é lógica. O perfil ADMIN é verificado pelo Spring Security. A instalação com papel `koda_api` requer `sql/13_admin_catalogo.sql` além das permissões existentes. Para conferir o painel, a conta de teste precisa ter `usuario.perfil = 'ADMIN'` no banco `koda`; o cadastro público gera somente `CLIENTE`. A alteração autorizada de perfil no banco requer novo login para emitir outro JWT; o formulário do site não promove contas.
 
 **Segurança:** o frontend não cria permissões por conta própria; as requisições protegidas usam JWT e as autorizações são aplicadas no Spring Security. O pagamento é exclusivamente simulado, sem dados de cartão. Relatórios gerenciais, auditoria e backup não foram expostos como endpoints públicos.
 
-**Validação:** a equipe informou que executou a interface, confirmou as capas/descrições e testou o fluxo de compras, pagamento simulado e biblioteca com a API/PostgreSQL locais. O relato não substitui logs de testes, capturas atuais ou a avaliação dos professores; se necessário, registrar novas evidências no [plano de testes](plano-testes.md).
+**Validação:** a equipe informou que executou a interface, confirmou as capas/descrições e testou o fluxo de compras, pagamento simulado e biblioteca com a API/PostgreSQL locais. Em 10/11/2026, uma captura compartilhada na conversa mostrou a área ADMIN carregada com seis jogos ativos e a mensagem `Acesso administrativo autorizado.` após o teste de permissão. Essa captura ainda não foi anexada aos arquivos de evidência do GitHub; adicionar/remover jogos no painel e o cancelamento devem continuar sendo testados em dados fictícios. O relato não substitui logs de testes, capturas atuais ou a avaliação dos professores; se necessário, registrar novas evidências no [plano de testes](plano-testes.md).
 
 ## 6. Personalização opcional de perfil
 
@@ -104,7 +105,7 @@ Como ampliação do perfil autenticado (RF02), **qualquer conta cadastrada** pod
 
 As extensões RF13 e RF14 são posteriores aos doze requisitos acadêmicos originais; não alteram a numeração RF01–RF12. O painel ADMIN não é um CRUD completo: oferece **cadastro e desativação** de jogos e consulta das categorias existentes, sem edição de jogo nem upload de imagem pelo navegador. A API não exclui fisicamente jogos.
 
-O PIX exibe um QR Code decorativo não escaneável e a simulação é realizada por botão, sem operação bancária. O cancelamento utiliza a procedure SQL já documentada, mas agora também é acessível pelo endpoint autenticado do cliente. O script adicional [`sql/13_admin_catalogo.sql`](../sql/13_admin_catalogo.sql) concede INSERT e UPDATE limitado ao catálogo para `koda_operacao`, mantendo a API sem UPDATE direto de pedidos. **O novo frontend, as novas APIs e o script 13 ainda precisam de teste integrado e evidências locais; o histórico de testes anteriores não comprova essas extensões.**
+O PIX exibe um QR Code decorativo não escaneável e a simulação é realizada por botão, sem operação bancária. O cancelamento utiliza a procedure SQL já documentada, mas agora também é acessível pelo endpoint autenticado do cliente. O script adicional [`sql/13_admin_catalogo.sql`](../sql/13_admin_catalogo.sql) concede INSERT e UPDATE limitado ao catálogo para `koda_operacao`, mantendo a API sem UPDATE direto de pedidos. **O carregamento da área ADMIN e a verificação de autorização foram demonstrados localmente em captura compartilhada pela equipe; criação/desativação de jogos, cancelamento e a versão final do PIX ainda precisam de testes integrados documentados.**
 
 ## 8. Documentação relacionada
 
