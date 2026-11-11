@@ -42,7 +42,7 @@
 <g><ellipse cx="480" cy="696" rx="163" ry="46" fill="#ffffff" stroke="#9b88c4" stroke-width="1.6"/>
 <text x="480" y="685" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="13" fill="#7151a1">UC06</text>
 <text x="480" y="703" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#262038">Pagamento simulado</text>
-<text x="480" y="721" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#6d617c">Boleto ou PIX visual</text></g>
+<text x="480" y="721" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#6d617c">Boleto e QR ilustrativo</text></g>
 <g><ellipse cx="480" cy="828" rx="163" ry="46" fill="#ffffff" stroke="#9b88c4" stroke-width="1.6"/>
 <text x="480" y="817" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="13" fill="#7151a1">UC07</text>
 <text x="480" y="835" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#262038">Consultar biblioteca</text>
