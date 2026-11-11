@@ -8,7 +8,7 @@
 
 Conforme informado pela equipe, a **distribuição e a coordenação das atividades ocorreram em um grupo de WhatsApp**. As responsabilidades foram registradas em [planejamento.md](planejamento.md), e a realização das entregas pode ser acompanhada pelos [commits do GitHub](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) e pelos arquivos do repositório.
 
-Este quadro Kanban foi **organizado posteriormente, em 08/11/2026** e teve as atribuições atualizadas conforme informação da equipe em **11/11/2026**, para visualizar a situação atual e acompanhar o trabalho restante. Não representa um quadro que estivesse em uso desde outubro, nem presume histórico de movimentação de cartões, prazos ou mensagens do WhatsApp que não foram apresentados.
+O quadro Kanban foi organizado retrospectivamente com base nas entregas verificáveis e na divisão de responsabilidades informada pela equipe, para visualizar a situação atual e acompanhar o trabalho restante. Não representa um quadro utilizado desde o início do desenvolvimento, nem presume movimentações de cartões, prazos ou mensagens que não foram documentados.
 
 ## Quadro Kanban — situação atual
 
@@ -27,7 +27,7 @@ Este quadro Kanban foi **organizado posteriormente, em 08/11/2026** e teve as at
 
 ## Cartões registrados no GitHub Issues
 
-As tarefas abaixo também foram registradas como **Issues** em 08/11/2026. As issues de entregas anteriores estão fechadas como concluídas e as tarefas futuras permanecem abertas. Esses registros foram criados retrospectivamente e **não constituem um GitHub Projects interativo**.
+As tarefas abaixo também foram registradas como **Issues** no GitHub. As issues de entregas anteriores estão fechadas como concluídas e as tarefas futuras permanecem abertas. Esses registros foram criados retrospectivamente e **não constituem um GitHub Projects interativo**.
 
 | Nº | Cartão | Estado |
 |---|---|---|
