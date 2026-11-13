@@ -104,7 +104,7 @@ Em 05/11/2026, recebemos a orientação de que **uma interface simples seria ace
 1. Apresentar o problema, o público e a proposta do KODA.
 2. Explicar os requisitos e os atores no diagrama de casos de uso.
 3. Percorrer a compra nos diagramas de sequência e atividades e explicar os estados do pedido.
-4. Apresentar as classes implementadas e identificar as planejadas.
+4. Apresentar as principais classes implementadas, explicando seus relacionamentos e a aplicação dos conceitos de encapsulamento, herança e polimorfismo.
 5. Mostrar como a equipe planejou as atividades e utilizou Git e GitHub.
 6. Demonstrar somente funcionalidades executadas e explicar as limitações e próximos passos.
 
