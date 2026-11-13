@@ -16,14 +16,14 @@ Organizamos o quadro Kanban em **08/11/2026**, a partir das entregas que já hav
 |---|---|---|
 | **Artigo acadêmico UNOESC/ABNT** — Alex e Guilherme · [roteiro](artigo/roteiro-artigo.md) | — | **Backend Java** — Gabriel e Pedro · [código](../backend/src/main/java/br/edu/unoesc/koda/) |
 | **Preparação da apresentação oral** — todos · [planejamento](planejamento.md#roteiro-para-apresentação-oral) | — | **Banco de dados PostgreSQL** — Pedro · [scripts](../sql/) e [testes](evidencias/BDII/README.md) |
-| **Revisão da entrega integrada** — todos · [matriz](matriz-avaliacao.md) | — | **Interface React** — Gabriel · [código](../frontend%20koda/) |
+| — | **Revisão da entrega integrada** — todos · [matriz](matriz-avaliacao.md) | **Interface React** — Gabriel · [código](../frontend%20koda/) |
 | — | — | **Integração e demonstração do catálogo** — Gabriel e Pedro · [evidência](evidencias/KODA-integracao-react-postgresql.webp) |
 | — | — | **Diagramas UML e casos de uso** — Alex e Guilherme, com revisão da equipe · [diagramas](uml/) |
 | — | — | **Requisitos e documentação do sistema** — equipe · [requisitos](requisitos.md) |
 | — | — | **README técnico** — Alex e Guilherme, com contribuições da equipe · [README](../README.md) |
 | — | — | **Quadro Kanban atual e registro da organização** — equipe · [planejamento](planejamento.md) |
 
-*Na criação do quadro, não registramos nenhuma atividade específica na coluna “Em andamento”. Podemos movimentar as tarefas pendentes conforme seu início e conclusão forem confirmados.*
+Na criação do quadro, não registramos nenhuma atividade específica na coluna “Em andamento”. Em 12/11/2026, iniciamos a revisão da entrega integrada, conferindo requisitos, diagramas UML e documentação. As demais tarefas serão movimentadas conforme seu andamento for confirmado.
 
 ## Cartões registrados no GitHub Issues
 
@@ -38,7 +38,7 @@ As tarefas abaixo também foram registradas como **Issues** no GitHub. As issues
 | [#6](https://github.com/Belloli7/Projeto-Final---KODA-/issues/6) | Requisitos e README | Concluído |
 | [#7](https://github.com/Belloli7/Projeto-Final---KODA-/issues/7) | Artigo acadêmico | A fazer |
 | [#8](https://github.com/Belloli7/Projeto-Final---KODA-/issues/8) | Apresentações orais | A fazer |
-| [#9](https://github.com/Belloli7/Projeto-Final---KODA-/issues/9) | Revisão final da entrega | A fazer |
+| [#9](https://github.com/Belloli7/Projeto-Final---KODA-/issues/9) | Revisão final da entrega | Em andamento |
 
 **Acesso rápido:** [Issues abertas](https://github.com/Belloli7/Projeto-Final---KODA-/issues?q=is%3Aissue%20is%3Aopen) · [Issues concluídas](https://github.com/Belloli7/Projeto-Final---KODA-/issues?q=is%3Aissue%20is%3Aclosed).
 
