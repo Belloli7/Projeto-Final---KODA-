@@ -19,7 +19,7 @@ package "Modelo Java" {
     + getId(): Long
     + getNome(): String
     + getEmail(): String
-    + getPerfil(): String
+    {abstract} + getPerfil(): String
   }
 
   class Cliente {
