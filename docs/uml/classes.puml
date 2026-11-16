@@ -76,6 +76,7 @@ package "Controllers" {
   class AdminJogoController {
     + listarCategorias(): List
     + cadastrar(...): ResponseEntity
+    + editar(id: Long, ...): ResponseEntity
     + desativar(id: Long): ResponseEntity
   }
 }
@@ -101,6 +102,7 @@ package "Services" {
     + buscarPorId(id: long): Optional
     + listarCategorias(): List
     + cadastrarJogo(...): Jogo
+    + editarJogo(id: Long, ...): Jogo
     + desativarJogo(id: Long): void
   }
 }
@@ -131,6 +133,7 @@ package "Repositories" {
     + listarCategorias(): List
     + categoriaExiste(id: Long): boolean
     + cadastrarJogo(...): Jogo
+    + editarJogo(id: Long, ...): Optional
     + desativarJogo(id: Long): boolean
   }
 }
@@ -157,6 +160,7 @@ JogoRepository ..> Jogo : gerencia
 note bottom of AdminJogoController
   Acesso exclusivo ADMIN por JWT.
   Adicionar jogo cria registro no banco.
+  Editar jogo altera dados e vinculo de categoria.
   Remover jogo significa desativar.
   Compras anteriores sao preservadas.
 end note
