@@ -163,3 +163,79 @@ O diagrama de estados descreve o ciclo de vida do pedido. O estado inicial após
 
 **Figura 4 — Diagrama de estados do pedido.** Fonte: elaborado pela equipe (2026).
 
+### 4.5 Diagrama de classes
+
+O diagrama de classes apresenta modelos de domínio e componentes principais do backend. A classe abstrata `Usuario` contém os atributos comuns e o método abstrato `getPerfil()`. `Cliente` e `Administrador` herdam de `Usuario` e sobrescrevem esse método, demonstrando herança e polimorfismo. Também aparecem as classes `Jogo`, `Pedido`, `ItemPedido` e `Pagamento`, além dos controllers, services e repositories envolvidos nas operações de catálogo, pedidos, cancelamento, pagamento e biblioteca.
+
+A biblioteca é representada no PostgreSQL e acessada por service e repository; não existe uma classe de modelo Java denominada `Biblioteca`. As relações entre pedido, itens, jogos e pagamentos são representadas por identificadores e relações do banco, não por referências diretas obrigatórias entre objetos Java.
+
+![Diagrama de classes do KODA](docs/imagens/koda-diagrama-de-classes.svg)
+
+**Figura 5 — Diagrama de classes do KODA.** Fonte: elaborado pela equipe (2026).
+
+A edição de perfil é um complemento funcional e não integra o cenário específico de criação e pagamento apresentado nos diagramas de sequência e atividades. O mesmo vale para cancelamento de pedidos e gerenciamento administrativo de jogos: são fluxos independentes.
+
+## 5 MODELAGEM DO BANCO DE DADOS
+
+### 5.1 Modelo lógico relacional
+
+O banco de dados foi estruturado em nove tabelas: `usuario`, `jogo`, `categoria`, `jogo_categoria`, `pedido`, `item_pedido`, `pagamento`, `biblioteca` e `auditoria_pagamento`. O modelo utiliza chaves primárias, chaves estrangeiras, restrições de unicidade e verificações de domínio.
+
+As principais relações são: um usuário pode realizar vários pedidos; um pedido possui itens; cada item referencia um jogo; jogos podem pertencer a categorias por meio da tabela associativa `jogo_categoria`; pagamentos estão associados a pedidos; a biblioteca relaciona usuários e jogos adquiridos; e a auditoria registra eventos referentes aos pagamentos.
+
+A tabela `jogo_categoria` resolve o relacionamento muitos-para-muitos entre jogos e categorias. Sua chave primária é composta por `jogo_id` e `categoria_id`. A tabela `item_pedido` registra o preço unitário praticado na compra, preservando o valor histórico mesmo que o preço atual do jogo seja alterado posteriormente.
+
+### 5.2 Normalização e integridade
+
+A documentação do modelo justifica a organização em Primeira, Segunda e Terceira Formas Normais. Os atributos de cada entidade ficam em suas respectivas tabelas; a associação entre jogos e categorias é separada; e os itens de pedido registram os jogos comprados sem repetir seus dados descritivos. As informações de usuário, jogo e categoria não são copiadas para as tabelas de transação.
+
+Há valores consolidados, como `pedido.valor_total` e `pagamento.valor`, armazenados por conveniência operacional e auditoria. A procedure de confirmação compara esses valores com a soma dos preços dos itens antes de aprovar o pagamento. Essa redundância é documentada e validada no fluxo de confirmação. A biblioteca materializa os direitos de acesso aos jogos adquiridos.
+
+As restrições incluem PKs, FKs, `UNIQUE` e `CHECK`. Entre as regras estão e-mail único, perfil limitado a CLIENTE ou ADMIN, estados válidos de pedido e pagamento, preço não negativo, unicidade de jogo por pedido e unicidade de jogo na biblioteca por usuário. As FKs utilizam `ON DELETE RESTRICT`, evitando a remoção de registros ainda referenciados.
+
+### 5.3 Evolução do esquema: 47 para 48 colunas
+
+Em 20/10/2026, a equipe realizou a validação detalhada do modelo quando o banco possuía nove tabelas e 47 colunas. Posteriormente, em 09/11/2026, foi adicionada a coluna opcional `usuario.apelido`, do tipo `VARCHAR(32)`, para armazenar o nickname de exibição. Com essa alteração, o esquema passou a possuir nove tabelas e 48 colunas. A contagem atual foi conferida localmente no PostgreSQL.
+
+Os nove testes detalhados de `sql/10_validar_modelo.sql` descritos na documentação foram executados na versão histórica de 47 colunas. Eles não devem ser interpretados como uma nova execução sobre o esquema de 48 colunas. O script de validação foi atualizado para o modelo atual, e a equipe registrou a conferência posterior da contagem de 48 colunas.
+
+### 5.4 Dicionário de dados
+
+O dicionário de dados descreve os 48 campos, seus tipos, nulidade, chaves, valores padrão e regras. Entre os principais elementos estão:
+
+| Tabela | Finalidade |
+|---|---|
+| `usuario` | Dados da conta, credenciais protegidas, perfil e nickname opcional. |
+| `jogo` | Dados do catálogo, preço, imagem e situação ativa/inativa. |
+| `categoria` | Categorias disponíveis para classificar jogos. |
+| `jogo_categoria` | Associação entre jogos e categorias. |
+| `pedido` | Identificação do comprador, estado, total e datas. |
+| `item_pedido` | Jogos pertencentes a cada pedido e preços históricos. |
+| `pagamento` | Registro do pagamento fictício e seu estado. |
+| `biblioteca` | Jogos disponibilizados ao usuário após compra aprovada. |
+| `auditoria_pagamento` | Eventos de inserção e alteração dos pagamentos. |
+
+O detalhamento de cada coluna permanece no arquivo `docs/dicionario-de-dados.md`, que acompanha o projeto.
+
+## 6 IMPLEMENTAÇÃO DO BANCO DE DADOS
+
+### 6.1 Criação, índices e restrições
+
+A criação do banco está organizada em scripts SQL numerados. O script `00_criar_banco.sql` prepara a base; `01_tabelas.sql` cria as nove tabelas; `02_indices.sql` cria índices para apoiar consultas; e `03_dados_exemplo.sql` insere dados fictícios para demonstração.
+
+Os índices contemplam, entre outros, jogos ativos por título, pedidos por usuário e data, pedidos por estado e data, itens por jogo, categorias associadas e registros de auditoria por data. As restrições de integridade são definidas junto às tabelas, incluindo chaves primárias e estrangeiras, unicidade e verificações de valores permitidos.
+
+### 6.2 Views e relatórios SQL (RF10)
+
+O script `04_views.sql` cria três visões gerenciais:
+
+- `vw_jogos_mais_vendidos`: reúne informações de vendas por jogo, incluindo unidades e receita;
+- `vw_vendas_detalhadas`: apresenta informações detalhadas de vendas e clientes;
+- `vw_faturamento_mensal`: consolida pedidos pagos por período e o faturamento correspondente.
+
+O script `08_relatorios.sql` contém consultas SQL com JOINs e utilização das views. Os relatórios documentados são vendas por cliente, faturamento mensal, jogos mais vendidos e jogos existentes na biblioteca por usuário. Essas consultas são executadas diretamente no PostgreSQL, por DBeaver ou `psql`, e não por uma tela do React.
+
+Nos testes locais registrados em 20/10/2026, após um pedido pago e outro cancelado, a view `vw_faturamento_mensal` apresentou outubro de 2026 com um pedido pago e faturamento de R$ 79,90. A mesma view foi consultada com o usuário autenticado `koda_auditor`, que obteve os mesmos dados. Esse resultado corresponde ao cenário de teste documentado, não a uma medição de vendas reais.
+
+
+
