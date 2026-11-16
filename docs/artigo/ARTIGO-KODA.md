@@ -104,3 +104,62 @@ A versão documentada do projeto utiliza as seguintes tecnologias:
 
 O projeto foi desenvolvido no contexto das ferramentas utilizadas pela equipe, com Eclipse IDE no backend e Visual Studio Code no frontend. A documentação registra Java 17 como versão mínima configurada e execução local também com Java 21. As descrições das tecnologias e de suas funcionalidades foram conferidas nas documentações oficiais do React (2026), da Oracle (2026), do Spring (2026) e do PostgreSQL Global Development Group (2026).
 
+### 3.2 Organização em camadas
+
+A arquitetura separa a interface, a API e a persistência. O navegador executa o frontend React, que envia requisições HTTP com dados JSON para a API Java. Os controllers recebem as requisições e encaminham as operações para os services, responsáveis pelas regras de negócio. Os repositories executam as operações de persistência por Spring JDBC. O PostgreSQL armazena os dados e executa rotinas próprias, como procedures e triggers.
+
+```mermaid
+flowchart LR
+    A[ navegador: React e TypeScript ] -->|HTTP / JSON| B[API Java: Spring Boot]
+    B --> C[Services e Repositories: Spring JDBC]
+    C --> D[(PostgreSQL)]
+```
+
+Essa divisão evita concentrar toda a lógica na interface. A interface apresenta os dados e inicia as operações, enquanto as validações essenciais de autorização, titularidade, estado dos pedidos e confirmação do pagamento são realizadas no backend e no banco.
+
+### 3.3 Interface atual
+
+A interface React possui catálogo com capas, pesquisa, filtros por categoria e detalhes dos jogos. Também apresenta cadastro e login, edição do nome e nickname, carrinho, criação e acompanhamento de pedidos, boleto demonstrativo, PIX com QR Code não escaneável, confirmação fictícia de pagamento, histórico, biblioteca e área administrativa.
+
+As funcionalidades de aplicação consomem a API Java/Spring Boot, que utiliza o PostgreSQL. A edição de perfil é feita pelo endpoint autenticado `PATCH /api/usuarios/me`, identificando o usuário pelo JWT. O cliente pode alterar somente seu próprio nome e apelido; essa operação não altera e-mail, senha ou perfil.
+
+O boleto demonstrativo apresenta informações ilustrativas do pedido e pode ser impresso, mas não contém linha digitável ou código de barras bancário. A visualização não altera o estado do pedido. Da mesma forma, o QR Code do PIX é decorativo e não pode ser utilizado para pagamento. As duas opções acionam a mesma operação genérica de pagamento simulado somente após a confirmação pelo botão da interface.
+
+## 4 MODELAGEM E DIAGRAMAS UML
+
+A documentação do KODA apresenta cinco diagramas UML: casos de uso, sequência, atividades, estados e classes. Os arquivos SVG são acompanhados de fontes PlantUML editáveis no repositório.
+
+### 4.1 Diagrama de casos de uso
+
+O diagrama de casos de uso representa os cinco atores e os 14 casos de uso associados aos requisitos RF01 a RF14. Ele mostra as interações do visitante, cliente, administrador, auditor técnico e operador técnico com as funções da plataforma e com as operações técnicas do banco. Os relatórios, a auditoria e o backup são representados como atividades técnicas, não como telas públicas da aplicação.
+
+![Diagrama de casos de uso do KODA](docs/imagens/casos-de-uso-koda.svg)
+
+**Figura 1 — Diagrama de casos de uso do KODA.** Fonte: elaborado pela equipe (2026).
+
+### 4.2 Diagrama de sequência
+
+O diagrama de sequência representa especificamente a criação de um pedido e a confirmação posterior do pagamento simulado. O cliente envia `POST /api/pedidos` com o token JWT e os identificadores dos jogos. O backend valida os dados e registra o pedido e seus itens. Em uma segunda requisição HTTP, realizada separadamente, o cliente aciona a confirmação simulada por `POST /api/pedidos/{pedidoId}/pagamento`.
+
+O fluxo envolve `PedidoController`, `PedidoService`, `PedidoRepository`, `PagamentoController`, `PagamentoService`, `PagamentoRepository` e PostgreSQL. Na confirmação, a procedure verifica os estados e os valores. As triggers registram a auditoria e liberam os jogos na biblioteca quando o pedido passa para `PAGO`. A visualização do boleto ou PIX não corresponde a uma requisição bancária nem a um estado próprio do pedido.
+
+![Diagrama de sequência do KODA](docs/imagens/koda-diagrama-de-sequencia.svg)
+
+**Figura 2 — Diagrama de sequência da criação do pedido e pagamento simulado.** Fonte: elaborado pela equipe (2026).
+
+### 4.3 Diagrama de atividades
+
+O diagrama de atividades apresenta o mesmo cenário de compra, organizado por raias de responsabilidade do cliente, backend Java e PostgreSQL. São representadas as validações de autenticação, jogos e dados, a criação do pedido, a requisição posterior de pagamento e as decisões de aprovação ou rejeição. Quando os estados, itens e valores são válidos, o pedido passa para `PAGO`; em caso de falha, a API retorna erro e a transação do pagamento é revertida.
+
+![Diagrama de atividades do KODA](docs/imagens/koda-diagrama-de-atividades.svg)
+
+**Figura 3 — Diagrama de atividades da compra e do pagamento simulado.** Fonte: elaborado pela equipe (2026).
+
+### 4.4 Diagrama de estados
+
+O diagrama de estados descreve o ciclo de vida do pedido. O estado inicial após a criação é `ABERTO`. A partir dele, o pedido pode passar para `PAGO`, após confirmação válida, ou para `CANCELADO`, quando o titular solicita o cancelamento permitido. Os estados finais não representam exclusão dos registros. Pedidos pagos não são cancelados nem estornados pelo fluxo implementado.
+
+![Diagrama de estados do KODA](docs/imagens/koda-diagrama-de-estados.svg)
+
+**Figura 4 — Diagrama de estados do pedido.** Fonte: elaborado pela equipe (2026).
+
