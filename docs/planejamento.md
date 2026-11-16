@@ -97,7 +97,7 @@ Documentamos nossa metodologia com a **divisão de tarefas, a comunicação pelo
 
 ## Revisão documental de escopo (05/11/2026)
 
-Em 05/11/2026, recebemos a orientação de que **uma interface simples seria aceitável**, com foco no backend. Em 09/11/2026, ampliamos voluntariamente a interface para exibir cadastro, login, carrinho, pedidos, boleto demonstrativo, pagamento fictício, biblioteca e edição de perfil. Os [requisitos](requisitos.md) registram os fluxos implementados: **RF09 corresponde à verificação ADMIN** e **RF10 aos relatórios SQL**, com **cadastro e desativação de jogos pelo ADMIN (RF14), mas sem CRUD completo**, e sem tela de relatórios SQL. O histórico e as responsabilidades não devem ser reescritos retroativamente; o acompanhamento visual está no [Kanban](kanban.md).
+Em 05/11/2026, recebemos a orientação de que **uma interface simples seria aceitável**, com foco no backend. Em 09/11/2026, ampliamos voluntariamente a interface para exibir cadastro, login, carrinho, pedidos, boleto demonstrativo, pagamento fictício, biblioteca e edição de perfil. Os [requisitos](requisitos.md) registram os fluxos implementados: **RF09 corresponde à verificação ADMIN** e **RF10 aos relatórios SQL**, com **cadastro, edição e desativação lógica de jogos pelo ADMIN (RF14)** após ampliação de 16/11/2026, e sem tela de relatórios SQL. O histórico e as responsabilidades não devem ser reescritos retroativamente; o acompanhamento visual está no [Kanban](kanban.md).
 
 ## Roteiro para apresentação oral
 
