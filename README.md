@@ -349,7 +349,7 @@ No Eclipse, configure `DB_USER=koda_api`, `DB_PASSWORD` e `JWT_SECRET` em **Run 
 
 As rotas de cadastro, login e catálogo são públicas; as demais exigem autenticação JWT e as permissões previstas em `SecurityConfig.java`. A API usa, por padrão, `http://localhost:8080`. As consultas de jogos precisam de uma conexão PostgreSQL válida.
 
-### 4. Abrir a interface React (interface do Gabriel)
+### 4. Abrir a interface React
 
 **Modo recomendado para demonstrar pelo Eclipse (sem PowerShell a cada uso):** na primeira preparação após atualizar os arquivos do GitHub, execute o arquivo [`PREPARAR-KODA-PARA-ECLIPSE.cmd`](PREPARAR-KODA-PARA-ECLIPSE.cmd) na raiz do projeto. Ele instala dependências se preciso, compila o React e copia `dist/` para recursos estáticos do Spring Boot. Em seguida, no Eclipse, atualize o projeto com **F5**, execute `KodaApplication.java` e abra **http://localhost:8080/**. É preciso manter o PostgreSQL funcionando. Após alterar o React ou suas capas, execute novamente o preparo. Consulte o [passo a passo](docs/abrir-interface-pelo-eclipse.md). Conseguimos abrir a página com esse procedimento em nosso ambiente Windows; não houve uma nova execução em outro computador.
 
