@@ -51,3 +51,56 @@ Foram definidos cinco atores na documentação de casos de uso:
 
 O modelo não representa uma operação comercial real. Não há processamento financeiro, emissão de boleto bancário ou liquidação de PIX. A interface apresenta um boleto de demonstração e um QR Code ornamental de PIX, que não é escaneável. A confirmação é feita por um botão que chama a API de pagamento fictício.
 
+### 2.2 Requisitos funcionais
+
+O projeto documenta 14 requisitos funcionais. Os requisitos RF01 a RF12 compõem o escopo inicial, enquanto RF13 e RF14 ampliam as operações de cancelamento de pedidos e gerenciamento administrativo de jogos.
+
+| Requisito | Descrição implementada/documentada |
+|---|---|
+| RF01 | Cadastro de clientes pela API, com validação e senha protegida por BCrypt. |
+| RF02 | Autenticação por e-mail e senha, emissão de JWT, autorização por perfil e edição do próprio nome e nickname. |
+| RF03 | Consulta do catálogo pela API; pesquisa textual e filtros por categoria na interface React. |
+| RF04 | Consulta dos detalhes de um jogo ativo. |
+| RF05 | Criação de pedidos com jogos ativos, itens e cálculo do total. |
+| RF06 | Pagamento fictício, confirmado manualmente pela API, sem cobrança real. |
+| RF07 | Consulta da biblioteca de jogos adquiridos após a aprovação simulada. |
+| RF08 | Consulta do histórico de pedidos do próprio cliente. |
+| RF09 | Verificação de autorização administrativa na rota `GET /api/admin/status`. |
+| RF10 | Relatórios gerenciais executados diretamente no PostgreSQL por SQL, DBeaver ou `psql`, com JOINs e VIEWs. |
+| RF11 | Auditoria de inserções e alterações de status de pagamentos por trigger. |
+| RF12 | Procedimentos documentados de backup e restauração do PostgreSQL. |
+| RF13 | Cancelamento, pelo titular autenticado, de pedido que esteja no estado `ABERTO`. |
+| RF14 | Cadastro, consulta, edição e desativação lógica de jogos por usuário ADMIN. |
+
+É importante distinguir RF09 e RF10: a verificação de acesso administrativo ocorre por endpoint da API; os relatórios gerenciais não possuem tela web nem endpoint REST. Eles são consultas SQL executadas diretamente no banco.
+
+No RF14, o administrador pode alterar título, descrição, preço, imagem e categoria existente. A desativação é lógica, por meio do campo `jogo.ativo`, preservando registros históricos de pedidos e biblioteca. A edição atualiza os dados do jogo e seus vínculos de categoria, sem reescrever os preços históricos registrados nos itens de pedidos.
+
+### 2.3 Requisitos não funcionais e regras de negócio
+
+Entre os requisitos não funcionais estão o uso de Java 17 ou superior, organização do backend em camadas, documentação JavaDoc, PostgreSQL com restrições e índices, uso de transações e rotinas SQL, proteção de senhas, autenticação JWT, controle de acesso, interface React e versionamento do código no GitHub.
+
+As principais regras de negócio determinam que cada usuário tenha e-mail único; apenas jogos ativos possam ser incluídos em pedidos; um pedido contenha ao menos um item e não repita o mesmo jogo; o valor total corresponda aos preços registrados nos itens; o pagamento só seja aprovado quando estiver pendente e o pedido aberto; a aprovação libere os jogos na biblioteca sem duplicidade; e o cancelamento seja permitido somente para pedidos abertos pertencentes ao cliente autenticado.
+
+O cadastro público cria contas com perfil CLIENTE. A atribuição do perfil ADMIN depende de operação autorizada no PostgreSQL e de novo login para emissão de token com o perfil atualizado. Essa decisão evita que a própria tela pública permita a criação livre de administradores.
+
+## 3 TECNOLOGIAS E ARQUITETURA
+
+### 3.1 Tecnologias utilizadas
+
+A versão documentada do projeto utiliza as seguintes tecnologias:
+
+| Camada | Tecnologia | Aplicação no KODA |
+|---|---|---|
+| Interface | React 19 e TypeScript | Componentes e lógica da interface web. |
+| Ferramentas frontend | Vite 8, HTML5 e CSS3 | Desenvolvimento, compilação e apresentação da aplicação. |
+| Backend | Java 17 e Spring Boot 3.5.6 | API HTTP, regras de negócio e organização em camadas. |
+| Persistência | Spring JDBC | Comunicação entre a aplicação Java e o PostgreSQL. |
+| Banco de dados | PostgreSQL 14 ou superior | Persistência, integridade, consultas, auditoria e rotinas SQL. |
+| Gerenciamento | Maven | Dependências, compilação e execução dos testes Java. |
+| Modelagem | PlantUML | Fontes editáveis dos diagramas UML. |
+| Administração do banco | DBeaver e `psql` | Execução de scripts, consultas e verificações. |
+| Versionamento | Git e GitHub | Histórico de código e documentação. |
+
+O projeto foi desenvolvido no contexto das ferramentas utilizadas pela equipe, com Eclipse IDE no backend e Visual Studio Code no frontend. A documentação registra Java 17 como versão mínima configurada e execução local também com Java 21. As descrições das tecnologias e de suas funcionalidades foram conferidas nas documentações oficiais do React (2026), da Oracle (2026), do Spring (2026) e do PostgreSQL Global Development Group (2026).
+
