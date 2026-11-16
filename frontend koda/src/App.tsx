@@ -101,6 +101,12 @@ function App() {
   const [imagemNova, setImagemNova] = useState('')
   const [categoriaNova, setCategoriaNova] = useState('')
   const [erroAdmin, setErroAdmin] = useState('')
+  const [editandoJogo, setEditandoJogo] = useState<number | null>(null)
+  const [tituloEditado, setTituloEditado] = useState('')
+  const [descricaoEditada, setDescricaoEditada] = useState('')
+  const [precoEditado, setPrecoEditado] = useState('')
+  const [imagemEditada, setImagemEditada] = useState('')
+  const [categoriaEditada, setCategoriaEditada] = useState('')
 
   useEffect(() => {
     let ativo = true
@@ -172,6 +178,7 @@ function App() {
     setBoleto(null)
     setPix(null)
     setCategoriasAdmin([])
+    setEditandoJogo(null)
     navegar('inicio')
     setAviso('Sessão encerrada.')
   }
@@ -329,6 +336,49 @@ function App() {
       setPrecoNovo('')
       setImagemNova('')
       setAviso('Jogo "' + jogo.titulo + '" cadastrado no catalogo.')
+    } catch (e: unknown) {
+      setErroAdmin(mensagem(e))
+    } finally { setOperacao('') }
+  }
+
+  function iniciarEdicao(jogo: Jogo) {
+    if (!sessao || sessao.perfil !== 'ADMIN' || operacao) return
+    const nomes = (jogo.categorias || '').split(',').map(nome => nome.trim())
+    const categoria = categoriasAdmin.find(c => nomes.includes(c.nome))
+    setEditandoJogo(jogo.id)
+    setTituloEditado(jogo.titulo)
+    setDescricaoEditada(jogo.descricao)
+    setPrecoEditado(String(jogo.preco))
+    setImagemEditada(jogo.imagemUrl ?? '')
+    setCategoriaEditada(categoria ? String(categoria.id) : '')
+    setErroAdmin('')
+  }
+
+  async function salvarEdicao(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!sessao || sessao.perfil !== 'ADMIN' || operacao || editandoJogo === null) return
+    const id = editandoJogo
+    setOperacao('admin-editar-' + id)
+    setErroAdmin('')
+    try {
+      const preco = Number(precoEditado.replace(',', '.'))
+      if (!Number.isFinite(preco) || preco < 0.01 || preco > 99999999.99) {
+        throw new Error('Informe um preço entre R$ 0,01 e R$ 99.999.999,99.')
+      }
+      const atualizado = await requisicao<Jogo>('/admin/jogos/' + id, {
+        method: 'PUT',
+        body: JSON.stringify({
+          titulo: tituloEditado.trim(), descricao: descricaoEditada.trim(),
+          preco, imagemUrl: imagemEditada.trim(), categoriaId: Number(categoriaEditada),
+        }),
+      }, sessao.token)
+      const editado = personalizarJogo(atualizado)
+      setJogos(anteriores => anteriores.map(j => j.id === id ? editado : j)
+        .sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR')))
+      setCarrinho(anteriores => anteriores.map(j => j.id === id ? editado : j))
+      setDetalhe(atual => atual?.id === id ? editado : atual)
+      setEditandoJogo(null)
+      setAviso('Jogo "' + editado.titulo + '" atualizado no catálogo.')
     } catch (e: unknown) {
       setErroAdmin(mensagem(e))
     } finally { setOperacao('') }
@@ -594,7 +644,7 @@ function App() {
             <div className="admin-paineis">
               <div className="painel">
                 <h2>Gerenciar catálogo</h2>
-                <p className="texto-secundario">Adicione jogos usando uma categoria existente. Somente a API com JWT ADMIN pode realizar estas operações.</p>
+                <p className="texto-secundario">Cadastre jogos usando uma categoria existente. O painel ADMIN também permite editar e desativar jogos; todas as operações exigem JWT ADMIN.</p>
                 <form className="form-conta admin-form" onSubmit={e => { void cadastrarJogo(e) }}>
                   <label>Título do jogo
                     <input value={tituloNovo} onChange={e => setTituloNovo(e.target.value)}
@@ -633,13 +683,57 @@ function App() {
                 <ul className="admin-lista-jogos">
                   {jogos.map(j => <li key={j.id}>
                     <span><strong>{j.titulo}</strong><small>{dinheiro(j.preco)} · {j.categorias}</small></span>
-                    <button type="button" className="btn-outline btn-perigo"
-                      disabled={Boolean(operacao)} onClick={() => { void desativarJogo(j) }}>
-                      {operacao === 'admin-remover-' + j.id ? 'Removendo...' : 'Remover'}
-                    </button>
+                    <div className="admin-acoes-jogo">
+                      <button type="button" className="btn-outline"
+                        disabled={Boolean(operacao)} onClick={() => iniciarEdicao(j)}>
+                        Editar
+                      </button>
+                      <button type="button" className="btn-outline btn-perigo"
+                        disabled={Boolean(operacao)} onClick={() => { void desativarJogo(j) }}>
+                        {operacao === 'admin-remover-' + j.id ? 'Removendo...' : 'Remover'}
+                      </button>
+                    </div>
                   </li>)}
                 </ul>
                 {jogos.length === 0 && <p className="texto-secundario">Não há jogos ativos.</p>}
+                {editandoJogo !== null && <form className="form-conta admin-form" onSubmit={e => { void salvarEdicao(e) }}>
+                  <h3>Editar jogo #{editandoJogo}</h3>
+                  <p className="texto-secundario">As alterações atualizam o catálogo. Preços das compras anteriores permanecem preservados. Selecionar uma categoria substitui as categorias atuais do jogo.</p>
+                  <label>Título do jogo
+                    <input value={tituloEditado} onChange={e => setTituloEditado(e.target.value)}
+                      minLength={3} maxLength={140} required />
+                  </label>
+                  <label>Descrição
+                    <textarea value={descricaoEditada} onChange={e => setDescricaoEditada(e.target.value)}
+                      minLength={10} maxLength={5000} rows={4} required />
+                  </label>
+                  <div className="admin-campos-lado">
+                    <label>Preço (R$)
+                      <input type="number" min="0.01" max="99999999.99" step="0.01" required
+                        value={precoEditado} onChange={e => setPrecoEditado(e.target.value)} />
+                    </label>
+                    <label>Categoria
+                      <select required value={categoriaEditada} onChange={e => setCategoriaEditada(e.target.value)}>
+                        <option value="">Selecione...</option>
+                        {categoriasAdmin.map(c => <option key={c.id} value={c.id}>{c.nome}</option>)}
+                      </select>
+                    </label>
+                  </div>
+                  <label>Imagem (opcional)
+                    <input value={imagemEditada} onChange={e => setImagemEditada(e.target.value)}
+                      placeholder="https://exemplo.com/capa.jpeg ou /capas/arquivo.jpeg" />
+                  </label>
+                  {erroAdmin && <p className="mensagem-erro" role="alert">{erroAdmin}</p>}
+                  <div className="admin-acoes-jogo">
+                    <button className="btn-primary" type="submit" disabled={Boolean(operacao) || !categoriaEditada}>
+                      {operacao === 'admin-editar-' + editandoJogo ? 'Salvando...' : 'Salvar alterações'}
+                    </button>
+                    <button type="button" className="btn-outline" disabled={Boolean(operacao)}
+                      onClick={() => { setEditandoJogo(null); setErroAdmin('') }}>
+                      Cancelar edição
+                    </button>
+                  </div>
+                </form>}
               </div>
               <div className="painel">
                 <h2>Segurança</h2>

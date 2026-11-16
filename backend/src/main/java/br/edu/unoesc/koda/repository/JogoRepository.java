@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import br.edu.unoesc.koda.model.Jogo;
 
-/** Executa consultas e operações de cadastro do catálogo no PostgreSQL. */
+/** Executa consultas, cadastro, edição e desativação do catálogo no PostgreSQL. */
 @Repository
 public class JogoRepository {
 
@@ -72,6 +72,24 @@ public class JogoRepository {
                 id, categoriaId);
         return buscarAtivoPorId(id)
                 .orElseThrow(() -> new IllegalStateException("Jogo criado nao encontrado."));
+    }
+
+    /**
+     * Deve ser chamado dentro de uma transação: atualiza o jogo ativo e substitui
+     * suas categorias sem alterar item_pedido, pedido ou biblioteca.
+     */
+    public Optional<Jogo> editarJogo(Long id, String titulo, String descricao,
+            java.math.BigDecimal preco, String imagemUrl, Long categoriaId) {
+        int alterados = jdbc.update("""
+                UPDATE jogo
+                   SET titulo = ?, descricao = ?, preco = ?, imagem_url = ?
+                 WHERE id = ? AND ativo = TRUE
+                """, titulo, descricao, preco, imagemUrl, id);
+        if (alterados == 0) return Optional.empty();
+        jdbc.update("DELETE FROM jogo_categoria WHERE jogo_id = ?", id);
+        jdbc.update("INSERT INTO jogo_categoria (jogo_id, categoria_id) VALUES (?, ?)",
+                id, categoriaId);
+        return buscarAtivoPorId(id);
     }
 
     /** Desativa com ativo = FALSE, preservando pedidos e bibliotecas. */

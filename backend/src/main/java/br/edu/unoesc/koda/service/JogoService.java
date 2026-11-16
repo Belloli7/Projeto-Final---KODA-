@@ -32,9 +32,11 @@ public class JogoService {
         return repository.listarCategorias();
     }
 
-    /** Exige categoria existente e preço mínimo de R$ 0,01 antes do cadastro. */
-    @Transactional
-    public Jogo cadastrarJogo(String titulo, String descricao, BigDecimal preco,
+    private record DadosValidados(String titulo, String descricao, BigDecimal preco,
+            String imagemUrl, Long categoriaId) {}
+
+    /** Valida os mesmos campos para cadastro e edição; nunca altera compras antigas. */
+    private DadosValidados validarDados(String titulo, String descricao, BigDecimal preco,
             String imagemUrl, Long categoriaId) {
         if (titulo == null || titulo.trim().length() < 3 || titulo.trim().length() > 140) {
             throw new IllegalArgumentException("Titulo deve ter de 3 a 140 caracteres.");
@@ -55,16 +57,40 @@ public class JogoService {
                 || imagem.matches("^https://[^\\s]+$")))) {
             throw new IllegalArgumentException("Imagem deve ser HTTPS ou arquivo local /capas/nome.jpeg.");
         }
-        String tituloLimpo = titulo.trim();
-        String slug = Normalizer.normalize(tituloLimpo, Normalizer.Form.NFD)
+        return new DadosValidados(titulo.trim(), descricao.trim(), preco,
+                imagem.isEmpty() ? null : imagem, categoriaId);
+    }
+
+    /** Exige categoria existente e preço mínimo de R$ 0,01 antes do cadastro. */
+    @Transactional
+    public Jogo cadastrarJogo(String titulo, String descricao, BigDecimal preco,
+            String imagemUrl, Long categoriaId) {
+        DadosValidados dados = validarDados(titulo, descricao, preco, imagemUrl, categoriaId);
+        String slug = Normalizer.normalize(dados.titulo(), Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")
                 .toLowerCase(Locale.ROOT)
                 .replaceAll("[^a-z0-9]+", "-")
                 .replaceAll("^-|-$", "");
         if (slug.isEmpty()) slug = "jogo";
         slug = slug.substring(0, Math.min(slug.length(), 120)) + "-" + UUID.randomUUID().toString().substring(0, 8);
-        return repository.cadastrarJogo(tituloLimpo, slug, descricao.trim(), preco,
-                imagem.isEmpty() ? null : imagem, categoriaId);
+        return repository.cadastrarJogo(dados.titulo(), slug, dados.descricao(),
+                dados.preco(), dados.imagemUrl(), dados.categoriaId());
+    }
+
+    /**
+     * Atualiza os campos do jogo ativo e substitui seus vínculos por uma categoria
+     * existente. O preço já comprado permanece em item_pedido.preco_unitario.
+     */
+    @Transactional
+    public Jogo editarJogo(Long id, String titulo, String descricao, BigDecimal preco,
+            String imagemUrl, Long categoriaId) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Informe um jogo existente.");
+        }
+        DadosValidados dados = validarDados(titulo, descricao, preco, imagemUrl, categoriaId);
+        return repository.editarJogo(id, dados.titulo(), dados.descricao(), dados.preco(),
+                dados.imagemUrl(), dados.categoriaId())
+                .orElseThrow(() -> new IllegalArgumentException("Jogo nao encontrado ou ja desativado."));
     }
 
     @Transactional
