@@ -356,3 +356,35 @@ Em 11/11/2026, foram publicadas oito capturas reais da interface, obtidas durant
 
 As capturas registram telas e estados visuais do frontend. A comprovação de autorização, persistência, auditoria e comportamento do banco depende dos testes e consultas descritos separadamente. A documentação também registra testes locais dos fluxos atuais de compra e biblioteca, sem afirmar que todas as rotas e cenários negativos foram novamente executados em uma única sessão.
 
+## 8 RESULTADOS E DISCUSSÃO
+
+O resultado do trabalho foi uma aplicação integrada com interface React, API Java/Spring Boot e banco de dados PostgreSQL. A interface oferece os principais fluxos de navegação, conta, catálogo, carrinho, pedidos, pagamentos demonstrativos e biblioteca. A API concentra as operações de aplicação e o banco mantém os registros, as restrições e as rotinas de integridade.
+
+Na disciplina de Programação II, o backend demonstra organização em camadas e conceitos de orientação a objetos. A hierarquia `Usuario`, `Cliente` e `Administrador` permite demonstrar herança e polimorfismo, enquanto os serviços e repositórios separam regras e persistência. A suíte automatizada atingiu 24 testes aprovados na execução local de 16/11/2026.
+
+Na disciplina de Engenharia de Software I, foram documentados os requisitos funcionais e não funcionais, atores, casos de uso e cinco diagramas UML. Os diagramas foram atualizados para refletir a implementação atual, incluindo cancelamento de pedidos e gerenciamento administrativo de jogos. Os diagramas de sequência e atividades mantêm seu escopo específico no cenário de criação de pedido e pagamento simulado, sem misturar operações independentes como edição de perfil.
+
+Na disciplina de Banco de Dados II, foram implementadas nove tabelas, índices, restrições, três views, duas procedures, duas triggers e perfis de acesso. Os testes registrados contemplam consultas gerenciais, validação estrutural, privilégios, auditoria e restauração. A evolução de 47 para 48 colunas foi documentada sem atribuir à versão atual os testes detalhados executados sobre o esquema anterior.
+
+Os resultados demonstram a integração dos conteúdos acadêmicos em um sistema funcional no ambiente local da equipe. Entretanto, devem ser interpretados dentro dos limites dos registros disponíveis. As capturas da interface comprovam o que foi exibido, enquanto os testes de banco e API possuem seus próprios registros. Nem todas as verificações foram repetidas após cada atualização, e alguns cenários integrados negativos permanecem sem evidência individualizada.
+
+## 9 DIFICULDADES E LIMITAÇÕES
+
+Durante a integração, foram identificadas questões de permissões do usuário da API, principalmente na criação de pedidos e no registro de auditoria. A documentação registra as migrações SQL 14 e 15 para corrigir a função de auditoria e conceder a permissão específica de atualização do total do pedido, sem liberar atualização direta de seu estado. Na extensão administrativa, uma tentativa inicial de edição retornou HTTP 500; após a execução e correção das permissões do script 16, uma edição de preço foi salva com sucesso.
+
+Outra dificuldade foi manter a documentação sincronizada com a evolução do sistema. A inclusão de nickname e a ampliação do painel ADMIN alteraram o esquema e os fluxos descritos. Por isso, foi necessário atualizar requisitos, diagrama de classes, dicionário de dados, scripts de migração e plano de testes.
+
+Como limitações, destacam-se:
+
+- o pagamento é inteiramente fictício e não possui integração financeira;
+- o boleto e o QR Code de PIX são elementos demonstrativos, não instrumentos de cobrança;
+- o projeto não está preparado para exposição em produção ou uso comercial;
+- a política de privilégios é acadêmica e ainda requer reforços de segurança, isolamento de schema e revisão de menor privilégio;
+- nem todos os cenários negativos de integração possuem evidências individuais atualizadas;
+- o log integral da restauração não foi localizado;
+- a geração mais recente do JavaDoc foi executada localmente, mas sua publicação ainda estava pendente no registro de 16/11/2026;
+- a validação detalhada de nove testes do modelo corresponde à versão de 47 colunas, enquanto a contagem de 48 colunas foi conferida posteriormente;
+- a edição manual confirmada no painel administrativo corresponde à alteração de preço, não à execução manual de todas as combinações de campos e cenários de erro.
+
+Essas limitações não anulam os resultados registrados, mas delimitam o que pode ser afirmado sobre a implementação e os testes realizados.
+
