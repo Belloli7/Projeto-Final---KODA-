@@ -237,5 +237,32 @@ O script `08_relatorios.sql` contém consultas SQL com JOINs e utilização das 
 
 Nos testes locais registrados em 20/10/2026, após um pedido pago e outro cancelado, a view `vw_faturamento_mensal` apresentou outubro de 2026 com um pedido pago e faturamento de R$ 79,90. A mesma view foi consultada com o usuário autenticado `koda_auditor`, que obteve os mesmos dados. Esse resultado corresponde ao cenário de teste documentado, não a uma medição de vendas reais.
 
+### 6.3 Procedures e transações
+
+O script `06_procedures.sql` define duas procedures principais:
+
+1. **`sp_confirmar_pagamento(p_pagamento_id)`:** localiza o pagamento e o pedido, bloqueia os registros para atualização, verifica se o pagamento está `PENDENTE` e o pedido `ABERTO`, exige ao menos um item e compara o valor do pagamento e do pedido com a soma dos preços dos itens. Se as condições forem atendidas, altera o pagamento para `APROVADO` e o pedido para `PAGO`.
+2. **`sp_cancelar_pedido(p_pedido_id)`:** localiza e bloqueia o pedido, verifica sua existência e exige o estado `ABERTO`. Em seguida, altera o pedido para `CANCELADO` e cancela eventual pagamento que ainda esteja `PENDENTE`.
+
+As procedures são utilizadas para centralizar transições de estado e impedir confirmações ou cancelamentos fora das condições definidas. O backend também verifica a titularidade do pedido pelo usuário autenticado antes de executar as operações correspondentes.
+
+### 6.4 Triggers e auditoria (RF11)
+
+O script `05_triggers.sql` define funções e triggers para registrar operações de pagamento e liberar jogos na biblioteca. A trigger `tg_auditar_pagamento` registra inserções e alterações de status na tabela `auditoria_pagamento`, incluindo operação, estado anterior, estado novo, usuário do banco e data. A trigger `tg_liberar_biblioteca` atua quando o pedido passa para `PAGO`, inserindo os jogos adquiridos na biblioteca sem duplicidade.
+
+A equipe também registrou a correção da função de auditoria para execução com `SECURITY DEFINER`, proprietário confiável e `search_path` restrito, mantendo o usuário da API sem permissão de inserção direta na tabela de auditoria. Em 11/11/2026, a equipe confirmou localmente que o proprietário da função era `postgres`, que `security_definer` estava ativo, que a API não possuía INSERT direto na auditoria e que a trigger registrou o pagamento 15 sob o usuário `koda_api`.
+
+### 6.5 Perfis e privilégios
+
+O script `07_permissoes.sql` cria grupos e usuários para separar operações de consulta, operação da aplicação e auditoria. A política documentada utiliza:
+
+- `koda_consulta` e `koda_leitor`, para consultas autorizadas ao catálogo;
+- `koda_operacao` e `koda_api`, para operações necessárias à API;
+- `koda_auditoria` e `koda_auditor`, para leitura de views gerenciais e auditoria.
+
+As permissões da API não incluem atualização direta dos estados de pedidos e pagamentos. O usuário `koda_api` também não recebe INSERT direto em `auditoria_pagamento`, pois esse registro é responsabilidade da trigger. Os scripts 13, 14, 15 e 16 complementam permissões de catálogo, auditoria, criação de pedidos e edição de jogos.
+
+Em 20/10/2026, foram realizados testes com logins reais no `psql`: `koda_leitor` conseguiu consultar os jogos e teve a consulta a pedidos negada; `koda_api` consultou pedidos e teve uma tentativa de atualização direta do status negada; `koda_auditor` consultou a auditoria e a view de faturamento, mas teve acesso direto à tabela de pedidos negado. As senhas foram configuradas localmente e não foram armazenadas no repositório.
+
 
 
