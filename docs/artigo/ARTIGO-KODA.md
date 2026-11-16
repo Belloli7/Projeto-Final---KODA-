@@ -388,3 +388,46 @@ Como limitações, destacam-se:
 
 Essas limitações não anulam os resultados registrados, mas delimitam o que pode ser afirmado sobre a implementação e os testes realizados.
 
+## 10 CONCLUSÃO
+
+O desenvolvimento do KODA permitiu integrar conteúdos de Programação II, Engenharia de Software I e Banco de Dados II em uma plataforma acadêmica de distribuição simulada de jogos digitais. A aplicação reúne interface React, API Java/Spring Boot e banco PostgreSQL, com operações de cadastro, autenticação, catálogo, pedidos, pagamento fictício, biblioteca e gerenciamento administrativo de jogos.
+
+Os objetivos propostos foram atendidos no escopo acadêmico documentado: foram definidos requisitos, implementados os principais fluxos da aplicação, elaborados cinco diagramas UML, estruturado um modelo relacional com nove tabelas e 48 colunas, criados scripts SQL para índices, views, procedures, triggers e permissões, além de documentados testes e procedimentos de recuperação. A execução local de 24 testes Java sem falhas ou erros e os testes registrados no PostgreSQL demonstram resultados concretos do desenvolvimento.
+
+A evolução do sistema também mostrou a importância de revisar as permissões e manter a documentação alinhada ao código. A inclusão do nickname e da edição de jogos exigiu alterações coordenadas na API, interface, banco de dados e documentação. A equipe registrou a migração para 48 colunas e preservou a distinção entre essa conferência atual e os nove testes detalhados realizados anteriormente sobre o esquema de 47 colunas.
+
+Como continuidade, recomenda-se ampliar os testes integrados de autorização e edição administrativa, anexar logs das execuções mais recentes, publicar a versão atualizada do JavaDoc e revisar a segurança antes de qualquer exposição externa. Também é necessário aplicar o modelo oficial da UNOESC e conferir as exigências metodológicas e de apresentação indicadas pelos professores.
+
+Conclui-se que o KODA atingiu seu propósito como projeto acadêmico integrado, permitindo aplicar conceitos de desenvolvimento web, orientação a objetos, modelagem relacional, SQL e documentação de software. Seus resultados devem ser compreendidos como os de um protótipo funcional em ambiente local, com pagamentos simulados e limitações conhecidas, e não como um sistema comercial finalizado.
+
+## REFERÊNCIAS
+
+EQUIPE KODA. **KODA: plataforma acadêmica de venda e gerenciamento de jogos digitais**. Repositório do projeto. 2026. Disponível em: <https://github.com/Belloli7/Projeto-Final---KODA->. Acesso em: 16 nov. 2026.
+
+EQUIPE KODA. **Documentação técnica do KODA**. Repositório do projeto: requisitos, casos de uso, diagramas UML, modelo relacional, dicionário de dados, plano de testes e evidências. 2026. Disponível em: <https://github.com/Belloli7/Projeto-Final---KODA->. Acesso em: 16 nov. 2026.
+
+ORACLE. **Java documentation**. Disponível em: <https://docs.oracle.com/en/java/>. Acesso em: 16 nov. 2026.
+
+POSTGRESQL GLOBAL DEVELOPMENT GROUP. **PostgreSQL documentation**. Disponível em: <https://www.postgresql.org/docs/>. Acesso em: 16 nov. 2026.
+
+REACT. **React documentation**. Disponível em: <https://react.dev/learn>. Acesso em: 16 nov. 2026.
+
+SPRING. **Spring Boot reference documentation**. Disponível em: <https://docs.spring.io/spring-boot/reference/>. Acesso em: 16 nov. 2026.
+
+> **Conferência final das referências:** as referências técnicas acima identificam a documentação oficial das tecnologias utilizadas. Se o professor exigir fundamentação teórica específica sobre engenharia de software, UML, normalização relacional ou metodologia científica, acrescentar somente obras efetivamente consultadas pela equipe, com os dados bibliográficos completos. Não inserir referências que não tenham sido utilizadas.
+
+---
+
+## APÊNDICE A — ARQUIVOS DO REPOSITÓRIO RELACIONADOS AO ARTIGO
+
+- Requisitos: `docs/requisitos.md`.
+- Casos de uso: `docs/casos-de-uso.md` e `docs/uml/casos-de-uso.puml`.
+- Diagramas de sequência, atividades, estados e classes: `docs/diagrama-sequencia.md`, `docs/diagrama-atividades.md`, `docs/diagrama-estados.md`, `docs/diagrama-classes.md` e respectivas fontes em `docs/uml/`.
+- Modelo relacional: `docs/modelo-relacional.md`.
+- Dicionário de dados: `docs/dicionario-de-dados.md`.
+- Scripts SQL: diretório `sql/`.
+- Plano de testes: `docs/plano-testes.md`.
+- Backup e restauração: `docs/backup-restore.md`.
+- Capturas da interface: `docs/evidencias/koda-interface-2026-11-11/`.
+- Evidências de Banco de Dados II: `docs/evidencias/BDII/`.
+
