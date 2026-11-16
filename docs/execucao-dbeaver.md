@@ -32,7 +32,7 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 
 No banco `koda` já configurado com os scripts 13 a 15, execute apenas [`sql/16_edicao_jogos.sql`](../sql/16_edicao_jogos.sql) como administrador no DBeaver, usando Alt+X. O script é repetível e concede `UPDATE (titulo, descricao, preco, imagem_url)` sobre `jogo` e `DELETE` em `jogo_categoria` para substituir vínculos. O `INSERT` em `jogo_categoria` já é concedido no script 13. Os seis resultados de verificação devem ser `true`.
 
-O script 16 **não altera jogos nem estrutura**: permanecem 9 tabelas e 48 colunas. A edição ocorre pelo endpoint `PUT /api/admin/jogos/{id}` e requer JWT ADMIN. A execução local dessa nova operação ainda precisa ser confirmada; não confundir a criação do script com aplicação no banco do usuário.
+**Execução local confirmada pela equipe em 16/11/2026:** o script 16 foi aplicado no banco `koda` e os **seis testes de privilégios retornaram `true`**. Antes da correção de permissões, o formulário de edição mostrou erro HTTP 500; depois, a equipe confirmou o **salvamento bem-sucedido de uma alteração de preço** no painel ADMIN. Não foi anexado log do erro original nem a consulta SQL de antes/depois, de modo que o relato documenta o resultado observado, não uma análise independente da causa. O script 16 em si **não altera jogos nem estrutura**: permanecem 9 tabelas e 48 colunas. Para outros bancos, o script deve ser executado como administrador antes de usar o endpoint `PUT /api/admin/jogos/{id}`.
 
 ## Conferência de jogos e categorias
 

@@ -4,9 +4,9 @@
 
 ## Edição de jogos ADMIN — implementação de 16/11/2026
 
-**Estado:** foram publicados o formulário React, o endpoint `PUT /api/admin/jogos/{id}`, quatro novos casos JUnit em `JogoServiceAdminTest` e a migração [SQL 16](../sql/16_edicao_jogos.sql). **Não reexecutamos Maven ou PostgreSQL nesta atualização.** Os 20 testes aprovados em 11/11 são históricos, anteriores à nova edição.
+**Estado atualizado em 16/11/2026:** publicamos o formulário React, o endpoint `PUT /api/admin/jogos/{id}`, quatro novos casos JUnit em `JogoServiceAdminTest` e a migração [SQL 16](../sql/16_edicao_jogos.sql). **A equipe executou o script 16 no PostgreSQL local e confirmou os seis privilégios como `true`.** Depois de uma tentativa de salvar com erro HTTP 500, confirmou que uma **edição de preço pelo painel ADMIN foi salva com sucesso** após a correção das permissões. A validação do fluxo básico de alteração de preço está registrada como concluída; isso não equivale à execução de todos os cenários de edição. **Não reexecutamos a suíte Maven nem o JavaDoc nesta etapa**: os 20 testes aprovados em 11/11 são históricos, anteriores aos quatro novos testes.
 
-**Preparação:** no DBeaver, como administrador conectado ao banco `koda`, execute `sql/16_edicao_jogos.sql` com Alt+X. As seis verificações de privilégio devem retornar `true`. Não recrie tabelas: o modelo mantém 9 tabelas e 48 colunas. Reinicie o backend atualizado e refaça o build React para acessar pela porta 8080.
+**Preparação para outras instalações:** no DBeaver, conectado ao banco `koda` como administrador, execute `sql/16_edicao_jogos.sql` com Alt+X. As seis verificações devem retornar `true`. **No ambiente local já testado pela equipe, essa etapa foi concluída.** Não recrie tabelas: o modelo mantém 9 tabelas e 48 colunas. Ao atualizar os arquivos da aplicação em outra máquina, reinicie o backend e refaça o build React para acessar pela porta 8080.
 
 **Roteiro de teste, usando apenas um jogo fictício novo:**
 1. Cadastrar um jogo como ADMIN e abrir **Editar**.
@@ -16,7 +16,7 @@
 5. Se o jogo de teste tiver compra anterior, confirmar que `item_pedido.preco_unitario`, pedido e biblioteca não mudaram após a edição.
 6. Rodar `mvn test` na pasta `backend` e depois `mvn javadoc:javadoc`; guardar os resultados e evidências da nova operação.
 
-**Limite da evidência:** implementação versionada, mas sem nova execução local de Maven, requisição PUT ou captura do formulário de edição. Não afirmar aprovação dos testes adicionais antes de executar.
+**Limite da evidência:** o fluxo de salvar uma alteração de preço foi confirmado pela equipe no navegador após executar o script 16, mas **não foi anexada evidência da resposta HTTP, consulta SQL de antes/depois ou persistência após recarregar a página**. Os testes de edição de título, descrição, imagem, categoria, permissões negativas e preservação da compra histórica ainda não possuem resultado integrado específico documentado. Os quatro casos JUnit novos e o JavaDoc atualizado **ainda precisam de execução local**; não marcar esses testes como aprovados antecipadamente.
 
 ## Últimos resultados locais — 11/11/2026
 
@@ -80,7 +80,7 @@ Diagnóstico original: `has_table_privilege('koda_api', 'public.auditoria_pagame
 
 Registramos ter preparado o build React com [`PREPARAR-KODA-PARA-ECLIPSE.cmd`](../PREPARAR-KODA-PARA-ECLIPSE.cmd) e aberto a interface pela **porta 8080**, iniciando apenas `KodaApplication.java` no Eclipse, com PostgreSQL ativo. O primeiro acesso mostrou HTTP 401 porque o endereço do navegador continha caracteres extras; ao usar exatamente `http://localhost:8080/`, registramos que a página abriu. O procedimento foi testado em nosso ambiente Windows, sem nova execução em outro computador. As instruções estão em [abrir-interface-pelo-eclipse.md](abrir-interface-pelo-eclipse.md).
 
-**Limites da etapa de 03/11 e situação atual:** quando o React foi servido pelo Eclipse nessa data, a captura apresentada era do catálogo. Em 09/11 a interface do repositório passou a incluir login, carrinho, compra simulada e biblioteca, relatados como testados por nós no ambiente local. Para visualizar a versão nova pela porta **8080** é necessário refazer o build estático conforme [preparo para Eclipse](abrir-interface-pelo-eclipse.md); na porta **5500** o Vite serve o desenvolvimento atualizado. Relatórios SQL continuam no DBeaver/psql; o painel ADMIN já permite **cadastrar e desativar jogos** (RF14), mas não oferece edição ou exclusão física, portanto não é um CRUD completo. [Evidências de backend/API anteriores](evidencias/evidencias%20-%20funcionalidades%20extras/README.md).
+**Limites da etapa de 03/11 e situação atual:** quando o React foi servido pelo Eclipse nessa data, a captura apresentada era do catálogo. Em 09/11 a interface do repositório passou a incluir login, carrinho, compra simulada e biblioteca, relatados como testados por nós no ambiente local. Para visualizar a versão nova pela porta **8080** é necessário refazer o build estático conforme [preparo para Eclipse](abrir-interface-pelo-eclipse.md); na porta **5500** o Vite serve o desenvolvimento atualizado. Relatórios SQL continuam no DBeaver/psql; o painel ADMIN passou a permitir **cadastrar, consultar, editar e desativar jogos** (RF14) em 16/11/2026. A exclusão continua lógica, sem remoção física; o salvamento de uma edição de preço foi confirmado após executar o script de permissões 16. [Evidências de backend/API anteriores](evidencias/evidencias%20-%20funcionalidades%20extras/README.md).
 
 ## Registro complementar — testes locais do frontend ampliado (09/11/2026)
 
