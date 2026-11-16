@@ -30,7 +30,7 @@ As ligações entre cliente, pedidos, itens, jogos e pagamentos são **conceitua
 
 ## Revisão e limites
 
-O SVG e o PlantUML originais foram conferidos em 10/11/2026 e a edição do RF14 foi incorporada em 16/11/2026, que acrescenta `AdminJogoController`, `JogoService`, `JogoRepository` e as operações de cancelamento em `PedidoController`, `PedidoService` e `PedidoRepository`. O diagrama **não pretende listar todas as classes, atributos ou métodos**; omite controllers auxiliares como `UsuarioController` e conserva assinaturas abreviadas com `...` em algumas operações. A edição de nome/nickname persiste em `usuario` no PostgreSQL e não cria nova entidade Java de domínio. A avaliação final do artefato cabe ao professor.
+O SVG e o PlantUML foram inicialmente conferidos em 10/11/2026, quando incluímos `AdminJogoController`, `JogoService`, `JogoRepository` e as operações de cancelamento em `PedidoController`, `PedidoService` e `PedidoRepository`. Em 16/11/2026, atualizamos os diagramas novamente para incorporar os métodos de **edição de jogos** nas classes administrativas existentes. O diagrama **não pretende listar todas as classes, atributos ou métodos**; omite controllers auxiliares como `UsuarioController` e conserva assinaturas abreviadas com `...` em algumas operações. A edição de nome/nickname persiste em `usuario` no PostgreSQL e não cria nova entidade Java de domínio. A avaliação final do artefato cabe ao professor.
 
 **Controle de progresso:** consultar exclusivamente a [matriz de avaliação](matriz-avaliacao.md). Este arquivo descreve o artefato, não mantém um segundo checklist.
 
