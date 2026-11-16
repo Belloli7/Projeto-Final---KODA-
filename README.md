@@ -35,8 +35,8 @@ O projeto foi idealizado como trabalho integrado de três disciplinas da Ciênci
 
 | Camada | Funcionalidades |
 |---|---|
-| React | Catálogo e detalhes de jogos, cadastro/login, edição de nome e nickname, carrinho, pedidos, boleto e PIX demonstrativos, cancelamento de pedidos ABERTOS, histórico, biblioteca e cadastro/desativação de jogos por ADMIN. Registramos testes locais dos fluxos de compra e biblioteca em 09/11/2026; evidências antigas do catálogo não comprovam sozinhas as novas telas. |
-| API Java / Spring Boot | Consulta e cadastro de jogos, desativação lógica ADMIN, autenticação JWT, permissões CLIENTE/ADMIN, pedidos, cancelamento autenticado, pagamento simulado e biblioteca digital |
+| React | Catálogo e detalhes de jogos, cadastro/login, edição de nome e nickname, carrinho, pedidos, boleto e PIX demonstrativos, cancelamento de pedidos ABERTOS, histórico, biblioteca e cadastro, edição e desativação de jogos por ADMIN. Registramos testes locais dos fluxos de compra e biblioteca em 09/11/2026; evidências antigas do catálogo não comprovam sozinhas as novas telas. |
+| API Java / Spring Boot | Consulta, cadastro e edição de jogos, desativação lógica ADMIN, autenticação JWT, permissões CLIENTE/ADMIN, pedidos, cancelamento autenticado, pagamento simulado e biblioteca digital |
 | PostgreSQL | Modelo relacional, relatórios com JOINs e VIEWs, auditoria, stored procedures, triggers, usuários e grupos, backup e restauração |
 
 Conforme orientação da professora que recebemos em **05/11/2026**, a interface pode ser simples, com foco na implementação do backend. Consulte os [requisitos do sistema](docs/requisitos.md).
@@ -74,7 +74,7 @@ Os requisitos funcionais do KODA são:
 | RF11 | Auditoria de pagamentos por trigger no PostgreSQL |
 | RF12 | Backup e restauração por procedimentos técnicos do banco |
 | RF13 (ampliação) | Cancelamento de pedido ABERTO do próprio cliente pela API e procedure |
-| RF14 (ampliação) | Cadastro e desativação lógica de jogos por usuários ADMIN |
+| RF14 (ampliação) | Cadastro, consulta, edição e desativação lógica de jogos por usuários ADMIN |
 
 Consulte [os requisitos do sistema](docs/requisitos.md) e a [matriz de avaliação das disciplinas](docs/matriz-avaliacao.md).
 
@@ -243,8 +243,8 @@ Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQ
 ## Cancelamento de pedidos e gestão ADMIN (extensões RF13–RF14)
 
 - **Cliente:** em **Meus pedidos**, pode clicar em **Cancelar pedido** somente quando o pedido estiver `ABERTO`. A rota autenticada `POST /api/pedidos/{id}/cancelar` valida o dono do pedido por JWT e chama `sp_cancelar_pedido`. A compra `PAGO` não pode ser cancelada nem estornada.
-- **Administrador:** entrando com uma conta de perfil `ADMIN`, acessa **Admin** para consultar categorias, **adicionar jogo** e **remover jogo do catálogo**. As rotas `GET /api/admin/categorias`, `POST /api/admin/jogos` e `DELETE /api/admin/jogos/{id}` exigem JWT ADMIN. Remover é desativar (`jogo.ativo=FALSE`), preservando pedidos e bibliotecas antigas. A criação usa categoria SQL existente e imagem local já disponível ou URL HTTPS; **não há upload de capa nem edição de jogo pelo navegador**.
-- **Permissões SQL:** execute [`sql/13_admin_catalogo.sql`](sql/13_admin_catalogo.sql) uma vez no banco `koda` com administrador do PostgreSQL, **depois de** [`sql/07_permissoes.sql`](sql/07_permissoes.sql). O script concede INSERT de jogos e associação de categorias, além de UPDATE restrito a `jogo.ativo`; a migração 15 concede somente `UPDATE (pedido.valor_total)` e mantém sem acesso direto a `pedido.status` e `pagamento.status`.
+- **Administrador:** entrando com uma conta de perfil `ADMIN`, acessa **Admin** para consultar categorias, **adicionar, editar e remover jogos do catálogo**. As rotas `GET /api/admin/categorias`, `POST /api/admin/jogos`, `PUT /api/admin/jogos/{id}` e `DELETE /api/admin/jogos/{id}` exigem JWT ADMIN. Remover é desativar (`jogo.ativo=FALSE`), preservando pedidos e bibliotecas antigas. A criação usa categoria SQL existente e imagem local já disponível ou URL HTTPS; **não há upload de capa pelo navegador; a edição permite alterar o caminho/URL da imagem e os demais campos**.
+- **Permissões SQL:** após [`sql/07_permissoes.sql`](sql/07_permissoes.sql), execute [`sql/13_admin_catalogo.sql`](sql/13_admin_catalogo.sql) para cadastrar/desativar jogos e [`sql/16_edicao_jogos.sql`](sql/16_edicao_jogos.sql) para editar título, descrição, preço, imagem e categoria. O script 16 é repetível e deve ser aplicado no banco existente **antes de usar Editar**. Ele concede UPDATE somente nos campos editáveis de `jogo` e DELETE em `jogo_categoria` (para substituir vínculos); não concede escrita direta nos status de pedidos/pagamentos. Preços históricos permanecem em `item_pedido.preco_unitario`.
 - **Correção da auditoria:** em instalações existentes, aplique [`sql/14_auditoria_privilegios.sql`](sql/14_auditoria_privilegios.sql) como administrador no banco `koda`. A função passa a usar `SECURITY DEFINER` e caminho de busca restrito, sem conceder `INSERT` direto em `auditoria_pagamento` à API. **Aplicada e testada em nosso banco local em 11/11/2026**; outras instalações ainda precisam aplicar a migração, quando necessário.
 - **Conta ADMIN para demonstração:** o cadastro do site cria somente `CLIENTE`. Usando DBeaver, conectado ao banco de teste `koda` com uma conta administrativa, identifique **sua própria conta de teste** por `SELECT id, nome, email, perfil FROM public.usuario;` e atribua `ADMIN` com `UPDATE public.usuario SET perfil = 'ADMIN' WHERE LOWER(email) = LOWER('email-da-conta-de-teste@exemplo.com') RETURNING id, nome, email, perfil;`. Faça `COMMIT` se necessário, saia do site e entre novamente com a mesma senha: o JWT será recriado com perfil ADMIN. **Nunca inclua e-mails pessoais nem senhas nos scripts do GitHub.** Essa operação é de configuração do ambiente de teste, não uma funcionalidade pública do sistema.
 - **Situação dos nossos testes locais:** confirmamos o funcionamento de PIX demonstrativo, cancelamento de pedidos e cadastro/desativação de jogos no painel ADMIN. Publicamos [oito capturas atuais da interface](docs/evidencias/koda-interface-2026-11-11/README.md), incluindo PIX, pedidos e área administrativa. Essas imagens mostram as telas, mas não substituem logs específicos das respostas da API ou dos cenários negativos adicionais. Já registramos testes de rejeição e autorização em outras [evidências](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md). Para novos testes, use apenas jogos fictícios e preserve os seis jogos originais.
@@ -282,7 +282,7 @@ cd Projeto-Final---KODA-
 
 ### 2. Preparar o PostgreSQL
 
-Em uma **instalação nova**, execute o script 00 para criar o banco e, dentro de `koda`, os scripts 01 a 08 e depois 11 a 15 (perfil, capas, ADMIN, auditoria e valor total dos pedidos). Os scripts 09 e 10 são de **testes e validação**. Para um banco existente, não recrie tabelas: aplique somente as migrações de 11 a 15 que ainda faltarem. Use `postgres` para administração/migrações e `koda_api` para executar o backend.
+Em uma **instalação nova**, execute o script 00 para criar o banco e, dentro de `koda`, os scripts 01 a 08 e depois 11 a 16 (perfil, capas, ADMIN, auditoria, permissões de pedidos e edição). Os scripts 09 e 10 são de **testes e validação**. Para um banco existente, não recrie tabelas: aplique somente as migrações de 11 a 16 que ainda faltarem. Use `postgres` para administração/migrações e `koda_api` para executar o backend.
 
 <details>
 <summary><strong>Exibir todos os comandos de criação pelo psql</strong></summary>
@@ -364,7 +364,7 @@ No macOS/Linux, use `npm ci` e `npm run dev -- --port 5500 --strictPort` (sem `.
 
 **Por que a porta 5500?** O Vite está configurado em `frontend koda/vite.config.ts` para iniciar na porta **5500** e encaminhar as chamadas relativas `/api` para `http://localhost:8080` via proxy de desenvolvimento. Por exemplo, o navegador acessa `/api/jogos` na origem do frontend e o Vite repassa a chamada ao Spring Boot. Quando servido pelo Java na porta 8080, não é preciso esse proxy.
 
-**Conferência da integração:** acesse **http://localhost:8080/api/jogos** e compare os dados da API com o catálogo. As [capturas de 03/11/2026](docs/evidencias/KODA-integracao-react-postgresql.webp) e [a imagem dos seis jogos](docs/evidencias/koda_1200_20.webp) representam a **versão anterior** do site. As seis capas **atuais** são arquivos `.jpeg` em [`frontend koda/public/capas/`](frontend%20koda/public/capas/), vinculados por título em [`catalogoVisual.ts`](frontend%20koda/src/catalogoVisual.ts), mesmo se `imagemUrl` vier `null` da API. Os textos e gêneros exibidos também são atualizados por esse arquivo; os dados persistidos podem ser sincronizados com o [script SQL 12](sql/12_capas_descricoes_jogos.sql).
+**Conferência da integração:** acesse **http://localhost:8080/api/jogos** e compare os dados da API com o catálogo. As [capturas de 03/11/2026](docs/evidencias/KODA-integracao-react-postgresql.webp) e [a imagem dos seis jogos](docs/evidencias/koda_1200_20.webp) representam a **versão anterior** do site. As seis capas iniciais são arquivos `.jpeg` em [`frontend koda/public/capas/`](frontend%20koda/public/capas/) e seus caminhos ficam no banco em `jogo.imagem_url`. Desde 16/11, [`catalogoVisual.ts`](frontend%20koda/src/catalogoVisual.ts) **não substitui** títulos, descrições, categorias ou imagens vindos da API, para que as edições apareçam no catálogo. Para bancos antigos, execute o [script SQL 12](sql/12_capas_descricoes_jogos.sql) para preparar capas e descrições.
 
 **Falha de integração:** se a API falhar, o React exibe a mensagem **“API indisponível. Não foi possível carregar os jogos.”**. Confira PostgreSQL, API Java em `8080` e o modo de execução usado.
 
@@ -395,6 +395,7 @@ Há scripts de apoio em [`scripts/`](scripts/), e também documentamos a execuç
 | [`13_admin_catalogo.sql`](sql/13_admin_catalogo.sql) | Autorizar cadastro/desativação de jogos pelo ADMIN |
 | [`14_auditoria_privilegios.sql`](sql/14_auditoria_privilegios.sql) | Proteger a trigger de auditoria sem conceder INSERT direto à API |
 | [`15_permissoes_api_pedidos.sql`](sql/15_permissoes_api_pedidos.sql) | Permitir que a API atualize apenas `pedido.valor_total` ao criar pedidos |
+| [`16_edicao_jogos.sql`](sql/16_edicao_jogos.sql) | Autorizar edição de campos de jogos e substituição de categoria pelo ADMIN |
 
 </details>
 

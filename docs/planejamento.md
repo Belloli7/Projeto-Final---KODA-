@@ -18,7 +18,7 @@ Para visualizar as atividades, organizamos o [quadro Kanban](kanban.md) em 08/11
 | 1. Requisitos | Escopo, RF/RNF, casos de uso | Revisado pelos 4 integrantes |
 | 2. Modelagem | Modelo normalizado e dicionário | Tabelas e chaves coerentes |
 | 3. Banco | Scripts, índices, views, procedures, triggers e perfis | Testes SQL reproduzíveis |
-| 4. Backend | Consultas de jogos, cadastro, JWT, pedidos, pagamento, biblioteca e JavaDoc | Endpoints implementados e testes registrados; **inclui cadastro e desativação lógica de jogos por ADMIN, não um CRUD completo** |
+| 4. Backend | Consultas de jogos, cadastro, JWT, pedidos, pagamento, biblioteca e JavaDoc | Endpoints implementados e testes registrados; **inclui cadastro, consulta, edição e desativação lógica de jogos por ADMIN, sem exclusão física** |
 | 5. Interface | React com catálogo, capas, cadastro/login, carrinho, pedidos, boleto/PIX demonstrativos, cancelamento, biblioteca, perfil e gestão ADMIN | Fluxos consumindo API Java/PostgreSQL; registramos compra, biblioteca e auditoria com `koda_api` em 11/11/2026 |
 | 6. ES I | 5 tipos de diagramas e planejamento | Diagramas correspondem à implementação |
 | 7. Entrega | README, artigo UNOESC/ABNT, capturas e ensaio | Checklist validado e revisado |
