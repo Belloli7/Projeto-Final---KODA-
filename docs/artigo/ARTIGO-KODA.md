@@ -264,5 +264,31 @@ As permissões da API não incluem atualização direta dos estados de pedidos e
 
 Em 20/10/2026, foram realizados testes com logins reais no `psql`: `koda_leitor` conseguiu consultar os jogos e teve a consulta a pedidos negada; `koda_api` consultou pedidos e teve uma tentativa de atualização direta do status negada; `koda_auditor` consultou a auditoria e a view de faturamento, mas teve acesso direto à tabela de pedidos negado. As senhas foram configuradas localmente e não foram armazenadas no repositório.
 
+### 6.6 Edição administrativa de jogos e script 16 (RF14)
+
+A ampliação de RF14 adicionou a edição de jogos à área administrativa. A API disponibiliza `PUT /api/admin/jogos/{id}` para alterar título, descrição, preço, imagem e categoria existente. O service executa a atualização do jogo e dos vínculos de categoria de forma transacional. O preço deve ser positivo, com até duas casas decimais, e a categoria precisa existir.
+
+A migração `sql/16_edicao_jogos.sql` concede ao grupo `koda_operacao` permissões específicas para atualizar os campos `titulo`, `descricao`, `preco` e `imagem_url`, além de remover e recriar os vínculos de `jogo_categoria` durante a edição. A operação de desativação continua lógica, sem exclusão física do jogo e sem apagar compras anteriores.
+
+Em 16/11/2026, a equipe executou o script 16 no PostgreSQL local e confirmou as seis verificações de privilégios como verdadeiras. Após uma tentativa inicial de salvamento que retornou HTTP 500, a equipe confirmou que uma edição de preço pelo painel ADMIN foi salva com sucesso depois da correção das permissões. Esse registro comprova o fluxo básico de alteração de preço, mas não significa que todos os cenários de edição tenham sido testados manualmente.
+
+## 7 TESTES E EVIDÊNCIAS
+
+### 7.1 Testes automatizados Java
+
+A suíte de testes Java foi executada localmente pelo Maven, a partir do Eclipse. Em 11/11/2026, a execução anterior registrou 20 testes, sem falhas ou erros. Em 16/11/2026, após a inclusão dos testes relacionados à edição de jogos, a execução ampliada registrou:
+
+| Classe de teste | Quantidade |
+|---|---:|
+| `UsuarioPooTest` | 3 |
+| `UsuarioTest` | 2 |
+| `JogoServiceAdminTest` | 9 |
+| `PedidoServiceCancelamentoTest` | 3 |
+| `UsuarioServiceApelidoTest` | 7 |
+| **Total** | **24** |
+
+O resultado da execução de 16/11/2026 foi de **24 testes executados, zero falhas, zero erros e zero testes ignorados**, com `BUILD SUCCESS`. Os quatro testes adicionados para edição de jogos passaram junto aos 20 testes anteriores. A documentação informa que a saída foi compartilhada pela equipe, mas não havia arquivo de log ou captura dessa execução anexado ao repositório na data do registro.
+
+Na mesma data, a geração do JavaDoc pelo Maven também retornou `BUILD SUCCESS`. A documentação registra, porém, que os arquivos HTML gerados nessa execução ainda precisavam ser copiados para a pasta publicada e enviados ao GitHub. Assim, a geração local mais recente não deve ser confundida com publicação atualizada no repositório.
 
 
