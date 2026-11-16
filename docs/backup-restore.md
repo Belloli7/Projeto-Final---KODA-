@@ -1,6 +1,6 @@
 # Backup e recuperação
 
-Scripts iniciais em [scripts/backup.sh](../scripts/backup.sh) e [scripts/restore.sh](../scripts/restore.sh).
+Scripts iniciais em [scripts/backup.sh](../scripts/backup.sh) e [scripts/restore.sh](../scripts/restore.sh)
 
 ## Política proposta
 - Backup lógico PostgreSQL em formato custom `pg_dump -Fc`.
