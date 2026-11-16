@@ -65,7 +65,7 @@
 <text x="880" y="457" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#6d617c">API</text></g>
 <g><ellipse cx="880" cy="564" rx="163" ry="46" fill="#e9e1ff" stroke="#7050ba" stroke-width="2.3"/>
 <text x="880" y="553" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="13" fill="#7151a1">UC14</text>
-<text x="880" y="571" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#262038">Adicionar / desativar jogos</text>
+<text x="880" y="571" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#262038">Cadastrar / editar / desativar</text>
 <text x="880" y="589" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#6d617c">ADMIN · RF14</text></g>
 <g><ellipse cx="880" cy="696" rx="163" ry="46" fill="#ffffff" stroke="#9b88c4" stroke-width="1.6"/>
 <text x="880" y="685" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="13" fill="#7151a1">UC10</text>
@@ -96,4 +96,4 @@
 <path d="M117 1063 V1103 M91 1082 L143 1082 M117 1103 L99 1126 M117 1103 L135 1126" fill="none" stroke="#49356c" stroke-linecap="round" stroke-width="2.3"/>
 <text x="117" y="1145" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#29203a" font-weight="bold">Operador técnico</text></g>
 
-<text x="32" y="1180" font-family="Arial,sans-serif" font-size="13" fill="#76678e">UC13: cancelamento somente de pedido ABERTO do titular. UC14: desativação lógica preserva compras históricas.</text></svg>
+<text x="32" y="1180" font-family="Arial,sans-serif" font-size="13" fill="#76678e">UC13: cancelamento somente de pedido ABERTO do titular. UC14: edição preserva preços de compras; exclusão é desativação lógica.</text></svg>
