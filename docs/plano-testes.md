@@ -2,6 +2,22 @@
 
 **Capturas atuais da interface (11/11/2026):** [oito imagens do fluxo React/Spring Boot](evidencias/koda-interface-2026-11-11/README.md) ilustram catálogo, carrinho, pedido #54 ABERTO, boleto/PIX fictícios, pagamento #54 PAGO, biblioteca e painel ADMIN. As capturas documentam a interface; os testes de integração, autorização e persistência são descritos separadamente neste arquivo.
 
+## Edição de jogos ADMIN — implementação de 16/11/2026
+
+**Estado:** foram publicados o formulário React, o endpoint `PUT /api/admin/jogos/{id}`, quatro novos casos JUnit em `JogoServiceAdminTest` e a migração [SQL 16](../sql/16_edicao_jogos.sql). **Não reexecutamos Maven ou PostgreSQL nesta atualização.** Os 20 testes aprovados em 11/11 são históricos, anteriores à nova edição.
+
+**Preparação:** no DBeaver, como administrador conectado ao banco `koda`, execute `sql/16_edicao_jogos.sql` com Alt+X. As seis verificações de privilégio devem retornar `true`. Não recrie tabelas: o modelo mantém 9 tabelas e 48 colunas. Reinicie o backend atualizado e refaça o build React para acessar pela porta 8080.
+
+**Roteiro de teste, usando apenas um jogo fictício novo:**
+1. Cadastrar um jogo como ADMIN e abrir **Editar**.
+2. Alterar título, descrição, preço, imagem e categoria; salvar e atualizar a página para conferir persistência.
+3. Conferir o registro em `SELECT id, titulo, descricao, preco, imagem_url, ativo FROM public.jogo WHERE id = <id_de_teste>;` e a categoria em `SELECT c.nome FROM public.jogo_categoria jc JOIN public.categoria c ON c.id = jc.categoria_id WHERE jc.jogo_id = <id_de_teste>;`. A edição substitui as categorias anteriores por uma categoria.
+4. Verificar rejeição de preço zero, negativo ou com mais de duas casas, categoria inexistente, imagem inválida e jogo inativo/inexistente. Um CLIENTE não deve editar (403), nem visitante sem JWT (401).
+5. Se o jogo de teste tiver compra anterior, confirmar que `item_pedido.preco_unitario`, pedido e biblioteca não mudaram após a edição.
+6. Rodar `mvn test` na pasta `backend` e depois `mvn javadoc:javadoc`; guardar os resultados e evidências da nova operação.
+
+**Limite da evidência:** implementação versionada, mas sem nova execução local de Maven, requisição PUT ou captura do formulário de edição. Não afirmar aprovação dos testes adicionais antes de executar.
+
 ## Últimos resultados locais — 11/11/2026
 
 Confirmamos login ADMIN e CLIENTE, criação e pagamento de pedido simulado com `DB_USER=koda_api`, pedido `PAGO` no histórico e jogos adquiridos na Biblioteca. A auditoria do pagamento **15** retornou `INSERT` (`PENDENTE`) e `UPDATE` (`PENDENTE` → `APROVADO`) sob `usuario_banco=koda_api`. Uma captura mostrou o histórico com pedidos `PAGO` e `CANCELADO`; ela não demonstra cancelamento posterior de pedido já pago. A migração 15 retornou `true, true, true, false, true, true`.

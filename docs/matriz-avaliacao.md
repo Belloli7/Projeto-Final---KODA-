@@ -5,7 +5,13 @@
 
 **Evidências visuais adicionadas em 11/11/2026:** [oito capturas atuais do catálogo, carrinho, histórico, simulação de pagamentos, biblioteca e painel ADMIN](evidencias/koda-interface-2026-11-11/README.md). As capturas documentam os estados visuais e não substituem os testes Java, API e PostgreSQL.
 
-**Última revisão documental: 11/11/2026.** A revisão confrontou os requisitos com o frontend, backend, banco e diagramas e incorporou os testes locais recentes. Os critérios assinalados como concluídos representam o acompanhamento interno, não notas docentes.
+**Última revisão documental: 16/11/2026.** A revisão confrontou os requisitos com o frontend, backend, banco e diagramas e incorporou os testes locais recentes. Os critérios assinalados como concluídos representam o acompanhamento interno, não notas docentes.
+
+## Ampliação do RF14 — 16/11/2026
+
+Publicamos o endpoint `PUT /api/admin/jogos/{id}`, o editor React, quatro novos testes unitários, a [migração SQL 16](../sql/16_edicao_jogos.sql) e as atualizações do RF14, UC14, diagramas de classes e casos de uso. A edição altera título, descrição, preço, imagem e categoria sem criar tabelas nem mudar as 48 colunas. O preço histórico de `item_pedido.preco_unitario` não é atualizado.
+
+**Verificação pendente desta ampliação específica:** aplicar o script 16 no banco local, testar a edição pela interface/API, executar os novos testes Maven e atualizar o JavaDoc. Os 20 testes aprovados anteriormente permanecem válidos como histórico da versão anterior, mas não demonstram essa funcionalidade nova. Ver o [roteiro da edição](plano-testes.md#edição-de-jogos-admin--implementação-de-16112026).
 
 ## Validação integrada da implementação — 11/11/2026
 

@@ -28,6 +28,12 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 
 **Sobre o status dos testes:** os resultados marcados como sucesso correspondem às **execuções que realizamos no DBeaver**, não a uma nova rodada de testes nesta revisão. O plano de testes e as pastas de evidências já reúnem os cenários executados. Os testes detalhados históricos foram realizados com 47 colunas; após a migração de apelido, conferimos no banco local o total atualizado de **48 colunas**.
 
+## Script 16 — permissões da edição de jogos (16/11/2026)
+
+No banco `koda` já configurado com os scripts 13 a 15, execute apenas [`sql/16_edicao_jogos.sql`](../sql/16_edicao_jogos.sql) como administrador no DBeaver, usando Alt+X. O script é repetível e concede `UPDATE (titulo, descricao, preco, imagem_url)` sobre `jogo` e `DELETE` em `jogo_categoria` para substituir vínculos. O `INSERT` em `jogo_categoria` já é concedido no script 13. Os seis resultados de verificação devem ser `true`.
+
+O script 16 **não altera jogos nem estrutura**: permanecem 9 tabelas e 48 colunas. A edição ocorre pelo endpoint `PUT /api/admin/jogos/{id}` e requer JWT ADMIN. A execução local dessa nova operação ainda precisa ser confirmada; não confundir a criação do script com aplicação no banco do usuário.
+
 ## Conferência de jogos e categorias
 
 Após executar **todos os três INSERTs** do arquivo 03, rode:
