@@ -291,4 +291,68 @@ O resultado da execução de 16/11/2026 foi de **24 testes executados, zero falh
 
 Na mesma data, a geração do JavaDoc pelo Maven também retornou `BUILD SUCCESS`. A documentação registra, porém, que os arquivos HTML gerados nessa execução ainda precisavam ser copiados para a pasta publicada e enviados ao GitHub. Assim, a geração local mais recente não deve ser confundida com publicação atualizada no repositório.
 
+### 7.2 Testes do banco de dados
+
+Em 20/10/2026, a equipe executou no DBeaver os nove testes de leitura do script `10_validar_modelo.sql`, na versão de 47 colunas. Os testes 1 a 3 e 5 a 8 retornaram zero divergências; o teste 4 apresentou resultado OK para a contagem de restrições; e o teste 9 listou dez expressões CHECK, comparadas ao SQL de criação sem diferenças identificadas.
+
+Naquela mesma etapa, foram registradas as contagens de nove tabelas, 47 colunas, nove PKs, nove FKs, sete UNIQUE e dez CHECKs. Posteriormente, após a inclusão de `usuario.apelido`, a equipe conferiu localmente nove tabelas e 48 colunas. Os nove resultados detalhados anteriores permanecem históricos e não são atribuídos à versão atualizada.
+
+Também foram documentados testes de procedures, permissões, relatórios e auditoria. Entre os cenários registrados estão a rejeição de identificadores inexistentes pelas procedures, a restrição de cancelamento a pedidos abertos, a consulta de views por usuário auditor e a negação de operações não autorizadas. Os resultados detalhados e as capturas correspondentes estão em `docs/plano-testes.md` e `docs/evidencias/BDII/`.
+
+### 7.3 Backup e restauração
+
+Em 20/10/2026, a equipe realizou um backup lógico do banco `koda` pelo DBeaver, utilizando o formato Custom do `pg_dump`. O arquivo foi restaurado em um banco separado denominado `koda_restauracao`, por meio do `pg_restore`. A documentação registra a conclusão da restauração às 15h55min46s, no horário de Brasília.
+
+Após a restauração, foram consultados os dados e objetos principais: seis jogos, dois pedidos, dois pagamentos, três views, duas triggers e duas stored procedures. As capturas publicadas mostram os dados e objetos encontrados no banco restaurado e as propriedades do arquivo de backup, cujo tamanho registrado foi de 36,0 KB. O log integral do `pg_restore` ainda não havia sido localizado. Os scripts de terminal `backup.sh` e `restore.sh` estão documentados como alternativa, mas a equipe não confirmou sua execução local; portanto, o teste relatado neste artigo é o realizado pela interface do DBeaver.
+
+O backup de um único banco não inclui usuários e grupos globais do cluster PostgreSQL. Por esse motivo, as roles e permissões precisam ser tratadas separadamente. O arquivo de backup não foi incluído no repositório.
+
+### 7.4 Capturas da interface
+
+Em 11/11/2026, foram publicadas oito capturas reais da interface, obtidas durante testes locais em `localhost:8080`. As imagens mostram estados visuais da aplicação e não substituem evidências de execução dos endpoints ou consultas do banco.
+
+| Figura | Tela | Conteúdo registrado |
+|---|---|---|
+| 6 | Catálogo | Seis jogos, capas, preços, pesquisa e filtros. |
+| 7 | Histórico | Pedido #54 no estado `ABERTO`, com opções de pagamento demonstrativo e cancelamento. |
+| 8 | Boleto | Documento demonstrativo associado ao pedido #54. |
+| 9 | PIX | QR Code ilustrativo não escaneável e botão de confirmação fictícia. |
+| 10 | Carrinho | Três jogos, total estimado de R$ 209,70 e opção de criar pedido. |
+| 11 | Pagamento aprovado | Mensagem de confirmação e pedido #54 exibido como `PAGO`. |
+| 12 | Biblioteca | Jogos associados à conta do cliente. |
+| 13 | Área administrativa | Formulário, relação de jogos ativos e opção de verificação ADMIN. |
+
+![Catálogo do KODA](docs/evidencias/koda-interface-2026-11-11/01-catalogo.webp)
+
+**Figura 6 — Catálogo de jogos.** Fonte: captura da equipe (11 nov. 2026).
+
+![Histórico de pedidos do KODA](docs/evidencias/koda-interface-2026-11-11/02-pedidos-aberto.png)
+
+**Figura 7 — Histórico de pedidos com pedido aberto.** Fonte: captura da equipe (11 nov. 2026).
+
+![Boleto demonstrativo do KODA](docs/evidencias/koda-interface-2026-11-11/03-boleto-demo.png)
+
+**Figura 8 — Boleto demonstrativo.** Fonte: captura da equipe (11 nov. 2026).
+
+![PIX demonstrativo do KODA](docs/evidencias/koda-interface-2026-11-11/04-pix-demo.png)
+
+**Figura 9 — PIX demonstrativo.** Fonte: captura da equipe (11 nov. 2026).
+
+![Carrinho do KODA](docs/evidencias/koda-interface-2026-11-11/05-carrinho.png)
+
+**Figura 10 — Carrinho de compras.** Fonte: captura da equipe (11 nov. 2026).
+
+![Pagamento simulado aprovado no KODA](docs/evidencias/koda-interface-2026-11-11/06-pagamento-aprovado.png)
+
+**Figura 11 — Confirmação de pagamento simulado.** Fonte: captura da equipe (11 nov. 2026).
+
+![Biblioteca digital do KODA](docs/evidencias/koda-interface-2026-11-11/07-biblioteca.webp)
+
+**Figura 12 — Biblioteca digital.** Fonte: captura da equipe (11 nov. 2026).
+
+![Área administrativa do KODA](docs/evidencias/koda-interface-2026-11-11/08-admin.png)
+
+**Figura 13 — Área administrativa.** Fonte: captura da equipe (11 nov. 2026).
+
+As capturas registram telas e estados visuais do frontend. A comprovação de autorização, persistência, auditoria e comportamento do banco depende dos testes e consultas descritos separadamente. A documentação também registra testes locais dos fluxos atuais de compra e biblioteca, sem afirmar que todas as rotas e cenários negativos foram novamente executados em uma única sessão.
 
