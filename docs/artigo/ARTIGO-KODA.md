@@ -101,7 +101,7 @@ A versão documentada do projeto utiliza as seguintes tecnologias:
 | Administração do banco | DBeaver e `psql` | Execução de scripts, consultas e verificações. |
 | Versionamento | Git e GitHub | Histórico de código e documentação. |
 
-O projeto foi desenvolvido no contexto das ferramentas utilizadas pela equipe, com Eclipse IDE no backend e Visual Studio Code no frontend. A documentação registra Java 17 como versão mínima configurada e execução local também com Java 21. As descrições das tecnologias e de suas funcionalidades foram conferidas nas documentações oficiais do React (2026), da Oracle (2026), do Spring (2026) e do PostgreSQL Global Development Group (2026).
+O projeto foi desenvolvido no contexto das ferramentas utilizadas pela equipe, com Eclipse IDE no backend e Visual Studio Code no frontend. A documentação registra Java 17 como versão mínima configurada e execução local também com Java 21. Como fontes técnicas de consulta, foram verificadas as documentações oficiais do React, do Java 17 (Oracle), do Spring Boot 3.5, do PostgreSQL e do Vite, indicadas nas referências. As versões efetivamente utilizadas pelo KODA são definidas nos arquivos de configuração do próprio repositório.
 
 ### 3.2 Organização em camadas
 
@@ -184,6 +184,90 @@ As principais relações são: um usuário pode realizar vários pedidos; um ped
 
 A tabela `jogo_categoria` resolve o relacionamento muitos-para-muitos entre jogos e categorias. Sua chave primária é composta por `jogo_id` e `categoria_id`. A tabela `item_pedido` registra o preço unitário praticado na compra, preservando o valor histórico mesmo que o preço atual do jogo seja alterado posteriormente.
 
+O diagrama da Figura 6 sintetiza as nove tabelas, seus atributos e relacionamentos, incluindo a coluna `usuario.apelido` incorporada à versão atual do esquema. A representação foi reproduzida do [modelo lógico relacional documentado](../modelo-relacional.md), que também apresenta a justificativa de normalização.
+
+```mermaid
+erDiagram
+    USUARIO ||--o{ PEDIDO : realiza
+    USUARIO ||--o{ BIBLIOTECA : possui
+    JOGO ||--o{ BIBLIOTECA : integra
+    PEDIDO ||--o{ ITEM_PEDIDO : contem
+    JOGO ||--o{ ITEM_PEDIDO : vendido_em
+    PEDIDO ||--o| PAGAMENTO : recebe
+    PAGAMENTO ||--o{ AUDITORIA_PAGAMENTO : gera
+    JOGO ||--o{ JOGO_CATEGORIA : classifica
+    CATEGORIA ||--o{ JOGO_CATEGORIA : agrupa
+
+    USUARIO {
+        bigint id PK
+        varchar nome
+        varchar apelido
+        varchar email UK
+        varchar senha_hash
+        varchar perfil
+        timestamptz criado_em
+    }
+    JOGO {
+        bigint id PK
+        varchar titulo
+        varchar slug UK
+        text descricao
+        numeric preco
+        text imagem_url
+        boolean ativo
+        timestamptz criado_em
+    }
+    CATEGORIA {
+        bigint id PK
+        varchar nome UK
+        varchar slug UK
+    }
+    JOGO_CATEGORIA {
+        bigint jogo_id PK,FK
+        bigint categoria_id PK,FK
+    }
+    PEDIDO {
+        bigint id PK
+        bigint usuario_id FK
+        varchar status
+        numeric valor_total
+        timestamptz criado_em
+        timestamptz atualizado_em
+    }
+    ITEM_PEDIDO {
+        bigint id PK
+        bigint pedido_id FK
+        bigint jogo_id FK
+        numeric preco_unitario
+    }
+    PAGAMENTO {
+        bigint id PK
+        bigint pedido_id FK,UK
+        varchar forma_pagamento
+        numeric valor
+        varchar status
+        timestamptz criado_em
+        timestamptz atualizado_em
+    }
+    BIBLIOTECA {
+        bigint id PK
+        bigint usuario_id FK
+        bigint jogo_id FK
+        timestamptz adquirido_em
+    }
+    AUDITORIA_PAGAMENTO {
+        bigint id PK
+        bigint pagamento_id FK
+        varchar operacao
+        varchar status_anterior
+        varchar status_novo
+        text usuario_banco
+        timestamptz alterado_em
+    }
+```
+
+**Figura 6 — Modelo lógico relacional do KODA (nove tabelas e 48 colunas).** Fonte: elaborado pela equipe (2026), com base em `docs/modelo-relacional.md`.
+
 ### 5.2 Normalização e integridade
 
 A documentação do modelo justifica a organização em Primeira, Segunda e Terceira Formas Normais. Os atributos de cada entidade ficam em suas respectivas tabelas; a associação entre jogos e categorias é separada; e os itens de pedido registram os jogos comprados sem repetir seus dados descritivos. As informações de usuário, jogo e categoria não são copiadas para as tabelas de transação.
@@ -214,7 +298,7 @@ O dicionário de dados descreve os 48 campos, seus tipos, nulidade, chaves, valo
 | `biblioteca` | Jogos disponibilizados ao usuário após compra aprovada. |
 | `auditoria_pagamento` | Eventos de inserção e alteração dos pagamentos. |
 
-O detalhamento de cada coluna permanece no arquivo `docs/dicionario-de-dados.md`, que acompanha o projeto.
+O detalhamento de cada coluna permanece no [dicionário de dados](../dicionario-de-dados.md) que acompanha o projeto.
 
 ## 6 IMPLEMENTAÇÃO DO BANCO DE DADOS
 
@@ -267,7 +351,7 @@ Em 20/10/2026, foram realizados testes com logins reais no `psql`: `koda_leitor`
 
 A ampliação de RF14 adicionou a edição de jogos à área administrativa. A API disponibiliza `PUT /api/admin/jogos/{id}` para alterar título, descrição, preço, imagem e categoria existente. O service executa a atualização do jogo e dos vínculos de categoria de forma transacional. O preço deve ser positivo, com até duas casas decimais, e a categoria precisa existir.
 
-A migração `sql/16_edicao_jogos.sql` concede ao grupo `koda_operacao` permissões específicas para atualizar os campos `titulo`, `descricao`, `preco` e `imagem_url`, além de remover e recriar os vínculos de `jogo_categoria` durante a edição. A operação de desativação continua lógica, sem exclusão física do jogo e sem apagar compras anteriores.
+A migração `sql/16_edicao_jogos.sql` concede ao grupo `koda_operacao` permissão de `UPDATE` somente para os campos `titulo`, `descricao`, `preco` e `imagem_url` de `jogo`, além de `DELETE` em `jogo_categoria`. A permissão de `INSERT` nessa tabela já havia sido concedida pelo script 13, permitindo substituir os vínculos de categoria durante a edição. A operação de desativação continua lógica, sem exclusão física do jogo e sem apagar compras anteriores.
 
 Em 16/11/2026, a equipe executou o script 16 no PostgreSQL local e confirmou as seis verificações de privilégios como verdadeiras. Após uma tentativa inicial de salvamento que retornou HTTP 500, a equipe confirmou que uma edição de preço pelo painel ADMIN foi salva com sucesso depois da correção das permissões. Esse registro comprova o fluxo básico de alteração de preço, mas não significa que todos os cenários de edição tenham sido testados manualmente.
 
@@ -288,7 +372,7 @@ A suíte de testes Java foi executada localmente pelo Maven, a partir do Eclipse
 
 O resultado da execução de 16/11/2026 foi de **24 testes executados, zero falhas, zero erros e zero testes ignorados**, com `BUILD SUCCESS`. Os quatro testes adicionados para edição de jogos passaram junto aos 20 testes anteriores. A documentação informa que a saída foi compartilhada pela equipe, mas não havia arquivo de log ou captura dessa execução anexado ao repositório na data do registro.
 
-Na mesma data, a geração do JavaDoc pelo Maven também retornou `BUILD SUCCESS`. A documentação registra, porém, que os arquivos HTML gerados nessa execução ainda precisavam ser copiados para a pasta publicada e enviados ao GitHub. Assim, a geração local mais recente não deve ser confundida com publicação atualizada no repositório.
+Na mesma data, a geração do JavaDoc pelo Maven também retornou `BUILD SUCCESS`. Os arquivos HTML foram posteriormente copiados para `backend/docs/javadoc/` e publicados no GitHub no commit [`f851e97`](https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21). A documentação publicada inclui o método `editarJogo` do serviço e as operações administrativas correspondentes.
 
 ### 7.2 Testes do banco de dados
 
@@ -296,7 +380,7 @@ Em 20/10/2026, a equipe executou no DBeaver os nove testes de leitura do script 
 
 Naquela mesma etapa, foram registradas as contagens de nove tabelas, 47 colunas, nove PKs, nove FKs, sete UNIQUE e dez CHECKs. Posteriormente, após a inclusão de `usuario.apelido`, a equipe conferiu localmente nove tabelas e 48 colunas. Os nove resultados detalhados anteriores permanecem históricos e não são atribuídos à versão atualizada.
 
-Também foram documentados testes de procedures, permissões, relatórios e auditoria. Entre os cenários registrados estão a rejeição de identificadores inexistentes pelas procedures, a restrição de cancelamento a pedidos abertos, a consulta de views por usuário auditor e a negação de operações não autorizadas. Os resultados detalhados e as capturas correspondentes estão em `docs/plano-testes.md` e `../evidencias/BDII/`.
+Também foram documentados testes de procedures, permissões, relatórios e auditoria. Entre os cenários registrados estão a rejeição de identificadores inexistentes pelas procedures, a restrição de cancelamento a pedidos abertos, a consulta de views por usuário auditor e a negação de operações não autorizadas. Os resultados detalhados e as capturas correspondentes estão no [plano de testes](../plano-testes.md) e nas [evidências de Banco de Dados II](../evidencias/BDII/README.md).
 
 ### 7.3 Backup e restauração
 
@@ -312,46 +396,46 @@ Em 11/11/2026, foram publicadas oito capturas reais da interface, obtidas durant
 
 | Figura | Tela | Conteúdo registrado |
 |---|---|---|
-| 6 | Catálogo | Seis jogos, capas, preços, pesquisa e filtros. |
-| 7 | Histórico | Pedido #54 no estado `ABERTO`, com opções de pagamento demonstrativo e cancelamento. |
-| 8 | Boleto | Documento demonstrativo associado ao pedido #54. |
-| 9 | PIX | QR Code ilustrativo não escaneável e botão de confirmação fictícia. |
-| 10 | Carrinho | Três jogos, total estimado de R$ 209,70 e opção de criar pedido. |
-| 11 | Pagamento aprovado | Mensagem de confirmação e pedido #54 exibido como `PAGO`. |
-| 12 | Biblioteca | Jogos associados à conta do cliente. |
-| 13 | Área administrativa | Formulário, relação de jogos ativos e opção de verificação ADMIN. |
+| 7 | Catálogo | Seis jogos, capas, preços, pesquisa e filtros. |
+| 8 | Histórico | Pedido #54 no estado `ABERTO`, com opções de pagamento demonstrativo e cancelamento. |
+| 9 | Boleto | Documento demonstrativo associado ao pedido #54. |
+| 10 | PIX | QR Code ilustrativo não escaneável e botão de confirmação fictícia. |
+| 11 | Carrinho | Três jogos, total estimado de R$ 209,70 e opção de criar pedido. |
+| 12 | Pagamento aprovado | Mensagem de confirmação e pedido #54 exibido como `PAGO`. |
+| 13 | Biblioteca | Jogos associados à conta do cliente. |
+| 14 | Área administrativa | Formulário, relação de jogos ativos e opção de verificação ADMIN. |
 
 ![Catálogo do KODA](../evidencias/koda-interface-2026-11-11/01-catalogo.webp)
 
-**Figura 6 — Catálogo de jogos.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 7 — Catálogo de jogos.** Fonte: captura da equipe (11 nov. 2026).
 
 ![Histórico de pedidos do KODA](../evidencias/koda-interface-2026-11-11/02-pedidos-aberto.png)
 
-**Figura 7 — Histórico de pedidos com pedido aberto.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 8 — Histórico de pedidos com pedido aberto.** Fonte: captura da equipe (11 nov. 2026).
 
 ![Boleto demonstrativo do KODA](../evidencias/koda-interface-2026-11-11/03-boleto-demo.png)
 
-**Figura 8 — Boleto demonstrativo.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 9 — Boleto demonstrativo.** Fonte: captura da equipe (11 nov. 2026).
 
 ![PIX demonstrativo do KODA](../evidencias/koda-interface-2026-11-11/04-pix-demo.png)
 
-**Figura 9 — PIX demonstrativo.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 10 — PIX demonstrativo.** Fonte: captura da equipe (11 nov. 2026).
 
 ![Carrinho do KODA](../evidencias/koda-interface-2026-11-11/05-carrinho.png)
 
-**Figura 10 — Carrinho de compras.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 11 — Carrinho de compras.** Fonte: captura da equipe (11 nov. 2026).
 
 ![Pagamento simulado aprovado no KODA](../evidencias/koda-interface-2026-11-11/06-pagamento-aprovado.png)
 
-**Figura 11 — Confirmação de pagamento simulado.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 12 — Confirmação de pagamento simulado.** Fonte: captura da equipe (11 nov. 2026).
 
 ![Biblioteca digital do KODA](../evidencias/koda-interface-2026-11-11/07-biblioteca.webp)
 
-**Figura 12 — Biblioteca digital.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 13 — Biblioteca digital.** Fonte: captura da equipe (11 nov. 2026).
 
 ![Área administrativa do KODA](../evidencias/koda-interface-2026-11-11/08-admin.png)
 
-**Figura 13 — Área administrativa.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 14 — Área administrativa.** Fonte: captura da equipe (11 nov. 2026).
 
 As capturas registram telas e estados visuais do frontend. A comprovação de autorização, persistência, auditoria e comportamento do banco depende dos testes e consultas descritos separadamente. A documentação também registra testes locais dos fluxos atuais de compra e biblioteca, sem afirmar que todas as rotas e cenários negativos foram novamente executados em uma única sessão.
 
@@ -381,7 +465,6 @@ Como limitações, destacam-se:
 - a política de privilégios é acadêmica e ainda requer reforços de segurança, isolamento de schema e revisão de menor privilégio;
 - nem todos os cenários negativos de integração possuem evidências individuais atualizadas;
 - o log integral da restauração não foi localizado;
-- a geração mais recente do JavaDoc foi executada localmente, mas sua publicação ainda estava pendente no registro de 16/11/2026;
 - a validação detalhada de nove testes do modelo corresponde à versão de 47 colunas, enquanto a contagem de 48 colunas foi conferida posteriormente;
 - a edição manual confirmada no painel administrativo corresponde à alteração de preço, não à execução manual de todas as combinações de campos e cenários de erro.
 
@@ -395,23 +478,25 @@ Os objetivos propostos foram atendidos no escopo acadêmico documentado: foram d
 
 A evolução do sistema também mostrou a importância de revisar as permissões e manter a documentação alinhada ao código. A inclusão do nickname e da edição de jogos exigiu alterações coordenadas na API, interface, banco de dados e documentação. A equipe registrou a migração para 48 colunas e preservou a distinção entre essa conferência atual e os nove testes detalhados realizados anteriormente sobre o esquema de 47 colunas.
 
-Como continuidade, recomenda-se ampliar os testes integrados de autorização e edição administrativa, anexar logs das execuções mais recentes, publicar a versão atualizada do JavaDoc e revisar a segurança antes de qualquer exposição externa. Também é necessário aplicar o modelo oficial da UNOESC e conferir as exigências metodológicas e de apresentação indicadas pelos professores.
+Como continuidade, recomenda-se ampliar os testes integrados de autorização e edição administrativa, anexar logs das execuções mais recentes, manter o JavaDoc publicado sincronizado com futuras alterações e revisar a segurança antes de qualquer exposição externa. Também é necessário aplicar o modelo oficial da UNOESC e conferir as exigências metodológicas e de apresentação indicadas pelos professores.
 
 Conclui-se que o KODA atingiu seu propósito como projeto acadêmico integrado, permitindo aplicar conceitos de desenvolvimento web, orientação a objetos, modelagem relacional, SQL e documentação de software. Seus resultados devem ser compreendidos como os de um protótipo funcional em ambiente local, com pagamentos simulados e limitações conhecidas, e não como um sistema comercial finalizado.
 
 ## REFERÊNCIAS
 
-EQUIPE KODA. **KODA: plataforma acadêmica de venda e gerenciamento de jogos digitais**. Repositório do projeto. 2026. Disponível em: <https://github.com/Belloli7/Projeto-Final---KODA->. Acesso em: 16 nov. 2026.
+EQUIPE KODA. **KODA: plataforma acadêmica de distribuição simulada de jogos digitais**. Repositório do projeto. 2026. Disponível em: <https://github.com/Belloli7/Projeto-Final---KODA->. Acesso em: 16 nov. 2026.
 
-EQUIPE KODA. **Documentação técnica do KODA**. Repositório do projeto: requisitos, casos de uso, diagramas UML, modelo relacional, dicionário de dados, plano de testes e evidências. 2026. Disponível em: <https://github.com/Belloli7/Projeto-Final---KODA->. Acesso em: 16 nov. 2026.
+EQUIPE KODA. **Documentação técnica do KODA**. Requisitos, casos de uso, diagramas UML, modelo relacional, dicionário de dados, plano de testes e evidências. Repositório do projeto, 2026. Disponível em: <https://github.com/Belloli7/Projeto-Final---KODA-/tree/main/docs>. Acesso em: 16 nov. 2026.
 
-ORACLE. **Java documentation**. Disponível em: <https://docs.oracle.com/en/java/>. Acesso em: 16 nov. 2026.
+ORACLE. **Java Platform, Standard Edition & Java Development Kit — Version 17 API Specification**. Disponível em: <https://docs.oracle.com/en/java/javase/17/docs/api/>. Acesso em: 16 nov. 2026.
 
 POSTGRESQL GLOBAL DEVELOPMENT GROUP. **PostgreSQL documentation**. Disponível em: <https://www.postgresql.org/docs/>. Acesso em: 16 nov. 2026.
 
 REACT. **React documentation**. Disponível em: <https://react.dev/learn>. Acesso em: 16 nov. 2026.
 
-SPRING. **Spring Boot reference documentation**. Disponível em: <https://docs.spring.io/spring-boot/reference/>. Acesso em: 16 nov. 2026.
+SPRING. **Spring Boot 3.5 — Reference documentation**. Disponível em: <https://docs.spring.io/spring-boot/3.5/reference/>. Acesso em: 16 nov. 2026.
+
+VITE. **Getting started — Vite**. Disponível em: <https://vite.dev/guide/>. Acesso em: 16 nov. 2026.
 
 > **Conferência final das referências:** as referências técnicas acima identificam a documentação oficial das tecnologias utilizadas. Se o professor exigir fundamentação teórica específica sobre engenharia de software, UML, normalização relacional ou metodologia científica, acrescentar somente obras efetivamente consultadas pela equipe, com os dados bibliográficos completos. Não inserir referências que não tenham sido utilizadas.
 
