@@ -1,4 +1,4 @@
-# Capturas da interface KODA — 11/11/2026
+# Capturas da interface KODA
 
 Oito capturas reais que reunimos durante os testes locais do sistema React/Spring Boot em `localhost:8080`, disponibilizadas para documentação e demonstração acadêmica. **PIX, boleto e pagamento são exclusivamente simulados**, sem cobrança real. O nome pessoal exibido na área administrativa foi ocultado na versão publicada.
 

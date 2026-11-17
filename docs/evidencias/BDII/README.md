@@ -1,6 +1,6 @@
 # BDII — Evidências do Banco de Dados II (KODA)
 
-**Situação em 26/10/2026:** **10 de 10 capturas PNG reunidas, conferidas e publicadas no GitHub**. Esta pasta reúne evidências da execução local do PostgreSQL que produzimos durante os testes, complementando os [scripts SQL](../../../sql/), o [plano de testes](../../plano-testes.md) e a [matriz de avaliação](../../matriz-avaliacao.md).
+**Evidências de Banco de Dados II:** esta pasta contém **10 capturas PNG reais** do PostgreSQL, complementando os [scripts SQL](../../../sql/), o [plano de testes](../../plano-testes.md) e a [matriz de avaliação](../../matriz-avaliacao.md).
 
 | Evidência | O que demonstra |
 |---|---|
@@ -13,11 +13,11 @@
 | [BD07-permissoes-koda.png](BD07-permissoes-koda.png) | Consulta dos três usuários do PostgreSQL e seus privilégios. |
 | [BD08-restauracao-koda.png](BD08-restauracao-koda.png) | Dados do banco restaurado `koda_restauracao`: 6 jogos, 2 pedidos e 2 pagamentos. |
 | [BD09-objetos-restaurados-koda.png](BD09-objetos-restaurados-koda.png) | Objetos de `koda_restauracao`: 3 VIEWs, 2 triggers e 2 procedures. |
-| [BD10-arquivo-backup-koda.png](BD10-arquivo-backup-koda.png) | Propriedades do arquivo de backup de 20/10/2026, com 36,0 KB. |
+| [BD10-arquivo-backup-koda.png](BD10-arquivo-backup-koda.png) | Propriedades do arquivo de backup, com 36,0 KB. |
 
 ## Como utilizar na entrega
 
-Os nomes `BD01` a `BD10` identificam os prints. O conteúdo é original das capturas que realizamos no DBeaver, não uma simulação ou imagem gerada.
+Os nomes `BD01` a `BD10` identificam as capturas originais obtidas no DBeaver; não são simulações ou imagens geradas.
 
 **Limites da comprovação:**
 
