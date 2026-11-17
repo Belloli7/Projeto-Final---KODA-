@@ -4,9 +4,9 @@ Este documento registra as responsabilidades, o planejamento e as entregas do pr
 
 ## Metodologia de organização e acompanhamento
 
-Organizamos e distribuímos as atividades do projeto por meio de um grupo no WhatsApp, que utilizamos como principal ferramenta de comunicação entre os integrantes. Por esse canal, definimos as responsabilidades de cada membro, dividimos as etapas de desenvolvimento, compartilhamos informações e acompanhamos o andamento das tarefas.
+A organização das atividades do projeto utiliza um grupo de WhatsApp como principal canal de comunicação entre os integrantes, para definir responsabilidades, dividir etapas, compartilhar informações e acompanhar tarefas.
 
-Durante o desenvolvimento do projeto, utilizamos o grupo para esclarecer dúvidas, discutir decisões e alinhar as atividades, buscando manter todos os integrantes informados sobre o progresso do trabalho.
+O canal também é utilizado para esclarecer dúvidas, discutir decisões e alinhar as atividades entre os integrantes.
 
 O GitHub armazena código e documentação, enquanto o [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) permite verificar o versionamento dos artefatos.
 
@@ -90,7 +90,7 @@ A organização das atividades está documentada no [Kanban](kanban.md) e na [ma
 5. Apresentar a metodologia de planejamento e o versionamento das atividades em Git e GitHub.
 6. Demonstrar somente funcionalidades executadas e explicar as limitações e próximos passos.
 
-O enunciado atribui nota individual à apresentação. Precisamos confirmar com a professora o formato, o tempo e os critérios de avaliação.
+O enunciado atribui nota individual à apresentação. O formato, a duração e os critérios específicos devem ser confirmados com a professora.
 
 ## Convenção de commits
 `docs: ...`, `feat: ...`, `fix: ...`, `test: ...`, `chore: ...`.

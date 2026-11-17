@@ -19,9 +19,9 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 | 01 | [01_tabelas.sql](../sql/01_tabelas.sql) | Cria as 9 tabelas e constraints | ✅ Consulta mostrou 9 tabelas, segundo execução local |
 | 02 | [02_indices.sql](../sql/02_indices.sql) | Cria índices adicionais | ✅ Execução documentada |
 | 03 | [03_dados_exemplo.sql](../sql/03_dados_exemplo.sql) | Insere jogos fictícios, categorias e vínculos | ✅ 6 jogos, 6 categorias e 7 vínculos conferidos |
-| 04 | [04_views.sql](../sql/04_views.sql) | Cria views de relatórios | ✅ Confirmamos 3 views criadas e os relatórios consultados |
-| 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ✅ Confirmamos 2 triggers e seus eventos nos testes locais de auditoria e biblioteca |
-| 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ✅ Confirmamos 2 procedures e testes de confirmação/cancelamento, incluindo rejeições esperadas |
+| 04 | [04_views.sql](../sql/04_views.sql) | Cria views de relatórios | ✅ 3 views e consultas de relatórios documentadas |
+| 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ✅ 2 triggers e eventos de auditoria/biblioteca documentados |
+| 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ✅ 2 procedures e testes de confirmação/cancelamento documentados, incluindo rejeições esperadas |
 | 07 | [07_permissoes.sql](../sql/07_permissoes.sql) | Cria roles e concede privilégios (requer administrador) | ✅ 3 grupos, 3 usuários e testes de GRANT/REVOKE e login documentados |
 | 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Relatórios com JOIN e VIEWs | ✅ JOIN com 7 linhas e 3 views conferidos |
 | 09 | [09_testes.sql](../sql/09_testes.sql) | Consultas, constraints e privilégios | ✅ Cenários SQL documentados; INSERT/CALL de testes concluídos permanecem comentados para evitar repetição |
@@ -77,7 +77,7 @@ A migracao so concede UPDATE na coluna `pedido.valor_total` e nao modifica os pe
 
 ## Corrigir a auditoria em banco existente
 
-Mostramos que `koda_api` não possui `INSERT` direto em `auditoria_pagamento`, o que é desejável. Para evitar falha da antiga trigger ao executar como essa conta:
+A conta `koda_api` não possui `INSERT` direto em `auditoria_pagamento`, conforme a política de acesso. Para evitar falhas na auditoria ao executar com essa conta:
 
 1. Atualize o GitHub e abra conexão **administrativa** no banco `koda`, verificando `SELECT current_database(), current_user;`.
 2. Execute **todo** o arquivo [14_auditoria_privilegios.sql](../sql/14_auditoria_privilegios.sql) pelo DBeaver com **Alt+X**. Se auto-commit estiver desligado, confirme a transação.
@@ -106,7 +106,7 @@ As stored procedures `sp_confirmar_pagamento(bigint)` e `sp_cancelar_pedido(bigi
 
 ## Permissões criadas no DBeaver
 
-Confirmamos as seguintes verificações em 07, agora registradas em [07_permissoes.sql](../sql/07_permissoes.sql):
+As seguintes verificações estão documentadas em [07_permissoes.sql](../sql/07_permissoes.sql):
 
 - Usuário conectado com `rolsuper` e `rolcreaterole` verdadeiros.
 - Três grupos `NOLOGIN`: `koda_consulta`, `koda_operacao`, `koda_auditoria`.
@@ -123,7 +123,7 @@ Confirmamos as seguintes verificações em 07, agora registradas em [07_permisso
 ## Relatórios com JOIN e VIEW
 
 - A consulta SQL de catálogo com `JOIN` entre `jogo`, `jogo_categoria` e `categoria` retornou **7 linhas** no cenário de teste, incluindo um jogo associado a duas categorias. Consulte [08_relatorios.sql](../sql/08_relatorios.sql).
-- Confirmamos as três views após a compra de Nebula Drift: faturamento mensal (1 pedido/R$ 79,90), jogos mais vendidos (1 unidade/R$ 79,90) e vendas detalhadas (cliente e jogo). Após o cancelamento do pedido 2 de Pixel Valley, o faturamento **permaneceu em 1 pedido e R$ 79,90**.
+- No cenário de compra de Nebula Drift, as três views apresentaram faturamento mensal (1 pedido/R$ 79,90), jogos mais vendidos (1 unidade/R$ 79,90) e vendas detalhadas (cliente e jogo). Após o cancelamento do pedido 2 de Pixel Valley, o faturamento **permaneceu em 1 pedido e R$ 79,90**.
 - Consulta à biblioteca confirmou que Pixel Valley não foi liberado após cancelamento. Na sequência do desenvolvimento, também concluímos os testes de constraints, controles de acesso e backup/restore, documentados nas seções seguintes.
 
 ## Cenário de compra fictícia documentado
@@ -132,7 +132,7 @@ Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drif
 
 **Segundo cenário de teste:** o pedido 2 de Pixel Valley (R$ 49,90) possuía pagamento pendente. `CALL sp_cancelar_pedido(2)` levou pedido e pagamento ao estado CANCELADO. A auditoria registrou INSERT PENDENTE e UPDATE PENDENTE → CANCELADO, mantendo **1 pedido pago e R$ 79,90** na view de faturamento.
 
-**Consulta à biblioteca após o cancelamento:** confirmamos que apenas **Nebula Drift** foi exibido e que **Pixel Valley** não foi liberado.
+**Consulta à biblioteca após o cancelamento:** o resultado documentado apresentou apenas **Nebula Drift**, sem liberação de **Pixel Valley**.
 
 **Teste de constraints:** um bloco `DO` tentou inserir pedido com `valor_total = -10.00`, e o PostgreSQL retornou `TESTE APROVADO: valor negativo bloqueado!` pelo `CHECK`. Nenhum registro inválido foi persistido.
 
@@ -144,7 +144,7 @@ Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drif
 
 ## Backup do banco `koda`
 
-Realizamos a exportação pelo assistente **Dump do PostgreSQL** do DBeaver, com opção de **backup completo** e formato **Custom**. Captura do log mostrou as nove tabelas exportadas e `Tarefa 'Dump do PostgreSQL' completa` às **15:38:15 (GMT-03:00)**.
+A exportação foi realizada pelo assistente **Dump do PostgreSQL** do DBeaver, com **backup completo** em formato **Custom**. A captura do log apresenta nove tabelas exportadas e a mensagem `Tarefa 'Dump do PostgreSQL' completa`. O horário da captura permanece registrado na evidência original.
 
 **Restauração documentada:** um backup em formato **Custom** foi restaurado no banco separado `koda_restauracao`, sem excluir a base original. O registro do DBeaver mostra conclusão da tarefa de `pg_restore`. As [evidências de Banco de Dados II](evidencias/BDII/README.md) apresentam os objetos e o arquivo de backup; o log integral da restauração não foi anexado.
 
@@ -158,7 +158,7 @@ Para Banco de Dados II será necessário testar **JOINs e VIEWs**, **índices e 
 
 ## Separação dos scripts 08 e 09
 
-O código que utilizamos no editor do DBeaver reunia relatórios e testes, com marcação de texto e alguns trechos truncados no registro original.
+O texto original do editor do DBeaver reunia relatórios e testes, incluindo marcações e alguns trechos truncados; os arquivos SQL versionados apresentam os comandos organizados.
 
 - [08_relatorios.sql](../sql/08_relatorios.sql): mantidas as cinco consultas anteriores e acrescentada a consulta de `vw_vendas_detalhadas` para cliente, jogo, valor e data da venda. Nao modifica registros.
 - [09_testes.sql](../sql/09_testes.sql): consultas de conferência de pedidos, pagamentos, auditoria, biblioteca, constraints CHECK/UNIQUE/FK e privilégios, com resultados documentados no [plano de testes](plano-testes.md).

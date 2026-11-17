@@ -58,11 +58,11 @@ Os [scripts 08](../sql/08_relatorios.sql) e [09](../sql/09_testes.sql) separam c
 - Adicionado jogo **Nebula Drift** (ID 1) como item por **79,90**.
 - Criado pagamento fictício **ID 1**, status `PENDENTE`.
 - Trigger `tg_auditar_pagamento`: eventos INSERT (NULL → PENDENTE) e UPDATE (PENDENTE → APROVADO) registrados para o pagamento 1.
-- `CALL sp_confirmar_pagamento(1)`: equipe confirmou pedido `PAGO` e pagamento `APROVADO`.
-- Trigger `tg_liberar_biblioteca`: equipe confirmou **Nebula Drift na biblioteca** do cliente fictício via JOIN.
-- Views `vw_faturamento_mensal`, `vw_jogos_mais_vendidos` e `vw_vendas_detalhadas`: equipe confirmou um pedido pago, o jogo Nebula Drift e a receita de R$ 79,90.
+- `CALL sp_confirmar_pagamento(1)`: pedido `PAGO` e pagamento `APROVADO` confirmados no cenário de teste.
+- Trigger `tg_liberar_biblioteca`: **Nebula Drift** identificado na biblioteca do cliente fictício por consulta com JOIN.
+- Views `vw_faturamento_mensal`, `vw_jogos_mais_vendidos` e `vw_vendas_detalhadas`: resultados documentados de um pedido pago, jogo Nebula Drift e receita de R$ 79,90.
 
-**Consultas executadas para o pedido 1 (resultados confirmados por nós):**
+**Consultas executadas para o pedido 1 (resultados documentados):**
 
 ```sql
 -- Confirmar o evento UPDATE que aprovou o pagamento.
@@ -93,17 +93,17 @@ ORDER BY unidades_vendidas DESC;
 **Cenário de cancelamento fictício:**
 - Criado pedido **ID 2**, com **Pixel Valley** (jogo ID 5) e valor **R$ 49,90**.
 - Inserido pagamento pendente vinculado ao pedido 2.
-- Executado `CALL sp_cancelar_pedido(2)`; confirmamos pedido e pagamento no status `CANCELADO`.
+- Execução de `CALL sp_cancelar_pedido(2)`: pedido e pagamento registrados no status `CANCELADO`.
 - Consulta à auditoria do pagamento do pedido 2 mostrou `INSERT` (NULL → PENDENTE) e `UPDATE` (PENDENTE → CANCELADO).
-- Após o cancelamento, consultamos `vw_faturamento_mensal` e confirmamos **1 pedido pago** e **faturamento R$ 79,90**: o pedido cancelado não foi somado.
-- Consulta à biblioteca do cliente após o cancelamento: apareceu **somente Nebula Drift**; **Pixel Valley não apareceu**, conforme nossa conferência.
+- Após o cancelamento, a consulta à view `vw_faturamento_mensal` apresentou **1 pedido pago** e **faturamento de R$ 79,90**, sem incluir o pedido cancelado.
+- Consulta à biblioteca do cliente após o cancelamento: **Nebula Drift** presente e **Pixel Valley** ausente, conforme o resultado documentado.
 
 **Testes de restrições do pedido:**
 - Consulta `pg_constraint` para a tabela `pedido` retornou restrições cadastradas.
-- Execução do bloco `DO` com `INSERT INTO pedido (usuario_id, valor_total)` usando valor negativo `-10.00` foi bloqueada pela restrição `CHECK`; confirmamos a mensagem `TESTE APROVADO: valor negativo bloqueado!`.
+- O bloco `DO` que tentou `INSERT INTO pedido (usuario_id, valor_total)` com valor negativo `-10.00` foi bloqueado pela restrição `CHECK`, retornando `TESTE APROVADO: valor negativo bloqueado!`.
 - O bloco possui captura de exceção `check_violation` e erro explícito caso o banco aceitasse o valor; não há inserção inválida persistida no cenário de sucesso.
-- Teste de `UNIQUE` em `pagamento(pedido_id)`: confirmamos a mensagem `TESTE APROVADO: pagamento duplicado bloqueado!` ao tentar cadastrar outro pagamento para o pedido 1 usando bloco `DO` e captura `unique_violation`. Nenhum pagamento duplicado foi persistido.
-- Teste de `FOREIGN KEY` em `item_pedido(pedido_id)`: confirmamos a mensagem `TESTE APROVADO: chave estrangeira bloqueou o pedido inexistente!` ao tentar inserir item apontando para pedido `-9999` em um bloco `DO` com tratamento `foreign_key_violation`. Nenhum item inválido foi persistido.
+- Teste de `UNIQUE` em `pagamento(pedido_id)`: o bloco `DO` para um segundo pagamento do pedido 1 retornou `TESTE APROVADO: pagamento duplicado bloqueado!` por `unique_violation`. Nenhum pagamento duplicado foi persistido.
+- Teste de `FOREIGN KEY` em `item_pedido(pedido_id)`: o bloco `DO` tentou inserir item referenciando o pedido inexistente `-9999` e retornou `TESTE APROVADO: chave estrangeira bloqueou o pedido inexistente!` por `foreign_key_violation`. Nenhum item inválido foi persistido.
 
 **Permissão de leitura:** `has_table_privilege` retornou SELECT em jogo `true` e SELECT em pedido `false` para `koda_leitor`; essa consulta verifica ACLs, não login.
 
@@ -118,13 +118,13 @@ ORDER BY unidades_vendidas DESC;
 **Login PostgreSQL:** há testes de autenticação real com `psql` para `koda_leitor`, `koda_api` e `koda_auditor`, com leituras permitidas e ações negadas. Nenhuma senha foi publicada.
 
 **Backup e restauração documentados:**
-- No DBeaver, selecionamos backup completo e formato **Custom** (`pg_dump`), com extensão sugerida `.backup` para o arquivo.
+- No DBeaver, o backup foi configurado como completo, no formato **Custom** (`pg_dump`), com extensão sugerida `.backup`.
 - Captura de tela do progresso mostra `pg_dump: saving database definition`, operações `dumping contents` nas nove tabelas (`auditoria_pagamento`, `biblioteca`, `categoria`, `item_pedido`, `jogo`, `jogo_categoria`, `pagamento`, `pedido` e `usuario`) e a mensagem de conclusão da tarefa.
 - O arquivo de backup em formato Custom tem 36,0 KB (36.914 bytes), conforme propriedades na captura BD10.
 - O banco `koda_restauracao` foi utilizado como destino separado, sem DROP/CREATE DATABASE sobre o banco original.
 - A captura registra operações de restauração de ACLs e a mensagem “Tarefa 'Restauração do PostgreSQL' completa”; o log integral não está publicado.
-- **Verificação dos dados concluída por nós:** SELECT executado no banco `koda_restauracao` confirmou `current_database() = 'koda_restauracao'`, 6 linhas em `jogo`, 2 em `pedido` e 2 em `pagamento`.
-- **Verificação de objetos concluída por nós:** no banco `koda_restauracao`, consulta ao catálogo confirmou **3 VIEWs**, **2 TRIGGERs não internas** e **2 Stored Procedures** com os nomes esperados.
+- **Verificação dos dados:** consultas SELECT no banco `koda_restauracao` retornaram `current_database() = 'koda_restauracao'`, 6 linhas em `jogo`, 2 em `pedido` e 2 em `pagamento`.
+- **Verificação de objetos:** consultas ao catálogo do banco `koda_restauracao` identificaram **3 VIEWs**, **2 TRIGGERs não internas** e **2 Stored Procedures** com os nomes esperados.
 - O requisito de demonstração do fluxo de **backup e restore** tem evidência de recuperação dos dados e principais objetos. Ainda convém inspecionar o log completo de `pg_restore` para eventuais avisos e guardar os prints para a apresentação; as permissões de login globais não fazem parte do backup do banco.
 - O `pg_dump` de um banco não faz backup dos usuários/grupos globais do cluster PostgreSQL. Os comandos de criação de roles estão documentados separadamente em `sql/07_permissoes.sql`.
 
@@ -154,7 +154,7 @@ Antes da entrega, registrar resultados observados e incluir evidências verific�
 
 ## Testes autenticados de acesso
 
-**Ambiente:** SQL Shell (`psql`), banco `koda`, logins reais com senhas definidas privadamente via `\password` pelo administrador `postgres`. **Nenhuma senha foi compartilhada ou versionada.** As saídas e confirmações abaixo foram fornecidas por nós.
+**Ambiente:** SQL Shell (`psql`), banco `koda`, com autenticação real de usuários cujas senhas foram definidas privadamente por administrador via `\password`. **Nenhuma senha foi compartilhada ou versionada.** Os resultados abaixo correspondem às sessões locais documentadas.
 
 | Usuário autenticado | Comando / ação | Resultado observado |
 |---|---|---|
@@ -170,7 +170,7 @@ Antes da entrega, registrar resultados observados e incluir evidências verific�
 | `koda_auditor` | `SELECT * FROM vw_faturamento_mensal;` | Permitido; outubro/2026: 1 pedido pago, faturamento R$ 79,90 |
 | `koda_auditor` | `UPDATE pagamento SET status = 'PENDENTE' WHERE id = -9999;` | Negado: permissão negada para `pagamento` |
 
-Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os registros reais; ambos foram bloqueados pelo controle de privilégios. Os testes positivos comprovam o acesso consultivo; não foi realizada operação de INSERT real com a identidade `koda_api` nem execução das procedures sob esse login — os respectivos privilégios foram conferidos por consultas ao catálogo.
+**Escopo desta sessão de testes de permissões via `psql`:** os dois comandos negativos de UPDATE utilizaram `id = -9999` e foram bloqueados sem afetar dados reais. Foram comprovados o login e as consultas permitidas/negadas; **nessa sessão não houve INSERT real nem chamada das procedures autenticada como `koda_api`**, apenas inspeção dos privilégios no catálogo. **Em um teste de integração posterior e separado**, o backend foi conectado ao PostgreSQL com `DB_USER=koda_api`, e a criação/pagamento simulados produziram registros de pedido, pagamento e auditoria, conforme descrito em [Testes integrados e limites das evidências](#testes-integrados-e-limites-das-evidências) e [execução pelo DBeaver](execucao-dbeaver.md). Essa distinção não implica reexecução de testes nesta revisão.
 
 **Conclusão:** os três perfis autenticados respeitaram a política acadêmica de acesso nos cenários positivos e negativos testados. A separação de acesso **não constitui endurecimento de segurança suficiente para produção**; consultar [políticas de acesso](politicas-de-acesso.md).
 
@@ -182,7 +182,7 @@ Os dois comandos de UPDATE negativo usaram `id = -9999` para não atingir os reg
 
 ## Complemento — nome e nickname de qualquer conta
 
-**Roteiro complementar sem registro de execução manual específico:** criar duas contas novas com nomes diferentes, fazer login em cada uma e usar **Meu perfil → Nome de cadastro e Apelido → Salvar alterações**. O endpoint `PATCH /api/usuarios/me` deve atualizar somente a conta identificada pelo JWT, sem aceitar um ID fornecido pelo cliente. Conferir após logout/login que nome e nickname persistem. Testar apelido vazio, nome com menos de 2 caracteres, nome acima de 120 caracteres, apelido com espaços, apelido acima de 32 caracteres e tentativa sem token. Confirmar que e-mail, senha e perfil permanecem inalterados. O script `sql/11_apelido_usuario.sql` deve ser reexecutado de forma segura para conceder privilégios de atualização quando aplicável. A implementação foi adicionada, mas este cenário **não está declarado como executado por nós**.
+**Roteiro complementar sem registro de execução manual específico:** criar duas contas fictícias com nomes diferentes, fazer login em cada uma e usar **Meu perfil → Nome de cadastro e Apelido → Salvar alterações**. O endpoint `PATCH /api/usuarios/me` deve atualizar somente a conta identificada pelo JWT, sem aceitar um ID fornecido pelo cliente. Conferir após logout/login que nome e nickname persistem. Testar apelido vazio, nome com menos de 2 caracteres, nome acima de 120 caracteres, apelido com espaços, apelido acima de 32 caracteres e tentativa sem token. Confirmar que e-mail, senha e perfil permanecem inalterados. O script `sql/11_apelido_usuario.sql` deve ser reexecutado de forma segura para conceder privilégios de atualização quando aplicável. A implementação está disponível, mas este cenário **não possui registro específico de execução manual**.
 
 
 ## PIX, cancelamento e gestão ADMIN
