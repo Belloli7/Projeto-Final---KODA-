@@ -3,29 +3,29 @@
 **Fonte:** Enunciado UNOESC, semestre **2026/02**, disciplinas **Programação II, Engenharia de Software I e Banco de Dados II**.  
 **Painel único de acompanhamento do projeto:** esta matriz é o único lugar para consultar o **progresso dos critérios das três disciplinas**. Contém os **24 critérios não orais** (Programação II: 9; Engenharia de Software I: 7; Banco de Dados II: 8), os links das implementações, testes e documentações existentes e o checklist final. O [README principal](../README.md) serve como entrada e documentação do projeto; [docs/planejamento.md](planejamento.md) detalha o método e o plano de atividades, e [docs/evidencias/](evidencias/) guarda os prints. **Não criar pastas por critério nem manter outras tabelas de progresso por disciplina.**
 
-**Evidências visuais adicionadas em 11/11/2026:** [oito capturas atuais do catálogo, carrinho, histórico, simulação de pagamentos, biblioteca e painel ADMIN](evidencias/koda-interface-2026-11-11/README.md). As capturas documentam os estados visuais e não substituem os testes Java, API e PostgreSQL.
+**Evidências visuais:** [oito capturas da interface](evidencias/koda-interface-2026-11-11/README.md) mostram catálogo, carrinho, pedidos, pagamentos demonstrativos, biblioteca e painel ADMIN. Elas não substituem testes de API, Java ou PostgreSQL.
 
-**Última revisão documental: 16/11/2026.** A revisão confrontou os requisitos com o frontend, backend, banco e diagramas e incorporou a execução Maven de **24 testes aprovados** (12h22, conforme saída apresentada pela equipe). Os critérios assinalados como concluídos representam o acompanhamento interno, não notas docentes.
+**Critérios e evidências:** a matriz relaciona requisitos, frontend, backend, banco e UML. A suíte Maven documentada tem **24 testes aprovados, sem falhas nem erros**. Os critérios marcados como concluídos representam acompanhamento interno, não notas docentes.
 
-## Ampliação do RF14 — 16/11/2026
+## Gestão ADMIN de jogos (RF14)
 
-Publicamos o endpoint `PUT /api/admin/jogos/{id}`, o editor React, quatro novos testes unitários, a [migração SQL 16](../sql/16_edicao_jogos.sql) e as atualizações do RF14, UC14, diagramas de classes e casos de uso. A edição altera título, descrição, preço, imagem e categoria sem criar tabelas nem mudar as 48 colunas. O preço histórico de `item_pedido.preco_unitario` não é atualizado.
+O endpoint `PUT /api/admin/jogos/{id}`, o editor React, os quatro testes JUnit e a [migração SQL 16](../sql/16_edicao_jogos.sql) oferecem edição de título, descrição, preço, imagem e categoria. A operação preserva as 48 colunas e os preços históricos de `item_pedido`.
 
-**Verificação registrada em 16/11/2026:** a equipe aplicou o script 16 no banco local e confirmou **seis privilégios `true`** no DBeaver. Após a correção, confirmou **salvamento bem-sucedido de uma edição de preço pelo painel ADMIN**. Esse resultado valida o fluxo positivo básico de edição de preço, mas não comprova os demais campos, cenários negativos, persistência após novo carregamento ou preservação de compras anteriores. **Os quatro novos testes JUnit foram executados e aprovados em 16/11/2026:** a execução pelo Eclipse retornou **24 testes, 0 falhas, 0 erros, 0 ignorados, `BUILD SUCCESS`**. O JavaDoc foi **gerado com `BUILD SUCCESS` às 12h26 em 16/11/2026**, e seus HTML foram **publicados no GitHub no commit `f851e97`**; os 20 testes aprovados anteriormente permanecem válidos como histórico de 11/11. Ver o [roteiro da edição](plano-testes.md#edição-de-jogos-admin--implementação-e-testes-de-16112026).
+**Verificações documentadas:** a migração 16 retornou **seis privilégios `true`**. O salvamento de uma edição de preço foi informado como bem-sucedido, sem comprovar todos os demais campos ou persistência após recarregamento. Os quatro testes JUnit adicionados passaram na suíte Maven de **24 testes, 0 falhas, 0 erros, 0 ignorados, `BUILD SUCCESS`**. O JavaDoc foi gerado com sucesso e publicado no commit `f851e97`. Consulte o [plano de testes](plano-testes.md) para limitações.
 
-## Validação integrada da implementação — 11/11/2026
+## Validação integrada da implementação
 
-Foram confrontados **RF01–RF14, RNF01–RNF11 e RN01–RN13** com React, Spring Boot, PostgreSQL e cinco diagramas UML (casos de uso, sequência, atividades, estados e classes). Os diagramas de sequência e atividades cobrem deliberadamente o fluxo de compra/pagamento, não todas as funcionalidades. Registramos **20 testes Maven aprovados (0 falhas e 0 erros)** e JavaDoc publicado. No PostgreSQL local, confirmou permissões da migração 15 (`true, true, true, false, true, true`) e pagamento **15** auditado por `koda_api` nos eventos INSERT/UPDATE, além de login ADMIN/CLIENTE, histórico e biblioteca.
+Os requisitos **RF01–RF14, RNF01–RNF11 e RN01–RN13** estão mapeados para React, Spring Boot, PostgreSQL e cinco diagramas UML. Sequência e atividades representam especificamente compra e pagamento. O [plano de testes](plano-testes.md) documenta login ADMIN/CLIENTE, pagamento simulado, auditoria, biblioteca e permissões SQL.
 
-**Situação da entrega:** conferimos localmente as **48 colunas** do banco após `usuario.apelido`, e preservamos os resultados históricos dos nove testes detalhados executados quando o modelo tinha 47 colunas. Os testes principais estão registrados; alguns cenários negativos integrados podem receber evidências específicas adicionais. Permanecem o artigo final UNOESC/ABNT, as apresentações e a avaliação docente. A conferência documental foi estática e se baseou nas saídas que registramos em nossos testes locais. A matriz reproduz os critérios documentados no projeto; a aderência final ao enunciado e modelo oficial precisa ser conferida pela equipe com os professores.
+**Situação da entrega:** o modelo atual contém **48 colunas**, incluindo `usuario.apelido`, conferidas no banco local. Os nove testes físicos detalhados são do esquema anterior de 47 colunas e não equivalem à sua reexecução. A entrega do artigo exige confirmação UNOESC/ABNT e publicação no README segundo os professores; permanecem apresentações e avaliação docente.
 
 ## Programação II — 9 critérios acompanhados (sem apresentação oral)
 
-**Atualização de 08/11/2026:** os 7 dos 7 critérios técnicos (1–7) estão registrados como concluídos e entregues por nós; a aprovação e a nota pertencem à avaliação da professora. Recebemos a orientação de que a **professora considera aceitável uma interface simples, priorizando o backend**. O catálogo React já apresenta seis jogos reais do PostgreSQL, com [captura e capas](evidencias/koda_1200_20.webp), e também foi aberto pela porta 8080 após o preparo para Eclipse. No entanto, **RF09 continua a verificação de acesso ADMIN e RF10 continua a representar relatórios SQL**; foi adicionada uma extensão RF14 de cadastro/desativação lógica de jogos no painel ADMIN, com funcionamento básico de adicionar/remover posteriormente confirmado em nossos testes locais, ainda sem capturas ou logs anexados. A classificação acadêmica cabe à professora.
+**Programação II:** os sete critérios técnicos acompanhados estão registrados como concluídos internamente, sujeitos à avaliação docente. RF09 corresponde à verificação ADMIN, RF10 a relatórios SQL e RF14 à gestão de jogos. As evidências e limitações estão nos documentos vinculados.
 
 | Nº | Peso | Critério oficial | Implementação e evidência no GitHub | Status |
 |:--:|:--:|---|---|:--:|
-| 1 | 1,0 | Implementação do projeto proposto | [Backend Java](../backend/); [frontend KODA](../frontend%20koda/) com catálogo, conta, carrinho, pedidos, boleto demonstrativo, pagamento simulado, histórico e biblioteca integrados à API; [requisitos](requisitos.md). A [captura de 03/11/2026](evidencias/KODA-integracao-react-postgresql.webp) documenta a versão anterior, somente com catálogo; testamos posteriormente as telas e o fluxo de compra atualizados e publicamos [oito capturas atuais da interface](evidencias/koda-interface-2026-11-11/README.md). Segundo orientação docente relatada, a interface simples seria aceitável, com foco no backend. | ✅ Implementação concluída no acompanhamento; aguarda avaliação e nota da professora |
+| 1 | 1,0 | Implementação do projeto proposto | [Backend Java](../backend/), [frontend React](../frontend%20koda/), catálogo, conta, carrinho, pedidos, boleto/PIX demonstrativos, pagamento fictício, histórico e biblioteca; [requisitos](requisitos.md) e [galeria](evidencias/koda-interface-2026-11-11/README.md). Os resultados de execução ficam no [plano de testes](plano-testes.md). | ✅ Implementação documentada; avaliação docente pendente |
 | 2 | 1,0 | Encapsulamento, herança e polimorfismo | [Usuario, Cliente e Administrador](../backend/src/main/java/br/edu/unoesc/koda/model/) + [UsuarioPooTest](../backend/src/test/java/br/edu/unoesc/koda/model/UsuarioPooTest.java) e [UsuarioTest](../backend/src/test/java/br/edu/unoesc/koda/model/UsuarioTest.java); execução local registrada com 5 testes JUnit aprovados, 0 falhas e 0 erros | ✅ Concluído |
 | 3 | 1,0 | Documentação do código com **JavaDoc** | [JavaDoc gerado e versionado](../backend/docs/javadoc/index.html); geração registrada no Eclipse | ✅ Concluído |
 | 4 | 1,0 | Clareza, legibilidade, organização e convenções Java | [Revisão estática](programacao-ii-criterios-4-e-6.md): pacotes model, repository, service, controller e config; uso de construtores, nomenclatura e SQL parametrizado | ✅ Revisão concluída |
@@ -37,15 +37,15 @@ Foram confrontados **RF01–RF14, RNF01–RNF11 e RN01–RN13** com React, Sprin
 
 **Critério 8 — apresentação oral (1,0; individual):** exigência oficial ainda pendente, acompanhada separadamente dos nove itens acima. Os critérios 9 e 10 permanecem no enunciado original; apenas foram retirados do checklist operacional temporariamente. A conclusão técnica dos critérios 2–7 não elimina a necessidade de apresentação e integração do projeto.
 
-**Registro histórico de 10/11/2026 (com atualização em 11/11):** React, backend e scripts abrangem RF01–RF14, incluindo cancelamento de pedido ABERTO, CRUD parcial do catálogo ADMIN, PIX visual não escaneável e procedimentos SQL. Os cinco diagramas foram revisados para refletir os fluxos implementados. O JavaDoc atualizado está publicado e registramos testes integrados com `koda_api`; já publicamos capturas recentes da interface; logs específicos de cenários negativos integrados podem complementar as evidências existentes.
+**Integração documentada:** cancelamento de pedidos abertos, gestão ADMIN, PIX demonstrativo, JavaDoc e procedimentos SQL fazem parte do projeto. Os cinco diagramas UML representam seus fluxos; logs adicionais podem complementar cenários negativos.
 
 ## Engenharia de Software I — 7 de 7 critérios concluídos no acompanhamento
 
-**Conferência documental em 08/11/2026:** os cinco tipos de diagramas UML estão publicados e coerentes com as operações implementadas. O [planejamento](planejamento.md) registra a divisão de responsabilidades e as entregas, e o [Kanban do KODA](kanban.md) organiza as tarefas por status, responsável e evidência. O [quadro visual no GitHub Projects](https://github.com/users/Belloli7/projects/1/views/1) contém 8 cartões: 5 entregas concluídas e 3 atividades finais ainda a realizar. **Os 7 critérios acompanhados de Engenharia de Software I estão concluídos documentalmente**, restando a apresentação oral e a avaliação docente. Organizamos as atividades pelo WhatsApp, mas não anexamos capturas das conversas. Criamos o quadro em 08/11/2026 para retratar o estado das atividades naquele momento, sem inventar movimentações anteriores.
+**Engenharia de Software I:** cinco diagramas UML, [planejamento](planejamento.md), [Kanban](kanban.md) e [GitHub Projects](https://github.com/users/Belloli7/projects/1/views/1) estão disponíveis. Os sete critérios acompanhados constam como concluídos internamente, sujeitos à apresentação e à avaliação docente.
 
 | Nº | Peso | Critério oficial | Onde demonstrar / tarefa | Status |
 |:--:|:--:|---|---|:--:|
-| 1 | 1,0 | Modelos de casos de uso conforme requisitos | [Casos de uso UC01–UC14](casos-de-uso.md), [fonte PlantUML](uml/casos-de-uso.puml), [diagrama SVG](imagens/casos-de-uso-koda.svg), rastreabilidade RF01–RF14 e cinco atores (12 originais + 2 extensões); artefato que produzimos e conferimos | ✅ Diagrama e documentação concluídos; avaliação docente pendente |
+| 1 | 1,0 | Modelos de casos de uso conforme requisitos | [UC01–UC14](casos-de-uso.md), [PlantUML](uml/casos-de-uso.puml), [SVG](imagens/casos-de-uso-koda.svg) e rastreabilidade dos requisitos | ✅ Diagrama documentado; avaliação docente pendente |
 | 2 | 1,0 | Diagramas de sequência | [SVG](imagens/koda-diagrama-de-sequencia.svg), [PlantUML](uml/sequencia.puml) e [documentação](diagrama-sequencia.md) do fluxo real de criação de pedido e posterior pagamento via API, com alternativas de sucesso/falha | ✅ SVG e PlantUML atualizados conforme controllers e serviços |
 | 3 | 1,0 | Diagramas de atividades | [SVG](imagens/koda-diagrama-de-atividades.svg), [PlantUML](uml/atividades.puml) e [descrição](diagrama-atividades.md): fluxo da API em duas requisições, com raias e caminhos de sucesso/erro | ✅ SVG e PlantUML atualizados conforme backend |
 | 4 | 1,0 | Diagramas de estado | [SVG atualizado](imagens/koda-diagrama-de-estados.svg), [PlantUML atualizado](uml/estados.puml), [documentação](diagrama-estados.md) e vínculo com procedures e regras RN03–RN07; `ABERTO` já contém itens registrados | ✅ Diagrama revisto conforme código; avaliação docente pendente |
@@ -56,9 +56,9 @@ Foram confrontados **RF01–RF14, RNF01–RNF11 e RN01–RN13** com React, Sprin
 **Apresentação oral:** o enunciado também prevê 1,0 ponto individual para Engenharia de Software I. Preparação e roteiro constam em [planejamento](planejamento.md); a apresentação ainda deve ser realizada. Os oito itens de ESI listados no enunciado somam 8,5 pontos; confirmar com a professora como se compõe a nota total. Este item permanece fora dos 24 critérios técnicos/documentais contados nesta matriz.
 ## Banco de Dados II — 8 critérios acompanhados
 
-**Evolução após a conferência:** em 09/11/2026 foi acrescentada a coluna opcional `usuario.apelido`, com script de migração [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql), elevando o modelo de 47 para **48 colunas**. A conferência local posterior confirmou **48 colunas**. Os nove testes detalhados de [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql) apresentados abaixo foram executados na versão anterior de 47 colunas; não há nesta documentação um novo registro completo de execução dos nove testes após a migração, o que é diferente de considerar a contagem atual pendente. Os demais critérios não foram reclassificados nem testes locais inventados.
+**Estrutura do banco:** `usuario.apelido` é opcional, incluído pela [migração SQL 11](../sql/11_apelido_usuario.sql), elevando o esquema de **47 para 48 colunas**. A contagem atual foi conferida; os nove testes detalhados permanecem referentes à estrutura anterior.
 
-**Conferência documental em 28/10/2026:** **8/8 critérios técnicos de BDII concluídos no acompanhamento interno**, com os resultados locais registrados no [plano de testes](plano-testes.md), scripts e [10 capturas publicadas](evidencias/BDII/README.md). O log integral da restauração e a avaliação docente permanecem fora dessa conclusão técnica. Isto **não garante nota**.
+**Banco de Dados II:** os oito critérios técnicos constam como concluídos internamente, com evidências no [plano de testes](plano-testes.md), scripts e [dez capturas](evidencias/BDII/README.md). O log integral do restore e a avaliação docente permanecem pendentes.
 
 | Nº | Peso | Critério oficial | Evidências já disponíveis | Status |
 |:--:|:--:|---|---|---|
@@ -78,7 +78,7 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 
 | Item obrigatório | Arquivo associado | O que falta |
 |---|---|---|
-| Telas do sistema | [Frontend KODA](../frontend%20koda/), [requisitos e mapeamento de telas](requisitos.md), [captura histórica do catálogo](evidencias/KODA-integracao-react-postgresql.webp) | React atual tem conta, carrinho, boleto simulado, pedidos e biblioteca; registramos testes locais e [oito capturas da interface em 11/11](evidencias/koda-interface-2026-11-11/README.md). A captura de 03/11 é histórica; outras evidências específicas podem ser acrescentadas se exigidas |
+| Telas do sistema | [Frontend KODA](../frontend%20koda/), [requisitos](requisitos.md) e [galeria de interface](evidencias/koda-interface-2026-11-11/README.md) | Catálogo, contas, carrinho, pagamentos fictícios, pedidos, biblioteca e ADMIN; resultados de API e banco no [plano de testes](plano-testes.md) |
 | Scripts de criação do banco | [SQL](../sql/) | Testes locais realizados; consolidar registros/prints para a entrega |
 | Diagrama do modelo relacional | [Modelo](modelo-relacional.md) | Conferência estática e 9 testes físicos detalhados concluídos; apreciação docente pendente |
 | Diagramas UML | [UML](uml/) | Revisar equivalência com requisitos e código |
@@ -90,23 +90,23 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 **Pendente:** aplicar o modelo de artigo oficial da trilha UNOESC e confirmar sua conformidade ABNT.  
 **Observação:** pesos originais dos critérios acompanhados, sem redistribuição. O critério de apresentação oral foi omitido deste acompanhamento por decisão do grupo; as exigências oficiais permanecem conforme o enunciado e devem ser confirmadas com os professores.
 
-## Checklist final de validação — revisado em 11/11/2026
+## Checklist final de validação
 
 **Legenda:** [x] = entregue, implementado ou demonstrado conforme o escopo e as evidências registrados; [ ] = pendente de conclusão ou conferência. Não corresponde à atribuição de nota pelos docentes.
 
 ### Programação II — 7 de 7 critérios técnicos concluídos
 
-- [x] **Critério 2 — POO:** encapsulamento, herança e polimorfismo nas classes de usuário, com 5 testes JUnit aprovados no registro local de 27/10/2026.
+- [x] **Critério 2 — POO:** encapsulamento, herança e polimorfismo nas classes de usuário, com testes JUnit documentados.
 - [x] **Critério 3 — JavaDoc:** documentação das classes Java gerada, revisada e publicada em [backend/docs/javadoc](../backend/docs/javadoc/index.html).
 - [x] **Critério 4 — Legibilidade:** organização em camadas e convenções revisadas; melhorias futuras não bloqueantes registradas.
 - [x] **Critério 5 — Persistência:** repositórios Spring JDBC e PostgreSQL; escrita e leitura demonstradas nos testes e prints publicados.
 - [x] **Critério 6 — Funcionalidades extras:** JWT, CLIENTE/ADMIN, BCrypt, pagamento e biblioteca documentados com [10 evidências PNG](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) publicadas.
 - [x] **Critério 7 — Versionamento:** código e documentação versionados no GitHub; histórico de commits acessível.
-- [x] **Integração do catálogo demonstrada:** catálogo React exibiu seis jogos reais do PostgreSQL via Spring Boot na porta 8080; [captura publicada](evidencias/KODA-integracao-react-postgresql.webp) em 03/11/2026.
+- [x] **Integração do catálogo:** jogos do PostgreSQL exibidos no React pela API Java; [captura do catálogo](evidencias/KODA-integracao-react-postgresql.webp) e [galeria](evidencias/koda-interface-2026-11-11/README.md).
 - [x] **Critério 1 — Implementação do projeto proposto:** projeto que desenvolvemos e entregamos, com backend Java, PostgreSQL e catálogo React integrado. A avaliação da professora determinará a nota, não a conclusão da implementação. [Requisitos entregues](requisitos.md).
 - [ ] **Critério 8 — Apresentação oral individual:** preparar e realizar quando solicitado pela professora.
 
-**Critérios 9 e 10 de Programação II:** temporariamente desconsiderados neste checklist, por decisão do grupo; seguem como obrigações individuais do enunciado oficial. Registramos uma nova execução local Maven com 20 testes aprovados em 11/11/2026. Os resultados se baseiam nos arquivos publicados e nas saídas obtidas durante nossos testes locais.
+**Critérios 9 e 10 de Programação II:** obrigações individuais continuam sujeitas ao enunciado oficial. O [plano de testes](plano-testes.md) registra os resultados Maven e suas limitações.
 
 ### Banco de Dados II — oito critérios técnicos concluídos
 
@@ -126,9 +126,9 @@ O enunciado também determina artigo no **modelo UNOESC**, conforme **padrões m
 - [x] Atualizar os diagramas de casos de uso, sequência e atividades (SVG e PlantUML) para representar as funcionalidades reais e as duas requisições separadas de criação do pedido e pagamento na API. A aceitação dos diagramas continua sujeita à avaliação.
 - [x] Registrar no planejamento a evolução do projeto por entregas verificáveis no histórico de commits.
 - [x] Documentar a divisão nominal das responsabilidades e próximas tarefas de Gabriel, Alex, Guilherme e Pedro.
-- [x] Registrar nossa organização pelo grupo de WhatsApp e publicar [Kanban de tarefas](kanban.md) e [quadro visual GitHub Projects](https://github.com/users/Belloli7/projects/1/views/1) com responsáveis, status atual e evidências de entregas no GitHub. Não há capturas das conversas nem registro histórico de movimentação de cartões; a suficiência dessa documentação será avaliada pela professora.
+- [x] Documentar a organização por WhatsApp, [Kanban](kanban.md), [GitHub Projects](https://github.com/users/Belloli7/projects/1/views/1) e evidências de entregas, sem apresentar conversas privadas ou movimentações não registradas como provas.
 - [x] Registrar a orientação docente que recebemos: **interface React simples aceita**, com foco na implementação de backend. Posteriormente, **ampliamos a interface** com cadastro/login, perfil, carrinho, pedidos, boleto demonstrativo, pagamento simulado e biblioteca. A mudança foi implementada após a orientação inicial; não se deve confundir a captura antiga do catálogo com evidência das novas telas.
 - [ ] Preparar o artigo no modelo UNOESC/ABNT, com telas, scripts, diagramas, dicionário de dados, modelo de negócio e conclusões.
 - [ ] Realizar as apresentações orais exigidas no enunciado, conforme orientação dos professores.
 
-**Limites do checklist:** este checklist faz parte exclusivamente da matriz central de progresso. Os itens assinalados como concluídos se baseiam em artefatos e registros dos nossos testes, não em uma nova execução independente. A integração **do catálogo** foi demonstrada localmente e registrada em captura. Os 7 critérios técnicos de Programação II, os 7 critérios acompanhados de Engenharia de Software I e os 8 de Banco de Dados II estão concluídos no acompanhamento da equipe; a atribuição de notas, as apresentações e as avaliações individuais permanecem sob responsabilidade dos professores e estudantes. Para a entrega integrada, o artigo acadêmico permanece pendente; o Kanban e a metodologia foram documentados, sujeitos à avaliação docente.
+**Limites do checklist:** as marcações se apoiam em documentos e evidências publicados, não em testes executados nesta conferência. O acompanhamento interno registra os critérios técnicos, enquanto as notas, apresentações e obrigações individuais dependem de avaliação. O artigo está redigido, mas o formato UNOESC/ABNT e a publicação integral no README aguardam confirmação dos professores.
