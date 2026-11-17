@@ -19,14 +19,14 @@
 
 A documentação deste repositório fornece material-base. Inclua somente resultados realmente executados, imagens reais e verificações realizadas.
 
-## Delimitação do relato acadêmico (atualizada em 11/11/2026)
+## Delimitação do relato acadêmico
 
-- Descrever a **interface React atual** com catálogo, capas, pesquisa, filtros, detalhes, cadastro/login, carrinho, pedidos, boleto demonstrativo, pagamento fictício, histórico, biblioteca e edição de nome/nickname; todas essas funções de aplicação consomem a API Java/Spring Boot e o PostgreSQL. Distinguir os testes que realizamos localmente das etapas comprovadas por capturas já publicadas.
+- Descrever a **interface React** com catálogo, capas, pesquisa, filtros, detalhes, cadastro/login, carrinho, pedidos, boleto demonstrativo, pagamento fictício, histórico, biblioteca e edição de nome/nickname; os fluxos de aplicação utilizam a API Java/Spring Boot e o PostgreSQL. Distinguir testes locais informados de evidências efetivamente publicadas.
 - Descrever **RF09 como verificação de acesso administrativo**, realizada na rota `GET /api/admin/status`, e **RF14** como cadastro, edição e desativação lógica de jogos pelo ADMIN, sem exclusão física.
 - Descrever **RF10 como relatórios SQL executáveis em DBeaver/psql**, e **RF13** como cancelamento de pedido `ABERTO` pelo titular.
 - Apresentar os **cinco diagramas UML** com as explicações atualizadas. Os de sequência e atividades representam o **cenário específico de criação de pedido e pagamento**: o React aciona duas requisições HTTP separadas, e o boleto é somente uma visualização fictícia, sem cobrança real. A edição de perfil é um complemento documentado, não uma etapa desse fluxo. Consulte [requisitos](../requisitos.md) e [casos de uso](../casos-de-uso.md).
-- Em Banco de Dados II, apresentar os testes **que realizamos localmente** e suas capturas reais, sem afirmar que foram repetidos em outra execução.
+- Em Banco de Dados II, apresentar somente os resultados locais documentados e as respectivas capturas, sem afirmar reexecução independente.
 - Conforme a orientação que recebemos da professora de Programação II, é aceitável uma **interface simples com foco no backend**. Não transformar essa informação em aprovação formal de todos os critérios.
-- Registrar os testes locais e as [oito capturas atuais da interface publicadas em 11/11/2026](../evidencias/koda-interface-2026-11-11/README.md), além das evidências anteriores de API e PostgreSQL. Diferenciar os estados visuais demonstrados pelas imagens dos resultados das rotas e do banco, sem inventar testes ou capturas adicionais.
+- Incluir os testes locais e as [oito capturas da interface](../evidencias/koda-interface-2026-11-11/README.md), além das evidências de API e PostgreSQL. Diferenciar os estados visuais demonstrados pelas imagens dos resultados das rotas e do banco.
 - A conclusão deve relatar resultados reais e limitações; **não inventar** referências acadêmicas, dados, reuniões Kanban ou testes.
-- A versão completa do texto acadêmico já foi redigida em [ARTIGO-KODA.md](ARTIGO-KODA.md), contemplando a edição de jogos (script 16), o modelo relacional de **nove tabelas e 48 colunas**, o histórico dos nove testes sobre 47 colunas e **24 testes Java aprovados** em 16/11/2026. O JavaDoc atualizado também foi publicado. A adequação ao modelo oficial UNOESC/ABNT e a eventual integração do artigo ao README principal **permanecem etapas separadas e não foram realizadas nesta revisão**.
+- O [artigo KODA](ARTIGO-KODA.md) contém a edição de jogos (script 16), o modelo relacional de **nove tabelas e 48 colunas**, a distinção entre testes detalhados do esquema anterior de 47 colunas e a suíte de **24 testes Java aprovados**. A formatação UNOESC/ABNT e a inclusão do artigo no README principal dependem das orientações dos professores.

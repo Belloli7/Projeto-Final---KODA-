@@ -2,7 +2,7 @@
 
 **Scripts:** [views](../sql/04_views.sql) e [SELECTs](../sql/08_relatorios.sql).
 
-**Escopo efetivo (05/11/2026):** o RF10 foi implementado como **consultas SQL executadas diretamente no PostgreSQL por DBeaver/psql**, atendendo à frente de Banco de Dados II. Não existe controller, endpoint REST administrativo ou tela React para emitir esses relatórios. A interface simples do KODA não apresenta relatórios. Consulte os [requisitos revisados](requisitos.md).
+**Escopo:** RF10 corresponde a **consultas SQL feitas diretamente no PostgreSQL por DBeaver/psql**, conforme a frente de Banco de Dados II. Não há controller, endpoint REST administrativo ou tela React para emitir relatórios. Consulte os [requisitos](requisitos.md).
 
 | Relatório | Base SQL | Métricas |
 |---|---|---|
@@ -11,4 +11,4 @@
 | Jogos mais vendidos | `vw_jogos_mais_vendidos` JOIN `jogo` | Unidades, receita e preço atual |
 | Jogos na biblioteca por usuário | `biblioteca` JOIN `usuario` JOIN `jogo` | Títulos e datas de aquisição |
 
-**Resultado dos nossos testes locais (20/10/2026):** relatórios SQL com JOINs e as três VIEWs foram conferidos no banco `koda` com cenário de compra simulada. Após um pedido pago e outro cancelado, `vw_faturamento_mensal` exibiu outubro/2026, **1 pedido pago** e **R$ 79,90 de faturamento**. A mesma VIEW foi consultada com login real `koda_auditor` e retornou os mesmos dados. Os scripts foram validados no cenário acadêmico; **dez capturas de BDII já publicadas** em [evidências/BDII](evidencias/BDII/README.md); guardar logs adicionais somente se necessários. Não reexecutar comandos de modificação dos pedidos já finalizados apenas para gerar prints. Consulte [plano de testes](plano-testes.md).
+**Resultados documentados:** relatórios com JOINs e três VIEWs foram conferidos no banco `koda` em um cenário de compra simulada. A `vw_faturamento_mensal` apresentou **1 pedido pago** e **R$ 79,90 de faturamento**, também acessíveis pelo usuário `koda_auditor`. Os resultados e as capturas estão em [evidências/BDII](evidencias/BDII/README.md) e no [plano de testes](plano-testes.md). Não reexecutar operações de modificação sobre pedidos já finalizados apenas para produzir capturas.
