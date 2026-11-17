@@ -298,7 +298,7 @@ O dicionário de dados descreve os 48 campos, seus tipos, nulidade, chaves, valo
 | `biblioteca` | Jogos disponibilizados ao usuário após compra aprovada. |
 | `auditoria_pagamento` | Eventos de inserção e alteração dos pagamentos. |
 
-O detalhamento de cada coluna permanece no [dicionário de dados](../dicionario-de-dados.md) que acompanha o projeto.
+O detalhamento completo dos **48 campos**, com seus tipos, nulidade, chaves, padrões e regras de integridade, está apresentado no **Apêndice D** deste artigo. A versão de referência permanece disponível no [dicionário de dados](../dicionario-de-dados.md) do repositório.
 
 ## 6 IMPLEMENTAÇÃO DO BANCO DE DADOS
 
@@ -307,6 +307,8 @@ O detalhamento de cada coluna permanece no [dicionário de dados](../dicionario-
 A criação do banco está organizada em scripts SQL numerados. O script `00_criar_banco.sql` prepara a base; `01_tabelas.sql` cria as nove tabelas; `02_indices.sql` cria índices para apoiar consultas; e `03_dados_exemplo.sql` insere dados fictícios para demonstração.
 
 Os índices contemplam, entre outros, jogos ativos por título, pedidos por usuário e data, pedidos por estado e data, itens por jogo, categorias associadas e registros de auditoria por data. As restrições de integridade são definidas junto às tabelas, incluindo chaves primárias e estrangeiras, unicidade e verificações de valores permitidos.
+
+Os **scripts completos de criação da base, das nove tabelas e dos índices complementares** estão reproduzidos no **Apêndice B**, conforme os arquivos versionados `00_criar_banco.sql`, `01_tabelas.sql` e `02_indices.sql`. O comando de criação da base deve ser executado conectado ao banco `postgres`; as tabelas e os índices são criados no banco `koda`. Em instalações existentes, as migrações necessárias permanecem disponíveis na pasta `sql/`.
 
 ### 6.2 Views e relatórios SQL (RF10)
 
@@ -317,6 +319,8 @@ O script `04_views.sql` cria três visões gerenciais:
 - `vw_faturamento_mensal`: consolida pedidos pagos por período e o faturamento correspondente.
 
 O script `08_relatorios.sql` contém consultas SQL com JOINs e utilização das views. Os relatórios documentados são vendas por cliente, faturamento mensal, jogos mais vendidos e jogos existentes na biblioteca por usuário. Essas consultas são executadas diretamente no PostgreSQL, por DBeaver ou `psql`, e não por uma tela do React.
+
+As definições completas das **três VIEWs** e os **seis comandos SELECT dos relatórios** estão transcritos no **Apêndice C**, a partir de `04_views.sql` e `08_relatorios.sql`. Os exemplos representam o código SQL versionado e não constituem nova execução de testes.
 
 No cenário de testes locais com um pedido pago e outro cancelado, a view `vw_faturamento_mensal` apresentou **um pedido pago** e **R$ 79,90 de faturamento**. O usuário `koda_auditor` consultou a mesma view e obteve os mesmos dados. Trata-se de uma amostra de testes, não de vendas reais.
 
@@ -514,3 +518,333 @@ VITE. **Getting started — Vite**. Disponível em: <https://vite.dev/guide/>. A
 - Backup e restauração: `docs/backup-restore.md`.
 - Capturas da interface: `../evidencias/koda-interface-2026-11-11/`.
 - Evidências de Banco de Dados II: `../evidencias/BDII/`.
+
+## APÊNDICE B — SCRIPTS SQL DE CRIAÇÃO DA BASE DE DADOS
+
+Os comandos a seguir foram extraídos dos scripts versionados do KODA. São apresentados para documentar o esquema, não como instrução para reaplicá-los sobre um banco que já contém dados. A criação do banco é uma operação distinta da criação das tabelas.
+
+### B.1 Criação do banco `koda`
+
+Fonte: [`sql/00_criar_banco.sql`](../../sql/00_criar_banco.sql). Executar conectado ao banco administrativo `postgres` somente se o banco `koda` ainda não existir.
+
+```sql
+CREATE DATABASE koda WITH ENCODING 'UTF8';
+```
+
+### B.2 Criação das nove tabelas
+
+Fonte: [`sql/01_tabelas.sql`](../../sql/01_tabelas.sql). O esquema apresentado já inclui a coluna opcional `usuario.apelido`, totalizando 48 colunas em uma instalação nova. Em bancos anteriores, essa coluna pode ser incluída pela [migração 11](../../sql/11_apelido_usuario.sql).
+
+```sql
+BEGIN;
+
+CREATE TABLE IF NOT EXISTS usuario (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL CHECK (length(trim(nome)) >= 2),
+    apelido VARCHAR(32),
+    email VARCHAR(180) NOT NULL UNIQUE,
+    senha_hash VARCHAR(255) NOT NULL,
+    perfil VARCHAR(15) NOT NULL DEFAULT 'CLIENTE'
+        CHECK (perfil IN ('CLIENTE', 'ADMIN')),
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS jogo (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    titulo VARCHAR(140) NOT NULL,
+    slug VARCHAR(150) NOT NULL UNIQUE,
+    descricao TEXT NOT NULL,
+    preco NUMERIC(10,2) NOT NULL CHECK (preco >= 0),
+    imagem_url TEXT,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS categoria (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome VARCHAR(70) NOT NULL UNIQUE,
+    slug VARCHAR(80) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS jogo_categoria (
+    jogo_id BIGINT NOT NULL REFERENCES jogo(id) ON DELETE RESTRICT,
+    categoria_id BIGINT NOT NULL REFERENCES categoria(id) ON DELETE RESTRICT,
+    PRIMARY KEY (jogo_id, categoria_id)
+);
+
+CREATE TABLE IF NOT EXISTS pedido (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    usuario_id BIGINT NOT NULL REFERENCES usuario(id) ON DELETE RESTRICT,
+    status VARCHAR(15) NOT NULL DEFAULT 'ABERTO'
+        CHECK (status IN ('ABERTO', 'PAGO', 'CANCELADO')),
+    valor_total NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (valor_total >= 0),
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT now(),
+    atualizado_em TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS item_pedido (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    pedido_id BIGINT NOT NULL REFERENCES pedido(id) ON DELETE RESTRICT,
+    jogo_id BIGINT NOT NULL REFERENCES jogo(id) ON DELETE RESTRICT,
+    preco_unitario NUMERIC(10,2) NOT NULL CHECK (preco_unitario >= 0),
+    UNIQUE (pedido_id, jogo_id)
+);
+
+CREATE TABLE IF NOT EXISTS pagamento (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    pedido_id BIGINT NOT NULL UNIQUE REFERENCES pedido(id) ON DELETE RESTRICT,
+    forma_pagamento VARCHAR(25) NOT NULL DEFAULT 'SIMULADO'
+        CHECK (forma_pagamento = 'SIMULADO'),
+    valor NUMERIC(12,2) NOT NULL CHECK (valor >= 0),
+    status VARCHAR(15) NOT NULL DEFAULT 'PENDENTE'
+        CHECK (status IN ('PENDENTE', 'APROVADO', 'RECUSADO', 'CANCELADO')),
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT now(),
+    atualizado_em TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS biblioteca (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    usuario_id BIGINT NOT NULL REFERENCES usuario(id) ON DELETE RESTRICT,
+    jogo_id BIGINT NOT NULL REFERENCES jogo(id) ON DELETE RESTRICT,
+    adquirido_em TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (usuario_id, jogo_id)
+);
+
+CREATE TABLE IF NOT EXISTS auditoria_pagamento (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    pagamento_id BIGINT NOT NULL REFERENCES pagamento(id) ON DELETE RESTRICT,
+    operacao VARCHAR(8) NOT NULL CHECK (operacao IN ('INSERT', 'UPDATE')),
+    status_anterior VARCHAR(15),
+    status_novo VARCHAR(15) NOT NULL,
+    usuario_banco TEXT NOT NULL,
+    alterado_em TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+COMMIT;
+```
+
+### B.3 Índices complementares
+
+Fonte: [`sql/02_indices.sql`](../../sql/02_indices.sql). Os índices associados às chaves primárias e às restrições `UNIQUE` são criados pelo PostgreSQL; o script a seguir adiciona índices para consultas frequentes.
+
+```sql
+CREATE INDEX IF NOT EXISTS idx_jogo_ativo_titulo ON jogo (titulo) WHERE ativo = TRUE;
+CREATE INDEX IF NOT EXISTS idx_pedido_usuario_data ON pedido (usuario_id, criado_em DESC);
+CREATE INDEX IF NOT EXISTS idx_pedido_status_data ON pedido (status, criado_em DESC);
+CREATE INDEX IF NOT EXISTS idx_item_pedido_jogo ON item_pedido (jogo_id);
+CREATE INDEX IF NOT EXISTS idx_jogo_categoria_categoria ON jogo_categoria (categoria_id);
+CREATE INDEX IF NOT EXISTS idx_biblioteca_usuario ON biblioteca (usuario_id);
+CREATE INDEX IF NOT EXISTS idx_auditoria_pagamento_data
+    ON auditoria_pagamento (pagamento_id, alterado_em DESC);
+```
+
+## APÊNDICE C — CONSULTAS SQL UTILIZADAS NOS RELATÓRIOS
+
+Os relatórios de Banco de Dados II utilizam VIEWs e SELECTs executados diretamente no PostgreSQL. Os blocos abaixo reproduzem os comandos versionados, preservando junções, agrupamentos, condições e ordenação.
+
+### C.1 Criação das VIEWs gerenciais
+
+Fonte: [`sql/04_views.sql`](../../sql/04_views.sql). As visões sintetizam jogos vendidos, vendas detalhadas e faturamento mensal; o SELECT final consulta o catálogo de views para conferência.
+
+```sql
+CREATE OR REPLACE VIEW vw_jogos_mais_vendidos AS
+SELECT
+    j.id AS jogo_id,
+    j.titulo AS jogo,
+    COUNT(i.id) AS unidades_vendidas,
+    COALESCE(SUM(i.preco_unitario), 0)::NUMERIC(14,2) AS receita
+FROM jogo j
+JOIN item_pedido i ON i.jogo_id = j.id
+JOIN pedido p ON p.id = i.pedido_id
+WHERE p.status = 'PAGO'
+GROUP BY j.id, j.titulo;
+
+CREATE OR REPLACE VIEW vw_vendas_detalhadas AS
+SELECT
+    p.id AS pedido_id,
+    p.criado_em AS data_pedido,
+    u.id AS usuario_id,
+    u.nome AS cliente,
+    j.id AS jogo_id,
+    j.titulo AS jogo,
+    i.preco_unitario AS valor_venda
+FROM pedido p
+JOIN usuario u ON u.id = p.usuario_id
+JOIN item_pedido i ON i.pedido_id = p.id
+JOIN jogo j ON j.id = i.jogo_id
+WHERE p.status = 'PAGO';
+
+CREATE OR REPLACE VIEW vw_faturamento_mensal AS
+SELECT
+    date_trunc('month', p.criado_em)::DATE AS mes,
+    COUNT(*) AS pedidos_pagos,
+    COALESCE(SUM(p.valor_total), 0)::NUMERIC(14,2) AS faturamento
+FROM pedido p
+JOIN pagamento pg ON pg.pedido_id = p.id
+WHERE p.status = 'PAGO'
+  AND pg.status = 'APROVADO'
+GROUP BY date_trunc('month', p.criado_em)::DATE;
+
+SELECT table_name
+FROM information_schema.views
+WHERE table_schema = 'public'
+ORDER BY table_name;
+```
+
+### C.2 SELECTs dos relatórios
+
+Fonte: [`sql/08_relatorios.sql`](../../sql/08_relatorios.sql). Os seis SELECTs abrangem jogos por categoria, vendas por cliente, faturamento mensal, ranking de jogos, biblioteca e detalhes das vendas.
+
+```sql
+SELECT
+    j.titulo AS jogo,
+    c.nome AS categoria,
+    j.preco AS preco
+FROM jogo j
+JOIN jogo_categoria jc
+    ON jc.jogo_id = j.id
+JOIN categoria c
+    ON c.id = jc.categoria_id
+ORDER BY j.titulo, c.nome;
+
+SELECT v.cliente, COUNT(DISTINCT v.pedido_id) AS pedidos,
+       SUM(v.valor_venda) AS total_em_jogos
+FROM vw_vendas_detalhadas v
+JOIN usuario u ON u.id = v.usuario_id
+GROUP BY v.cliente
+ORDER BY total_em_jogos DESC;
+
+SELECT mes, pedidos_pagos, faturamento
+FROM vw_faturamento_mensal ORDER BY mes DESC;
+
+SELECT v.jogo, v.unidades_vendidas, v.receita,
+       j.preco AS preco_atual
+FROM vw_jogos_mais_vendidos v
+JOIN jogo j ON j.id = v.jogo_id
+ORDER BY v.unidades_vendidas DESC, v.jogo;
+
+SELECT u.nome AS cliente, j.titulo AS jogo, b.adquirido_em
+FROM biblioteca b
+JOIN usuario u ON u.id = b.usuario_id
+JOIN jogo j ON j.id = b.jogo_id
+ORDER BY u.nome, b.adquirido_em DESC;
+
+SELECT
+    cliente,
+    jogo,
+    valor_venda,
+    data_pedido
+FROM vw_vendas_detalhadas
+ORDER BY data_pedido DESC;
+```
+
+## APÊNDICE D — DICIONÁRIO DE DADOS COMPLETO
+
+Este apêndice incorpora as **nove tabelas e as 48 colunas** do modelo relacional do KODA. Os campos são apresentados com seus tipos, possibilidade de `NULL`, restrições e valores padrão, conforme [`docs/dicionario-de-dados.md`](../dicionario-de-dados.md) e [`sql/01_tabelas.sql`](../../sql/01_tabelas.sql). A coluna *Nulo?* indica se o campo aceita `NULL`. As regras de validação da API são identificadas separadamente das restrições SQL.
+
+### D.1 `usuario`
+
+| Coluna | Tipo | Nulo? | Chave, padrão e regra |
+|---|---|---|---|
+| `id` | `BIGINT` | Não | PK; `GENERATED ALWAYS AS IDENTITY` |
+| `nome` | `VARCHAR(120)` | Não | `CHECK (length(trim(nome)) >= 2)` |
+| `apelido` | `VARCHAR(32)` | Sim | Nome de exibição opcional; validado pela API (3 a 32 caracteres, letras/números, `_`, `-`, `.`) |
+| `email` | `VARCHAR(180)` | Não | `UNIQUE` |
+| `senha_hash` | `VARCHAR(255)` | Não | Campo obrigatório para hash de senha |
+| `perfil` | `VARCHAR(15)` | Não | Padrão `CLIENTE`; `CHECK IN ('CLIENTE','ADMIN')` |
+| `criado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
+
+### D.2 `jogo`
+
+| Coluna | Tipo | Nulo? | Chave, padrão e regra |
+|---|---|---|---|
+| `id` | `BIGINT` | Não | PK; identidade automática |
+| `titulo` | `VARCHAR(140)` | Não | Título do jogo |
+| `slug` | `VARCHAR(150)` | Não | `UNIQUE` |
+| `descricao` | `TEXT` | Não | Descrição |
+| `preco` | `NUMERIC(10,2)` | Não | `CHECK (preco >= 0)` |
+| `imagem_url` | `TEXT` | Sim | URL da imagem |
+| `ativo` | `BOOLEAN` | Não | Padrão `TRUE` |
+| `criado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
+
+### D.3 `categoria`
+
+| Coluna | Tipo | Nulo? | Chave, padrão e regra |
+|---|---|---|---|
+| `id` | `BIGINT` | Não | PK; identidade automática |
+| `nome` | `VARCHAR(70)` | Não | `UNIQUE` |
+| `slug` | `VARCHAR(80)` | Não | `UNIQUE` |
+
+### D.4 `jogo_categoria`
+
+| Coluna | Tipo | Nulo? | Chave, padrão e regra |
+|---|---|---|---|
+| `jogo_id` | `BIGINT` | Não | PK composta; FK para `jogo(id)` |
+| `categoria_id` | `BIGINT` | Não | PK composta; FK para `categoria(id)` |
+
+**PK composta:** `(jogo_id, categoria_id)`.
+
+### D.5 `pedido`
+
+| Coluna | Tipo | Nulo? | Chave, padrão e regra |
+|---|---|---|---|
+| `id` | `BIGINT` | Não | PK; identidade automática |
+| `usuario_id` | `BIGINT` | Não | FK para `usuario(id)` |
+| `status` | `VARCHAR(15)` | Não | Padrão `ABERTO`; `CHECK IN ('ABERTO','PAGO','CANCELADO')` |
+| `valor_total` | `NUMERIC(12,2)` | Não | Padrão `0`; `CHECK (valor_total >= 0)` |
+| `criado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
+| `atualizado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
+
+### D.6 `item_pedido`
+
+| Coluna | Tipo | Nulo? | Chave, padrão e regra |
+|---|---|---|---|
+| `id` | `BIGINT` | Não | PK; identidade automática |
+| `pedido_id` | `BIGINT` | Não | FK para `pedido(id)` |
+| `jogo_id` | `BIGINT` | Não | FK para `jogo(id)` |
+| `preco_unitario` | `NUMERIC(10,2)` | Não | Valor histórico; `CHECK (preco_unitario >= 0)` |
+
+**Unicidade:** `UNIQUE (pedido_id, jogo_id)`.
+
+### D.7 `pagamento`
+
+| Coluna | Tipo | Nulo? | Chave, padrão e regra |
+|---|---|---|---|
+| `id` | `BIGINT` | Não | PK; identidade automática |
+| `pedido_id` | `BIGINT` | Não | FK para `pedido(id)` e `UNIQUE` |
+| `forma_pagamento` | `VARCHAR(25)` | Não | Padrão `SIMULADO`; `CHECK (forma_pagamento = 'SIMULADO')` |
+| `valor` | `NUMERIC(12,2)` | Não | `CHECK (valor >= 0)` |
+| `status` | `VARCHAR(15)` | Não | Padrão `PENDENTE`; `CHECK IN ('PENDENTE','APROVADO','RECUSADO','CANCELADO')` |
+| `criado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
+| `atualizado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
+
+### D.8 `biblioteca`
+
+| Coluna | Tipo | Nulo? | Chave, padrão e regra |
+|---|---|---|---|
+| `id` | `BIGINT` | Não | PK; identidade automática |
+| `usuario_id` | `BIGINT` | Não | FK para `usuario(id)` |
+| `jogo_id` | `BIGINT` | Não | FK para `jogo(id)` |
+| `adquirido_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
+
+**Unicidade:** `UNIQUE (usuario_id, jogo_id)`.
+
+### D.9 `auditoria_pagamento`
+
+| Coluna | Tipo | Nulo? | Chave, padrão e regra |
+|---|---|---|---|
+| `id` | `BIGINT` | Não | PK; identidade automática |
+| `pagamento_id` | `BIGINT` | Não | FK para `pagamento(id)` |
+| `operacao` | `VARCHAR(8)` | Não | `CHECK IN ('INSERT','UPDATE')` |
+| `status_anterior` | `VARCHAR(15)` | Sim | Nulo na inserção inicial |
+| `status_novo` | `VARCHAR(15)` | Não | Estado registrado na auditoria |
+| `usuario_banco` | `TEXT` | Não | Usuário da sessão do PostgreSQL |
+| `alterado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
+
+### D.10 Observações de integridade
+
+- As FKs definidas no script usam `ON DELETE RESTRICT`: registros referenciados não podem ser removidos enquanto houver dependentes.
+- Os estados válidos são limitados por `CHECK`, enquanto **transições** de negócio (aprovar/cancelar) são controladas pelas procedures.
+- O preço de `item_pedido` é histórico; `pedido.valor_total` e `pagamento.valor` são validados contra os itens na confirmação.
+- Campos `atualizado_em` recebem `now()` **por padrão na inserção**. Suas alterações posteriores são feitas pelos comandos que implementam a regra de negócio; o padrão sozinho não atualiza a coluna automaticamente.
+- O arquivo de criação usa `BIGINT GENERATED ALWAYS AS IDENTITY` em todos os IDs simples. A associação `jogo_categoria` usa PK composta.
