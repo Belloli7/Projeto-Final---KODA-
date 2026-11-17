@@ -41,18 +41,6 @@ O projeto foi idealizado como trabalho integrado de três disciplinas da Ciênci
 
 Conforme orientação da professora que recebemos em **05/11/2026**, a interface pode ser simples, com foco na implementação do backend. Consulte os [requisitos do sistema](docs/requisitos.md).
 
-## Acompanhamento do projeto
-
-**Revisão integrada de 11/11/2026:** os requisitos RF01–RF14, RNF01–RNF11 e RN01–RN13 foram confrontados com React, Java/Spring Boot, PostgreSQL e os cinco diagramas UML. Demonstramos localmente login ADMIN/CLIENTE, compra simulada e biblioteca, migrações 14/15 e auditoria do pagamento 15 sob `koda_api`. A suíte Java foi executada localmente com **20 testes, 0 falhas e 0 erros**, e o JavaDoc atualizado está publicado. A conferência local do modelo atual confirmou **9 tabelas e 48 colunas**. Publicamos **oito capturas atuais da interface**, além das evidências de API e banco já disponíveis. Como aperfeiçoamentos, podemos acrescentar logs específicos de alguns cenários negativos integrados; para a entrega, permanecem o artigo UNOESC/ABNT e as apresentações individuais. A revisão não substitui a avaliação dos professores nem constituiu execução independente dos testes.
-
-A **[matriz de avaliação](docs/matriz-avaliacao.md)** é o único painel atualizado de progresso dos critérios de **Programação II, Engenharia de Software I e Banco de Dados II**, incluindo o checklist final e as pendências da entrega. O README apresenta o projeto e aponta para seus materiais, sem reproduzir tabelas de status.
-
-**Capturas atuais da interface (11/11/2026):** [galeria com oito telas do KODA](docs/evidencias/koda-interface-2026-11-11/README.md) — catálogo, pedidos, carrinho, boleto e PIX demonstrativos, pagamento, biblioteca e painel ADMIN.
-
-**Documentação e comprovações:** [código e testes Java](backend/) · [documentação JavaDoc](backend/docs/javadoc/index.html) · [requisitos](docs/requisitos.md) · [UML](docs/uml/) · [scripts SQL](sql/) · [planejamento](docs/planejamento.md) · [plano de testes](docs/plano-testes.md) · [evidências de BDII](docs/evidencias/BDII/README.md) · [evidências das funcionalidades extras](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) · [captura da integração React–Java–PostgreSQL](docs/evidencias/KODA-integracao-react-postgresql.webp).
-
-As capturas demonstram resultados dos nossos testes locais; nenhuma nota docente é inferida dessas evidências.
-
 ## Funcionalidades
 
 ### Requisitos funcionais
@@ -230,38 +218,6 @@ Projeto-Final---KODA-/
 └── README.md
 ```
 
-## Interface React atual — 11/11/2026
-
-As interfaces para **RF01–RF09** incluem cadastro, login JWT, catálogo, detalhes, carrinho sem repetições, pedidos, confirmação **exclusivamente simulada** por boleto ou PIX visual, histórico, biblioteca e autorização ADMIN. As extensões **RF13 e RF14** acrescentam cancelamento de pedido aberto e gestão do catálogo pelo ADMIN. A API Spring Boot continua responsável pelas validações e regras de acesso; o token JWT permanece apenas na memória da página (é necessário entrar novamente ao atualizar o navegador).
-
-Os requisitos **RF10–RF12** são técnicos do banco PostgreSQL: relatórios SQL/VIEWs, auditoria por trigger e backup/restore. Não existem endpoints administrativos correspondentes no backend; por isso, não foram adicionadas telas ou botões de administração de banco ao site.
-
-**Pagamento demonstrativo:** para um pedido `ABERTO`, o cliente escolhe **Boleto demonstrativo** (imprimível, sem linha digitável) ou **PIX simulado** (QR decorativo não escaneável, sem leitura pelo celular ou chave PIX). Nenhum deles é pagável; ao clicar em **Simular pagamento**, ambos usam `POST /api/pedidos/{id}/pagamento`, que confirma apenas uma compra fictícia. A API e o PostgreSQL registram `SIMULADO`, não uma modalidade bancária.
-
-**Validação atualizada (11/11/2026):** confirmamos login ADMIN e CLIENTE, pedido pago, jogos na Biblioteca e auditoria do pagamento 15 com eventos `INSERT/PENDENTE` e `UPDATE/PENDENTE → APROVADO` sob `usuario_banco=koda_api`. A migração 15 retornou `true, true, true, false, true, true` nas seis verificações. A [galeria atual da interface](docs/evidencias/koda-interface-2026-11-11/README.md) já inclui histórico de pedidos, carrinho, pagamento simulado e biblioteca. Esses resultados correspondem aos nossos testes locais; não houve reexecução independente em outro ambiente.
-
-## Cancelamento de pedidos e gestão ADMIN (extensões RF13–RF14)
-
-- **Cliente:** em **Meus pedidos**, pode clicar em **Cancelar pedido** somente quando o pedido estiver `ABERTO`. A rota autenticada `POST /api/pedidos/{id}/cancelar` valida o dono do pedido por JWT e chama `sp_cancelar_pedido`. A compra `PAGO` não pode ser cancelada nem estornada.
-- **Administrador:** entrando com uma conta de perfil `ADMIN`, acessa **Admin** para consultar categorias, **adicionar, editar e remover jogos do catálogo**. As rotas `GET /api/admin/categorias`, `POST /api/admin/jogos`, `PUT /api/admin/jogos/{id}` e `DELETE /api/admin/jogos/{id}` exigem JWT ADMIN. Remover é desativar (`jogo.ativo=FALSE`), preservando pedidos e bibliotecas antigas. A criação usa categoria SQL existente e imagem local já disponível ou URL HTTPS; **não há upload de capa pelo navegador; a edição permite alterar o caminho/URL da imagem e os demais campos**.
-- **Permissões SQL:** após [`sql/07_permissoes.sql`](sql/07_permissoes.sql), execute [`sql/13_admin_catalogo.sql`](sql/13_admin_catalogo.sql) para cadastrar/desativar jogos e [`sql/16_edicao_jogos.sql`](sql/16_edicao_jogos.sql) para editar título, descrição, preço, imagem e categoria. O script 16 é repetível e deve ser aplicado no banco existente **antes de usar Editar**. Ele concede UPDATE somente nos campos editáveis de `jogo` e DELETE em `jogo_categoria` (para substituir vínculos); não concede escrita direta nos status de pedidos/pagamentos. Preços históricos permanecem em `item_pedido.preco_unitario`.
-- **Correção da auditoria:** em instalações existentes, aplique [`sql/14_auditoria_privilegios.sql`](sql/14_auditoria_privilegios.sql) como administrador no banco `koda`. A função passa a usar `SECURITY DEFINER` e caminho de busca restrito, sem conceder `INSERT` direto em `auditoria_pagamento` à API. **Aplicada e testada em nosso banco local em 11/11/2026**; outras instalações ainda precisam aplicar a migração, quando necessário.
-- **Conta ADMIN para demonstração:** o cadastro do site cria somente `CLIENTE`. Usando DBeaver, conectado ao banco de teste `koda` com uma conta administrativa, identifique **sua própria conta de teste** por `SELECT id, nome, email, perfil FROM public.usuario;` e atribua `ADMIN` com `UPDATE public.usuario SET perfil = 'ADMIN' WHERE LOWER(email) = LOWER('email-da-conta-de-teste@exemplo.com') RETURNING id, nome, email, perfil;`. Faça `COMMIT` se necessário, saia do site e entre novamente com a mesma senha: o JWT será recriado com perfil ADMIN. **Nunca inclua e-mails pessoais nem senhas nos scripts do GitHub.** Essa operação é de configuração do ambiente de teste, não uma funcionalidade pública do sistema.
-- **Situação dos nossos testes locais:** confirmamos o funcionamento de PIX demonstrativo, cancelamento de pedidos e cadastro/desativação de jogos no painel ADMIN. Publicamos [oito capturas atuais da interface](docs/evidencias/koda-interface-2026-11-11/README.md), incluindo PIX, pedidos e área administrativa. Essas imagens mostram as telas, mas não substituem logs específicos das respostas da API ou dos cenários negativos adicionais. Já registramos testes de rejeição e autorização em outras [evidências](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md). Para novos testes, use apenas jogos fictícios e preserve os seis jogos originais.
-- **Validação da edição ADMIN em 16/11/2026:** depois de aplicar o [script 16](sql/16_edicao_jogos.sql), a equipe confirmou no DBeaver **seis permissões `true`** e conseguiu **salvar uma alteração de preço no painel ADMIN**. Antes de aplicar as permissões, o formulário apresentava `Internal Server Error`. O êxito posterior foi informado pela equipe, mas não há captura de sucesso nem consulta SQL antes/depois anexada ao GitHub. Permanecem sem resultado documentado os testes integrados adicionais de título, descrição, categoria, imagem e bloqueios negativos; os quatro testes JUnit acrescentados à edição **passaram em 16/11/2026**: a suíte Maven executada no Eclipse terminou com **24 testes, 0 falhas, 0 erros, 0 ignorados, `BUILD SUCCESS`**. O JavaDoc **foi gerado com `BUILD SUCCESS` pelo Eclipse em 16/11/2026, às 12h26**, mas os HTML novos **ainda precisam ser copiados para `backend/docs/javadoc/` e enviados ao GitHub**. Os **20 testes Maven aprovados em 11/11/2026** são históricos.
-- **Preço mínimo para novos jogos ADMIN:** o formulário e o `JogoService` exigem preço de **R$ 0,01 a R$ 99.999.999,99**, com no máximo duas casas decimais. Jogos a R$ 0,00 não podem ser cadastrados pela API, pois a rotina de pagamento simulado exige pedido com valor positivo. Esta regra não muda registros já existentes nem requer migração SQL; o banco mantém seu `CHECK (preco >= 0)` original, e a validação mais restritiva ocorre no backend.
-- **Documentação:** [RF13 e RF14](docs/requisitos.md), [UC13 e UC14](docs/casos-de-uso.md). A implementação foi adicionada em 10/11/2026; **o JavaDoc atualizado já foi regenerado e publicado, e as capturas atuais estão disponíveis; podemos complementar a cobertura de cenários negativos integrados se necessário**, pois classes e métodos Java públicos foram acrescentados.
-
-## Meu perfil — nome e nickname editáveis
-
-Qualquer usuário que se cadastrar ou entrar com uma conta existente (CLIENTE ou ADMIN) pode acessar **Meu perfil** para editar **seu próprio nome de cadastro** (de 2 a 120 caracteres) e seu **apelido (nickname)** opcional (de 3 a 32 caracteres). Por exemplo: nome **João**, nickname **PedrinhoMatadordePorco**. O apelido aparece no cabeçalho, ou o nome quando o apelido estiver vazio. Ambos os valores são persistidos no PostgreSQL e reaparecem após novo login.
-
-- `GET /api/usuarios/me`: consulta os dados da conta identificada pelo JWT, sem expor senha.
-- `PATCH /api/usuarios/me`: altera nome e apelido **somente da própria conta**, com JSON `{"nome":"João Pedro","apelido":"PedrinhoMatadordePorco"}`. Enviar apelido vazio restaura a exibição do nome. Requisições antigas contendo apenas `apelido` continuam aceitas.
-- O e-mail, o hash da senha, o ID e o perfil CLIENTE/ADMIN **não podem ser alterados por essa operação**. Não existe edição de outras contas.
-
-**Bancos existentes:** execute [`sql/11_apelido_usuario.sql`](sql/11_apelido_usuario.sql) no banco `koda` com uma conexão administrativa, **mesmo se você já adicionou a coluna manualmente**. Para bancos criados do zero, `sql/01_tabelas.sql` já inclui a coluna `apelido`; o script 11 continua seguro e garante as permissões adicionais após o script 07. O script é repetível: preserva contas e pedidos e concede `UPDATE (nome, apelido)` ao grupo `koda_operacao`, caso ele exista. Não é necessário executar nada para cada novo cliente. O modelo contém 9 tabelas e **48 colunas, conferidas no banco local após a migração**. Os nove testes físicos registrados em 20/10/2026 (47 colunas) permanecem como histórico daquela versão; a conferência atual de 48 colunas não deve ser confundida com uma nova execução documentada de todos os nove testes do verificador.
-
 ## Instalação e execução
 
 A execução local requer o **PostgreSQL** e o **Spring Boot**. Em desenvolvimento o frontend chama caminhos relativos `/api`, encaminhados pelo proxy do Vite em `localhost:5500` para o Spring Boot em `localhost:8080`. Quando compilado no backend, `/api` é servido na mesma origem. A interface React pode ser apresentada de duas formas: (a) **build estático servido pelo próprio Java em `http://localhost:8080/`**, após preparação inicial; ou (b) Vite em `http://localhost:5500/` para desenvolvimento. Demonstramos o catálogo na porta 8080 em 03/11/2026, com [captura](docs/evidencias/koda_1200_20.webp), e testes posteriores do frontend ampliado, incluindo compra, pagamento fictício e biblioteca, em 09/11/2026. A captura de 03/11 retrata uma etapa anterior do projeto.
@@ -303,13 +259,16 @@ psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/12_capas_descricoes_jogos.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/13_admin_catalogo.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/14_auditoria_privilegios.sql
 psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/15_permissoes_api_pedidos.sql
+psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/16_edicao_jogos.sql
 ```
 
 </details>
 
 **Usando DBeaver:** podemos executar cada script pelo cliente SQL. Consulte o [guia com instruções de execução](docs/execucao-dbeaver.md), com atenção ao banco selecionado e ao uso de `Alt+X` / `Ctrl+Enter`.
 
-**Permissões:** o backend com `koda_api` precisa de `UPDATE (valor_total)` em `pedido`. O script [15](sql/15_permissoes_api_pedidos.sql) corrige esse privilégio em bases existentes sem permitir alteração direta do status. A migração [14](sql/14_auditoria_privilegios.sql) protege a auditoria sem conceder INSERT direto ao usuário da API. **Já aplicamos e validamos ambas em nosso banco local em 11/11/2026**, mas não são aplicadas automaticamente em outros ambientes. As senhas de roles PostgreSQL são locais, nunca versionadas.
+**Permissões e migrações:** o script [14](sql/14_auditoria_privilegios.sql) protege a auditoria; o [15](sql/15_permissoes_api_pedidos.sql) autoriza a API a atualizar somente o total do pedido; e o [16](sql/16_edicao_jogos.sql) permite editar os campos do jogo e substituir vínculos de categoria, sem autorizar alterações diretas dos estados de pedidos e pagamentos. Os scripts precisam ser executados por um administrador em bancos existentes que ainda não receberam essas migrações; já foram aplicados e validados no banco local da equipe. As credenciais são locais e não devem ser publicadas.
+
+**Demonstração ADMIN:** o cadastro público cria somente contas `CLIENTE`. Um responsável autorizado deve atribuir `ADMIN` a uma **conta fictícia de teste sob seu controle** diretamente no PostgreSQL e fazer logout/login para renovar o JWT; veja a [regra de negócio RN12](docs/requisitos.md). Para um ambiente local de teste, um exemplo é `UPDATE public.usuario SET perfil = 'ADMIN' WHERE LOWER(email) = LOWER('email-da-conta-de-teste@exemplo.com');` executado por conexão administrativa (não pelo usuário `koda_api`). Não inclua e-mails pessoais nem senhas nos scripts versionados.
 
 Para conferir o modelo sem alterá-lo, use [10_validar_modelo.sql](sql/10_validar_modelo.sql), conectado ao banco `koda`. O [plano de testes](docs/plano-testes.md) registra os resultados de validação local.
 
@@ -346,6 +305,12 @@ No Eclipse, configure `DB_USER=koda_api`, `DB_PASSWORD` e `JWT_SECRET` em **Run 
 | `POST` | `/api/pedidos` | Criar pedido para os jogos selecionados |
 | `POST` | `/api/pedidos/{pedidoId}/pagamento` | Simular pagamento |
 | `GET` | `/api/biblioteca` | Consultar jogos adquiridos |
+| `POST` | `/api/pedidos/{id}/cancelar` | Cancelar pedido aberto do titular |
+| `GET` | `/api/admin/status` | Verificar acesso do perfil ADMIN |
+| `GET` | `/api/admin/categorias` | Consultar categorias para gestão ADMIN |
+| `POST` | `/api/admin/jogos` | Cadastrar jogo como ADMIN |
+| `PUT` | `/api/admin/jogos/{id}` | Editar jogo como ADMIN |
+| `DELETE` | `/api/admin/jogos/{id}` | Desativar jogo logicamente como ADMIN |
 
 As rotas de cadastro, login e catálogo são públicas; as demais exigem autenticação JWT e as permissões previstas em `SecurityConfig.java`. A API usa, por padrão, `http://localhost:8080`. As consultas de jogos precisam de uma conexão PostgreSQL válida.
 
@@ -404,74 +369,22 @@ Há scripts de apoio em [`scripts/`](scripts/), e também documentamos a execuç
 
 ## Documentação e entregas
 
-Segundo o comunicado do professor de Banco de Dados II, o **artigo final deve constar no README do repositório em Markdown**, seguindo o modelo de artigo UNOESC e as orientações metodológicas aplicáveis. Este README **ainda é a documentação técnica e o índice das evidências, não o artigo final completo**. O texto acadêmico, especialmente resultados, discussões, conclusões e referências, deve ser consolidado com a equipe antes da entrega, incluindo telas, scripts, modelo relacional, UML, relatórios e dicionário. Veja [roteiro do artigo](docs/artigo/roteiro-artigo.md).
+A documentação, os testes e as evidências ficam disponíveis nos arquivos abaixo. O acompanhamento dos critérios das três disciplinas está na [matriz de avaliação](docs/matriz-avaliacao.md), e os resultados de execução no [plano de testes](docs/plano-testes.md). A última suíte Maven registrada, de 16/11/2026, teve **24 testes aprovados, sem falhas nem erros**.
 
-### Engenharia de Software I
-
-| Documento | Material |
+| Área | Arquivos principais |
 |---|---|
-| Requisitos funcionais e não funcionais | [Especificação](docs/requisitos.md) |
-| Casos de uso | [Descrições UC01–UC14](docs/casos-de-uso.md) · [Diagrama SVG](docs/imagens/casos-de-uso-koda.svg) · [PlantUML](docs/uml/casos-de-uso.puml) |
-| Diagrama de classes | [Visualização SVG](docs/imagens/koda-diagrama-de-classes.svg) · [Fonte](docs/uml/classes.puml) · [Análise](docs/diagrama-classes.md) |
-| Diagrama de sequência | [Visualização SVG](docs/imagens/koda-diagrama-de-sequencia.svg) · [Fonte](docs/uml/sequencia.puml) · [Análise](docs/diagrama-sequencia.md) |
-| Diagrama de atividades | [Visualização SVG](docs/imagens/koda-diagrama-de-atividades.svg) · [Fonte](docs/uml/atividades.puml) · [Análise](docs/diagrama-atividades.md) |
-| Diagrama de estados | [Visualização SVG](docs/imagens/koda-diagrama-de-estados.svg) · [Fonte](docs/uml/estados.puml) · [Análise](docs/diagrama-estados.md) |
-| Planejamento e metodologia | [Plano de atividades](docs/planejamento.md) · [Quadro Kanban](docs/kanban.md) |
+| **Artigo acadêmico** | [Artigo KODA](docs/artigo/ARTIGO-KODA.md) |
+| **Programação II** | [Backend Java](backend/) · [Testes JUnit](backend/src/test/java/) · [JavaDoc](backend/docs/javadoc/index.html) · [Evidências](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
+| **Engenharia de Software I** | [Requisitos](docs/requisitos.md) · [Casos de uso](docs/casos-de-uso.md) · [Diagramas UML](docs/uml/) · [Planejamento](docs/planejamento.md) |
+| **Banco de Dados II** | [Modelo relacional](docs/modelo-relacional.md) · [Dicionário de dados](docs/dicionario-de-dados.md) · [Scripts SQL](sql/) · [Backup e restauração](docs/backup-restore.md) · [Evidências](docs/evidencias/BDII/README.md) |
 
-<details>
-<summary><strong>Visualizar o diagrama de classes</strong></summary>
-
-<br />
-
-![Diagrama de classes do KODA](docs/imagens/koda-diagrama-de-classes.svg)
-
-</details>
-
-### Banco de Dados II
-
-| Entrega | Arquivos e comprovações |
-|---|---|
-| Modelo lógico e normalização | [Modelo relacional](docs/modelo-relacional.md) · [Validação](sql/10_validar_modelo.sql) |
-| Dicionário de dados | [Dicionário com as 48 colunas](docs/dicionario-de-dados.md) |
-| Base de dados, índices, views e constraints | [Scripts SQL](sql/) |
-| Relatórios com JOINs e VIEWs | [Consultas e documentação](docs/relatorios.md) |
-| Duas triggers de integridade/auditoria | [SQL de triggers](sql/05_triggers.sql) |
-| Duas stored procedures | [SQL de procedures](sql/06_procedures.sql) |
-| Grupos, usuários e privilégios | [Política de acesso](docs/politicas-de-acesso.md) |
-| Backup e restore | [Procedimentos](docs/backup-restore.md) |
-| Testes e capturas | [Plano de testes](docs/plano-testes.md) · [Índice das 10 evidências](docs/evidencias/BDII/README.md) |
-
-**Resumo dos nossos testes locais:** nove verificações físicas do modelo concluídas, três views conferidas, duas triggers e duas procedures testadas, três contas PostgreSQL autenticadas em testes de privilégio e backup restaurado em base separada. As evidências estão documentadas, mas o log integral de restauração ainda não foi localizado. Esse progresso não deve ser confundido com avaliação final da disciplina.
-
-### Documentações e entrega integrada
-
-A organização do trabalho segue os materiais já existentes, sem pastas adicionais por critério:
-
-| Material | Onde consultar |
-|---|---|
-| **Progresso das três disciplinas e checklist final** | **[Matriz única de avaliação](docs/matriz-avaliacao.md)** |
-| Código Java, POO, persistência e testes JUnit | [Backend](backend/) · [Testes JUnit](backend/src/test/java/) |
-| JavaDoc | [Documentação gerada](backend/docs/javadoc/index.html) |
-| Evidências das funcionalidades extras | [Dez prints em evidências](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
-| Banco de Dados II | [SQL](sql/) · [modelo relacional](docs/modelo-relacional.md) · [dez prints em evidências](docs/evidencias/BDII/README.md) |
-| Engenharia de Software I | [Casos de uso](docs/casos-de-uso.md) · [diagramas UML](docs/uml/) · [planejamento](docs/planejamento.md) · [Kanban](docs/kanban.md) |
-| Execuções e resultados de testes | [Plano de testes](docs/plano-testes.md) |
-| Interface React e integração com PostgreSQL | [Frontend atual](frontend%20koda/) · [captura histórica do catálogo](docs/evidencias/KODA-integracao-react-postgresql.webp) · [capas atuais](frontend%20koda/public/capas/) · [guia de validação](frontend%20koda/README.md) |
-| Modelo de negócio e artigo | [Requisitos](docs/requisitos.md) · [roteiro do artigo UNOESC/ABNT](docs/artigo/roteiro-artigo.md) |
-
-O enunciado oficial também prevê apresentações orais e avaliações individuais. Seus status e o andamento de todas as demais tarefas ficam concentrados **somente na matriz**, sem checklists paralelos.
+A equipe ainda confirmará com os professores se o artigo precisa constar integralmente neste README e qual modelo UNOESC/ABNT deve ser utilizado. O artigo e sua formatação não foram alterados nesta reorganização.
 
 ## Segurança e limitações
 
 O KODA é um projeto acadêmico com autenticação JWT, proteção de senhas por BCrypt e controle de acesso por perfis CLIENTE/ADMIN. As políticas de privilégios do PostgreSQL, os testes de autorização e a organização das credenciais estão documentados nos materiais técnicos. A aplicação deve ser submetida a verificações adicionais de segurança antes de qualquer utilização em produção.
 
 Não devem ser enviados ao repositório senhas, arquivos `.env` reais, dados de cartão, backups contendo informações privadas ou outras credenciais. Consulte a [política de acesso](docs/politicas-de-acesso.md) e os arquivos de exemplo de configuração.
-
-## Planejamento e próximos passos
-
-O método de trabalho, o quadro [Kanban de atividades](docs/kanban.md), o roteiro de apresentação e a convenção de commits estão em [planejamento de atividades](docs/planejamento.md). O **acompanhamento de status e o checklist final** ficam exclusivamente na [matriz de avaliação](docs/matriz-avaliacao.md).
-
-A pasta [`docs/evidencias/`](docs/evidencias/) permanece dedicada a capturas e registros comprobatórios.
 
 ## Equipe
 
