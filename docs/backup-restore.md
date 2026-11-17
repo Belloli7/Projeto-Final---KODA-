@@ -22,20 +22,20 @@ bash scripts/restore.sh backups/arquivo.dump
 
 **Risco:** o restore usa `--clean --if-exists`, removendo objetos existentes do banco de destino. Não executar em banco com dados importantes. Validar integridade com contagens e consultas de relatório após a restauração.
 
-## Nossa execução local — 20/10/2026
+## Resultado documentado da restauração
 
-Realizamos backup **Custom** do banco original `koda` pelo DBeaver (via `pg_dump`) e restaurou o arquivo em um **banco separado `koda_restauracao`** (via `pg_restore`). Registramos a conclusão da restauração às **15:55:46 (GMT-03:00)**.
+O backup lógico do banco `koda` foi realizado pelo DBeaver em formato **Custom** (`pg_dump`) e restaurado em um banco de teste separado, `koda_restauracao` (`pg_restore`). Esse resultado se refere ao procedimento local documentado, não à execução dos scripts alternativos de terminal.
 
-Foram conferidos no banco restaurado: **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**. Esses resultados correspondem aos testes que realizamos no nosso ambiente local.
+A conferência do banco restaurado registrou **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**, conforme as evidências locais.
 
 **Ainda pendente:** revisar o log completo do `pg_restore` para possíveis avisos e preservar capturas e evidências para a apresentação. Não enviar o arquivo de backup ao GitHub; o dump de um único banco também não inclui senhas e roles globais do cluster PostgreSQL.
 
 **Atenção:** o procedimento acima ocorreu pela interface do DBeaver. Os scripts de terminal `backup.sh` e `restore.sh` continuam como alternativa documentada; **não há confirmação de execução local desses dois arquivos**.
 
-## Evidências disponíveis (26/10/2026)
+## Evidências disponíveis
 
 - [BD08 — dados encontrados no banco restaurado](evidencias/BDII/BD08-restauracao-koda.png): seis jogos, dois pedidos e dois pagamentos.
 - [BD09 — objetos encontrados no banco restaurado](evidencias/BDII/BD09-objetos-restaurados-koda.png): três VIEWs, duas triggers e duas procedures.
-- [BD10 — propriedades do arquivo de backup](evidencias/BDII/BD10-arquivo-backup-koda.png): arquivo criado em 20/10/2026 às 15:38, com 36,0 KB.
+- [BD10 — propriedades do arquivo de backup](evidencias/BDII/BD10-arquivo-backup-koda.png): arquivo de 36,0 KB.
 
 As capturas documentam o arquivo e o conteúdo restaurado, mas não substituem o log integral de execução do `pg_restore`, não localizado. O arquivo `.backup` permanece fora do repositório.
