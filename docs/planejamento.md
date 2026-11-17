@@ -87,7 +87,7 @@ A organização das atividades está documentada no [Kanban](kanban.md) e na [ma
 2. Explicar os requisitos e os atores no diagrama de casos de uso.
 3. Percorrer a compra nos diagramas de sequência e atividades e explicar os estados do pedido.
 4. Apresentar as principais classes implementadas, explicando seus relacionamentos e a aplicação dos conceitos de encapsulamento, herança e polimorfismo.
-5. Mostrar como a equipe planejou as atividades e utilizou Git e GitHub.
+5. Apresentar a metodologia de planejamento e o versionamento das atividades em Git e GitHub.
 6. Demonstrar somente funcionalidades executadas e explicar as limitações e próximos passos.
 
 O enunciado atribui nota individual à apresentação. Precisamos confirmar com a professora o formato, o tempo e os critérios de avaliação.
