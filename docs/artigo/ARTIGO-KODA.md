@@ -20,7 +20,6 @@ This article presents the development of KODA, an academic platform for the simu
 
 **Keywords:** software development; Java; React; PostgreSQL; digital games.
 
-
 ## 1 INTRODUÇÃO
 
 A distribuição digital de jogos envolve diferentes operações, como apresentação de produtos, consulta de informações, gerenciamento de contas, registro de compras e disponibilização dos itens adquiridos. Mesmo em uma aplicação de finalidade acadêmica, essas operações exigem integração entre interface, regras de negócio e armazenamento persistente, além de mecanismos para controlar o acesso e preservar a consistência das informações.
@@ -133,7 +132,7 @@ A documentação do KODA apresenta cinco diagramas UML: casos de uso, sequência
 
 O diagrama de casos de uso representa os cinco atores e os 14 casos de uso associados aos requisitos RF01 a RF14. Ele mostra as interações do visitante, cliente, administrador, auditor técnico e operador técnico com as funções da plataforma e com as operações técnicas do banco. Os relatórios, a auditoria e o backup são representados como atividades técnicas, não como telas públicas da aplicação.
 
-![Diagrama de casos de uso do KODA](docs/imagens/casos-de-uso-koda.svg)
+![Diagrama de casos de uso do KODA](../imagens/casos-de-uso-koda.svg)
 
 **Figura 1 — Diagrama de casos de uso do KODA.** Fonte: elaborado pela equipe (2026).
 
@@ -143,7 +142,7 @@ O diagrama de sequência representa especificamente a criação de um pedido e a
 
 O fluxo envolve `PedidoController`, `PedidoService`, `PedidoRepository`, `PagamentoController`, `PagamentoService`, `PagamentoRepository` e PostgreSQL. Na confirmação, a procedure verifica os estados e os valores. As triggers registram a auditoria e liberam os jogos na biblioteca quando o pedido passa para `PAGO`. A visualização do boleto ou PIX não corresponde a uma requisição bancária nem a um estado próprio do pedido.
 
-![Diagrama de sequência do KODA](docs/imagens/koda-diagrama-de-sequencia.svg)
+![Diagrama de sequência do KODA](../imagens/koda-diagrama-de-sequencia.svg)
 
 **Figura 2 — Diagrama de sequência da criação do pedido e pagamento simulado.** Fonte: elaborado pela equipe (2026).
 
@@ -151,7 +150,7 @@ O fluxo envolve `PedidoController`, `PedidoService`, `PedidoRepository`, `Pagame
 
 O diagrama de atividades apresenta o mesmo cenário de compra, organizado por raias de responsabilidade do cliente, backend Java e PostgreSQL. São representadas as validações de autenticação, jogos e dados, a criação do pedido, a requisição posterior de pagamento e as decisões de aprovação ou rejeição. Quando os estados, itens e valores são válidos, o pedido passa para `PAGO`; em caso de falha, a API retorna erro e a transação do pagamento é revertida.
 
-![Diagrama de atividades do KODA](docs/imagens/koda-diagrama-de-atividades.svg)
+![Diagrama de atividades do KODA](../imagens/koda-diagrama-de-atividades.svg)
 
 **Figura 3 — Diagrama de atividades da compra e do pagamento simulado.** Fonte: elaborado pela equipe (2026).
 
@@ -159,7 +158,7 @@ O diagrama de atividades apresenta o mesmo cenário de compra, organizado por ra
 
 O diagrama de estados descreve o ciclo de vida do pedido. O estado inicial após a criação é `ABERTO`. A partir dele, o pedido pode passar para `PAGO`, após confirmação válida, ou para `CANCELADO`, quando o titular solicita o cancelamento permitido. Os estados finais não representam exclusão dos registros. Pedidos pagos não são cancelados nem estornados pelo fluxo implementado.
 
-![Diagrama de estados do KODA](docs/imagens/koda-diagrama-de-estados.svg)
+![Diagrama de estados do KODA](../imagens/koda-diagrama-de-estados.svg)
 
 **Figura 4 — Diagrama de estados do pedido.** Fonte: elaborado pela equipe (2026).
 
@@ -169,7 +168,7 @@ O diagrama de classes apresenta modelos de domínio e componentes principais do 
 
 A biblioteca é representada no PostgreSQL e acessada por service e repository; não existe uma classe de modelo Java denominada `Biblioteca`. As relações entre pedido, itens, jogos e pagamentos são representadas por identificadores e relações do banco, não por referências diretas obrigatórias entre objetos Java.
 
-![Diagrama de classes do KODA](docs/imagens/koda-diagrama-de-classes.svg)
+![Diagrama de classes do KODA](../imagens/koda-diagrama-de-classes.svg)
 
 **Figura 5 — Diagrama de classes do KODA.** Fonte: elaborado pela equipe (2026).
 
@@ -297,7 +296,7 @@ Em 20/10/2026, a equipe executou no DBeaver os nove testes de leitura do script 
 
 Naquela mesma etapa, foram registradas as contagens de nove tabelas, 47 colunas, nove PKs, nove FKs, sete UNIQUE e dez CHECKs. Posteriormente, após a inclusão de `usuario.apelido`, a equipe conferiu localmente nove tabelas e 48 colunas. Os nove resultados detalhados anteriores permanecem históricos e não são atribuídos à versão atualizada.
 
-Também foram documentados testes de procedures, permissões, relatórios e auditoria. Entre os cenários registrados estão a rejeição de identificadores inexistentes pelas procedures, a restrição de cancelamento a pedidos abertos, a consulta de views por usuário auditor e a negação de operações não autorizadas. Os resultados detalhados e as capturas correspondentes estão em `docs/plano-testes.md` e `docs/evidencias/BDII/`.
+Também foram documentados testes de procedures, permissões, relatórios e auditoria. Entre os cenários registrados estão a rejeição de identificadores inexistentes pelas procedures, a restrição de cancelamento a pedidos abertos, a consulta de views por usuário auditor e a negação de operações não autorizadas. Os resultados detalhados e as capturas correspondentes estão em `docs/plano-testes.md` e `../evidencias/BDII/`.
 
 ### 7.3 Backup e restauração
 
@@ -322,35 +321,35 @@ Em 11/11/2026, foram publicadas oito capturas reais da interface, obtidas durant
 | 12 | Biblioteca | Jogos associados à conta do cliente. |
 | 13 | Área administrativa | Formulário, relação de jogos ativos e opção de verificação ADMIN. |
 
-![Catálogo do KODA](docs/evidencias/koda-interface-2026-11-11/01-catalogo.webp)
+![Catálogo do KODA](../evidencias/koda-interface-2026-11-11/01-catalogo.webp)
 
 **Figura 6 — Catálogo de jogos.** Fonte: captura da equipe (11 nov. 2026).
 
-![Histórico de pedidos do KODA](docs/evidencias/koda-interface-2026-11-11/02-pedidos-aberto.png)
+![Histórico de pedidos do KODA](../evidencias/koda-interface-2026-11-11/02-pedidos-aberto.png)
 
 **Figura 7 — Histórico de pedidos com pedido aberto.** Fonte: captura da equipe (11 nov. 2026).
 
-![Boleto demonstrativo do KODA](docs/evidencias/koda-interface-2026-11-11/03-boleto-demo.png)
+![Boleto demonstrativo do KODA](../evidencias/koda-interface-2026-11-11/03-boleto-demo.png)
 
 **Figura 8 — Boleto demonstrativo.** Fonte: captura da equipe (11 nov. 2026).
 
-![PIX demonstrativo do KODA](docs/evidencias/koda-interface-2026-11-11/04-pix-demo.png)
+![PIX demonstrativo do KODA](../evidencias/koda-interface-2026-11-11/04-pix-demo.png)
 
 **Figura 9 — PIX demonstrativo.** Fonte: captura da equipe (11 nov. 2026).
 
-![Carrinho do KODA](docs/evidencias/koda-interface-2026-11-11/05-carrinho.png)
+![Carrinho do KODA](../evidencias/koda-interface-2026-11-11/05-carrinho.png)
 
 **Figura 10 — Carrinho de compras.** Fonte: captura da equipe (11 nov. 2026).
 
-![Pagamento simulado aprovado no KODA](docs/evidencias/koda-interface-2026-11-11/06-pagamento-aprovado.png)
+![Pagamento simulado aprovado no KODA](../evidencias/koda-interface-2026-11-11/06-pagamento-aprovado.png)
 
 **Figura 11 — Confirmação de pagamento simulado.** Fonte: captura da equipe (11 nov. 2026).
 
-![Biblioteca digital do KODA](docs/evidencias/koda-interface-2026-11-11/07-biblioteca.webp)
+![Biblioteca digital do KODA](../evidencias/koda-interface-2026-11-11/07-biblioteca.webp)
 
 **Figura 12 — Biblioteca digital.** Fonte: captura da equipe (11 nov. 2026).
 
-![Área administrativa do KODA](docs/evidencias/koda-interface-2026-11-11/08-admin.png)
+![Área administrativa do KODA](../evidencias/koda-interface-2026-11-11/08-admin.png)
 
 **Figura 13 — Área administrativa.** Fonte: captura da equipe (11 nov. 2026).
 
@@ -428,6 +427,5 @@ SPRING. **Spring Boot reference documentation**. Disponível em: <https://docs.s
 - Scripts SQL: diretório `sql/`.
 - Plano de testes: `docs/plano-testes.md`.
 - Backup e restauração: `docs/backup-restore.md`.
-- Capturas da interface: `docs/evidencias/koda-interface-2026-11-11/`.
-- Evidências de Banco de Dados II: `docs/evidencias/BDII/`.
-
+- Capturas da interface: `../evidencias/koda-interface-2026-11-11/`.
+- Evidências de Banco de Dados II: `../evidencias/BDII/`.
