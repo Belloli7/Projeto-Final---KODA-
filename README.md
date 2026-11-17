@@ -73,8 +73,8 @@ Os requisitos funcionais do KODA são:
 | RF10 | Relatórios gerenciais com JOINs e VIEWs no PostgreSQL |
 | RF11 | Auditoria de pagamentos por trigger no PostgreSQL |
 | RF12 | Backup e restauração por procedimentos técnicos do banco |
-| RF13 (ampliação) | Cancelamento de pedido ABERTO do próprio cliente pela API e procedure |
-| RF14 (ampliação) | Cadastro, consulta, edição e desativação lógica de jogos por usuários ADMIN |
+| RF13 | Cancelamento de pedido ABERTO do próprio cliente pela API e procedure |
+| RF14 | Cadastro, consulta, edição e desativação lógica de jogos por usuários ADMIN |
 
 Consulte [os requisitos do sistema](docs/requisitos.md) e a [matriz de avaliação das disciplinas](docs/matriz-avaliacao.md).
 
