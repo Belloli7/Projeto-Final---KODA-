@@ -35,11 +35,11 @@ O projeto foi idealizado como trabalho integrado de três disciplinas da Ciênci
 
 | Camada | Funcionalidades |
 |---|---|
-| React | Catálogo e detalhes de jogos, cadastro/login, edição de nome e nickname, carrinho, pedidos, boleto e PIX demonstrativos, cancelamento de pedidos ABERTOS, histórico, biblioteca e cadastro, edição e desativação de jogos por ADMIN. Registramos testes locais dos fluxos de compra e biblioteca em 09/11/2026; evidências antigas do catálogo não comprovam sozinhas as novas telas. |
+| React | Catálogo e detalhes de jogos, cadastro/login, edição de nome e nickname, carrinho, pedidos, boleto e PIX demonstrativos, cancelamento de pedidos ABERTOS, histórico, biblioteca e cadastro, edição e desativação de jogos por ADMIN. |
 | API Java / Spring Boot | Consulta, cadastro e edição de jogos, desativação lógica ADMIN, autenticação JWT, permissões CLIENTE/ADMIN, pedidos, cancelamento autenticado, pagamento simulado e biblioteca digital |
 | PostgreSQL | Modelo relacional, relatórios com JOINs e VIEWs, auditoria, stored procedures, triggers, usuários e grupos, backup e restauração |
 
-Conforme orientação da professora que recebemos em **05/11/2026**, a interface pode ser simples, com foco na implementação do backend. Consulte os [requisitos do sistema](docs/requisitos.md).
+
 
 ## Funcionalidades
 
@@ -107,7 +107,7 @@ As regras de negócio são aplicadas pelos serviços Java e pelas rotinas SQL do
 | **Modelagem** | PlantUML, Mermaid e Visual Paradigm | Diagramas UML, modelagem de software e banco de dados |
 | **Gestão** | Git e GitHub | Versionamento, colaboração e documentação |
 
-Esta é a **stack da versão atual do repositório**, revisada em 11/11/2026. O Java 17 é a versão mínima configurada; também executamos localmente com Java 21.
+O Java 17 é a versão mínima configurada para o backend; as versões das demais ferramentas estão nos respectivos arquivos de configuração do projeto.
 
 ## Arquitetura
 
@@ -220,7 +220,7 @@ Projeto-Final---KODA-/
 
 ## Instalação e execução
 
-A execução local requer o **PostgreSQL** e o **Spring Boot**. Em desenvolvimento o frontend chama caminhos relativos `/api`, encaminhados pelo proxy do Vite em `localhost:5500` para o Spring Boot em `localhost:8080`. Quando compilado no backend, `/api` é servido na mesma origem. A interface React pode ser apresentada de duas formas: (a) **build estático servido pelo próprio Java em `http://localhost:8080/`**, após preparação inicial; ou (b) Vite em `http://localhost:5500/` para desenvolvimento. Demonstramos o catálogo na porta 8080 em 03/11/2026, com [captura](docs/evidencias/koda_1200_20.webp), e testes posteriores do frontend ampliado, incluindo compra, pagamento fictício e biblioteca, em 09/11/2026. A captura de 03/11 retrata uma etapa anterior do projeto.
+A execução local requer o **PostgreSQL** e o **Spring Boot**. Em desenvolvimento, o frontend utiliza caminhos relativos `/api`, encaminhados pelo proxy do Vite em `localhost:5500` para o Spring Boot em `localhost:8080`. Quando compilado e integrado ao backend, o frontend utiliza a mesma origem da API. A interface React pode ser executada de duas formas: (a) **build estático servido pelo Spring Boot em `http://localhost:8080/`**, após a preparação inicial; ou (b) Vite em `http://localhost:5500/` para desenvolvimento.
 
 ### Pré-requisitos
 
@@ -266,7 +266,7 @@ psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/16_edicao_jogos.sql
 
 **Usando DBeaver:** podemos executar cada script pelo cliente SQL. Consulte o [guia com instruções de execução](docs/execucao-dbeaver.md), com atenção ao banco selecionado e ao uso de `Alt+X` / `Ctrl+Enter`.
 
-**Permissões e migrações:** o script [14](sql/14_auditoria_privilegios.sql) protege a auditoria; o [15](sql/15_permissoes_api_pedidos.sql) autoriza a API a atualizar somente o total do pedido; e o [16](sql/16_edicao_jogos.sql) permite editar os campos do jogo e substituir vínculos de categoria, sem autorizar alterações diretas dos estados de pedidos e pagamentos. Os scripts precisam ser executados por um administrador em bancos existentes que ainda não receberam essas migrações; já foram aplicados e validados no banco local da equipe. As credenciais são locais e não devem ser publicadas.
+**Permissões e migrações:** o script [14](sql/14_auditoria_privilegios.sql) protege a auditoria; o [15](sql/15_permissoes_api_pedidos.sql) autoriza a API a atualizar somente o total do pedido; e o [16](sql/16_edicao_jogos.sql) permite editar os campos do jogo e substituir vínculos de categoria, sem autorizar alterações diretas dos estados de pedidos e pagamentos. Um administrador deve executar essas migrações em bancos existentes que ainda não as receberam. As credenciais são locais e não devem ser publicadas.
 
 **Demonstração ADMIN:** o cadastro público cria somente contas `CLIENTE`. Um responsável autorizado deve atribuir `ADMIN` a uma **conta fictícia de teste sob seu controle** diretamente no PostgreSQL e fazer logout/login para renovar o JWT; veja a [regra de negócio RN12](docs/requisitos.md). Para um ambiente local de teste, um exemplo é `UPDATE public.usuario SET perfil = 'ADMIN' WHERE LOWER(email) = LOWER('email-da-conta-de-teste@exemplo.com');` executado por conexão administrativa (não pelo usuário `koda_api`). Não inclua e-mails pessoais nem senhas nos scripts versionados.
 
@@ -312,11 +312,11 @@ No Eclipse, configure `DB_USER=koda_api`, `DB_PASSWORD` e `JWT_SECRET` em **Run 
 | `PUT` | `/api/admin/jogos/{id}` | Editar jogo como ADMIN |
 | `DELETE` | `/api/admin/jogos/{id}` | Desativar jogo logicamente como ADMIN |
 
-As rotas de cadastro, login e catálogo são públicas; as demais exigem autenticação JWT e as permissões previstas em `SecurityConfig.java`. A API usa, por padrão, `http://localhost:8080`. As consultas de jogos precisam de uma conexão PostgreSQL válida.
+As rotas de cadastro, login e consulta ao catálogo, além de `GET /api/health`, são públicas. As demais rotas da API exigem autenticação JWT e as permissões previstas em `SecurityConfig.java`. A API usa, por padrão, `http://localhost:8080`. As consultas de jogos precisam de uma conexão PostgreSQL válida.
 
 ### 4. Abrir a interface React
 
-**Modo recomendado para demonstrar pelo Eclipse (sem PowerShell a cada uso):** na primeira preparação após atualizar os arquivos do GitHub, execute o arquivo [`PREPARAR-KODA-PARA-ECLIPSE.cmd`](PREPARAR-KODA-PARA-ECLIPSE.cmd) na raiz do projeto. Ele instala dependências se preciso, compila o React e copia `dist/` para recursos estáticos do Spring Boot. Em seguida, no Eclipse, atualize o projeto com **F5**, execute `KodaApplication.java` e abra **http://localhost:8080/**. É preciso manter o PostgreSQL funcionando. Após alterar o React ou suas capas, execute novamente o preparo. Consulte o [passo a passo](docs/abrir-interface-pelo-eclipse.md). Conseguimos abrir a página com esse procedimento em nosso ambiente Windows; não houve uma nova execução em outro computador.
+**Modo recomendado para demonstrar pelo Eclipse (sem PowerShell a cada uso):** na primeira preparação após atualizar os arquivos do GitHub, execute o arquivo [`PREPARAR-KODA-PARA-ECLIPSE.cmd`](PREPARAR-KODA-PARA-ECLIPSE.cmd) na raiz do projeto. Ele instala dependências se preciso, compila o React e copia `dist/` para recursos estáticos do Spring Boot. Em seguida, no Eclipse, atualize o projeto com **F5**, execute `KodaApplication.java` e abra **http://localhost:8080/**. É preciso manter o PostgreSQL funcionando. Após alterar o React ou suas capas, execute novamente o preparo. Consulte o [passo a passo](docs/abrir-interface-pelo-eclipse.md).
 
 **Alternativa para desenvolvimento com Vite (porta 5500):** com PostgreSQL e Spring Boot ativos, execute:
 
@@ -330,11 +330,11 @@ No macOS/Linux, use `npm ci` e `npm run dev -- --port 5500 --strictPort` (sem `.
 
 **Por que a porta 5500?** O Vite está configurado em `frontend koda/vite.config.ts` para iniciar na porta **5500** e encaminhar as chamadas relativas `/api` para `http://localhost:8080` via proxy de desenvolvimento. Por exemplo, o navegador acessa `/api/jogos` na origem do frontend e o Vite repassa a chamada ao Spring Boot. Quando servido pelo Java na porta 8080, não é preciso esse proxy.
 
-**Conferência da integração:** acesse **http://localhost:8080/api/jogos** e compare os dados da API com o catálogo. As [capturas de 03/11/2026](docs/evidencias/KODA-integracao-react-postgresql.webp) e [a imagem dos seis jogos](docs/evidencias/koda_1200_20.webp) representam a **versão anterior** do site. As seis capas iniciais são arquivos `.jpeg` em [`frontend koda/public/capas/`](frontend%20koda/public/capas/) e seus caminhos ficam no banco em `jogo.imagem_url`. Desde 16/11, [`catalogoVisual.ts`](frontend%20koda/src/catalogoVisual.ts) **não substitui** títulos, descrições, categorias ou imagens vindos da API, para que as edições apareçam no catálogo. Para bancos antigos, execute o [script SQL 12](sql/12_capas_descricoes_jogos.sql) para preparar capas e descrições.
+**Conferência da integração:** acesse **http://localhost:8080/api/jogos** e compare os dados da API com o catálogo. As capas são armazenadas em [`frontend koda/public/capas/`](frontend%20koda/public/capas/), e seus caminhos são registrados no banco em `jogo.imagem_url`. O arquivo [`catalogoVisual.ts`](frontend%20koda/src/catalogoVisual.ts) não substitui títulos, descrições, categorias ou imagens fornecidos pela API; assim, as edições administrativas aparecem no catálogo. Para bancos existentes que ainda não possuem as capas e descrições configuradas, execute o [script SQL 12](sql/12_capas_descricoes_jogos.sql).
 
 **Falha de integração:** se a API falhar, o React exibe a mensagem **“API indisponível. Não foi possível carregar os jogos.”**. Confira PostgreSQL, API Java em `8080` e o modo de execução usado.
 
-**Interface oficial:** a pasta [`frontend koda/`](frontend%20koda/) contém o React e as **seis capas JPEG já publicadas** em `public/capas/`. A interface inicial HTML/CSS/JS foi removida do repositório para manter uma única versão. O build gerado localmente em `backend/src/main/resources/static/` é ignorado pelo Git e deve ser recompilado após alterações na interface.
+**Interface oficial:** a pasta [`frontend koda/`](frontend%20koda/) contém o React e as capas JPEG em `public/capas/`. O build gerado localmente em `backend/src/main/resources/static/` é ignorado pelo Git e deve ser recompilado após alterações na interface.
 
 ### 5. Backup e restauração
 
@@ -369,7 +369,7 @@ Há scripts de apoio em [`scripts/`](scripts/), e também documentamos a execuç
 
 ## Documentação e entregas
 
-A documentação, os testes e as evidências ficam disponíveis nos arquivos abaixo. O acompanhamento dos critérios das três disciplinas está na [matriz de avaliação](docs/matriz-avaliacao.md), e os resultados de execução no [plano de testes](docs/plano-testes.md). A última suíte Maven registrada, de 16/11/2026, teve **24 testes aprovados, sem falhas nem erros**.
+A documentação, os testes e as evidências ficam disponíveis nos arquivos abaixo. O acompanhamento dos critérios das três disciplinas está na [matriz de avaliação](docs/matriz-avaliacao.md), e os resultados das execuções ficam no [plano de testes](docs/plano-testes.md).
 
 | Área | Arquivos principais |
 |---|---|
@@ -378,7 +378,7 @@ A documentação, os testes e as evidências ficam disponíveis nos arquivos aba
 | **Engenharia de Software I** | [Requisitos](docs/requisitos.md) · [Casos de uso](docs/casos-de-uso.md) · [Diagramas UML](docs/uml/) · [Planejamento](docs/planejamento.md) |
 | **Banco de Dados II** | [Modelo relacional](docs/modelo-relacional.md) · [Dicionário de dados](docs/dicionario-de-dados.md) · [Scripts SQL](sql/) · [Backup e restauração](docs/backup-restore.md) · [Evidências](docs/evidencias/BDII/README.md) |
 
-A equipe ainda confirmará com os professores se o artigo precisa constar integralmente neste README e qual modelo UNOESC/ABNT deve ser utilizado. O artigo e sua formatação não foram alterados nesta reorganização.
+A localização final do artigo no repositório e sua adequação ao modelo UNOESC/ABNT devem seguir as orientações dos professores.
 
 ## Segurança e limitações
 
