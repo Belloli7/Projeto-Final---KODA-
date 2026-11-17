@@ -1,6 +1,6 @@
 # BDII — Evidências do Banco de Dados II (KODA)
 
-**Evidências de Banco de Dados II:** esta pasta contém **10 capturas PNG reais** do PostgreSQL, complementando os [scripts SQL](../../../sql/), o [plano de testes](../../plano-testes.md) e a [matriz de avaliação](../../matriz-avaliacao.md).
+**Evidências de Banco de Dados II:** esta pasta contém **10 capturas PNG reais** do PostgreSQL, complementando os [scripts SQL](../../../sql/), o [plano de testes](../../plano-testes.md) e o [modelo relacional](../../modelo-relacional.md).
 
 | Evidência | O que demonstra |
 |---|---|

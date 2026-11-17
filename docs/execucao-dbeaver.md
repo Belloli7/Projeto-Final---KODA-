@@ -154,7 +154,7 @@ A exportação foi realizada pelo assistente **Dump do PostgreSQL** do DBeaver, 
 
 ## Próximas verificações do professor
 
-Para Banco de Dados II será necessário testar **JOINs e VIEWs**, **índices e constraints**, **usuários/grupos e privilégios**, **pelo menos 2 triggers**, **2 stored procedures**, **backup e restore**. Consulte a [matriz de avaliação](matriz-avaliacao.md).
+Para Banco de Dados II será necessário testar **JOINs e VIEWs**, **índices e constraints**, **usuários/grupos e privilégios**, **pelo menos 2 triggers**, **2 stored procedures**, **backup e restore**. Consulte o [plano de testes](plano-testes.md) para os resultados registrados.
 
 ## Separação dos scripts 08 e 09
 

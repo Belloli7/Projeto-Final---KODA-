@@ -1,6 +1,6 @@
 # Planejamento de atividades
 
-Este documento registra as responsabilidades, o planejamento e as entregas do projeto. O [quadro Kanban do KODA](kanban.md) organiza as tarefas por situação e responsável. Para consultar os critérios concluídos e pendentes das três disciplinas, use exclusivamente a [matriz de avaliação](matriz-avaliacao.md).
+Este documento registra as responsabilidades, o planejamento e as entregas do projeto. O [quadro Kanban do KODA](kanban.md) organiza as tarefas por situação e responsável. Os artefatos acadêmicos estão vinculados no [README](../README.md#documentação-e-entregas), com as validações registradas no [plano de testes](plano-testes.md).
 
 ## Metodologia de organização e acompanhamento
 
@@ -39,7 +39,7 @@ A divisão identifica as frentes de trabalho, sem atribuir autoria exclusiva de 
 ## Como trabalhar em equipe
 
 - Registrar decisões e mudanças de escopo nos canais realmente usados pela equipe; usar issues e pull requests **se** o fluxo GitHub for adotado.
-- Manter o acompanhamento de status exclusivamente na [matriz de avaliação](matriz-avaliacao.md).
+- Registrar o andamento das atividades no [Kanban](kanban.md), com vínculos para os arquivos e commits correspondentes.
 - Não publicar credenciais, arquivos `.env` reais nem backups com dados privados.
 - Testar scripts primeiro em banco de desenvolvimento.
 - Marcar entregas como concluídas somente após a conferência.
@@ -67,7 +67,7 @@ Para tarefas novas ou ainda abertas, registrar **descrição**, **responsável**
 
 ## Pontos de revisão para Engenharia de Software I
 
-Esses pontos orientam a conferência documental; seu **status** é registrado somente na [matriz de avaliação](matriz-avaliacao.md).
+Esses pontos orientam a conferência dos artefatos e a revisão da documentação de Engenharia de Software I.
 
 - Relacionar os casos de uso aos requisitos e confirmar os atores e fluxos.
 - Conferir os diagramas de sequência e atividades com os endpoints reais de criação de pedido e pagamento, representados separadamente na API.
@@ -79,7 +79,7 @@ Esses pontos orientam a conferência documental; seu **status** é registrado so
 
 ## Evidências do planejamento e das entregas
 
-A organização das atividades está documentada no [Kanban](kanban.md) e na [matriz de avaliação](matriz-avaliacao.md). Os artefatos publicados podem ser consultados no [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/), [backend](../backend/), [frontend](../frontend%20koda/), [diagramas UML](uml/) e [plano de testes](plano-testes.md). A comunicação de organização é feita por WhatsApp; conversas privadas não são apresentadas como evidências no GitHub. A avaliação formal cabe aos professores.
+A organização das atividades está documentada no [Kanban](kanban.md) e nesta seção de planejamento. Os artefatos publicados podem ser consultados no [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/), [backend](../backend/), [frontend](../frontend%20koda/), [diagramas UML](uml/) e [plano de testes](plano-testes.md). A comunicação de organização é feita por WhatsApp; conversas privadas não são apresentadas como evidências no GitHub. A avaliação formal cabe aos professores.
 
 ## Roteiro para apresentação oral
 

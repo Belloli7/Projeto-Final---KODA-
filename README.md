@@ -7,7 +7,7 @@
 **Plataforma acadêmica de venda e gerenciamento de jogos digitais**
 
 [![Estado](https://img.shields.io/badge/ESTADO-EM%20DESENVOLVIMENTO-a98aff?style=for-the-badge&labelColor=171529)](docs/planejamento.md)
-[![Semestre](https://img.shields.io/badge/UNOESC-2026%2F02-e57bc7?style=for-the-badge&labelColor=171529)](docs/matriz-avaliacao.md)
+[![Semestre](https://img.shields.io/badge/UNOESC-2026%2F02-e57bc7?style=for-the-badge&labelColor=171529)](docs/artigo/ARTIGO-KODA.md)
 [![Java](https://img.shields.io/badge/JAVA-17-a98aff?style=flat-square&labelColor=171529)](backend/)
 [![Spring Boot](https://img.shields.io/badge/SPRING%20BOOT-3.5.6-a98aff?style=flat-square&labelColor=171529)](backend/pom.xml)
 [![PostgreSQL](https://img.shields.io/badge/POSTGRESQL-14%2B-e57bc7?style=flat-square&labelColor=171529)](sql/)
@@ -64,7 +64,7 @@ Os requisitos funcionais do KODA são:
 | RF13 | Cancelamento de pedido ABERTO do próprio cliente pela API e procedure |
 | RF14 | Cadastro, consulta, edição e desativação lógica de jogos por usuários ADMIN |
 
-Consulte [os requisitos do sistema](docs/requisitos.md) e a [matriz de avaliação das disciplinas](docs/matriz-avaliacao.md).
+Consulte [os requisitos do sistema](docs/requisitos.md) e a [documentação técnica](#documentação-e-entregas).
 
 ### Requisitos não funcionais
 
@@ -208,7 +208,6 @@ Projeto-Final---KODA-/
 │   ├── uml/
 │   ├── requisitos.md
 │   ├── casos-de-uso.md
-│   ├── matriz-avaliacao.md
 │   ├── modelo-relacional.md
 │   ├── dicionario-de-dados.md
 │   ├── planejamento.md
@@ -370,7 +369,7 @@ Há scripts de apoio em [`scripts/`](scripts/), e também documentamos a execuç
 
 ## Documentação e entregas
 
-A documentação, os testes e as evidências ficam disponíveis nos arquivos abaixo. O acompanhamento dos critérios das três disciplinas está na [matriz de avaliação](docs/matriz-avaliacao.md), e os resultados das execuções ficam no [plano de testes](docs/plano-testes.md).
+A documentação, os testes e as evidências ficam disponíveis nos arquivos abaixo. O [artigo acadêmico](docs/artigo/ARTIGO-KODA.md) reúne as atividades desenvolvidas nas três disciplinas, e os resultados das execuções ficam no [plano de testes](docs/plano-testes.md).
 
 | Área | Arquivos principais |
 |---|---|

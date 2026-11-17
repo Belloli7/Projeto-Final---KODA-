@@ -16,7 +16,7 @@ O quadro Kanban utiliza as colunas **A fazer → Em andamento → Concluído** e
 |---|---|---|
 | **Artigo acadêmico UNOESC/ABNT** — Alex e Guilherme · [roteiro](artigo/ARTIGO-KODA.md) | — | **Backend Java** — Gabriel e Pedro · [código](../backend/src/main/java/br/edu/unoesc/koda/) |
 | **Preparação da apresentação oral** — todos · [planejamento](planejamento.md#roteiro-para-apresentação-oral) | — | **Banco de dados PostgreSQL** — Pedro · [scripts](../sql/) e [testes](evidencias/BDII/README.md) |
-| — | **Revisão da entrega integrada** — todos · [matriz](matriz-avaliacao.md) | **Interface React** — Gabriel · [código](../frontend%20koda/) |
+| — | **Revisão da entrega integrada** — todos · [README](../README.md) | **Interface React** — Gabriel · [código](../frontend%20koda/) |
 | — | — | **Integração e demonstração do catálogo** — Gabriel e Pedro · [evidência](evidencias/KODA-integracao-react-postgresql.webp) |
 | — | — | **Diagramas UML e casos de uso** — Alex e Guilherme, com revisão da equipe · [diagramas](uml/) |
 | — | — | **Requisitos e documentação do sistema** — equipe · [requisitos](requisitos.md) |
@@ -54,7 +54,7 @@ As tarefas abaixo também foram registradas como **Issues** no GitHub. As issues
 | Organizar README e documentação | Alex, Guilherme e equipe | Documentação acessível e vinculada aos artefatos | [README](../README.md) e [requisitos](requisitos.md) |
 | Consolidar artigo acadêmico | Alex e Guilherme | Texto final revisado no modelo UNOESC/ABNT | [roteiro de elaboração](artigo/ARTIGO-KODA.md) |
 | Preparar apresentações orais | Cada integrante | Apresentações preparadas e realizadas | [roteiro](planejamento.md#roteiro-para-apresentação-oral) |
-| Conferir a entrega integrada | Equipe | Links, arquivos e critérios finais conferidos | [matriz de avaliação](matriz-avaliacao.md) |
+| Conferir a entrega integrada | Equipe | Links, arquivos e critérios finais conferidos | [README](../README.md) e [plano de testes](plano-testes.md) |
 
 ## Como acompanhar as próximas etapas
 
@@ -62,6 +62,6 @@ As tarefas abaixo também foram registradas como **Issues** no GitHub. As issues
 2. Os responsáveis realizam as tarefas e registram as entregas no GitHub.
 3. Quando uma tarefa pendente começar, seu cartão poderá passar de **A fazer** para **Em andamento**.
 4. Quando a entrega estiver finalizada e verificada, o cartão poderá passar para **Concluído**, com link para o arquivo ou commit correspondente.
-5. A [matriz de avaliação](matriz-avaliacao.md) permanece como registro central da situação dos critérios acadêmicos.
+5. As entregas do projeto estão vinculadas no [README](../README.md), enquanto os resultados técnicos constam no [plano de testes](plano-testes.md).
 
-**Base documental:** [divisão de responsabilidades e histórico](planejamento.md) · [commits do repositório](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) · [matriz de avaliação](matriz-avaliacao.md).
+**Base documental:** [divisão de responsabilidades e histórico](planejamento.md) · [commits do repositório](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) · [plano de testes](plano-testes.md).

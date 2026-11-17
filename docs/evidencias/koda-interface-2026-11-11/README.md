@@ -17,7 +17,7 @@ Oito capturas reais que reunimos durante os testes locais do sistema React/Sprin
 
 O carrinho mostra três jogos e R$ 209,70. O mesmo valor aparece no pedido **#54**, nas visualizações de boleto/PIX, e o histórico posterior exibe o pedido como **PAGO**. A biblioteca mostra os jogos associados à conta do cliente. A área administrativa exibe controles de cadastro e desativação lógica de jogos.
 
-As capturas comprovam **o que foi exibido na interface**, mas não isoladamente o comportamento dos endpoints, as permissões ou a gravação no banco. Para testes complementares, ver [plano de testes](../../plano-testes.md), [matriz de avaliação](../../matriz-avaliacao.md) e [scripts SQL](../../../sql/).
+As capturas comprovam **o que foi exibido na interface**, mas não isoladamente o comportamento dos endpoints, as permissões ou a gravação no banco. Para testes complementares, ver [plano de testes](../../plano-testes.md), [requisitos](../../requisitos.md) e [scripts SQL](../../../sql/).
 
 ## Galeria de capturas
 
