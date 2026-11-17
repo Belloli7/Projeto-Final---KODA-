@@ -13,26 +13,26 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 
 ## Ordem para banco novo
 
-| Ordem | Arquivo | O que faz | Situação dos nossos testes |
+| Ordem | Arquivo | O que faz | Evidência documentada |
 |---|---|---|---|
-| 00 | [00_criar_banco.sql](../sql/00_criar_banco.sql) | Cria database `koda` (executar no database `postgres`) | ✅ Registramos a criação |
+| 00 | [00_criar_banco.sql](../sql/00_criar_banco.sql) | Cria o banco `koda` (executar no banco `postgres`) | ✅ Criação documentada |
 | 01 | [01_tabelas.sql](../sql/01_tabelas.sql) | Cria as 9 tabelas e constraints | ✅ Consulta mostrou 9 tabelas, segundo execução local |
-| 02 | [02_indices.sql](../sql/02_indices.sql) | Cria índices adicionais | ✅ Registramos a execução bem-sucedida |
-| 03 | [03_dados_exemplo.sql](../sql/03_dados_exemplo.sql) | Insere 6 jogos fictícios, categorias e vínculos | ✅ Conferimos 6 jogos, 6 categorias e 7 vínculos no DBeaver |
+| 02 | [02_indices.sql](../sql/02_indices.sql) | Cria índices adicionais | ✅ Execução documentada |
+| 03 | [03_dados_exemplo.sql](../sql/03_dados_exemplo.sql) | Insere jogos fictícios, categorias e vínculos | ✅ 6 jogos, 6 categorias e 7 vínculos conferidos |
 | 04 | [04_views.sql](../sql/04_views.sql) | Cria views de relatórios | ✅ Confirmamos 3 views criadas e os relatórios consultados |
 | 05 | [05_triggers.sql](../sql/05_triggers.sql) | Cria duas triggers | ✅ Confirmamos 2 triggers e seus eventos nos testes locais de auditoria e biblioteca |
 | 06 | [06_procedures.sql](../sql/06_procedures.sql) | Cria duas procedures | ✅ Confirmamos 2 procedures e testes de confirmação/cancelamento, incluindo rejeições esperadas |
-| 07 | [07_permissoes.sql](../sql/07_permissoes.sql) | Cria roles e concede privilégios (requer administrador do banco) | ✅ Criamos 3 grupos e 3 usuários; registramos GRANT/REVOKE e logins reais via psql |
-| 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Executa SELECTs de relatórios com JOINs e VIEWs | ✅ Conferimos JOIN de jogos/categorias (7 linhas) e 3 views após compra/cancelamento |
-| 09 | [09_testes.sql](../sql/09_testes.sql) | Consulta resultados dos cenários, testa constraints com DO e confere privilégios | ✅ Executamos testes SQL em 20/10/2026; INSERT/CALL históricos ficaram comentados para não repetir operações, e os logins reais via psql também foram registrados |
+| 07 | [07_permissoes.sql](../sql/07_permissoes.sql) | Cria roles e concede privilégios (requer administrador) | ✅ 3 grupos, 3 usuários e testes de GRANT/REVOKE e login documentados |
+| 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Relatórios com JOIN e VIEWs | ✅ JOIN com 7 linhas e 3 views conferidos |
+| 09 | [09_testes.sql](../sql/09_testes.sql) | Consultas, constraints e privilégios | ✅ Cenários SQL documentados; INSERT/CALL de testes concluídos permanecem comentados para evitar repetição |
 
-**Sobre o status dos testes:** os resultados marcados como sucesso correspondem às **execuções que realizamos no DBeaver**, não a uma nova rodada de testes nesta revisão. O plano de testes e as pastas de evidências já reúnem os cenários executados. Os testes detalhados históricos foram realizados com 47 colunas; após a migração de apelido, conferimos no banco local o total atualizado de **48 colunas**.
+**Limites dos resultados:** os indicadores de sucesso se referem a execuções locais documentadas no [plano de testes](plano-testes.md), sem representar reexecução nesta conferência. As nove validações detalhadas ocorreram no esquema de 47 colunas; a migração de apelido elevou o modelo a 48 colunas, com conferência adicional da contagem.
 
-## Script 16 — permissões da edição de jogos (16/11/2026)
+## Script 16 — permissões da edição de jogos
 
 No banco `koda` já configurado com os scripts 13 a 15, execute apenas [`sql/16_edicao_jogos.sql`](../sql/16_edicao_jogos.sql) como administrador no DBeaver, usando Alt+X. O script é repetível e concede `UPDATE (titulo, descricao, preco, imagem_url)` sobre `jogo` e `DELETE` em `jogo_categoria` para substituir vínculos. O `INSERT` em `jogo_categoria` já é concedido no script 13. Os seis resultados de verificação devem ser `true`.
 
-**Execução local confirmada pela equipe em 16/11/2026:** o script 16 foi aplicado no banco `koda` e os **seis testes de privilégios retornaram `true`**. Antes da correção de permissões, o formulário de edição mostrou erro HTTP 500; depois, a equipe confirmou o **salvamento bem-sucedido de uma alteração de preço** no painel ADMIN. Não foi anexado log do erro original nem a consulta SQL de antes/depois, de modo que o relato documenta o resultado observado, não uma análise independente da causa. O script 16 em si **não altera jogos nem estrutura**: permanecem 9 tabelas e 48 colunas. Para outros bancos, o script deve ser executado como administrador antes de usar o endpoint `PUT /api/admin/jogos/{id}`.
+**Evidência local da edição:** a migração 16 foi aplicada no banco `koda` e as seis verificações de privilégios retornaram `true`. O salvamento de uma edição de preço no painel ADMIN foi informado como bem-sucedido após a correção das permissões. Não há log do erro inicial nem consulta SQL antes/depois anexados, portanto não se trata de diagnóstico independente da falha. O script não altera jogos nem estrutura, mantendo 9 tabelas e 48 colunas; em outro banco, deve ser executado por administrador antes do endpoint `PUT /api/admin/jogos/{id}`.
 
 ## Conferência de jogos e categorias
 
@@ -57,13 +57,13 @@ WHERE table_schema = 'public'
 ORDER BY table_name;
 ```
 
-Resultado dos nossos testes: criamos as três views e conferimos seu conteúdo após a compra simulada e o cancelamento. A view de faturamento preservou **1 pedido pago e R$ 79,90** no cenário acadêmico de 20/10/2026.
+**Resultados documentados:** as três VIEWs foram conferidas em cenário de compra simulada e cancelamento. A view de faturamento apresentou **1 pedido pago e R$ 79,90** no período de referência dos dados de teste.
 
-## Migrações 14 e 15 validadas em nosso banco — 11/11/2026
+## Migrações 14 e 15 — verificações
 
-Registramos execução das migrações no banco `koda`. A função de auditoria foi conferida com proprietário `postgres`, `SECURITY DEFINER`, `search_path` restrito, sem INSERT direto para `koda_api` e trigger habilitada. A migração 15 retornou `true, true, true, false, true, true`. Na compra realizada pela API como `koda_api`, o pagamento **15** gerou auditoria `INSERT` (`PENDENTE`) e `UPDATE` (`PENDENTE` → `APROVADO`) com `usuario_banco=koda_api`. **Não é necessário reaplicar as migrações no banco atual apenas para comprovar esse teste**; as instruções seguintes servem para outras instalações.
+As migrações 14 e 15 possuem registros de execução no banco `koda`. A auditoria utiliza proprietário `postgres`, `SECURITY DEFINER`, `search_path` restrito, sem INSERT direto para `koda_api` e com trigger habilitada. As verificações de privilégios da migração 15 retornaram `true, true, true, false, true, true`. O pagamento de teste 15 gerou registros `INSERT` (`PENDENTE`) e `UPDATE` (`PENDENTE` → `APROVADO`) com `usuario_banco=koda_api`. Não é necessário reaplicar migrações já instaladas; as instruções seguintes servem para novas instalações.
 
-## Criar pedidos com DB_USER=koda_api (11/11/2026)
+## Criar pedidos com DB_USER=koda_api
 
 Para o backend completar a criacao de pedidos, execute a migracao especifica de permissoes:
 
@@ -75,7 +75,7 @@ Para o backend completar a criacao de pedidos, execute a migracao especifica de 
 
 A migracao so concede UPDATE na coluna `pedido.valor_total` e nao modifica os pedidos existentes. Nao execute scripts de recriacao de tabelas para esta correcao.
 
-## Corrigir a auditoria em banco existente (11/11/2026)
+## Corrigir a auditoria em banco existente
 
 Mostramos que `koda_api` não possui `INSERT` direto em `auditoria_pagamento`, o que é desejável. Para evitar falha da antiga trigger ao executar como essa conta:
 
@@ -88,21 +88,21 @@ A migração não recria tabelas, triggers ou compras antigas, nem concede escri
 
 ## Triggers criadas no DBeaver
 
-Executamos separadamente, com **Ctrl+Enter**, as funções `fn_auditar_pagamento()` e `fn_liberar_jogos_biblioteca()` e criamos as triggers `tg_auditar_pagamento` e `tg_liberar_biblioteca`. A consulta a `pg_trigger` retornou **os dois nomes**.
+As funções `fn_auditar_pagamento()` e `fn_liberar_jogos_biblioteca()` e as triggers `tg_auditar_pagamento` e `tg_liberar_biblioteca` estão documentadas no [script 05](../sql/05_triggers.sql). A consulta a `pg_trigger` confirmou a existência das duas triggers no banco de teste.
 
 O script [05_triggers.sql](../sql/05_triggers.sql) agora reúne exatamente esses comandos, com `DROP TRIGGER IF EXISTS` para permitir reexecução sem duplicidade, além das consultas de conferência.
 
-**Atualização 20/10/2026:** confirmamos auditoria de INSERT/UPDATE no pagamento 1 e no cancelamento do pagamento do pedido 2, além da liberação de Nebula Drift na biblioteca. Posteriormente, também testamos permissões negadas em sessões autenticadas e, em 11/11/2026, a auditoria do pagamento 15 executado por `koda_api`; consulte [plano de testes](plano-testes.md).
+**Resultados da auditoria:** há registros de INSERT/UPDATE em pagamentos, cancelamento e liberação de jogos na biblioteca. As permissões negadas e a auditoria do pagamento de teste executado com `koda_api` estão documentadas no [plano de testes](plano-testes.md).
 
 ## Procedures criadas no DBeaver
 
-Executamos individualmente as Stored Procedures `sp_confirmar_pagamento(bigint)` e `sp_cancelar_pedido(bigint)` e confirmamos seus nomes com consultas ao catálogo PostgreSQL.
+As stored procedures `sp_confirmar_pagamento(bigint)` e `sp_cancelar_pedido(bigint)` foram verificadas com consultas ao catálogo PostgreSQL.
 
 - `sp_confirmar_pagamento`: valida situação e valores do pedido/pagamento; aprova o pagamento e atualiza o pedido para pago.
 - `sp_cancelar_pedido`: permite cancelar somente pedidos abertos e cancela pagamentos pendentes vinculados.
-- As consultas `to_regprocedure(...)` e `information_schema.routines` estão incluídas no [script 06](../sql/06_procedures.sql), que contém o código validado em nossos testes locais.
+- As consultas `to_regprocedure(...)` e `information_schema.routines` integram o [script 06](../sql/06_procedures.sql), que contém as procedures documentadas.
 
-**Atualização 20/10/2026:** validamos `CALL sp_confirmar_pagamento(1)` (pedido PAGO, pagamento APROVADO e biblioteca liberada) e `CALL sp_cancelar_pedido(2)` (pedido e pagamento CANCELADOS). Na sequência, também registramos testes de erro, duplicidade e privilégios em sessões reais, descritos no [plano de testes](plano-testes.md).
+**Resultados das procedures:** `CALL sp_confirmar_pagamento(1)` produziu pedido PAGO, pagamento APROVADO e biblioteca liberada; `CALL sp_cancelar_pedido(2)` produziu pedido e pagamento CANCELADOS. Os testes negativos de duplicidade e privilégio estão no [plano de testes](plano-testes.md).
 
 ## Permissões criadas no DBeaver
 
@@ -114,41 +114,41 @@ Confirmamos as seguintes verificações em 07, agora registradas em [07_permisso
 - Grupo consulta: acesso `SELECT` em jogos e categorias, sem leitura de pedidos no teste.
 - Grupo operação: leitura e inserção nas tabelas autorizadas, sem `UPDATE` direto em pedidos no teste.
 - Grupo auditoria: leitura do histórico e das views, sem `UPDATE` em pagamentos no teste.
-- Em 20/10/2026, `has_table_privilege` confirmou `SELECT` na tabela `auditoria_pagamento` para `koda_auditor` (true) e `UPDATE` na mesma tabela (false). É conferência da ACL, não substitui um login real.
+- `has_table_privilege` retornou `true` para SELECT na auditoria por `koda_auditor` e `false` para UPDATE. Trata-se de inspeção da ACL, não de sessão autenticada.
 - Privilégio `EXECUTE` das duas procedures concedido ao grupo de operação e negado ao leitor no teste de catálogo.
-- Em 20/10/2026, confirmamos via `has_function_privilege` o resultado `true, true, false` para `koda_api` confirmar, `koda_api` cancelar e `koda_leitor` confirmar, respectivamente. Não equivale a um teste de sessão autenticada.
+- `has_function_privilege` retornou `true, true, false` para permissões de `koda_api` confirmar/cancelar e de `koda_leitor` confirmar, respectivamente. A consulta não equivale a teste de sessão autenticada.
 
-**Atualização dos testes:** configuramos as senhas localmente e confirmamos o login dos três usuários PostgreSQL via `psql`, com operações permitidas/negadas. As procedures, triggers e o pagamento simulado também foram exercitados, inclusive com `koda_api` em 11/11/2026. Essas verificações acadêmicas não equivalem a uma auditoria completa de segurança para produção.
+**Verificações de privilégios:** os logins das três contas PostgreSQL e as operações permitidas/negadas foram documentados em sessões `psql`. Também existem registros de tests de procedures, triggers e pagamento simulado com `koda_api`. Essas verificações acadêmicas não substituem uma auditoria de segurança para produção.
 
 ## Relatórios com JOIN e VIEW
 
-- Executamos no DBeaver a consulta de catálogo com `JOIN` entre `jogo`, `jogo_categoria` e `categoria`, retornando **7 linhas** (incluindo o jogo com duas categorias). Essa consulta foi incluída em [08_relatorios.sql](../sql/08_relatorios.sql).
+- A consulta SQL de catálogo com `JOIN` entre `jogo`, `jogo_categoria` e `categoria` retornou **7 linhas** no cenário de teste, incluindo um jogo associado a duas categorias. Consulte [08_relatorios.sql](../sql/08_relatorios.sql).
 - Confirmamos as três views após a compra de Nebula Drift: faturamento mensal (1 pedido/R$ 79,90), jogos mais vendidos (1 unidade/R$ 79,90) e vendas detalhadas (cliente e jogo). Após o cancelamento do pedido 2 de Pixel Valley, o faturamento **permaneceu em 1 pedido e R$ 79,90**.
 - Consulta à biblioteca confirmou que Pixel Valley não foi liberado após cancelamento. Na sequência do desenvolvimento, também concluímos os testes de constraints, controles de acesso e backup/restore, documentados nas seções seguintes.
 
-## Cenário de compra fictícia informado como validado (20/10/2026)
+## Cenário de compra fictícia documentado
 
 Pedido **1**: cliente fictício `cliente.teste@koda.invalid`, jogo **Nebula Drift**, valor **R$ 79,90**; pagamento **1** inserido como PENDENTE, com auditoria de INSERT confirmada. `CALL sp_confirmar_pagamento(1)` foi executado e o pedido ficou **PAGO**, com pagamento **APROVADO**. Consulta à biblioteca confirmou a liberação do jogo.
 
-**Segundo cenário que validamos (20/10/2026):** pedido 2 de Pixel Valley, R$ 49,90, com item e pagamento pendente. Executamos `CALL sp_cancelar_pedido(2)` e confirmamos os status CANCELADO tanto no pedido quanto no pagamento. A auditoria exibiu INSERT (PENDENTE) e UPDATE (PENDENTE → CANCELADO). Nova consulta à view de faturamento manteve **1 pedido pago, R$ 79,90**.
+**Segundo cenário de teste:** o pedido 2 de Pixel Valley (R$ 49,90) possuía pagamento pendente. `CALL sp_cancelar_pedido(2)` levou pedido e pagamento ao estado CANCELADO. A auditoria registrou INSERT PENDENTE e UPDATE PENDENTE → CANCELADO, mantendo **1 pedido pago e R$ 79,90** na view de faturamento.
 
 **Consulta à biblioteca após o cancelamento:** confirmamos que apenas **Nebula Drift** foi exibido e que **Pixel Valley** não foi liberado.
 
-**Teste de constraints (20/10/2026):** consulta às restrições da tabela `pedido` retornou linhas; executamos um bloco `DO` para tentar inserir pedido com `valor_total = -10.00` e recebemos `TESTE APROVADO: valor negativo bloqueado!`, confirmando o funcionamento do `CHECK`. O teste não deixa dados inválidos persistidos.
+**Teste de constraints:** um bloco `DO` tentou inserir pedido com `valor_total = -10.00`, e o PostgreSQL retornou `TESTE APROVADO: valor negativo bloqueado!` pelo `CHECK`. Nenhum registro inválido foi persistido.
 
-**Teste de UNIQUE (20/10/2026):** confirmamos a mensagem `TESTE APROVADO: pagamento duplicado bloqueado!` ao tentar `INSERT INTO pagamento (pedido_id, valor) VALUES (1, 79.90)` em bloco `DO` com tratamento de `unique_violation`. Nenhum pagamento duplicado foi gravado.
+**Teste de UNIQUE:** uma tentativa de pagamento duplicado para o pedido 1 retornou `TESTE APROVADO: pagamento duplicado bloqueado!` em bloco `DO` com tratamento de `unique_violation`. Não houve inserção duplicada.
 
-**Teste de FOREIGN KEY (20/10/2026):** confirmamos a mensagem `TESTE APROVADO: chave estrangeira bloqueou o pedido inexistente!` ao tentar inserir item com `pedido_id = -9999`; o erro `foreign_key_violation` foi tratado no bloco `DO` e o registro inválido não persistiu.
+**Teste de FOREIGN KEY:** uma tentativa de item com pedido inexistente retornou `TESTE APROVADO: chave estrangeira bloqueou o pedido inexistente!` em bloco `DO`. Nenhum item inválido foi persistido.
 
-**Atualização posterior:** os cenários de erro, os testes autenticados de privilégios e o backup/restore foram executados e documentados nas seções seguintes e em [plano-testes.md](plano-testes.md). As capturas já publicadas podem ser utilizadas na apresentação.
+**Outras evidências:** os testes de erro, logins de privilégio e backup/restore constam do [plano de testes](plano-testes.md) e das capturas publicadas.
 
-## Backup do banco `koda` (20/10/2026)
+## Backup do banco `koda`
 
 Realizamos a exportação pelo assistente **Dump do PostgreSQL** do DBeaver, com opção de **backup completo** e formato **Custom**. Captura do log mostrou as nove tabelas exportadas e `Tarefa 'Dump do PostgreSQL' completa` às **15:38:15 (GMT-03:00)**.
 
-**Atualização:** localizamos o arquivo `C:\\Users\\USUARIO\\dump-koda-202610201538.backup` no Windows. O banco `koda_restauracao` foi criado como destino separado. A restauração foi iniciada nele com formato **Custom**, sem `DROP` e sem `CREATE DATABASE`. O print da conclusão mostra `pg_restore` criando ACLs e **"Tarefa 'Restauração do PostgreSQL' completa" às 15:55:46 (GMT-03:00)**.
+**Restauração documentada:** um backup em formato **Custom** foi restaurado no banco separado `koda_restauracao`, sem excluir a base original. O registro do DBeaver mostra conclusão da tarefa de `pg_restore`. As [evidências de Banco de Dados II](evidencias/BDII/README.md) apresentam os objetos e o arquivo de backup; o log integral da restauração não foi anexado.
 
-**Dados e objetos restaurados validados:** executamos consultas no `koda_restauracao` e confirmamos `current_database()` com esse nome, **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**. Essas verificações sustentam o teste acadêmico de backup/restore. **Pendente:** revisar o log completo para eventuais avisos/erros; as consultas confirmam presença dos objetos, não execução funcional das procedures no banco restaurado.
+**Dados e objetos restaurados:** as consultas no `koda_restauracao` verificaram **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**. As consultas comprovam a presença dos objetos, não a execução funcional de todas as procedures no banco restaurado. O log integral pode ser revisado para eventuais avisos.
 
 **Restauração segura:** criar base diferente, por exemplo `koda_restauracao`, e executar a restauração do formato Custom **somente nela**. Conferir tabelas, dados, views, triggers e procedures após concluir. O backup de um banco não inclui automaticamente os roles globais; o script `07_permissoes.sql` documenta sua criação.
 
@@ -156,11 +156,11 @@ Realizamos a exportação pelo assistente **Dump do PostgreSQL** do DBeaver, com
 
 Para Banco de Dados II será necessário testar **JOINs e VIEWs**, **índices e constraints**, **usuários/grupos e privilégios**, **pelo menos 2 triggers**, **2 stored procedures**, **backup e restore**. Consulte a [matriz de avaliação](matriz-avaliacao.md).
 
-## Separacao dos scripts 08 e 09 (20/10/2026)
+## Separação dos scripts 08 e 09
 
 O código que utilizamos no editor do DBeaver reunia relatórios e testes, com marcação de texto e alguns trechos truncados no registro original.
 
 - [08_relatorios.sql](../sql/08_relatorios.sql): mantidas as cinco consultas anteriores e acrescentada a consulta de `vw_vendas_detalhadas` para cliente, jogo, valor e data da venda. Nao modifica registros.
-- [09_testes.sql](../sql/09_testes.sql): consultas de conferência dos pedidos 1/2, pagamentos, auditoria, biblioteca, restricoes CHECK/UNIQUE/FK e privilegios de roles/procedures. Registramos resultados positivos no DBeaver, antes da reorganizacao.
-- Scripts 08 e 09 revisados para ter um comentário breve antes de cada consulta ou teste. Removido o bloco longo de `INSERT`/`CALL` históricos do arquivo 09 para evitar reexecução de compras; os cenários e os resultados continuam em [plano-testes.md](plano-testes.md). O trecho incompleto do editor original não foi transformado em comando.
-- **Nesta revisão documental, não reexecutamos esses arquivos.** Para novos testes, conferir `SELECT current_database()` e preservar o banco original. Guardar evidencias dos resultados.
+- [09_testes.sql](../sql/09_testes.sql): consultas de conferência de pedidos, pagamentos, auditoria, biblioteca, constraints CHECK/UNIQUE/FK e privilégios, com resultados documentados no [plano de testes](plano-testes.md).
+- Os scripts 08 e 09 incluem comentários explicativos. Os comandos de modificação histórica de pedidos permanecem fora do script 09 para evitar reexecução indevida; os resultados correspondentes ficam no [plano de testes](plano-testes.md).
+- Para novos testes, confirmar `SELECT current_database()` e preservar o banco original. Registrar evidências específicas de qualquer nova execução.
