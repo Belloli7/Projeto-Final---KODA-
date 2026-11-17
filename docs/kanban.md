@@ -1,14 +1,14 @@
 # Kanban — Projeto KODA
 
-**Data de organização deste quadro:** 08/11/2026  
+
 **Equipe:** Gabriel Klein, Alex De Bortoli, Guilherme Bertol e Pedro Belloli.  
 **Disciplina:** Engenharia de Software I — Critério 6: metodologia de planejamento de atividades.
 
-## Metodologia utilizada pela equipe
+## Metodologia de planejamento
 
-Organizamos e distribuímos as atividades em um **grupo de WhatsApp**, que utilizamos para dividir responsabilidades, esclarecer dúvidas e acompanhar o trabalho. Registramos as atribuições em [planejamento.md](planejamento.md) e versionamos as entregas no GitHub; os [commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) e os arquivos publicados permitem consultar o que foi entregue.
+As atividades são organizadas em um grupo de WhatsApp, com responsabilidades registradas em [planejamento.md](planejamento.md) e entregas versionadas no GitHub. Os [commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) e arquivos do repositório permitem consultar os artefatos efetivamente publicados.
 
-Organizamos o quadro Kanban em **08/11/2026**, a partir das entregas que já havíamos realizado e da divisão de responsabilidades definida pelo grupo. Passamos a utilizá-lo para visualizar as tarefas concluídas e acompanhar as pendências. Como o quadro foi criado após o início do projeto, não o apresentamos como um registro de movimentações de cartões desde as primeiras etapas. Também não incluímos prazos ou mensagens que não foram documentados.
+O quadro Kanban utiliza as colunas **A fazer → Em andamento → Concluído** e reúne as atividades documentadas. Trata-se de uma visão de planejamento e acompanhamento, não de reprodução exaustiva de cada movimentação histórica de cartão.
 
 ## Quadro Kanban — situação atual
 
@@ -23,7 +23,7 @@ Organizamos o quadro Kanban em **08/11/2026**, a partir das entregas que já hav
 | — | — | **README técnico** — Alex e Guilherme, com contribuições da equipe · [README](../README.md) |
 | — | — | **Quadro Kanban atual e registro da organização** — equipe · [planejamento](planejamento.md) |
 
-Na criação do quadro, não registramos nenhuma atividade específica na coluna “Em andamento”. Em 12/11/2026, iniciamos a revisão da entrega integrada, conferindo requisitos, diagramas UML e documentação. As demais tarefas serão movimentadas conforme seu andamento for confirmado.
+A coluna **Em andamento** apresenta as tarefas em revisão conforme o quadro documentado. As demais atividades devem ter seu estado atualizado de acordo com o andamento efetivo, sem registrar movimentações não comprovadas.
 
 ## Cartões registrados no GitHub Issues
 

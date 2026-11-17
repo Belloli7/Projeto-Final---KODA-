@@ -2,7 +2,7 @@
 
 ## 1. Descrição do sistema
 
-O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos digitais. A interface React disponibiliza catálogo, pesquisa, filtros, detalhes dos jogos, cadastro e login, carrinho, pedidos, boleto e PIX estritamente demonstrativos, pagamento simulado, cancelamento de pedidos abertos, histórico, biblioteca, edição do próprio nome/nickname e gestão de jogos por ADMIN. Essas telas consomem os endpoints do backend Java; testamos localmente o funcionamento atual do site, inclusive o fluxo de compra. A documentação mantém os testes anteriores e não presume evidências específicas que ainda não foram anexadas. O backend em Java e Spring Boot oferece cadastro de usuários, autenticação, criação de pedidos, pagamento simulado e consulta à biblioteca digital. O PostgreSQL armazena os dados do sistema e executa consultas, relatórios e rotinas de integridade.
+O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos digitais. A interface React oferece catálogo, pesquisa, filtros, detalhes, cadastro/login, carrinho, pedidos, boleto e PIX demonstrativos, pagamento simulado, cancelamento de pedidos abertos, histórico, biblioteca, edição de nome/nickname e gestão de jogos por ADMIN. As telas utilizam a API Java/Spring Boot; o PostgreSQL persiste os dados e executa relatórios, regras e rotinas de integridade. Resultados e limites das verificações estão documentados no [plano de testes](plano-testes.md).
 
 ### Atores
 
@@ -65,7 +65,7 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 | RN12 | O cadastro pela interface cria sempre uma conta CLIENTE. O perfil ADMIN deve ser atribuído por responsável autorizado no PostgreSQL, apenas a uma conta de teste sob seu controle; o usuário deve sair e entrar novamente para receber JWT com o novo perfil. |
 | RN13 | O cadastro e a edição de jogos pelo ADMIN exigem preço entre R$ 0,01 e R$ 99.999.999,99, com até duas casas decimais, para impedir pedidos de valor zero que não possam ser pagos pelo fluxo simulado atual. A API valida essa regra independentemente do navegador. |
 
-## 5. Correspondência entre requisitos e frontend (10/11/2026)
+## 5. Correspondência entre requisitos e frontend
 
 | Requisito | Interface adicionada | Operação de backend |
 |---|---|---|
@@ -94,11 +94,11 @@ O KODA é uma plataforma acadêmica para catálogo e compra simulada de jogos di
 
 **Segurança:** o frontend não cria permissões por conta própria; as requisições protegidas usam JWT e as autorizações são aplicadas no Spring Security. O pagamento é exclusivamente simulado, sem dados de cartão. Relatórios gerenciais, auditoria e backup não foram expostos como endpoints públicos.
 
-**Validação histórica (até 11/11/2026):** executamos a interface, conferimos as capas/descrições e testamos o fluxo de compras, pagamento simulado e biblioteca com a API/PostgreSQL locais. Em 10/11/2026, uma captura dos nossos testes mostrou a área ADMIN carregada com seis jogos ativos e a mensagem `Acesso administrativo autorizado.` após o teste de permissão. Os registros visuais mais recentes da interface podem ser consultados em [evidências da interface](evidencias/koda-interface-2026-11-11/README.md); essa captura específica não foi identificada como um arquivo separado. Em testes posteriores, confirmamos o funcionamento local da simulação de PIX, do cancelamento e dos botões ADMIN para adicionar e remover jogos. A [galeria atual](evidencias/koda-interface-2026-11-11/README.md) documenta as telas de PIX e ADMIN, mas não comprova isoladamente as respostas das operações de cadastro/desativação ou a preservação da biblioteca de compradores anteriores. Esses detalhes podem ser reforçados com logs específicos, se necessário. Os registros de teste não substituem logs, capturas atuais ou a avaliação dos professores; se necessário, registrar novas evidências no [plano de testes](plano-testes.md).
+**Evidências das funcionalidades:** a [galeria da interface](evidencias/koda-interface-2026-11-11/README.md) mostra catálogo, carrinho, pedidos, boleto e PIX demonstrativos, biblioteca e painel ADMIN. Os fluxos de compra e de operações administrativas têm resultados locais documentados no [plano de testes](plano-testes.md); capturas de telas não comprovam, isoladamente, as respostas de todos os endpoints. Cenários negativos e persistência podem exigir logs específicos adicionais.
 
-**Conferência cruzada de 11/11/2026 (anterior à edição do RF14 de 16/11):** encontramos correspondência dos 14 requisitos funcionais, 11 não funcionais e 13 regras de negócio com seus fluxos documentados em React, Java, PostgreSQL e UML. Confirmamos localmente login ADMIN/CLIENTE, compra `PAGO`, jogos na Biblioteca e auditoria do pagamento 15 por `koda_api`. A tela Meus pedidos exibe valores/status e a Biblioteca exibe jogos adquiridos; o cancelamento só deve funcionar quando o pedido está `ABERTO`. Já realizamos testes de autorização e rejeição registrados no plano de testes e publicamos [oito capturas atualizadas da interface](evidencias/koda-interface-2026-11-11/README.md). Logs específicos de cenários negativos integrados adicionais podem complementar a documentação, se exigidos.
+**Rastreabilidade dos requisitos:** os 14 requisitos funcionais, 11 não funcionais e 13 regras de negócio têm correspondência com React, Java/Spring Boot, PostgreSQL e UML. Os registros de login, compra simulada, biblioteca, autorização e auditoria permanecem no [plano de testes](plano-testes.md) e nos índices de evidências. A documentação não substitui os resultados de execução nem a avaliação docente.
 
-**Fonte dos dados visuais (16/11/2026):** removemos as substituições fixas dos seis jogos iniciais em `frontend koda/src/catalogoVisual.ts`. Agora título, descrição, preço, categoria e imagem vêm do PostgreSQL pela API, inclusive após edição pelo ADMIN. Bancos antigos precisam de `sql/12_capas_descricoes_jogos.sql` para exibir as capas originais.
+**Fonte dos dados visuais:** título, descrição, preço, categoria e imagem são obtidos do PostgreSQL pela API, inclusive após edições ADMIN. Bancos existentes podem precisar executar [`sql/12_capas_descricoes_jogos.sql`](../sql/12_capas_descricoes_jogos.sql) para disponibilizar capas e descrições.
 
 ## 6. Personalização opcional de perfil
 
@@ -106,7 +106,7 @@ Como ampliação do perfil autenticado (RF02), **qualquer conta cadastrada** pod
 
 **Banco existente:** executar [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) no banco `koda` e reiniciar o Spring Boot atualizado. Mesmo se a coluna já tiver sido adicionada manualmente, reexecutar o script garante os privilégios de `UPDATE (nome, apelido)` para `koda_operacao`, quando esse grupo existe. **Não há configuração manual por novo usuário.** Essa extensão não substitui os 12 requisitos funcionais originalmente documentados.
 
-## 7. Melhorias de pagamento e administração (10/11/2026)
+## 7. Pagamento e administração
 
 As extensões RF13 e RF14 são posteriores aos doze requisitos acadêmicos originais; não alteram a numeração RF01–RF12. O painel ADMIN oferece **cadastro, consulta, edição e desativação lógica** de jogos, com categorias já existentes e sem upload de imagem pelo navegador. Não há exclusão física: DELETE apenas define `jogo.ativo = FALSE`. A edição é feita por `PUT /api/admin/jogos/{id}`, exige JWT ADMIN e foi adicionada em 16/11/2026. Após aplicar `sql/16_edicao_jogos.sql` no banco local, a equipe confirmou os **seis privilégios como `true`** e conseguiu **salvar uma alteração de preço** pelo painel ADMIN em 16/11/2026. Os quatro testes JUnit novos ainda precisam de execução Maven e os demais cenários integrados não estão comprovados individualmente.
 
