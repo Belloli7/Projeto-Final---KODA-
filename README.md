@@ -195,7 +195,8 @@ Projeto-Final---KODA-/
 │   ├── 12_capas_descricoes_jogos.sql
 │   ├── 13_admin_catalogo.sql
 │   ├── 14_auditoria_privilegios.sql
-│   └── 15_permissoes_api_pedidos.sql
+│   ├── 15_permissoes_api_pedidos.sql
+│   └── 16_edicao_jogos.sql
 ├── scripts/
 │   ├── backup.sh
 │   └── restore.sh
