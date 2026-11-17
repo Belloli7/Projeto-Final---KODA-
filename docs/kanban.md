@@ -14,7 +14,7 @@ O quadro Kanban utiliza as colunas **A fazer → Em andamento → Concluído** e
 
 | A fazer | Em andamento | Concluído |
 |---|---|---|
-| **Artigo acadêmico UNOESC/ABNT** — Alex e Guilherme · [roteiro](artigo/roteiro-artigo.md) | — | **Backend Java** — Gabriel e Pedro · [código](../backend/src/main/java/br/edu/unoesc/koda/) |
+| **Artigo acadêmico UNOESC/ABNT** — Alex e Guilherme · [roteiro](artigo/ARTIGO-KODA.md) | — | **Backend Java** — Gabriel e Pedro · [código](../backend/src/main/java/br/edu/unoesc/koda/) |
 | **Preparação da apresentação oral** — todos · [planejamento](planejamento.md#roteiro-para-apresentação-oral) | — | **Banco de dados PostgreSQL** — Pedro · [scripts](../sql/) e [testes](evidencias/BDII/README.md) |
 | — | **Revisão da entrega integrada** — todos · [matriz](matriz-avaliacao.md) | **Interface React** — Gabriel · [código](../frontend%20koda/) |
 | — | — | **Integração e demonstração do catálogo** — Gabriel e Pedro · [evidência](evidencias/KODA-integracao-react-postgresql.webp) |
@@ -52,7 +52,7 @@ As tarefas abaixo também foram registradas como **Issues** no GitHub. As issues
 | Integrar catálogo à API e ao banco | Gabriel e Pedro | Catálogo consultando seis jogos reais | [captura](evidencias/KODA-integracao-react-postgresql.webp) |
 | Elaborar diagramas UML | Alex e Guilherme, com revisão da equipe | Cinco diagramas publicados e alinhados ao código | [arquivos UML](uml/) e [casos de uso](casos-de-uso.md) |
 | Organizar README e documentação | Alex, Guilherme e equipe | Documentação acessível e vinculada aos artefatos | [README](../README.md) e [requisitos](requisitos.md) |
-| Consolidar artigo acadêmico | Alex e Guilherme | Texto final revisado no modelo UNOESC/ABNT | [roteiro de elaboração](artigo/roteiro-artigo.md) |
+| Consolidar artigo acadêmico | Alex e Guilherme | Texto final revisado no modelo UNOESC/ABNT | [roteiro de elaboração](artigo/ARTIGO-KODA.md) |
 | Preparar apresentações orais | Cada integrante | Apresentações preparadas e realizadas | [roteiro](planejamento.md#roteiro-para-apresentação-oral) |
 | Conferir a entrega integrada | Equipe | Links, arquivos e critérios finais conferidos | [matriz de avaliação](matriz-avaliacao.md) |
 
