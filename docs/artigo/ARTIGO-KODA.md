@@ -278,9 +278,9 @@ As restrições incluem PKs, FKs, `UNIQUE` e `CHECK`. Entre as regras estão e-m
 
 ### 5.3 Evolução do esquema: 47 para 48 colunas
 
-Em 20/10/2026, a equipe realizou a validação detalhada do modelo quando o banco possuía nove tabelas e 47 colunas. Posteriormente, em 09/11/2026, foi adicionada a coluna opcional `usuario.apelido`, do tipo `VARCHAR(32)`, para armazenar o nickname de exibição. Com essa alteração, o esquema passou a possuir nove tabelas e 48 colunas. A contagem atual foi conferida localmente no PostgreSQL.
+A validação detalhada do modelo foi realizada quando o banco possuía nove tabelas e 47 colunas. A inclusão da coluna opcional `usuario.apelido VARCHAR(32)` para o nickname elevou o esquema a nove tabelas e **48 colunas**, com contagem adicional conferida localmente no PostgreSQL.
 
-Os nove testes detalhados de `sql/10_validar_modelo.sql` descritos na documentação foram executados na versão histórica de 47 colunas. Eles não devem ser interpretados como uma nova execução sobre o esquema de 48 colunas. O script de validação foi atualizado para o modelo atual, e a equipe registrou a conferência posterior da contagem de 48 colunas.
+Os nove testes detalhados de `sql/10_validar_modelo.sql` referem-se à estrutura anterior de 47 colunas, não constituindo reexecução no esquema atual. O script de validação contempla as 48 colunas; a nova contagem foi confirmada separadamente no PostgreSQL.
 
 ### 5.4 Dicionário de dados
 
@@ -318,7 +318,7 @@ O script `04_views.sql` cria três visões gerenciais:
 
 O script `08_relatorios.sql` contém consultas SQL com JOINs e utilização das views. Os relatórios documentados são vendas por cliente, faturamento mensal, jogos mais vendidos e jogos existentes na biblioteca por usuário. Essas consultas são executadas diretamente no PostgreSQL, por DBeaver ou `psql`, e não por uma tela do React.
 
-Nos testes locais registrados em 20/10/2026, após um pedido pago e outro cancelado, a view `vw_faturamento_mensal` apresentou outubro de 2026 com um pedido pago e faturamento de R$ 79,90. A mesma view foi consultada com o usuário autenticado `koda_auditor`, que obteve os mesmos dados. Esse resultado corresponde ao cenário de teste documentado, não a uma medição de vendas reais.
+No cenário de testes locais com um pedido pago e outro cancelado, a view `vw_faturamento_mensal` apresentou **um pedido pago** e **R$ 79,90 de faturamento**. O usuário `koda_auditor` consultou a mesma view e obteve os mesmos dados. Trata-se de uma amostra de testes, não de vendas reais.
 
 ### 6.3 Procedures e transações
 
@@ -333,7 +333,7 @@ As procedures são utilizadas para centralizar transições de estado e impedir 
 
 O script `05_triggers.sql` define funções e triggers para registrar operações de pagamento e liberar jogos na biblioteca. A trigger `tg_auditar_pagamento` registra inserções e alterações de status na tabela `auditoria_pagamento`, incluindo operação, estado anterior, estado novo, usuário do banco e data. A trigger `tg_liberar_biblioteca` atua quando o pedido passa para `PAGO`, inserindo os jogos adquiridos na biblioteca sem duplicidade.
 
-A equipe também registrou a correção da função de auditoria para execução com `SECURITY DEFINER`, proprietário confiável e `search_path` restrito, mantendo o usuário da API sem permissão de inserção direta na tabela de auditoria. Em 11/11/2026, a equipe confirmou localmente que o proprietário da função era `postgres`, que `security_definer` estava ativo, que a API não possuía INSERT direto na auditoria e que a trigger registrou o pagamento 15 sob o usuário `koda_api`.
+A função de auditoria utiliza `SECURITY DEFINER`, proprietário confiável e `search_path` restrito, sem permitir INSERT direto pela conta da API. A verificação local documentada confirmou proprietário `postgres`, `security_definer` ativo, trigger habilitada e auditoria do pagamento de teste 15 sob `koda_api`.
 
 ### 6.5 Perfis e privilégios
 
@@ -345,7 +345,7 @@ O script `07_permissoes.sql` cria grupos e usuários para separar operações de
 
 As permissões da API não incluem atualização direta dos estados de pedidos e pagamentos. O usuário `koda_api` também não recebe INSERT direto em `auditoria_pagamento`, pois esse registro é responsabilidade da trigger. Os scripts 13, 14, 15 e 16 complementam permissões de catálogo, auditoria, criação de pedidos e edição de jogos.
 
-Em 20/10/2026, foram realizados testes com logins reais no `psql`: `koda_leitor` conseguiu consultar os jogos e teve a consulta a pedidos negada; `koda_api` consultou pedidos e teve uma tentativa de atualização direta do status negada; `koda_auditor` consultou a auditoria e a view de faturamento, mas teve acesso direto à tabela de pedidos negado. As senhas foram configuradas localmente e não foram armazenadas no repositório.
+Os testes de login real no `psql` documentam que `koda_leitor` conseguiu consultar jogos e teve a leitura de pedidos negada; `koda_api` consultou pedidos e teve atualização direta de status negada; `koda_auditor` acessou auditoria e faturamento sem receber leitura direta de pedidos. As senhas foram configuradas localmente e não foram versionadas.
 
 ### 6.6 Edição administrativa de jogos e script 16 (RF14)
 
@@ -353,13 +353,13 @@ A ampliação de RF14 adicionou a edição de jogos à área administrativa. A A
 
 A migração `sql/16_edicao_jogos.sql` concede ao grupo `koda_operacao` permissão de `UPDATE` somente para os campos `titulo`, `descricao`, `preco` e `imagem_url` de `jogo`, além de `DELETE` em `jogo_categoria`. A permissão de `INSERT` nessa tabela já havia sido concedida pelo script 13, permitindo substituir os vínculos de categoria durante a edição. A operação de desativação continua lógica, sem exclusão física do jogo e sem apagar compras anteriores.
 
-Em 16/11/2026, a equipe executou o script 16 no PostgreSQL local e confirmou as seis verificações de privilégios como verdadeiras. Após uma tentativa inicial de salvamento que retornou HTTP 500, a equipe confirmou que uma edição de preço pelo painel ADMIN foi salva com sucesso depois da correção das permissões. Esse registro comprova o fluxo básico de alteração de preço, mas não significa que todos os cenários de edição tenham sido testados manualmente.
+O script 16 foi aplicado no PostgreSQL local e as seis verificações de privilégios retornaram `true`. Após a correção das permissões, foi informado salvamento bem-sucedido de uma edição de preço no painel ADMIN. Esse resultado comprova o fluxo básico relatado, sem demonstrar todos os campos, cenários negativos ou persistência após recarregamento.
 
 ## 7 TESTES E EVIDÊNCIAS
 
 ### 7.1 Testes automatizados Java
 
-A suíte de testes Java foi executada localmente pelo Maven, a partir do Eclipse. Em 11/11/2026, a execução anterior registrou 20 testes, sem falhas ou erros. Em 16/11/2026, após a inclusão dos testes relacionados à edição de jogos, a execução ampliada registrou:
+A suíte Java foi executada pelo Maven a partir do Eclipse. A execução ampliada, incluindo os quatro testes da edição administrativa de jogos, registrou:
 
 | Classe de teste | Quantidade |
 |---|---:|
@@ -370,29 +370,29 @@ A suíte de testes Java foi executada localmente pelo Maven, a partir do Eclipse
 | `UsuarioServiceApelidoTest` | 7 |
 | **Total** | **24** |
 
-O resultado da execução de 16/11/2026 foi de **24 testes executados, zero falhas, zero erros e zero testes ignorados**, com `BUILD SUCCESS`. Os quatro testes adicionados para edição de jogos passaram junto aos 20 testes anteriores. A documentação informa que a saída foi compartilhada pela equipe, mas não havia arquivo de log ou captura dessa execução anexado ao repositório na data do registro.
+O resultado documentado foi de **24 testes executados, zero falhas, zero erros e zero testes ignorados**, com `BUILD SUCCESS`. Os quatro casos da edição de jogos foram aprovados junto aos demais. A saída foi apresentada a partir do Eclipse; não há arquivo de log ou captura dessa execução anexado ao repositório.
 
 Na mesma data, a geração do JavaDoc pelo Maven também retornou `BUILD SUCCESS`. Os arquivos HTML foram posteriormente copiados para `backend/docs/javadoc/` e publicados no GitHub no commit [`f851e97`](https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21). A documentação publicada inclui o método `editarJogo` do serviço e as operações administrativas correspondentes.
 
 ### 7.2 Testes do banco de dados
 
-Em 20/10/2026, a equipe executou no DBeaver os nove testes de leitura do script `10_validar_modelo.sql`, na versão de 47 colunas. Os testes 1 a 3 e 5 a 8 retornaram zero divergências; o teste 4 apresentou resultado OK para a contagem de restrições; e o teste 9 listou dez expressões CHECK, comparadas ao SQL de criação sem diferenças identificadas.
+Os nove testes somente de leitura do script `10_validar_modelo.sql` foram executados no DBeaver sobre o esquema anterior de 47 colunas. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou OK para as restrições; e o teste 9 listou dez expressões CHECK, sem divergência identificada em relação ao SQL.
 
-Naquela mesma etapa, foram registradas as contagens de nove tabelas, 47 colunas, nove PKs, nove FKs, sete UNIQUE e dez CHECKs. Posteriormente, após a inclusão de `usuario.apelido`, a equipe conferiu localmente nove tabelas e 48 colunas. Os nove resultados detalhados anteriores permanecem históricos e não são atribuídos à versão atualizada.
+A verificação detalhada registrou nove tabelas, 47 colunas, nove PKs, nove FKs, sete UNIQUE e dez CHECKs. A migração `usuario.apelido` elevou a estrutura a 48 colunas, contagem conferida separadamente. Os nove resultados detalhados não são atribuídos ao novo esquema.
 
 Também foram documentados testes de procedures, permissões, relatórios e auditoria. Entre os cenários registrados estão a rejeição de identificadores inexistentes pelas procedures, a restrição de cancelamento a pedidos abertos, a consulta de views por usuário auditor e a negação de operações não autorizadas. Os resultados detalhados e as capturas correspondentes estão no [plano de testes](../plano-testes.md) e nas [evidências de Banco de Dados II](../evidencias/BDII/README.md).
 
 ### 7.3 Backup e restauração
 
-Em 20/10/2026, a equipe realizou um backup lógico do banco `koda` pelo DBeaver, utilizando o formato Custom do `pg_dump`. O arquivo foi restaurado em um banco separado denominado `koda_restauracao`, por meio do `pg_restore`. A documentação registra a conclusão da restauração às 15h55min46s, no horário de Brasília.
+O backup lógico do banco `koda` foi realizado pelo DBeaver em formato Custom do `pg_dump` e restaurado em um banco separado `koda_restauracao` com `pg_restore`. O registro da interface indica a conclusão do procedimento.
 
-Após a restauração, foram consultados os dados e objetos principais: seis jogos, dois pedidos, dois pagamentos, três views, duas triggers e duas stored procedures. As capturas publicadas mostram os dados e objetos encontrados no banco restaurado e as propriedades do arquivo de backup, cujo tamanho registrado foi de 36,0 KB. O log integral do `pg_restore` ainda não havia sido localizado. Os scripts de terminal `backup.sh` e `restore.sh` estão documentados como alternativa, mas a equipe não confirmou sua execução local; portanto, o teste relatado neste artigo é o realizado pela interface do DBeaver.
+No banco restaurado foram consultados seis jogos, dois pedidos, dois pagamentos, três views, duas triggers e duas stored procedures. As capturas apresentam os objetos e as propriedades do backup de 36,0 KB. O log integral do `pg_restore` não foi anexado. Os scripts `backup.sh` e `restore.sh` são alternativas documentadas, mas o teste demonstrado foi realizado pelo DBeaver, sem execução local confirmada dos scripts.
 
 O backup de um único banco não inclui usuários e grupos globais do cluster PostgreSQL. Por esse motivo, as roles e permissões precisam ser tratadas separadamente. O arquivo de backup não foi incluído no repositório.
 
 ### 7.4 Capturas da interface
 
-Em 11/11/2026, foram publicadas oito capturas reais da interface, obtidas durante testes locais em `localhost:8080`. As imagens mostram estados visuais da aplicação e não substituem evidências de execução dos endpoints ou consultas do banco.
+As oito capturas reais da [interface KODA](../evidencias/koda-interface-2026-11-11/README.md) apresentam estados visuais da aplicação no ambiente local; não substituem evidências de respostas HTTP ou consultas SQL.
 
 | Figura | Tela | Conteúdo registrado |
 |---|---|---|
@@ -407,35 +407,35 @@ Em 11/11/2026, foram publicadas oito capturas reais da interface, obtidas durant
 
 ![Catálogo do KODA](../evidencias/koda-interface-2026-11-11/01-catalogo.webp)
 
-**Figura 7 — Catálogo de jogos.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 7 — Catálogo de jogos.** Fonte: acervo de evidências do projeto KODA.
 
 ![Histórico de pedidos do KODA](../evidencias/koda-interface-2026-11-11/02-pedidos-aberto.png)
 
-**Figura 8 — Histórico de pedidos com pedido aberto.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 8 — Histórico de pedidos com pedido aberto.** Fonte: acervo de evidências do projeto KODA.
 
 ![Boleto demonstrativo do KODA](../evidencias/koda-interface-2026-11-11/03-boleto-demo.png)
 
-**Figura 9 — Boleto demonstrativo.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 9 — Boleto demonstrativo.** Fonte: acervo de evidências do projeto KODA.
 
 ![PIX demonstrativo do KODA](../evidencias/koda-interface-2026-11-11/04-pix-demo.png)
 
-**Figura 10 — PIX demonstrativo.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 10 — PIX demonstrativo.** Fonte: acervo de evidências do projeto KODA.
 
 ![Carrinho do KODA](../evidencias/koda-interface-2026-11-11/05-carrinho.png)
 
-**Figura 11 — Carrinho de compras.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 11 — Carrinho de compras.** Fonte: acervo de evidências do projeto KODA.
 
 ![Pagamento simulado aprovado no KODA](../evidencias/koda-interface-2026-11-11/06-pagamento-aprovado.png)
 
-**Figura 12 — Confirmação de pagamento simulado.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 12 — Confirmação de pagamento simulado.** Fonte: acervo de evidências do projeto KODA.
 
 ![Biblioteca digital do KODA](../evidencias/koda-interface-2026-11-11/07-biblioteca.webp)
 
-**Figura 13 — Biblioteca digital.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 13 — Biblioteca digital.** Fonte: acervo de evidências do projeto KODA.
 
 ![Área administrativa do KODA](../evidencias/koda-interface-2026-11-11/08-admin.png)
 
-**Figura 14 — Área administrativa.** Fonte: captura da equipe (11 nov. 2026).
+**Figura 14 — Área administrativa.** Fonte: acervo de evidências do projeto KODA.
 
 As capturas registram telas e estados visuais do frontend. A comprovação de autorização, persistência, auditoria e comportamento do banco depende dos testes e consultas descritos separadamente. A documentação também registra testes locais dos fluxos atuais de compra e biblioteca, sem afirmar que todas as rotas e cenários negativos foram novamente executados em uma única sessão.
 
@@ -443,7 +443,7 @@ As capturas registram telas e estados visuais do frontend. A comprovação de au
 
 O resultado do trabalho foi uma aplicação integrada com interface React, API Java/Spring Boot e banco de dados PostgreSQL. A interface oferece os principais fluxos de navegação, conta, catálogo, carrinho, pedidos, pagamentos demonstrativos e biblioteca. A API concentra as operações de aplicação e o banco mantém os registros, as restrições e as rotinas de integridade.
 
-Na disciplina de Programação II, o backend demonstra organização em camadas e conceitos de orientação a objetos. A hierarquia `Usuario`, `Cliente` e `Administrador` permite demonstrar herança e polimorfismo, enquanto os serviços e repositórios separam regras e persistência. A suíte automatizada atingiu 24 testes aprovados na execução local de 16/11/2026.
+Na disciplina de Programação II, o backend demonstra organização em camadas e orientação a objetos. A hierarquia `Usuario`, `Cliente` e `Administrador` apresenta herança e polimorfismo; serviços e repositórios separam regras e persistência. A execução Maven documentada registrou **24 testes aprovados**.
 
 Na disciplina de Engenharia de Software I, foram documentados os requisitos funcionais e não funcionais, atores, casos de uso e cinco diagramas UML. Os diagramas foram atualizados para refletir a implementação atual, incluindo cancelamento de pedidos e gerenciamento administrativo de jogos. Os diagramas de sequência e atividades mantêm seu escopo específico no cenário de criação de pedido e pagamento simulado, sem misturar operações independentes como edição de perfil.
 
@@ -476,7 +476,7 @@ O desenvolvimento do KODA permitiu integrar conteúdos de Programação II, Enge
 
 Os objetivos propostos foram atendidos no escopo acadêmico documentado: foram definidos requisitos, implementados os principais fluxos da aplicação, elaborados cinco diagramas UML, estruturado um modelo relacional com nove tabelas e 48 colunas, criados scripts SQL para índices, views, procedures, triggers e permissões, além de documentados testes e procedimentos de recuperação. A execução local de 24 testes Java sem falhas ou erros e os testes registrados no PostgreSQL demonstram resultados concretos do desenvolvimento.
 
-A evolução do sistema também mostrou a importância de revisar as permissões e manter a documentação alinhada ao código. A inclusão do nickname e da edição de jogos exigiu alterações coordenadas na API, interface, banco de dados e documentação. A equipe registrou a migração para 48 colunas e preservou a distinção entre essa conferência atual e os nove testes detalhados realizados anteriormente sobre o esquema de 47 colunas.
+O desenvolvimento reforça a necessidade de manter permissões e documentação alinhadas ao código. A inclusão do nickname e da edição administrativa de jogos exigiu alterações coordenadas na API, interface, banco e documentação. A migração de **47 para 48 colunas** possui conferência de contagem específica, distinta das nove verificações detalhadas do esquema anterior.
 
 Como continuidade, recomenda-se ampliar os testes integrados de autorização e edição administrativa, anexar logs das execuções mais recentes, manter o JavaDoc publicado sincronizado com futuras alterações e revisar a segurança antes de qualquer exposição externa. Também é necessário aplicar o modelo oficial da UNOESC e conferir as exigências metodológicas e de apresentação indicadas pelos professores.
 
