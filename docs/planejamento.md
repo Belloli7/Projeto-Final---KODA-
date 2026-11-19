@@ -81,16 +81,5 @@ Esses pontos orientam a conferência dos artefatos e a revisão da documentaçã
 
 A organização das atividades está documentada no [Kanban](kanban.md) e nesta seção de planejamento. Os artefatos publicados podem ser consultados no [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/), [backend](../backend/), [frontend](../frontend%20koda/), [diagramas UML](uml/) e [plano de testes](plano-testes.md). A comunicação de organização é feita por WhatsApp; conversas privadas não são apresentadas como evidências no GitHub. A avaliação formal cabe aos professores.
 
-## Roteiro para apresentação oral
-
-1. Apresentar o problema, o público e a proposta do KODA.
-2. Explicar os requisitos e os atores no diagrama de casos de uso.
-3. Percorrer a compra nos diagramas de sequência e atividades e explicar os estados do pedido.
-4. Apresentar as principais classes implementadas, explicando seus relacionamentos e a aplicação dos conceitos de encapsulamento, herança e polimorfismo.
-5. Apresentar a metodologia de planejamento e o versionamento das atividades em Git e GitHub.
-6. Demonstrar somente funcionalidades executadas e explicar as limitações e próximos passos.
-
-O enunciado atribui nota individual à apresentação. O formato, a duração e os critérios específicos devem ser confirmados com a professora.
-
 ## Convenção de commits
 `docs: ...`, `feat: ...`, `fix: ...`, `test: ...`, `chore: ...`.
