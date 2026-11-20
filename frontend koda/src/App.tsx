@@ -627,7 +627,7 @@ function App() {
                 <label htmlFor="apelido">Apelido (nickname) opcional</label>
                 <input id="apelido" type="text" maxLength={32}
                   value={apelidoEditado} onChange={e => setApelidoEditado(e.target.value)}
-                  placeholder="Ex.: PedrinhoMatadordePorco" autoComplete="nickname" />
+                  placeholder="Ex.: JoaoDev" autoComplete="nickname" />
                 <p className="texto-secundario">Use de 3 a 32 letras, números, _, - ou ponto. Deixe vazio para mostrar seu nome de cadastro.</p>
                 {erroPerfil && <p role="alert" className="mensagem-erro">{erroPerfil}</p>}
                 <button type="submit" className="btn-primary" disabled={salvandoPerfil}>
