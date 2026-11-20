@@ -10,7 +10,7 @@ São Miguel do Oeste — SC, 2026
 
 ## RESUMO
 
-Este artigo apresenta o desenvolvimento do KODA, uma plataforma acadêmica destinada à distribuição simulada de jogos digitais, construída como trabalho integrado das disciplinas de Programação II, Engenharia de Software I e Banco de Dados II, do curso de Ciência da Computação da Universidade do Oeste de Santa Catarina (UNOESC), Campus São Miguel do Oeste. O sistema foi desenvolvido com interface React e TypeScript, API em Java com Spring Boot e banco de dados PostgreSQL. A aplicação reúne catálogo de jogos, pesquisa, filtros, cadastro e autenticação de usuários, carrinho, criação e acompanhamento de pedidos, pagamento fictício e biblioteca digital. Também disponibiliza funções administrativas para cadastro, edição e desativação lógica de jogos. Na camada de banco de dados foram implementados modelo relacional, restrições de integridade, índices, visões, procedimentos armazenados, gatilhos, auditoria e perfis de acesso. A documentação contempla cinco diagramas UML e procedimentos de backup e restauração. Os resultados registrados incluem a execução local de 24 testes automatizados Java, sem falhas ou erros, a conferência local de um esquema com nove tabelas e 48 colunas, testes de permissões e auditoria, consultas gerenciais e restauração de backup em banco separado. Os registros históricos de validação do modelo com 47 colunas são apresentados separadamente da conferência posterior das 48 colunas. O pagamento é exclusivamente demonstrativo, sem cobrança financeira ou integração bancária. Conclui-se que o projeto integrou conceitos de programação orientada a objetos, engenharia de software e banco de dados em uma aplicação funcional em ambiente acadêmico, embora ainda existam limitações de segurança, cobertura de testes integrados e adequação para produção.
+Este artigo apresenta o desenvolvimento do KODA, uma plataforma acadêmica destinada à distribuição simulada de jogos digitais, construída como trabalho integrado das disciplinas de Programação II, Engenharia de Software I e Banco de Dados II, do curso de Ciência da Computação da Universidade do Oeste de Santa Catarina (UNOESC), Campus São Miguel do Oeste. O sistema foi desenvolvido com interface React e TypeScript, API em Java com Spring Boot e banco de dados PostgreSQL. A aplicação reúne catálogo de jogos, pesquisa, filtros, cadastro e autenticação de usuários, carrinho, criação e acompanhamento de pedidos, pagamento fictício e biblioteca digital. Também disponibiliza funções administrativas para cadastro, edição e desativação lógica de jogos. Na camada de banco de dados foram implementados modelo relacional, restrições de integridade, índices, visões, procedimentos armazenados, gatilhos, auditoria e perfis de acesso. A documentação contempla cinco diagramas UML e procedimentos de backup e restauração. Os resultados registrados incluem a execução local de 24 testes automatizados Java, sem falhas ou erros, a conferência local de um esquema com nove tabelas e 48 colunas, testes de permissões e auditoria, consultas gerenciais e restauração de backup em banco separado. Os nove testes de validação estrutural foram reexecutados em 20/11/2026 no esquema atual de nove tabelas e 48 colunas, sem divergências nos resultados conferidos. O pagamento é exclusivamente demonstrativo, sem cobrança financeira ou integração bancária. Conclui-se que o projeto integrou conceitos de programação orientada a objetos, engenharia de software e banco de dados em uma aplicação funcional em ambiente acadêmico, embora ainda existam limitações de segurança, cobertura de testes integrados e adequação para produção.
 
 **Palavras-chave:** desenvolvimento de software; Java; React; PostgreSQL; jogos digitais.
 
@@ -282,9 +282,7 @@ As restrições incluem PKs, FKs, `UNIQUE` e `CHECK`. Entre as regras estão e-m
 
 ### 5.3 Evolução do esquema: 47 para 48 colunas
 
-A validação detalhada do modelo foi realizada quando o banco possuía nove tabelas e 47 colunas. A inclusão da coluna opcional `usuario.apelido VARCHAR(32)` para o nickname elevou o esquema a nove tabelas e **48 colunas**, com contagem adicional conferida localmente no PostgreSQL.
-
-Os nove testes detalhados de `sql/10_validar_modelo.sql` referem-se à estrutura anterior de 47 colunas, não constituindo reexecução no esquema atual. O script de validação contempla as 48 colunas; a nova contagem foi confirmada separadamente no PostgreSQL.
+A evolução do esquema ocorreu com a inclusão da coluna opcional `usuario.apelido VARCHAR(32)` para o nickname, elevando o banco a nove tabelas e **48 colunas**. Em **20/11/2026**, os nove testes de `sql/10_validar_modelo.sql` foram reexecutados no DBeaver sobre essa estrutura atual. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou `OK` para 9 PK, 9 FK, 7 UNIQUE e 10 CHECK; e o teste 9 listou as dez expressões CHECK esperadas, conferidas com `sql/01_tabelas.sql`.
 
 ### 5.4 Dicionário de dados
 
@@ -384,9 +382,9 @@ Na mesma data, a geração do JavaDoc pelo Maven também retornou `BUILD SUCCESS
 
 ### 7.2 Testes do banco de dados
 
-Os nove testes somente de leitura do script `10_validar_modelo.sql` foram executados no DBeaver sobre o esquema anterior de 47 colunas. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou OK para as restrições; e o teste 9 listou dez expressões CHECK, sem divergência identificada em relação ao SQL.
+Os nove testes somente de leitura do script `10_validar_modelo.sql` foram reexecutados no DBeaver em **20/11/2026** sobre o esquema atual de 48 colunas. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou `OK` para as restrições; e o teste 9 listou dez expressões CHECK, conferidas com o SQL de criação.
 
-A verificação detalhada registrou nove tabelas, 47 colunas, nove PKs, nove FKs, sete UNIQUE e dez CHECKs. A migração `usuario.apelido` elevou a estrutura a 48 colunas, contagem conferida separadamente. Os nove resultados detalhados não são atribuídos ao novo esquema.
+A verificação confirmou nove tabelas, 48 colunas, nove PKs, nove FKs, sete UNIQUE e dez CHECKs. Os resultados registrados correspondem à estrutura atual, incluindo a coluna opcional `usuario.apelido`.
 
 Também foram documentados testes de procedures, permissões, relatórios e auditoria. Entre os cenários registrados estão a rejeição de identificadores inexistentes pelas procedures, a restrição de cancelamento a pedidos abertos, a consulta de views por usuário auditor e a negação de operações não autorizadas. Os resultados detalhados e as capturas correspondentes estão no [plano de testes](../plano-testes.md) e nas [evidências de Banco de Dados II](../evidencias/BDII/README.md).
 
@@ -455,7 +453,7 @@ Na disciplina de Programação II, o backend demonstra organização em camadas 
 
 Na disciplina de Engenharia de Software I, foram documentados os requisitos funcionais e não funcionais, atores, casos de uso e cinco diagramas UML. Os diagramas foram atualizados para refletir a implementação atual, incluindo cancelamento de pedidos e gerenciamento administrativo de jogos. Os diagramas de sequência e atividades mantêm seu escopo específico no cenário de criação de pedido e pagamento simulado, sem misturar operações independentes como edição de perfil.
 
-Na disciplina de Banco de Dados II, foram implementadas nove tabelas, índices, restrições, três views, duas procedures, duas triggers e perfis de acesso. Os testes registrados contemplam consultas gerenciais, validação estrutural, privilégios, auditoria e restauração. A evolução de 47 para 48 colunas foi documentada sem atribuir à versão atual os testes detalhados executados sobre o esquema anterior.
+Na disciplina de Banco de Dados II, foram implementadas nove tabelas e 48 colunas, índices, restrições, três views, duas procedures, duas triggers e perfis de acesso. Os testes registrados contemplam consultas gerenciais, validação estrutural, privilégios, auditoria e restauração. Os nove testes de validação estrutural foram reexecutados no esquema atual de 48 colunas, sem divergências nos resultados conferidos.
 
 Os resultados demonstram a integração dos conteúdos acadêmicos em um sistema funcional no ambiente local da equipe. Entretanto, devem ser interpretados dentro dos limites dos registros disponíveis. As capturas da interface comprovam o que foi exibido, enquanto os testes de banco e API possuem seus próprios registros. Nem todas as verificações foram repetidas após cada atualização, e alguns cenários integrados negativos permanecem sem evidência individualizada.
 
@@ -473,7 +471,7 @@ Como limitações, destacam-se:
 - a política de privilégios é acadêmica e ainda requer reforços de segurança, isolamento de schema e revisão de menor privilégio;
 - nem todos os cenários negativos de integração possuem evidências individuais atualizadas;
 - o log integral da restauração não foi localizado;
-- a validação detalhada de nove testes do modelo corresponde à versão de 47 colunas, enquanto a contagem de 48 colunas foi conferida posteriormente;
+
 - a edição manual confirmada no painel administrativo corresponde à alteração de preço, não à execução manual de todas as combinações de campos e cenários de erro.
 
 Essas limitações não anulam os resultados registrados, mas delimitam o que pode ser afirmado sobre a implementação e os testes realizados.
@@ -484,7 +482,7 @@ O desenvolvimento do KODA permitiu integrar conteúdos de Programação II, Enge
 
 Os objetivos propostos foram atendidos no escopo acadêmico documentado: foram definidos requisitos, implementados os principais fluxos da aplicação, elaborados cinco diagramas UML, estruturado um modelo relacional com nove tabelas e 48 colunas, criados scripts SQL para índices, views, procedures, triggers e permissões, além de documentados testes e procedimentos de recuperação. A execução local de 24 testes Java sem falhas ou erros e os testes registrados no PostgreSQL demonstram resultados concretos do desenvolvimento.
 
-O desenvolvimento reforça a necessidade de manter permissões e documentação alinhadas ao código. A inclusão do nickname e da edição administrativa de jogos exigiu alterações coordenadas na API, interface, banco e documentação. A migração de **47 para 48 colunas** possui conferência de contagem específica, distinta das nove verificações detalhadas do esquema anterior.
+O desenvolvimento reforça a necessidade de manter permissões e documentação alinhadas ao código. A inclusão do nickname e da edição administrativa de jogos exigiu alterações coordenadas na API, interface, banco e documentação. A evolução de **47 para 48 colunas** foi seguida pela reexecução das nove verificações estruturais no esquema atual, com resultados sem divergências em 20/11/2026.
 
 Como continuidade, recomenda-se ampliar os testes integrados de autorização e edição administrativa, anexar logs das execuções mais recentes, manter o JavaDoc publicado sincronizado com futuras alterações e revisar a segurança antes de qualquer exposição externa. Também é necessário aplicar o modelo oficial da UNOESC e conferir as exigências metodológicas e de apresentação indicadas pelos professores.
 
