@@ -14,10 +14,11 @@ O quadro Kanban utiliza as colunas **A fazer → Em andamento → Concluído** e
 
 | A fazer | Em andamento | Concluído |
 |---|---|---|
-| **Reexecutar a validação detalhada do modelo atual (48 colunas)** — frente de banco de dados · [plano de testes](plano-testes.md) | **Artigo acadêmico UNOESC/ABNT** — Alex e Guilherme · [relatório principal](../README.md) · [versão complementar](artigo/ARTIGO-KODA.md) | **Backend Java** — Gabriel e Pedro · [código](../backend/src/main/java/br/edu/unoesc/koda/) |
+| — | **Artigo acadêmico UNOESC/ABNT** — Alex e Guilherme · [relatório principal](../README.md) · [versão complementar](artigo/ARTIGO-KODA.md) | **Backend Java** — Gabriel e Pedro · [código](../backend/src/main/java/br/edu/unoesc/koda/) |
 | **Publicar o log integral do `pg_restore`** — frente de banco de dados · [backup e restauração](backup-restore.md) | **Preparação da apresentação oral** — todos · [planejamento](planejamento.md) | **Banco de dados PostgreSQL** — Pedro · [scripts](../sql/) e [testes](evidencias/BDII/README.md) |
 | **Complementar evidências HTTP e SQL da edição ADMIN** — frentes de backend e banco · [execução](execucao-dbeaver.md) | **Revisão da entrega integrada** — todos · [README](../README.md) | **Interface React** — Gabriel · [código](../frontend%20koda/) |
 | **Verificar responsividade e acessibilidade** — frente de interface · [plano de testes](plano-testes.md) | — | **Integração e demonstração do catálogo** — Gabriel e Pedro · [evidência](evidencias/KODA-integracao-react-postgresql.webp) |
+| — | — | **Validação estrutural PostgreSQL (9 testes / 48 colunas)** — Pedro · [script e resultados](../sql/10_validar_modelo.sql) · [plano de testes](plano-testes.md) |
 | — | — | — |
 | — | — | **Diagramas UML e casos de uso** — Alex e Guilherme, com revisão da equipe · [diagramas](uml/) |
 | — | — | **Requisitos e documentação do sistema** — equipe · [requisitos](requisitos.md) |
