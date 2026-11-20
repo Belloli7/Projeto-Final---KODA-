@@ -378,7 +378,7 @@ A suíte Java foi executada pelo Maven a partir do Eclipse. A execução ampliad
 | `UsuarioServiceApelidoTest` | 7 |
 | **Total** | **24** |
 
-O resultado documentado foi de **24 testes executados, zero falhas, zero erros e zero testes ignorados**, com `BUILD SUCCESS`. Os quatro casos da edição de jogos foram aprovados junto aos demais. A saída foi apresentada a partir do Eclipse; não há arquivo de log ou captura dessa execução anexado ao repositório.
+O resultado documentado foi de **24 testes executados, zero falhas, zero erros e zero testes ignorados**, com `BUILD SUCCESS`. Os quatro casos da edição de jogos foram aprovados junto aos demais. Essa execução antecede a substituição textual do nickname de exemplo em `UsuarioServiceApelidoTest`; a suíte ainda precisa ser reexecutada para confirmar o estado após essa atualização. A saída foi apresentada a partir do Eclipse; não há arquivo de log ou captura dessa execução anexado ao repositório.
 
 Na mesma data, a geração do JavaDoc pelo Maven também retornou `BUILD SUCCESS`. Os arquivos HTML foram posteriormente copiados para `backend/docs/javadoc/` e publicados no GitHub no commit [`f851e97`](https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21). A documentação publicada inclui o método `editarJogo` do serviço e as operações administrativas correspondentes.
 
