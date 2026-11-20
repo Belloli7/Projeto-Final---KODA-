@@ -4,7 +4,7 @@ Este plano reúne testes Java, API, React e PostgreSQL. Os resultados são regis
 
 ## Testes Maven e JavaDoc
 
-A suíte Maven documentada terminou com **24 testes, 0 falhas, 0 erros, 0 ignorados e BUILD SUCCESS**: `UsuarioPooTest` (3), `UsuarioTest` (2), `JogoServiceAdminTest` (9), `PedidoServiceCancelamentoTest` (3) e `UsuarioServiceApelidoTest` (7). A saída foi apresentada pelo Eclipse, mas o log/captura dessa execução não está anexado ao repositório. O JavaDoc foi gerado em `backend/target/reports/apidocs/` e [publicado](../backend/docs/javadoc/index.html), incluindo `editarJogo`, no [commit `f851e97`](https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21).
+A suíte Maven documentada terminou com **24 testes, 0 falhas, 0 erros, 0 ignorados e BUILD SUCCESS**: `UsuarioPooTest` (3), `UsuarioTest` (2), `JogoServiceAdminTest` (9), `PedidoServiceCancelamentoTest` (3) e `UsuarioServiceApelidoTest` (7). Essa execução é anterior à substituição textual do nickname de exemplo em `UsuarioServiceApelidoTest`; após essa atualização, a suíte ainda precisa ser reexecutada. A saída foi apresentada pelo Eclipse, mas o log/captura dessa execução não está anexado ao repositório. O JavaDoc foi gerado em `backend/target/reports/apidocs/` e [publicado](../backend/docs/javadoc/index.html), incluindo `editarJogo`, no [commit `f851e97`](https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21).
 
 ## Testes integrados e limites das evidências
 
@@ -28,7 +28,7 @@ Para cada caso anotar: identificação, responsável, pré-condições, dados fi
 | T07 | Constraints/índices | FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Nove testes detalhados no esquema anterior de 47 colunas; no esquema atual de 48 colunas foi confirmada apenas a contagem, aguardando reexecução integral |
 | T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | ✅ 3 grupos/3 logins e verificações de catálogo; autenticação real dos três via psql, `SELECT current_user, current_database()` confirmado; leituras permitidas e ações negadas testadas com cada perfil (detalhes abaixo) |
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ✅ Validação acadêmica do cenário: backup Custom restaurado em `koda_restauracao`; 6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 procedures confirmados por consultas; revisar log completo antes de declarar ausência de avisos |
-| T10 | Testes Java e JavaDoc | Maven e JavaDoc | PII-02/03/04 | ✅ 24 testes, 0 falhas, 0 erros, BUILD SUCCESS; JavaDoc publicado em `backend/docs/javadoc/` |
+| T10 | Testes Java e JavaDoc | Maven e JavaDoc | PII-02/03/04 | 🟡 24 testes aprovados na execução anterior à atualização textual de `UsuarioServiceApelidoTest`; reexecutar `mvn test`; JavaDoc publicado |
 | T11 | Responsividade/acessibilidade | Interfaces usam teclado, funcionam em desktop/mobile | RNF07 | ⏳ |
 | T12 | Coerência documental | RF, UML, banco, artigo e README | ESI-01–07, BDII-08 | 🟡 README contém o relatório principal; sincronizar `ARTIGO-KODA.md` e confirmar com o docente o modelo UNOESC/ABNT e a aceitação do README como relatório |
 
