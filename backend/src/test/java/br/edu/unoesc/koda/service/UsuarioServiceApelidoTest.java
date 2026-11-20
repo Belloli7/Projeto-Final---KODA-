@@ -27,33 +27,33 @@ class UsuarioServiceApelidoTest {
     void usuarioAlteraApelidoSemModificarNomeDeCadastro() {
         var service = new UsuarioService(repository);
         var perfil = new UsuarioRepository.DadosPerfil(
-                1L, "Joao", "joao@exemplo.test", "CLIENTE", "PedrinhoMatadordePorco");
-        when(repository.atualizarApelido(1L, "PedrinhoMatadordePorco")).thenReturn(true);
+                1L, "Joao", "joao@exemplo.test", "CLIENTE", "JoaoDev");
+        when(repository.atualizarApelido(1L, "JoaoDev")).thenReturn(true);
         when(repository.buscarPerfilPorId(1L)).thenReturn(Optional.of(perfil));
 
-        var resultado = service.alterarApelido(1L, "  PedrinhoMatadordePorco  ");
+        var resultado = service.alterarApelido(1L, "  JoaoDev  ");
 
         assertEquals("Joao", resultado.nome());
-        assertEquals("PedrinhoMatadordePorco", resultado.apelido());
-        verify(repository).atualizarApelido(1L, "PedrinhoMatadordePorco");
+        assertEquals("JoaoDev", resultado.apelido());
+        verify(repository).atualizarApelido(1L, "JoaoDev");
     }
 
     @Test
     void qualquerClientePodeAtualizarNomeEApelidoDaPropriaConta() {
         var service = new UsuarioService(repository);
         var perfil = new UsuarioRepository.DadosPerfil(
-                7L, "Joao Pedro", "joao@exemplo.test", "CLIENTE", "PedrinhoMatadordePorco");
-        when(repository.atualizarNomeEApelido(7L, "Joao Pedro", "PedrinhoMatadordePorco"))
+                7L, "Joao Pedro", "joao@exemplo.test", "CLIENTE", "JoaoDev");
+        when(repository.atualizarNomeEApelido(7L, "Joao Pedro", "JoaoDev"))
                 .thenReturn(true);
         when(repository.buscarPerfilPorId(7L)).thenReturn(Optional.of(perfil));
 
-        var resultado = service.atualizarPerfil(7L, "  Joao Pedro  ", " PedrinhoMatadordePorco ");
+        var resultado = service.atualizarPerfil(7L, "  Joao Pedro  ", " JoaoDev ");
 
         assertEquals("Joao Pedro", resultado.nome());
-        assertEquals("PedrinhoMatadordePorco", resultado.apelido());
+        assertEquals("JoaoDev", resultado.apelido());
         assertEquals("joao@exemplo.test", resultado.email());
         assertEquals("CLIENTE", resultado.perfil());
-        verify(repository).atualizarNomeEApelido(7L, "Joao Pedro", "PedrinhoMatadordePorco");
+        verify(repository).atualizarNomeEApelido(7L, "Joao Pedro", "JoaoDev");
     }
 
     @Test
