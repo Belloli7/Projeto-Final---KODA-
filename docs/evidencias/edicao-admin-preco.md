@@ -34,7 +34,16 @@ Pelo painel ADMIN, foi enviada a seguinte operação:
 
 A resposta da API retornou o jogo de ID 4, título Noite no Farol, preço 40.90 e categoria Terror.
 
-As capturas de Headers, Payload e Response foram apresentadas durante a validação em 20/11/2026. Elas ainda não estão anexadas como arquivos versionados neste repositório.
+**Capturas anexadas ao repositório:** seis imagens da execução de 20/11/2026 estão versionadas em [edicao-admin-preco/](edicao-admin-preco/).
+
+| Arquivo | Conteúdo comprovado |
+|---|---|
+| [01-network-http-200.png](edicao-admin-preco/01-network-http-200.png) | Listagem da requisição no Network, com status HTTP 200 |
+| [02-network-headers.png](edicao-admin-preco/02-network-headers.png) | Método PUT, endpoint `/api/admin/jogos/4` e resposta 200 OK |
+| [03-network-payload.png](edicao-admin-preco/03-network-payload.png) | Payload enviado, incluindo `categoriaId = 5` e preço `40.9` |
+| [04-network-response.png](edicao-admin-preco/04-network-response.png) | Resposta da API com jogo ID 4 e preço `40.90` |
+| [05-sql-pos-edicao.png](edicao-admin-preco/05-sql-pos-edicao.png) | Consulta após a edição: preço atual R$ 40,90 e históricos R$ 39,90 |
+| [06-sql-pos-restauracao.png](edicao-admin-preco/06-sql-pos-restauracao.png) | Consulta após a restauração: preço atual e históricos em R$ 39,90 |
 
 ## Evidência SQL após a edição
 
@@ -62,7 +71,7 @@ A consulta SQL final, executada às **18:53:14 (-03:00)**, retornou:
 
 Portanto, o dado de catálogo foi devolvido ao valor original e os registros históricos permaneceram preservados.
 
-A captura da consulta final foi apresentada durante a validação. A chamada HTTP específica da restauração não teve captura própria preservada.
+A consulta final está publicada em [06-sql-pos-restauracao.png](edicao-admin-preco/06-sql-pos-restauracao.png). A chamada HTTP específica da restauração não teve captura própria preservada.
 
 ## Consulta utilizada para conferir a persistência
 
@@ -83,4 +92,4 @@ ORDER BY ip.id;
 
 Este registro comprova um cenário positivo de edição de preço, resposta HTTP 200, persistência do preço atual no banco e preservação dos três preços históricos. Não comprova todos os campos editáveis, cenários negativos, permissões de todos os perfis ou a cobertura completa do endpoint.
 
-Para anexar as capturas ao repositório, devem ser adicionadas imagens de Headers, Payload, Response, resultado SQL após a alteração e resultado SQL após a restauração.
+As seis capturas versionadas estão relacionadas na seção **Capturas anexadas ao repositório**. Não há captura separada da requisição HTTP usada para restaurar o preço; a restauração foi confirmada pela consulta SQL final.
