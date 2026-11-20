@@ -431,7 +431,7 @@ A suíte Maven documentada registra **24 testes executados, zero falhas, zero er
 | <code>UsuarioServiceApelidoTest</code> | 7 |
 | **Total** | **24** |
 
-A execução foi registrada no plano de testes. O log integral dessa execução não está anexado ao repositório. O JavaDoc está publicado em [backend/docs/javadoc](backend/docs/javadoc/index.html), com a documentação das classes e operações do backend.
+A execução foi registrada no plano de testes. Ela antecede a substituição textual do nickname de exemplo em `UsuarioServiceApelidoTest`; a suíte ainda precisa ser reexecutada para confirmar o estado após essa atualização. O log integral dessa execução não está anexado ao repositório. O JavaDoc está publicado em [backend/docs/javadoc](backend/docs/javadoc/index.html), com a documentação das classes e operações do backend.
 
 ### 9.2 Testes de banco de dados e integração
 
