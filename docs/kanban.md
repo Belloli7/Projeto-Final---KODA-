@@ -14,16 +14,16 @@ O quadro Kanban utiliza as colunas **A fazer → Em andamento → Concluído** e
 
 | A fazer | Em andamento | Concluído |
 |---|---|---|
-| **Artigo acadêmico UNOESC/ABNT** — Alex e Guilherme · [roteiro](artigo/ARTIGO-KODA.md) | — | **Backend Java** — Gabriel e Pedro · [código](../backend/src/main/java/br/edu/unoesc/koda/) |
-| **Preparação da apresentação oral** — todos · [planejamento](planejamento.md#roteiro-para-apresentação-oral) | — | **Banco de dados PostgreSQL** — Pedro · [scripts](../sql/) e [testes](evidencias/BDII/README.md) |
-| — | **Revisão da entrega integrada** — todos · [README](../README.md) | **Interface React** — Gabriel · [código](../frontend%20koda/) |
-| — | — | **Integração e demonstração do catálogo** — Gabriel e Pedro · [evidência](evidencias/KODA-integracao-react-postgresql.webp) |
+| **Reexecutar a validação detalhada do modelo atual (48 colunas)** — frente de banco de dados · [plano de testes](plano-testes.md) | **Artigo acadêmico UNOESC/ABNT** — Alex e Guilherme · [relatório principal](../README.md) · [versão complementar](artigo/ARTIGO-KODA.md) | **Backend Java** — Gabriel e Pedro · [código](../backend/src/main/java/br/edu/unoesc/koda/) |
+| **Publicar o log integral do `pg_restore`** — frente de banco de dados · [backup e restauração](backup-restore.md) | **Preparação da apresentação oral** — todos · [planejamento](planejamento.md) | **Banco de dados PostgreSQL** — Pedro · [scripts](../sql/) e [testes](evidencias/BDII/README.md) |
+| **Complementar evidências HTTP e SQL da edição ADMIN** — frentes de backend e banco · [execução](execucao-dbeaver.md) | **Revisão da entrega integrada** — todos · [README](../README.md) | **Interface React** — Gabriel · [código](../frontend%20koda/) |
+| **Verificar responsividade e acessibilidade** — frente de interface · [plano de testes](plano-testes.md) | — | **Integração e demonstração do catálogo** — Gabriel e Pedro · [evidência](evidencias/KODA-integracao-react-postgresql.webp) |
 | — | — | **Diagramas UML e casos de uso** — Alex e Guilherme, com revisão da equipe · [diagramas](uml/) |
 | — | — | **Requisitos e documentação do sistema** — equipe · [requisitos](requisitos.md) |
 | — | — | **README técnico** — Alex e Guilherme, com contribuições da equipe · [README](../README.md) |
 | — | — | **Quadro Kanban atual e registro da organização** — equipe · [planejamento](planejamento.md) |
 
-A coluna **Em andamento** apresenta as tarefas em revisão conforme o quadro documentado. As demais atividades devem ter seu estado atualizado de acordo com o andamento efetivo, sem registrar movimentações não comprovadas.
+A coluna **A fazer** reúne as validações e evidências que ainda precisam ser executadas ou publicadas. **Em andamento** reúne a sincronização do artigo, a preparação oral e a revisão integrada. As tarefas só devem passar para **Concluído** após conferência da respectiva entrega.
 
 ## Cartões registrados no GitHub Issues
 
@@ -36,8 +36,8 @@ As tarefas abaixo também foram registradas como **Issues** no GitHub. As issues
 | [#4](https://github.com/Belloli7/Projeto-Final---KODA-/issues/4) | Integração do catálogo React | Concluído |
 | [#5](https://github.com/Belloli7/Projeto-Final---KODA-/issues/5) | Diagramas UML e casos de uso | Concluído |
 | [#6](https://github.com/Belloli7/Projeto-Final---KODA-/issues/6) | Requisitos e README | Concluído |
-| [#7](https://github.com/Belloli7/Projeto-Final---KODA-/issues/7) | Artigo acadêmico | A fazer |
-| [#8](https://github.com/Belloli7/Projeto-Final---KODA-/issues/8) | Apresentações orais | A fazer |
+| [#7](https://github.com/Belloli7/Projeto-Final---KODA-/issues/7) | Artigo acadêmico | Em andamento |
+| [#8](https://github.com/Belloli7/Projeto-Final---KODA-/issues/8) | Apresentações orais | Em andamento |
 | [#9](https://github.com/Belloli7/Projeto-Final---KODA-/issues/9) | Revisão final da entrega | Em andamento |
 
 **Acesso rápido:** [Issues abertas](https://github.com/Belloli7/Projeto-Final---KODA-/issues?q=is%3Aissue%20is%3Aopen) · [Issues concluídas](https://github.com/Belloli7/Projeto-Final---KODA-/issues?q=is%3Aissue%20is%3Aclosed).
@@ -52,8 +52,8 @@ As tarefas abaixo também foram registradas como **Issues** no GitHub. As issues
 | Integrar catálogo à API e ao banco | Gabriel e Pedro | Catálogo consultando seis jogos reais | [captura](evidencias/KODA-integracao-react-postgresql.webp) |
 | Elaborar diagramas UML | Alex e Guilherme, com revisão da equipe | Cinco diagramas publicados e alinhados ao código | [arquivos UML](uml/) e [casos de uso](casos-de-uso.md) |
 | Organizar README e documentação | Alex, Guilherme e equipe | Documentação acessível e vinculada aos artefatos | [README](../README.md) e [requisitos](requisitos.md) |
-| Consolidar artigo acadêmico | Alex e Guilherme | Texto final revisado no modelo UNOESC/ABNT | [roteiro de elaboração](artigo/ARTIGO-KODA.md) |
-| Preparar apresentações orais | Cada integrante | Apresentações preparadas e realizadas | [roteiro](planejamento.md#roteiro-para-apresentação-oral) |
+| Sincronizar artigo acadêmico e README | Alex e Guilherme | README como relatório principal; versão complementar sincronizada e conferida no modelo UNOESC/ABNT | [README](../README.md) e [artigo complementar](artigo/ARTIGO-KODA.md) |
+| Preparar apresentações orais | Cada integrante | Cada integrante prepara e ensaia a explicação de sua contribuição e dos artefatos do projeto | [planejamento](planejamento.md) |
 | Conferir a entrega integrada | Equipe | Links, arquivos e critérios finais conferidos | [README](../README.md) e [plano de testes](plano-testes.md) |
 
 ## Como acompanhar as próximas etapas
