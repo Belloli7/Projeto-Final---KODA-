@@ -435,7 +435,7 @@ Após a substituição textual do nickname de exemplo em `UsuarioServiceApelidoT
 
 ### 9.2 Testes de banco de dados e integração
 
-A documentação registra verificações de estrutura, consultas SQL, permissões, procedures, triggers, auditoria e operações administrativas. O plano de testes distingue os resultados das verificações estruturais do esquema anterior de 47 colunas da estrutura atual, que contém 48 colunas. Os resultados detalhados da validação anterior não são apresentados como se tivessem sido repetidos na estrutura atual.
+A documentação registra verificações de estrutura, consultas SQL, permissões, procedures, triggers, auditoria e operações administrativas. Em 20/11/2026, os nove testes de `sql/10_validar_modelo.sql` foram reexecutados no esquema atual de 48 colunas: os testes 1–3 e 5–8 não apontaram divergências, o teste 4 confirmou 9 PK, 9 FK, 7 UNIQUE e 10 CHECK, e o teste 9 listou as dez expressões CHECK esperadas.
 
 As evidências de Banco de Dados II incluem capturas das nove tabelas, modelo relacional, consulta JOIN, VIEW de faturamento, auditoria, procedures, permissões, restauração e objetos restaurados.
 
@@ -465,7 +465,7 @@ Os resultados devem ser interpretados conforme os registros disponíveis. Captur
 - A política de privilégios é acadêmica e requer revisão adicional antes de qualquer exposição externa.
 - Nem todos os cenários negativos de integração possuem evidências individualizadas.
 - O log integral da restauração do PostgreSQL não está anexado ao repositório.
-- A validação detalhada de nove consultas do modelo corresponde ao esquema anterior de 47 colunas; a estrutura atual possui 48 colunas, com a inclusão de <code>usuario.apelido</code>.
+- A validação detalhada das nove consultas do modelo foi reexecutada em 20/11/2026 sobre a estrutura atual de 48 colunas, incluindo <code>usuario.apelido</code>, sem divergências nos resultados conferidos.
 
 ## 12. Conclusão
 
