@@ -359,7 +359,7 @@ A ampliação de RF14 adicionou a edição de jogos à área administrativa. A A
 
 A migração `sql/16_edicao_jogos.sql` concede ao grupo `koda_operacao` permissão de `UPDATE` somente para os campos `titulo`, `descricao`, `preco` e `imagem_url` de `jogo`, além de `DELETE` em `jogo_categoria`. A permissão de `INSERT` nessa tabela já havia sido concedida pelo script 13, permitindo substituir os vínculos de categoria durante a edição. A operação de desativação continua lógica, sem exclusão física do jogo e sem apagar compras anteriores.
 
-O script 16 foi aplicado no PostgreSQL local e as seis verificações de privilégios retornaram `true`. Após a correção das permissões, foi informado salvamento bem-sucedido de uma edição de preço no painel ADMIN. Esse resultado comprova o fluxo básico relatado, sem demonstrar todos os campos, cenários negativos ou persistência após recarregamento.
+O script 16 foi aplicado no PostgreSQL local e as seis verificações de privilégios retornaram `true`. Em 20/11/2026, a edição do preço de Noite no Farol (ID 4), pelo endpoint `PUT /api/admin/jogos/4`, retornou HTTP 200. O payload enviou R$ 40,90 e a resposta da API retornou o mesmo preço. A consulta SQL confirmou `jogo.preco = 40.90`, enquanto os itens históricos 8, 26 e 62 permaneceram em R$ 39,90. Após o teste, o preço do catálogo foi restaurado a R$ 39,90 e a consulta final confirmou a preservação dos valores históricos. O [registro detalhado da evidência](../evidencias/edicao-admin-preco.md) apresenta os resultados. O cenário comprova uma edição positiva de preço, mas não todas as combinações de campos nem os cenários negativos; as capturas ainda não estão anexadas ao repositório.
 
 ## 7 TESTES E EVIDÊNCIAS
 
@@ -459,7 +459,7 @@ Os resultados demonstram a integração dos conteúdos acadêmicos em um sistema
 
 ## 9 DIFICULDADES E LIMITAÇÕES
 
-Durante a integração, foram identificadas questões de permissões do usuário da API, principalmente na criação de pedidos e no registro de auditoria. A documentação registra as migrações SQL 14 e 15 para corrigir a função de auditoria e conceder a permissão específica de atualização do total do pedido, sem liberar atualização direta de seu estado. Na extensão administrativa, uma tentativa inicial de edição retornou HTTP 500; após a execução e correção das permissões do script 16, uma edição de preço foi salva com sucesso.
+Durante a integração, foram identificadas questões de permissões do usuário da API, principalmente na criação de pedidos e no registro de auditoria. A documentação registra as migrações SQL 14 e 15 para corrigir a função de auditoria e conceder a permissão específica de atualização do total do pedido, sem liberar atualização direta de seu estado. Na extensão administrativa, uma tentativa inicial de edição retornou HTTP 500; após a execução e correção das permissões do script 16, o teste posterior de 20/11/2026 confirmou uma edição de preço com HTTP 200 e persistência no PostgreSQL, mantendo os preços históricos dos pedidos. O preço do catálogo foi restaurado ao valor original ao final do teste.
 
 Outra dificuldade foi manter a documentação sincronizada com a evolução do sistema. A inclusão de nickname e a ampliação do painel ADMIN alteraram o esquema e os fluxos descritos. Por isso, foi necessário atualizar requisitos, diagrama de classes, dicionário de dados, scripts de migração e plano de testes.
 
