@@ -134,17 +134,6 @@ Consulte [os requisitos do sistema](docs/requisitos.md) e a [documentação téc
 
 As regras de negócio são aplicadas pelos serviços Java e pelas rotinas SQL do PostgreSQL. Consulte a [especificação de requisitos e regras de negócio](docs/requisitos.md).
 
-### 2.3 Regras adicionais do fluxo de compra
-
-- O pedido é criado no estado <code>ABERTO</code> e precisa conter itens para ser aprovado.
-- O total do pedido deve corresponder à soma dos preços registrados nos itens.
-- A confirmação simulada exige pagamento pendente e pedido aberto.
-- A aprovação libera os jogos na biblioteca sem duplicar registros.
-- O cancelamento é permitido somente para pedidos abertos pertencentes ao cliente autenticado.
-- A desativação de jogos é lógica, preservando registros históricos de pedidos e biblioteca.
-
-O cadastro público cria contas com perfil <code>CLIENTE</code>. A atribuição de <code>ADMIN</code> depende de operação autorizada no PostgreSQL e de novo login para emissão de token com o perfil atualizado.
-
 ## 3. Tecnologias e arquitetura
 
 ### Tecnologias utilizadas
@@ -173,12 +162,6 @@ flowchart LR
 ```
 
 A organização do backend separa controllers, services, repositories e models. Os controllers recebem as requisições HTTP; os services concentram as regras de negócio; os repositories executam operações de persistência por Spring JDBC; e os models representam as entidades e estruturas utilizadas pela aplicação. A interface React consome a API por HTTP/JSON, enquanto o PostgreSQL mantém os dados e executa rotinas SQL.
-
-### 3.1 Funcionalidades da interface
-
-A interface React apresenta catálogo com capas, pesquisa, filtros por categoria e detalhes dos jogos. Também contempla cadastro e login, edição do nome e nickname, carrinho, criação e acompanhamento de pedidos, boleto demonstrativo, PIX ilustrativo, confirmação fictícia de pagamento, histórico, biblioteca e área administrativa.
-
-A edição de perfil utiliza o endpoint autenticado <code>PATCH /api/usuarios/me</code>. O cliente altera somente seu próprio nome e apelido; e-mail, senha e perfil não são alterados por essa operação.
 
 ## 4. Modelagem e diagramas UML
 
@@ -258,73 +241,6 @@ erDiagram
     PAGAMENTO ||--o{ AUDITORIA_PAGAMENTO : gera
     JOGO ||--o{ JOGO_CATEGORIA : classifica
     CATEGORIA ||--o{ JOGO_CATEGORIA : agrupa
-
-    USUARIO {
-        bigint id PK
-        varchar nome
-        varchar apelido
-        varchar email UK
-        varchar senha_hash
-        varchar perfil
-        timestamptz criado_em
-    }
-    JOGO {
-        bigint id PK
-        varchar titulo
-        varchar slug UK
-        text descricao
-        numeric preco
-        text imagem_url
-        boolean ativo
-        timestamptz criado_em
-    }
-    CATEGORIA {
-        bigint id PK
-        varchar nome UK
-        varchar slug UK
-    }
-    JOGO_CATEGORIA {
-        bigint jogo_id PK,FK
-        bigint categoria_id PK,FK
-    }
-    PEDIDO {
-        bigint id PK
-        bigint usuario_id FK
-        varchar status
-        numeric valor_total
-        timestamptz criado_em
-        timestamptz atualizado_em
-    }
-    ITEM_PEDIDO {
-        bigint id PK
-        bigint pedido_id FK
-        bigint jogo_id FK
-        numeric preco_unitario
-    }
-    PAGAMENTO {
-        bigint id PK
-        bigint pedido_id FK,UK
-        varchar forma_pagamento
-        numeric valor
-        varchar status
-        timestamptz criado_em
-        timestamptz atualizado_em
-    }
-    BIBLIOTECA {
-        bigint id PK
-        bigint usuario_id FK
-        bigint jogo_id FK
-        timestamptz adquirido_em
-    }
-    AUDITORIA_PAGAMENTO {
-        bigint id PK
-        bigint pagamento_id FK
-        varchar operacao
-        varchar status_anterior
-        varchar status_novo
-        text usuario_banco
-        timestamptz alterado_em
-    }
 ```
 
 **Figura 6 — Modelo lógico relacional do KODA.** Fonte: modelo desenvolvido pela equipe.
@@ -434,125 +350,8 @@ O dicionário descreve as **48 colunas das nove tabelas**, incluindo tipo de dad
 
 [Consultar o dicionário de dados como arquivo independente](docs/dicionario-de-dados.md).
 
-<details>
-<summary><strong>Exibir o dicionário completo — nove tabelas e 48 colunas</strong></summary>
 
-
-Referência do esquema PostgreSQL definido em [sql/01_tabelas.sql](sql/01_tabelas.sql). São **9 tabelas e 48 colunas** após a adição de `usuario.apelido` (migração [`sql/11_apelido_usuario.sql`](sql/11_apelido_usuario.sql) para bancos existentes). A coluna **Nulo?** indica se o valor `NULL` é permitido.
-
-## 1. `usuario`
-
-| Coluna | Tipo | Nulo? | Chave, padrão e regra |
-|---|---|---|---|
-| `id` | `BIGINT` | Não | PK; `GENERATED ALWAYS AS IDENTITY` |
-| `nome` | `VARCHAR(120)` | Não | `CHECK (length(trim(nome)) >= 2)` |
-| `apelido` | `VARCHAR(32)` | Sim | Nome de exibição opcional; validado pela API (3 a 32 caracteres, letras/números, `_`, `-`, `.`) |
-| `email` | `VARCHAR(180)` | Não | `UNIQUE` |
-| `senha_hash` | `VARCHAR(255)` | Não | Campo obrigatório para hash de senha |
-| `perfil` | `VARCHAR(15)` | Não | Padrão `CLIENTE`; `CHECK IN ('CLIENTE','ADMIN')` |
-| `criado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
-
-## 2. `jogo`
-
-| Coluna | Tipo | Nulo? | Chave, padrão e regra |
-|---|---|---|---|
-| `id` | `BIGINT` | Não | PK; identidade automática |
-| `titulo` | `VARCHAR(140)` | Não | Título do jogo |
-| `slug` | `VARCHAR(150)` | Não | `UNIQUE` |
-| `descricao` | `TEXT` | Não | Descrição |
-| `preco` | `NUMERIC(10,2)` | Não | `CHECK (preco >= 0)` |
-| `imagem_url` | `TEXT` | Sim | URL da imagem |
-| `ativo` | `BOOLEAN` | Não | Padrão `TRUE` |
-| `criado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
-
-## 3. `categoria`
-
-| Coluna | Tipo | Nulo? | Chave, padrão e regra |
-|---|---|---|---|
-| `id` | `BIGINT` | Não | PK; identidade automática |
-| `nome` | `VARCHAR(70)` | Não | `UNIQUE` |
-| `slug` | `VARCHAR(80)` | Não | `UNIQUE` |
-
-## 4. `jogo_categoria`
-
-| Coluna | Tipo | Nulo? | Chave, padrão e regra |
-|---|---|---|---|
-| `jogo_id` | `BIGINT` | Não | PK composta; FK para `jogo(id)` |
-| `categoria_id` | `BIGINT` | Não | PK composta; FK para `categoria(id)` |
-
-**PK composta:** `(jogo_id, categoria_id)`.
-
-## 5. `pedido`
-
-| Coluna | Tipo | Nulo? | Chave, padrão e regra |
-|---|---|---|---|
-| `id` | `BIGINT` | Não | PK; identidade automática |
-| `usuario_id` | `BIGINT` | Não | FK para `usuario(id)` |
-| `status` | `VARCHAR(15)` | Não | Padrão `ABERTO`; `CHECK IN ('ABERTO','PAGO','CANCELADO')` |
-| `valor_total` | `NUMERIC(12,2)` | Não | Padrão `0`; `CHECK (valor_total >= 0)` |
-| `criado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
-| `atualizado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
-
-## 6. `item_pedido`
-
-| Coluna | Tipo | Nulo? | Chave, padrão e regra |
-|---|---|---|---|
-| `id` | `BIGINT` | Não | PK; identidade automática |
-| `pedido_id` | `BIGINT` | Não | FK para `pedido(id)` |
-| `jogo_id` | `BIGINT` | Não | FK para `jogo(id)` |
-| `preco_unitario` | `NUMERIC(10,2)` | Não | Valor histórico; `CHECK (preco_unitario >= 0)` |
-
-**Unicidade:** `UNIQUE (pedido_id, jogo_id)`.
-
-## 7. `pagamento`
-
-| Coluna | Tipo | Nulo? | Chave, padrão e regra |
-|---|---|---|---|
-| `id` | `BIGINT` | Não | PK; identidade automática |
-| `pedido_id` | `BIGINT` | Não | FK para `pedido(id)` e `UNIQUE` |
-| `forma_pagamento` | `VARCHAR(25)` | Não | Padrão `SIMULADO`; `CHECK (forma_pagamento = 'SIMULADO')` |
-| `valor` | `NUMERIC(12,2)` | Não | `CHECK (valor >= 0)` |
-| `status` | `VARCHAR(15)` | Não | Padrão `PENDENTE`; `CHECK IN ('PENDENTE','APROVADO','RECUSADO','CANCELADO')` |
-| `criado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
-| `atualizado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
-
-## 8. `biblioteca`
-
-| Coluna | Tipo | Nulo? | Chave, padrão e regra |
-|---|---|---|---|
-| `id` | `BIGINT` | Não | PK; identidade automática |
-| `usuario_id` | `BIGINT` | Não | FK para `usuario(id)` |
-| `jogo_id` | `BIGINT` | Não | FK para `jogo(id)` |
-| `adquirido_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
-
-**Unicidade:** `UNIQUE (usuario_id, jogo_id)`.
-
-## 9. `auditoria_pagamento`
-
-| Coluna | Tipo | Nulo? | Chave, padrão e regra |
-|---|---|---|---|
-| `id` | `BIGINT` | Não | PK; identidade automática |
-| `pagamento_id` | `BIGINT` | Não | FK para `pagamento(id)` |
-| `operacao` | `VARCHAR(8)` | Não | `CHECK IN ('INSERT','UPDATE')` |
-| `status_anterior` | `VARCHAR(15)` | Sim | Nulo na inserção inicial |
-| `status_novo` | `VARCHAR(15)` | Não | Estado registrado na auditoria |
-| `usuario_banco` | `TEXT` | Não | Usuário da sessão do PostgreSQL |
-| `alterado_em` | `TIMESTAMPTZ` | Não | Padrão `now()` |
-
-## Observações de integridade
-
-- As FKs definidas no script usam `ON DELETE RESTRICT`: registros referenciados não podem ser removidos enquanto houver dependentes.
-- Os estados válidos são limitados por `CHECK`, enquanto **transições** de negócio (aprovar/cancelar) são controladas pelas procedures.
-- O preço de `item_pedido` é histórico; `pedido.valor_total` e `pagamento.valor` são validados contra os itens na confirmação.
-- Campos `atualizado_em` recebem `now()` **por padrão na inserção**. Suas alterações posteriores são feitas pelos comandos que implementam a regra de negócio; o padrão sozinho não atualiza a coluna automaticamente.
-- O arquivo de criação usa `BIGINT GENERATED ALWAYS AS IDENTITY` em todos os IDs simples. A associação `jogo_categoria` usa PK composta.
-
-**Conferência da estrutura no PostgreSQL:** [10_validar_modelo.sql](sql/10_validar_modelo.sql) (somente consultas, sem alterar dados).
-
-**Modelo relacional:** [diagrama e justificativa de normalização](docs/modelo-relacional.md). **SQL de referência:** [01_tabelas.sql](sql/01_tabelas.sql).
-
-
-</details>
+O detalhamento de todos os campos, tipos, nulidade, chaves, padrões e regras está disponível no [dicionário de dados completo](docs/dicionario-de-dados.md), que permanece na pasta de documentação.
 
 ## 8. Telas do sistema
 
