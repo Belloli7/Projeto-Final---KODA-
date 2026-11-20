@@ -64,6 +64,10 @@ O desenvolvimento integra conteúdos de três disciplinas do curso de Ciência d
 
 O escopo é acadêmico. Jogos, compras e pagamentos são fictícios. O sistema não realiza cobranças reais, não coleta dados de cartão e não possui integração com bancos ou instituições de pagamento. Portanto, não deve ser considerado pronto para uso em produção.
 
+### 1.1 Metodologia de desenvolvimento
+
+O trabalho foi conduzido por etapas: definição do escopo e dos requisitos; modelagem dos casos de uso, diagramas UML e banco relacional; implementação da API Java/Spring Boot, da interface React/TypeScript e das rotinas PostgreSQL; integração entre as camadas; e registro dos testes e da documentação. As frentes foram distribuídas entre os integrantes conforme as responsabilidades descritas no [planejamento](docs/planejamento.md). A comunicação e o alinhamento ocorreram no grupo de WhatsApp, enquanto o GitHub foi utilizado para versionar código e documentos. O acompanhamento das tarefas é apresentado no [Kanban documental](docs/kanban.md), sem atribuir ao projeto sprints ou cerimônias não registradas. A verificação reuniu testes Maven/JUnit, consultas e verificações PostgreSQL, cenários locais de integração e capturas, sempre distinguindo resultados executados de evidências ainda não publicadas.
+
 ## 2. Modelo de negócio e requisitos
 
 ### 2.1 Descrição do modelo de negócio
@@ -710,13 +714,13 @@ Há scripts de apoio em [`scripts/`](scripts/), e também documentamos a execuç
 
 ## Documentação e entregas
 
-O relatório acadêmico integrado está apresentado neste README. Os arquivos técnicos, fontes editáveis, scripts e evidências permanecem organizados nas pastas originais do repositório.
+O relatório acadêmico integrado principal está apresentado neste README. O arquivo [ARTIGO-KODA.md](docs/artigo/ARTIGO-KODA.md) é mantido como versão complementar de consulta e deve permanecer sincronizado com este relatório. Os arquivos técnicos, fontes editáveis, scripts e evidências permanecem organizados nas pastas originais do repositório.
 
 | Área | Arquivos e materiais |
 |---|---|
 | **Relatório acadêmico** | Conteúdo acadêmico nesta página, da seção Resumo até Referências. |
 | **Programação II** | [Código Java](backend/src/main/java/br/edu/unoesc/koda/) · [Testes JUnit](backend/src/test/java/) · [JavaDoc](backend/docs/javadoc/index.html) · [Evidências](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md) |
-| **Engenharia de Software I** | [Requisitos](docs/requisitos.md) · [Casos de uso](docs/casos-de-uso.md) · [Fontes UML](docs/uml/) · [Planejamento](docs/planejamento.md) |
+| **Engenharia de Software I** | [Requisitos](docs/requisitos.md) · [Casos de uso](docs/casos-de-uso.md) · [Fontes UML](docs/uml/) · [Planejamento](docs/planejamento.md) · [Artigo complementar](docs/artigo/ARTIGO-KODA.md) |
 | **Banco de Dados II** | [Modelo relacional](docs/modelo-relacional.md) · [Dicionário de dados](docs/dicionario-de-dados.md) · [Scripts SQL](sql/) · [Backup e restauração](docs/backup-restore.md) · [Evidências](docs/evidencias/BDII/README.md) |
 
 ## Segurança e cuidados de execução
