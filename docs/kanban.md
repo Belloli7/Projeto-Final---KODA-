@@ -18,6 +18,7 @@ O quadro Kanban utiliza as colunas **A fazer → Em andamento → Concluído** e
 | **Publicar o log integral do `pg_restore`** — frente de banco de dados · [backup e restauração](backup-restore.md) | **Preparação da apresentação oral** — todos · [planejamento](planejamento.md) | **Banco de dados PostgreSQL** — Pedro · [scripts](../sql/) e [testes](evidencias/BDII/README.md) |
 | **Complementar evidências HTTP e SQL da edição ADMIN** — frentes de backend e banco · [execução](execucao-dbeaver.md) | **Revisão da entrega integrada** — todos · [README](../README.md) | **Interface React** — Gabriel · [código](../frontend%20koda/) |
 | **Verificar responsividade e acessibilidade** — frente de interface · [plano de testes](plano-testes.md) | — | **Integração e demonstração do catálogo** — Gabriel e Pedro · [evidência](evidencias/KODA-integracao-react-postgresql.webp) |
+| **Reexecutar a suíte Maven/JUnit após ajuste textual do exemplo** — frente de backend · [plano de testes](plano-testes.md) | — | — |
 | — | — | **Diagramas UML e casos de uso** — Alex e Guilherme, com revisão da equipe · [diagramas](uml/) |
 | — | — | **Requisitos e documentação do sistema** — equipe · [requisitos](requisitos.md) |
 | — | — | **README técnico** — Alex e Guilherme, com contribuições da equipe · [README](../README.md) |
