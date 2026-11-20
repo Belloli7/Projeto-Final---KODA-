@@ -26,7 +26,7 @@ Esta página orienta a execução dos arquivos da pasta [sql](../sql/) no **Post
 | 08 | [08_relatorios.sql](../sql/08_relatorios.sql) | Relatórios com JOIN e VIEWs | ✅ JOIN com 7 linhas e 3 views conferidos |
 | 09 | [09_testes.sql](../sql/09_testes.sql) | Consultas, constraints e privilégios | ✅ Cenários SQL documentados; INSERT/CALL de testes concluídos permanecem comentados para evitar repetição |
 
-**Limites dos resultados:** os indicadores de sucesso se referem a execuções locais documentadas no [plano de testes](plano-testes.md), sem representar reexecução nesta conferência. As nove validações detalhadas ocorreram no esquema de 47 colunas; a migração de apelido elevou o modelo a 48 colunas, com conferência adicional da contagem.
+**Limites dos resultados:** os indicadores de sucesso se referem a execuções locais documentadas no [plano de testes](plano-testes.md). As nove validações de `sql/10_validar_modelo.sql` foram reexecutadas no DBeaver em 20/11/2026 sobre o esquema atual de 48 colunas, sem divergências nos resultados informados.
 
 ## Script 16 — permissões da edição de jogos
 
