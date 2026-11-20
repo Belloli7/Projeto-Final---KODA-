@@ -12,7 +12,7 @@ A [galeria da interface](evidencias/koda-interface-2026-11-11/README.md) mostra 
 
 Para o editor ADMIN (`PUT /api/admin/jogos/{id}`), a [migração SQL 16](../sql/16_edicao_jogos.sql) foi aplicada, as seis verificações de privilégios ADMIN registradas retornaram `true` e foi informado o salvamento bem-sucedido de uma alteração de preço. Ainda não há log HTTP nem comparação SQL antes/depois publicada; o resultado não comprova todos os campos, cenários negativos ou persistência após recarregar a página.
 
-O banco possui nove tabelas e **48 colunas**. Os nove testes físicos detalhados foram executados na versão anterior de **47 colunas**. A contagem atual de 48 foi confirmada em verificação adicional, sem reexecução integral documentada dos nove testes. O backup foi restaurado em `koda_restauracao` com objetos conferidos; o log integral não foi anexado.
+O banco possui nove tabelas e **48 colunas**. Os nove testes físicos de [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql) foram reexecutados no DBeaver em **20/11/2026**, já sobre o esquema atual de 48 colunas. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou `OK` para 9 PK, 9 FK, 7 UNIQUE e 10 CHECK; e o teste 9 listou as dez expressões CHECK esperadas, conferidas com `sql/01_tabelas.sql`. O backup foi restaurado em `koda_restauracao` com objetos conferidos; o log integral não foi anexado.
 
 ## Como registrar uma execução
 Para cada caso anotar: identificação, responsável, pré-condições, dados fictícios usados, comandos/passos, resultado esperado, observado e captura/log. Nunca incluir senhas nem dados pessoais reais.
@@ -25,7 +25,7 @@ Para cada caso anotar: identificação, responsável, pré-condições, dados fi
 | T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | ✅ Fluxos principais e testes negativos documentados: pedido 1 PAGO/APROVADO com biblioteca liberada, pedido 2 CANCELADO, IDs inexistentes bloqueados, cancelamento de pago negado e confirmação repetida recusada; cenários integrados adicionais podem complementar a cobertura |
 | T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | ✅ INSERT/UPDATE de pagamentos 1 e 2 confirmados; acesso direto do auditor a UPDATE pagamento negado no psql; não é teste de todos os caminhos da API |
 | T06 | Relatórios | JOINs e VIEWs refletem pedidos pagos | BDII-02 | ✅ JOIN com 7 linhas, três VIEWs e 1 pedido pago/R$ 79,90 no cenário documentado |
-| T07 | Constraints/índices | FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Nove testes detalhados no esquema anterior de 47 colunas; no esquema atual de 48 colunas foi confirmada apenas a contagem, aguardando reexecução integral |
+| T07 | Constraints/índices | FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | ✅ Nove validações estruturais reexecutadas em 20/11/2026 no esquema de 48 colunas; sem divergências; contagens de PK/FK/UNIQUE/CHECK conferidas |
 | T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | ✅ 3 grupos/3 logins e verificações de catálogo; autenticação real dos três via psql, `SELECT current_user, current_database()` confirmado; leituras permitidas e ações negadas testadas com cada perfil (detalhes abaixo) |
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ✅ Validação acadêmica do cenário: backup Custom restaurado em `koda_restauracao`; 6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 procedures confirmados por consultas; revisar log completo antes de declarar ausência de avisos |
 | T10 | Testes Java e JavaDoc | Maven e JavaDoc | PII-02/03/04 | ✅ Reexecução em 20/11/2026: 24 testes, 0 falhas, 0 erros, 0 ignorados; `BUILD SUCCESS`; JavaDoc publicado |
@@ -46,7 +46,7 @@ psql -U postgres -d koda -v ON_ERROR_STOP=1 -f sql/08_relatorios.sql
 
 ## Scripts SQL e validação do modelo
 
-Os [scripts 08](../sql/08_relatorios.sql) e [09](../sql/09_testes.sql) separam consultas gerenciais e testes de restrições/privilégios. As chamadas de procedures e operações que modificam pedidos já existentes não devem ser repetidas apenas para produzir imagens. As contagens detalhadas de 9 tabelas, 9 PKs, 9 FKs, 7 UNIQUE e 10 CHECKs foram obtidas na versão de **47 colunas**; a coluna `usuario.apelido` elevou o esquema a 48 colunas. Consultar [modelo relacional](modelo-relacional.md) e [dicionário](dicionario-de-dados.md).
+Os [scripts 08](../sql/08_relatorios.sql) e [09](../sql/09_testes.sql) separam consultas gerenciais e testes de restrições/privilégios. As chamadas de procedures e operações que modificam pedidos já existentes não devem ser repetidas apenas para produzir imagens. Em **20/11/2026**, o script `10_validar_modelo.sql` foi reexecutado no esquema atual de **48 colunas**: foram confirmadas 9 tabelas, 9 PKs, 9 FKs, 7 UNIQUE e 10 CHECKs, sem divergências nos testes estruturais. Consultar [modelo relacional](modelo-relacional.md) e [dicionário](dicionario-de-dados.md).
 
 ## Resultados locais do PostgreSQL
 
@@ -136,12 +136,12 @@ Antes da entrega, registrar resultados observados e incluir evidências verific�
 
 ## Validação física do modelo
 
-**Ambiente:** banco `koda` no DBeaver. As nove consultas de [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql) documentadas referem-se ao esquema de **47 colunas**; a contagem de 48 foi conferida separadamente.
+**Ambiente:** banco `koda` no DBeaver. As nove consultas de [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql) foram reexecutadas em **20/11/2026** no esquema atual de **48 colunas**. A execução foi informada como concluída sem divergências nos testes 1–3 e 5–8; o teste 4 apresentou `OK` para todas as contagens; e o teste 9 listou dez expressões CHECK compatíveis com `sql/01_tabelas.sql`.
 
 | Teste | Validação | Resultado informado |
 |---|---|---|
 | 1 | Existência das 9 tabelas | 0 divergências |
-| 2 | 47 nomes de colunas, tipos, NOT NULL e identidade | 0 divergências |
+| 2 | 48 nomes de colunas, tipos, NOT NULL e identidade | 0 divergências |
 | 3 | 9 relacionamentos de chaves estrangeiras | 0 divergências |
 | 4 | Contagem de restrições | OK: 9 PK, 9 FK, 7 UNIQUE, 10 CHECK |
 | 5 | Colunas integrantes das PK e UNIQUE | 0 divergências |
