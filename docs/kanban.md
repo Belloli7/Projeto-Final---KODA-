@@ -16,7 +16,8 @@ O quadro Kanban utiliza as colunas **A fazer → Em andamento → Concluído** e
 |---|---|---|
 | — | **Artigo acadêmico UNOESC/ABNT** — Alex e Guilherme · [relatório principal](../README.md) · [versão complementar](artigo/ARTIGO-KODA.md) | **Backend Java** — Gabriel e Pedro · [código](../backend/src/main/java/br/edu/unoesc/koda/) |
 | **Publicar o log integral do `pg_restore`** — frente de banco de dados · [backup e restauração](backup-restore.md) | **Preparação da apresentação oral** — todos · [planejamento](planejamento.md) | **Banco de dados PostgreSQL** — Pedro · [scripts](../sql/) e [testes](evidencias/BDII/README.md) |
-| **Complementar evidências HTTP e SQL da edição ADMIN** — frentes de backend e banco · [execução](execucao-dbeaver.md) | **Revisão da entrega integrada** — todos · [README](../README.md) | **Interface React** — Gabriel · [código](../frontend%20koda/) |
+| **Anexar capturas de Headers, Payload, Response e consultas SQL da edição ADMIN** — frentes de backend e banco · [registro](evidencias/edicao-admin-preco.md) | **Revisão da entrega integrada** — todos · [README](../README.md) | **Interface React** — Gabriel · [código](../frontend%20koda/) |
+| — | — | **Edição ADMIN: preço e preservação histórica comprovados (HTTP 200 + SQL)** — Pedro · [registro](evidencias/edicao-admin-preco.md) · [execução DBeaver](execucao-dbeaver.md) |
 | **Verificar responsividade e acessibilidade** — frente de interface · [plano de testes](plano-testes.md) | — | **Integração e demonstração do catálogo** — Gabriel e Pedro · [evidência](evidencias/KODA-integracao-react-postgresql.webp) |
 | — | — | **Validação estrutural PostgreSQL (9 testes / 48 colunas)** — Pedro · [script e resultados](../sql/10_validar_modelo.sql) · [plano de testes](plano-testes.md) |
 | — | — | — |
