@@ -493,6 +493,9 @@ VITE. **Getting started — Vite**. Disponível em: <https://vite.dev/guide/>. A
 
 ## Estrutura do repositório
 
+<details>
+<summary><strong>Exibir a estrutura completa do repositório</strong></summary>
+
 ```text
 Projeto-Final---KODA-/
 ├── backend/
@@ -549,9 +552,14 @@ Projeto-Final---KODA-/
 └── README.md
 ```
 
+</details>
+
 ## Instalação e execução
 
 A execução local requer o **PostgreSQL** e o **Spring Boot**. Em desenvolvimento, o frontend utiliza caminhos relativos `/api`, encaminhados pelo proxy do Vite em `localhost:5500` para o Spring Boot em `localhost:8080`. Quando compilado e integrado ao backend, o frontend utiliza a mesma origem da API. A interface React pode ser executada de duas formas: (a) **build estático servido pelo Spring Boot em `http://localhost:8080/`**, após a preparação inicial; ou (b) Vite em `http://localhost:5500/` para desenvolvimento.
+
+<details>
+<summary><strong>Exibir pré-requisitos, instalação, execução e backup</strong></summary>
 
 ### Pré-requisitos
 
@@ -697,6 +705,8 @@ Há scripts de apoio em [`scripts/`](scripts/), e também documentamos a execuç
 </details>
 
 ---
+
+</details>
 
 ## Documentação e entregas
 
