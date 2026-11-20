@@ -6,7 +6,7 @@ Curso de Ciência da Computação
 Trabalho Final Integrado — Programação II, Engenharia de Software I e Banco de Dados II  
 São Miguel do Oeste — SC, 2026
 
-> **Nota para finalização institucional:** este texto foi elaborado a partir do repositório do projeto. Antes da entrega, aplicar o arquivo-modelo oficial disponibilizado na trilha da UNOESC, conferir as regras ABNT exigidas pelos professores e completar eventuais dados de identificação acadêmica que o modelo solicitar. As imagens e os diagramas referenciados abaixo estão no próprio repositório.
+> **Versão complementar:** o relatório acadêmico principal está no [README](../../README.md). Este arquivo é mantido como versão complementar de consulta e deve permanecer sincronizado com o relatório principal. Antes da entrega, aplicar o arquivo-modelo oficial disponibilizado na trilha da UNOESC, conferir as regras ABNT exigidas pelos professores e completar eventuais dados de identificação acadêmica que o modelo solicitar. As imagens e os diagramas referenciados abaixo estão no próprio repositório.
 
 ## RESUMO
 
@@ -33,6 +33,10 @@ A justificativa do projeto está na possibilidade de aplicar os conteúdos das d
 O objetivo geral é desenvolver e documentar uma plataforma acadêmica para distribuição simulada de jogos digitais, integrando interface web, API Java e banco de dados PostgreSQL. Como objetivos específicos, definiram-se: (a) implementar catálogo, cadastro e autenticação de usuários; (b) permitir criação, consulta e cancelamento de pedidos dentro das regras estabelecidas; (c) simular a confirmação de pagamento e liberar os jogos na biblioteca; (d) oferecer operações administrativas de gerenciamento do catálogo; (e) modelar e implementar a estrutura relacional; (f) criar relatórios, rotinas de integridade e auditoria; (g) definir perfis e privilégios de acesso; e (h) documentar a arquitetura, os fluxos e os testes realizados.
 
 O escopo é acadêmico. Os jogos, as compras e os pagamentos são fictícios. O sistema não realiza cobranças reais, não coleta dados de cartão e não possui integração com bancos ou instituições de pagamento. Portanto, a aplicação não deve ser considerada pronta para uso em produção.
+
+### 1.1 Procedimentos metodológicos
+
+O desenvolvimento foi organizado em etapas: definição do escopo e dos requisitos; modelagem dos casos de uso, dos diagramas UML e do banco relacional; implementação da API Java/Spring Boot, da interface React/TypeScript e das rotinas PostgreSQL; integração entre as camadas; e registro dos testes e da documentação. As frentes de trabalho foram distribuídas entre os integrantes conforme as responsabilidades documentadas no [planejamento do projeto](../planejamento.md). A comunicação e o alinhamento ocorreram em grupo de WhatsApp, enquanto o GitHub foi utilizado para versionar o código e os documentos. O acompanhamento das tarefas está sintetizado em um Kanban documental, sem atribuir ao projeto sprints ou cerimônias que não foram registradas. A verificação reuniu testes Maven/JUnit, consultas e verificações PostgreSQL, cenários locais de integração e capturas, distinguindo resultados executados de evidências ainda não publicadas.
 
 ## 2 MODELO DE NEGÓCIO E REQUISITOS DO SISTEMA
 
