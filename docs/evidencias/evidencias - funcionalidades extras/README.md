@@ -44,7 +44,7 @@ As **10 evidências reais** selecionadas para o critério 6 foram preparadas par
 
 ## 3. Publicação verificada e conclusão
 
-- [x] 141 capturas reunidas e analisadas; selecionamos 10 para Programação II, critério 6.
+- [x] 141 capturas foram reunidas e analisadas; 10 foram selecionadas para Programação II, critério 6.
 - [x] Imagens recortadas para não mostrar senhas utilizadas nos comandos de teste; respostas e resultados preservados.
 - [x] Dez arquivos PNG enviados para esta pasta na branch `main`.
 - [x] Nomes, quantidades, tamanhos e hashes Git conferidos com os dez PNGs preparados.

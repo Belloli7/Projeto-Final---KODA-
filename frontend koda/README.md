@@ -34,7 +34,7 @@ Clientes autenticados podem cancelar seus pedidos **ABERTOS** em **Meus pedidos 
 
 Contas com perfil **ADMIN** podem acessar o painel **Admin** para cadastrar, editar ou desativar jogos logicamente, preservando as compras anteriores. A edição aceita título, descrição, preço de **R$ 0,01 a R$ 99.999.999,99**, categoria existente e imagem opcional; **não há upload direto de imagens**. Os endpoints são `GET /api/admin/categorias`, `POST /api/admin/jogos`, `PUT /api/admin/jogos/{id}` e `DELETE /api/admin/jogos/{id}`. Para bancos existentes, confira as migrações [13](../sql/13_admin_catalogo.sql), [14](../sql/14_auditoria_privilegios.sql), [15](../sql/15_permissoes_api_pedidos.sql) e, para editar, execute a [16](../sql/16_edicao_jogos.sql) como administrador.
 
-**Evidências de edição ADMIN:** o [plano de testes](../docs/plano-testes.md) documenta seis verificações de privilégios, o salvamento de preço informado e as limitações das evidências publicadas. Não atribuir essa verificação a todos os campos ou a cenários negativos sem registros específicos.
+**Evidências de edição ADMIN:** a [migração 16](../sql/16_edicao_jogos.sql) foi aplicada e as seis verificações de privilégios retornaram `true`. Em 20/11/2026, `PUT /api/admin/jogos/4` retornou HTTP 200 e a consulta SQL confirmou o preço atualizado no catálogo, preservando os três preços históricos. O preço original foi restaurado ao final. O [registro detalhado](../docs/evidencias/edicao-admin-preco.md) descreve a execução. As capturas HTTP e SQL específicas ainda não estão anexadas ao repositório; o teste não comprova todos os campos nem cenários negativos.
 
 **Como obter acesso ADMIN em ambiente de teste:** o cadastro normal cria somente contas `CLIENTE`. Um responsável autorizado pode promover uma conta fictícia de teste para `ADMIN` no PostgreSQL, conforme as [orientações do README principal](../README.md#instalação-e-execução). Após a alteração, é necessário sair e entrar novamente para atualizar o JWT. O perfil é armazenado no banco local.
 
@@ -50,13 +50,13 @@ O JWT fica **somente em memória** durante o uso do site. Atualizar ou fechar a 
 
 ## Validação da interface
 
-**Fluxos e evidências:** a interface permite cadastro, login, catálogo, carrinho, criação e cancelamento de pedidos abertos, boleto e PIX demonstrativos, pagamento fictício, biblioteca e gestão ADMIN. Consulte a [galeria de telas](../docs/evidencias/koda-interface-2026-11-11/README.md) e o [plano de testes](../docs/plano-testes.md) para resultados e limitações. As imagens demonstram estados visuais, mas não substituem logs das rotas ou do banco. A confirmação do salvamento de preço não equivale a comprovação dos demais campos. Para demonstrar o fluxo: cadastro → login → carrinho → criar pedido → boleto ou PIX fictício → simular pagamento → histórico e biblioteca.
+**Fluxos e evidências:** a interface permite cadastro, login, catálogo, carrinho, criação e cancelamento de pedidos abertos, boleto e PIX demonstrativos, pagamento fictício, biblioteca e gestão ADMIN. Consulte a [galeria de telas](../docs/evidencias/koda-interface-2026-11-11/README.md) e o [plano de testes](../docs/plano-testes.md) para resultados e limitações. As imagens demonstram estados visuais, mas não substituem logs das rotas ou do banco. A edição de preço pelo ADMIN possui comprovação específica por HTTP 200 e consulta SQL, incluindo a preservação dos preços históricos; as capturas dessa execução ainda não estão anexadas. A comprovação não se estende a todos os campos nem a cenários negativos. Para demonstrar o fluxo: cadastro → login → carrinho → criar pedido → boleto ou PIX fictício → simular pagamento → histórico e biblioteca.
 
 Se `npm` apresentar erro de execução de `npm.ps1` no PowerShell, use `npm.cmd` como indicado acima, sem alterar a política de execução do sistema.
 
 ## Capas e descrições
 
-As **seis capas que reunimos** são retratos na proporção 2:3 e **já estão versionadas** no GitHub em `public/capas/`. O frontend utiliza esses arquivos locais e preserva a visibilidade dos títulos. Os novos gêneros e descrições completos dos seis jogos estão em [`src/catalogoVisual.ts`](src/catalogoVisual.ts); essa apresentação é aplicada ao catálogo, detalhes e biblioteca sem modificar IDs ou preços recebidos da API.
+As seis capas do catálogo são imagens em proporção 2:3 e **estão versionadas** no GitHub em `public/capas/`. O caminho de cada arquivo é armazenado em `jogo.imagem_url` no PostgreSQL e retornado pela API. O módulo [`src/catalogoVisual.ts`](src/catalogoVisual.ts) apenas expõe a imagem recebida no objeto do jogo; não substitui localmente títulos, descrições, categorias ou preços. O PostgreSQL é a fonte dos dados do catálogo, inclusive após edições realizadas pelo ADMIN.
 
 | Jogo | Gênero exibido | Arquivo da capa |
 |---|---|---|

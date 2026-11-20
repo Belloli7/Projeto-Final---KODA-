@@ -21,7 +21,7 @@ O [quadro Kanban](kanban.md) apresenta as colunas **A fazer → Em andamento →
 | 4. Backend | Consultas de jogos, cadastro, JWT, pedidos, pagamento, biblioteca e JavaDoc | Endpoints implementados e testes registrados; **inclui cadastro, consulta, edição e desativação lógica de jogos por ADMIN, sem exclusão física** |
 | 5. Interface | React com catálogo, capas, cadastro/login, carrinho, pedidos, boleto/PIX demonstrativos, cancelamento, biblioteca, perfil e gestão ADMIN | Fluxos integrados à API Java/PostgreSQL; resultados no [plano de testes](plano-testes.md) |
 | 6. ES I | 5 tipos de diagramas e planejamento | Diagramas correspondem à implementação |
-| 7. Entrega | README, artigo UNOESC/ABNT, capturas e ensaio | Checklist validado e revisado |
+| 7. Entrega | README, versão complementar, evidências e ensaio | Relatório principal e versão complementar revisados; formato institucional a confirmar e apresentação oral em preparação |
 
 ## Divisão de responsabilidades
 
@@ -29,10 +29,10 @@ A divisão identifica as frentes de trabalho, sem atribuir autoria exclusiva de 
 
 | Integrante | Responsabilidades no projeto | Próxima atividade planejada |
 |---|---|---|
-| **Gabriel Klein** | [Frontend React](../frontend%20koda/) e backend Java | Revisar a interface, os endpoints e a integração entre frontend e backend |
-| **Pedro Belloli** | [Banco de dados PostgreSQL](../sql/) e backend Java | Apoiar testes SQL, persistência e validações de integração |
-| **Alex De Bortoli** | Artigo acadêmico UNOESC/ABNT, diagramas UML e [README](../README.md) | Revisar os diagramas, o texto acadêmico e o README em conjunto com Guilherme |
-| **Guilherme Bertol** | Artigo acadêmico UNOESC/ABNT, diagramas UML e [README](../README.md) | Consolidar o artigo, conferir os diagramas e revisar o README |
+| **Gabriel Klein** | [Frontend React](../frontend%20koda/) e backend Java | Apoiar a apresentação oral e esclarecer a integração entre interface e API |
+| **Pedro Belloli** | [Banco de dados PostgreSQL](../sql/) e backend Java | Apoiar a apresentação oral com explicações sobre banco, scripts, persistência e integração |
+| **Alex De Bortoli** | Artigo acadêmico UNOESC/ABNT, diagramas UML e [README](../README.md) | Conferir o modelo institucional e revisar o texto acadêmico, os diagramas e o README com Guilherme |
+| **Guilherme Bertol** | Artigo acadêmico UNOESC/ABNT, diagramas UML e [README](../README.md) | Conferir a versão complementar, o modelo institucional e a consistência dos diagramas com Alex |
 
 **Responsabilidades comuns:** revisar o sistema integrado, validar a entrega acadêmica, conferir as evidências e preparar a apresentação individual. As atividades futuras ficam sujeitas à disponibilidade, ao conhecimento técnico e aos ajustes combinados pela equipe. Não foram atribuídos prazos fictícios.
 
@@ -72,7 +72,7 @@ Esses pontos orientam a conferência dos artefatos e a revisão da documentaçã
 - Relacionar os casos de uso aos requisitos e confirmar os atores e fluxos.
 - Conferir os diagramas de sequência e atividades com os endpoints reais de criação de pedido e pagamento, representados separadamente na API.
 - Conferir os estados e transições do pedido com as regras e a implementação.
-- Atualizar o diagrama de classes para representar as classes Java atualmente existentes e distingui-las das propostas.
+- Manter o diagrama de classes como visão dos principais modelos e componentes, sem sugerir que ele seja um inventário exaustivo de todas as classes auxiliares e controllers; corrigir apenas divergências funcionais identificadas.
 - Registrar o uso real do planejamento, com responsáveis e evolução das tarefas.
 - Consultar o histórico de commits como evidência de versionamento.
 - Preparar e ensaiar a apresentação oral individual prevista no enunciado.

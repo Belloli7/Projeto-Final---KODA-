@@ -498,7 +498,7 @@ VITE. **Getting started — Vite**. Disponível em: <https://vite.dev/guide/>. A
 ## Estrutura do repositório
 
 <details>
-<summary><strong>Exibir a estrutura completa do repositório</strong></summary>
+<summary><strong>Exibir a estrutura resumida do repositório</strong></summary>
 
 ```text
 Projeto-Final---KODA-/

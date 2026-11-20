@@ -28,7 +28,7 @@ O backup lógico do banco `koda` foi realizado pelo DBeaver em formato **Custom*
 
 A conferência do banco restaurado registrou **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**, conforme as evidências locais.
 
-**Ainda pendente:** revisar o log completo do `pg_restore` para possíveis avisos e preservar capturas e evidências para a apresentação. Não enviar o arquivo de backup ao GitHub; o dump de um único banco também não inclui senhas e roles globais do cluster PostgreSQL.
+**Complemento documental, se recuperável:** anexar ou arquivar o log integral do `pg_restore` para permitir a conferência de eventuais avisos. As capturas BD08, BD09 e BD10 já estão versionadas e registram os dados, os objetos restaurados e as propriedades do backup. A ausência do log integral não invalida as consultas de conferência realizadas no banco separado, mas impede afirmar que a execução terminou sem avisos. Não enviar o arquivo de backup ao GitHub; o dump de um único banco também não inclui senhas e roles globais do cluster PostgreSQL.
 
 **Atenção:** o procedimento acima ocorreu pela interface do DBeaver. Os scripts de terminal `backup.sh` e `restore.sh` continuam como alternativa documentada; **não há confirmação de execução local desses dois arquivos**.
 

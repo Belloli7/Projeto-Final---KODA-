@@ -1,6 +1,6 @@
 # Plano de testes e evidências — KODA
 
-Este plano reúne testes Java, API, React e PostgreSQL. Os resultados são registros de execução local; não representam nova execução independente. Capturas ilustram estados específicos e não substituem os logs de cada endpoint.
+Este plano reúne testes Java, API, React e PostgreSQL. Os resultados são registros de execução local; não representam nova execução independente. Capturas ilustram estados específicos e não substituem os logs de cada endpoint. Os códigos PII, BDII e ESI da coluna de rastreabilidade são identificadores internos de organização do projeto; não substituem nem afirmam reproduzir integralmente a rubrica oficial das disciplinas, que deve ser conferida nos enunciados e com os docentes.
 
 ## Testes Maven e JavaDoc
 
@@ -20,7 +20,7 @@ Para cada caso anotar: identificação, responsável, pré-condições, dados fi
 | ID | Verificação | Esperado | Rubrica associada | Resultado |
 |:--:|---|---|---|:--:|
 | T01 | Cadastro/login e controle de acesso | Cadastro válido, e-mail repetido rejeitado e área admin protegida | PII-01, RNF05/06 | 🟡 Login ADMIN/CLIENTE e bloqueios HTTP 401/403 registrados; teste específico de cadastro com e-mail duplicado não está individualizado nas evidências |
-| T02 | Catálogo, busca e detalhes | Consulta válida e erro de jogo inexistente | PII-01/05 | 🟡 Catálogo e `GET /api/jogos` demonstrados; sem evidência específica de ID inexistente e responsividade |
+| T02 | Catálogo, busca e detalhes | Consulta válida e erro de jogo inexistente | PII-01/05 | 🟡 Catálogo e `GET /api/jogos` demonstrados; sem evidência específica do cenário de identificador inexistente. Responsividade/acessibilidade é tratada separadamente como melhoria complementar em T11 |
 | T03 | Carrinho e pedido | Um ou mais itens, total consistente, preço histórico preservado | PII-01, BDII-03 | ✅ Fluxo positivo de carrinho/pedido testado localmente; [capturas atuais](evidencias/koda-interface-2026-11-11/README.md) mostram carrinho e pedidos, e testes SQL documentam persistência. Outros casos de erro são complementares |
 | T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | ✅ Fluxos principais e testes negativos documentados: pedido 1 PAGO/APROVADO com biblioteca liberada, pedido 2 CANCELADO, IDs inexistentes bloqueados, cancelamento de pago negado e confirmação repetida recusada; cenários integrados adicionais podem complementar a cobertura |
 | T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | ✅ INSERT/UPDATE de pagamentos 1 e 2 confirmados; acesso direto do auditor a UPDATE pagamento negado no psql; não é teste de todos os caminhos da API |
@@ -29,8 +29,8 @@ Para cada caso anotar: identificação, responsável, pré-condições, dados fi
 | T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | ✅ 3 grupos/3 logins e verificações de catálogo; autenticação real dos três via psql, `SELECT current_user, current_database()` confirmado; leituras permitidas e ações negadas testadas com cada perfil (detalhes abaixo) |
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ✅ Validação acadêmica do cenário: backup Custom restaurado em `koda_restauracao`; 6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 procedures confirmados por consultas; revisar log completo antes de declarar ausência de avisos |
 | T10 | Testes Java e JavaDoc | Maven e JavaDoc | PII-02/03/04 | ✅ Reexecução em 20/11/2026: 24 testes, 0 falhas, 0 erros, 0 ignorados; `BUILD SUCCESS`; JavaDoc publicado |
-| T11 | Responsividade/acessibilidade | Interfaces usam teclado, funcionam em desktop/mobile | RNF07 | ⏳ |
-| T12 | Coerência documental | RF, UML, banco, artigo e README | ESI-01–07, BDII-08 | 🟡 README contém o relatório principal; sincronizar `ARTIGO-KODA.md` e confirmar com o docente o modelo UNOESC/ABNT e a aceitação do README como relatório |
+| T11 | Verificação complementar de responsividade e acessibilidade | Navegação por teclado e adaptação a desktop/mobile | Melhoria complementar; não corresponde ao RNF07 tal como definido em `requisitos.md` | — Não executada nesta revisão; não tratada como critério oficial nem como impedimento da entrega sem previsão expressa no enunciado |
+| T12 | Coerência documental | RF, UML, banco, artigo e README | ESI-01–07, BDII-08 | 🟡 README e `ARTIGO-KODA.md` foram atualizados para refletir o estado funcional, o esquema de 48 colunas, os 24 testes e a evidência da edição ADMIN; permanece a confirmação com o docente do modelo UNOESC/ABNT e da aceitação do README como relatório principal |
 | T13 | Edição ADMIN e preservação do preço histórico | PUT altera o preço do catálogo; valores de `item_pedido` permanecem inalterados | PII-05, BDII-03 | ✅ `PUT /api/admin/jogos/4` retornou HTTP 200; preço R$ 39,90 → R$ 40,90 confirmado no PostgreSQL; itens 8, 26 e 62 permaneceram em R$ 39,90; preço do catálogo restaurado a R$ 39,90. [Registro](evidencias/edicao-admin-preco.md). Capturas ainda não anexadas ao repositório |
 
 Comandos sugeridos, **não executados nem validados aqui**:
