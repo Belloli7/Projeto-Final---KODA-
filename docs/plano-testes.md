@@ -4,7 +4,7 @@ Este plano reúne testes Java, API, React e PostgreSQL. Os resultados são regis
 
 ## Testes Maven e JavaDoc
 
-A suíte Maven documentada terminou com **24 testes, 0 falhas, 0 erros, 0 ignorados e BUILD SUCCESS**: `UsuarioPooTest` (3), `UsuarioTest` (2), `JogoServiceAdminTest` (9), `PedidoServiceCancelamentoTest` (3) e `UsuarioServiceApelidoTest` (7). Essa execução é anterior à substituição textual do nickname de exemplo em `UsuarioServiceApelidoTest`; após essa atualização, a suíte ainda precisa ser reexecutada. A saída foi apresentada pelo Eclipse, mas o log/captura dessa execução não está anexado ao repositório. O JavaDoc foi gerado em `backend/target/reports/apidocs/` e [publicado](../backend/docs/javadoc/index.html), incluindo `editarJogo`, no [commit `f851e97`](https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21).
+Após a substituição textual do nickname de exemplo em `UsuarioServiceApelidoTest`, a suíte Maven foi reexecutada no Eclipse em **20/11/2026**: **24 testes executados, 0 falhas, 0 erros, 0 ignorados e BUILD SUCCESS**. A captura da saída foi apresentada na revisão do projeto; o log integral ainda não está anexado ao repositório. A composição documentada da suíte é `UsuarioPooTest` (3), `UsuarioTest` (2), `JogoServiceAdminTest` (9), `PedidoServiceCancelamentoTest` (3) e `UsuarioServiceApelidoTest` (7). O JavaDoc foi gerado em `backend/target/reports/apidocs/` e [publicado](../backend/docs/javadoc/index.html), incluindo `editarJogo`, no [commit `f851e97`](https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21).
 
 ## Testes integrados e limites das evidências
 
