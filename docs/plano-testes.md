@@ -10,7 +10,7 @@ A suíte Maven documentada terminou com **24 testes, 0 falhas, 0 erros, 0 ignora
 
 A [galeria da interface](evidencias/koda-interface-2026-11-11/README.md) mostra catálogo, carrinho, pedidos, pagamentos fictícios, biblioteca e ADMIN. Os resultados locais documentados incluem autenticação ADMIN/CLIENTE, compra simulada com `koda_api`, pedido `PAGO`, biblioteca liberada e auditoria do pagamento de teste 15 com INSERT/PENDENTE e UPDATE/APROVADO. A migração 15 retornou `true, true, true, false, true, true`.
 
-Para o editor ADMIN (`PUT /api/admin/jogos/{id}`), as seis verificações da [migração SQL 16](../sql/16_edicao_jogos.sql) retornaram `true` e foi informado o salvamento bem-sucedido de uma alteração de preço. Ainda não há log HTTP nem comparação SQL antes/depois publicada; o resultado não comprova todos os campos, cenários negativos ou persistência após recarregar a página.
+Para o editor ADMIN (`PUT /api/admin/jogos/{id}`), a [migração SQL 16](../sql/16_edicao_jogos.sql) foi aplicada, as seis verificações de privilégios ADMIN registradas retornaram `true` e foi informado o salvamento bem-sucedido de uma alteração de preço. Ainda não há log HTTP nem comparação SQL antes/depois publicada; o resultado não comprova todos os campos, cenários negativos ou persistência após recarregar a página.
 
 O banco possui nove tabelas e **48 colunas**. Os nove testes físicos detalhados foram executados na versão anterior de **47 colunas**. A contagem atual de 48 foi confirmada em verificação adicional, sem reexecução integral documentada dos nove testes. O backup foi restaurado em `koda_restauracao` com objetos conferidos; o log integral não foi anexado.
 
@@ -25,12 +25,12 @@ Para cada caso anotar: identificação, responsável, pré-condições, dados fi
 | T04 | Confirmar pagamento | Procedure aprova pendente, recusa duplicados e libera biblioteca | BDII-05/06 | ✅ Fluxos principais e testes negativos documentados: pedido 1 PAGO/APROVADO com biblioteca liberada, pedido 2 CANCELADO, IDs inexistentes bloqueados, cancelamento de pago negado e confirmação repetida recusada; cenários integrados adicionais podem complementar a cobertura |
 | T05 | Auditar pagamentos | Registra INSERT/UPDATE e não permite adulteração pelo operador | BDII-04/05 | ✅ INSERT/UPDATE de pagamentos 1 e 2 confirmados; acesso direto do auditor a UPDATE pagamento negado no psql; não é teste de todos os caminhos da API |
 | T06 | Relatórios | JOINs e VIEWs refletem pedidos pagos | BDII-02 | ✅ JOIN com 7 linhas, três VIEWs e 1 pedido pago/R$ 79,90 no cenário documentado |
-| T07 | Constraints/índices | FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | ✅ Nove testes detalhados no esquema de 47 colunas, mais conferência da contagem atual de 48 colunas |
+| T07 | Constraints/índices | FK/UNIQUE/CHECK rejeitam dados inválidos | BDII-01/03 | 🟡 Nove testes detalhados no esquema anterior de 47 colunas; no esquema atual de 48 colunas foi confirmada apenas a contagem, aguardando reexecução integral |
 | T08 | Roles e privilégios | Perfis só executam ações permitidas | BDII-04 | ✅ 3 grupos/3 logins e verificações de catálogo; autenticação real dos três via psql, `SELECT current_user, current_database()` confirmado; leituras permitidas e ações negadas testadas com cada perfil (detalhes abaixo) |
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ✅ Validação acadêmica do cenário: backup Custom restaurado em `koda_restauracao`; 6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 procedures confirmados por consultas; revisar log completo antes de declarar ausência de avisos |
 | T10 | Testes Java e JavaDoc | Maven e JavaDoc | PII-02/03/04 | ✅ 24 testes, 0 falhas, 0 erros, BUILD SUCCESS; JavaDoc publicado em `backend/docs/javadoc/` |
 | T11 | Responsividade/acessibilidade | Interfaces usam teclado, funcionam em desktop/mobile | RNF07 | ⏳ |
-| T12 | Coerência documental | RF, UML, banco, artigo e README | ESI-01–07, BDII-08 | 🟡 Documentação técnica disponível; artigo depende de confirmação UNOESC/ABNT e publicação no README |
+| T12 | Coerência documental | RF, UML, banco, artigo e README | ESI-01–07, BDII-08 | 🟡 README contém o relatório principal; sincronizar `ARTIGO-KODA.md` e confirmar com o docente o modelo UNOESC/ABNT e a aceitação do README como relatório |
 
 Comandos sugeridos, **não executados nem validados aqui**:
 
