@@ -10,39 +10,39 @@ São Miguel do Oeste — SC, 2026
 
 ## RESUMO
 
-Este artigo apresenta o desenvolvimento do KODA, uma plataforma acadêmica destinada à distribuição simulada de jogos digitais, construída como trabalho integrado das disciplinas de Programação II, Engenharia de Software I e Banco de Dados II, do curso de Ciência da Computação da Universidade do Oeste de Santa Catarina (UNOESC), Campus São Miguel do Oeste. O sistema foi desenvolvido com interface React e TypeScript, API em Java com Spring Boot e banco de dados PostgreSQL. A aplicação reúne catálogo de jogos, pesquisa, filtros, cadastro e autenticação de usuários, carrinho, criação e acompanhamento de pedidos, pagamento fictício e biblioteca digital. Também disponibiliza funções administrativas para cadastro, edição e desativação lógica de jogos. Na camada de banco de dados foram implementados modelo relacional, restrições de integridade, índices, visões, procedimentos armazenados, gatilhos, auditoria e perfis de acesso. A documentação contempla cinco diagramas UML e procedimentos de backup e restauração. Os resultados registrados incluem a execução local de 24 testes automatizados Java, sem falhas ou erros, a conferência local de um esquema com nove tabelas e 48 colunas, testes de permissões e auditoria, consultas gerenciais e restauração de backup em banco separado. Os nove testes de validação estrutural foram reexecutados em 20/11/2026 no esquema atual de nove tabelas e 48 colunas, sem divergências nos resultados conferidos. O pagamento é exclusivamente demonstrativo, sem cobrança financeira ou integração bancária. Conclui-se que o projeto integrou conceitos de programação orientada a objetos, engenharia de software e banco de dados em uma aplicação funcional em ambiente acadêmico, embora ainda existam limitações de segurança, cobertura de testes integrados e adequação para produção.
+<p align="justify">Este artigo apresenta o desenvolvimento do KODA, uma plataforma acadêmica destinada à distribuição simulada de jogos digitais, construída como trabalho integrado das disciplinas de Programação II, Engenharia de Software I e Banco de Dados II, do curso de Ciência da Computação da Universidade do Oeste de Santa Catarina (UNOESC), Campus São Miguel do Oeste. O sistema foi desenvolvido com interface React e TypeScript, API em Java com Spring Boot e banco de dados PostgreSQL. A aplicação reúne catálogo de jogos, pesquisa, filtros, cadastro e autenticação de usuários, carrinho, criação e acompanhamento de pedidos, pagamento fictício e biblioteca digital. Também disponibiliza funções administrativas para cadastro, edição e desativação lógica de jogos. Na camada de banco de dados foram implementados modelo relacional, restrições de integridade, índices, visões, procedimentos armazenados, gatilhos, auditoria e perfis de acesso. A documentação contempla cinco diagramas UML e procedimentos de backup e restauração. Os resultados registrados incluem a execução local de 24 testes automatizados Java, sem falhas ou erros, a conferência local de um esquema com nove tabelas e 48 colunas, testes de permissões e auditoria, consultas gerenciais e restauração de backup em banco separado. Os nove testes de validação estrutural foram reexecutados em 20/11/2026 no esquema atual de nove tabelas e 48 colunas, sem divergências nos resultados conferidos. O pagamento é exclusivamente demonstrativo, sem cobrança financeira ou integração bancária. Conclui-se que o projeto integrou conceitos de programação orientada a objetos, engenharia de software e banco de dados em uma aplicação funcional em ambiente acadêmico, embora ainda existam limitações de segurança, cobertura de testes integrados e adequação para produção.</p>
 
 **Palavras-chave:** desenvolvimento de software; Java; React; PostgreSQL; jogos digitais.
 
 ## ABSTRACT
 
-This article presents the development of KODA, an academic platform for the simulated distribution of digital games, created as an integrated project for the Programming II, Software Engineering I and Database II courses of the Computer Science program at the University of Western Santa Catarina (UNOESC), São Miguel do Oeste campus. The system was built with a React and TypeScript web interface, a Java and Spring Boot API, and a PostgreSQL database. Its features include a game catalog, search and filters, user registration and authentication, a shopping cart, orders, fictitious payment confirmation and a digital library. The platform also provides administrative functions for registering, editing and logically deactivating games. The database layer includes a relational model, integrity constraints, indexes, views, stored procedures, triggers, auditing and access profiles. The project documentation contains five UML diagrams and backup and restore procedures. The recorded results include 24 automated Java tests executed locally, with no failures or errors; a local check of a schema containing nine tables and 48 columns; access-control and auditing checks; management queries; and restoration of a backup to a separate database. The historical validation tests performed when the schema had 47 columns are distinguished from the later check of the 48-column version. Payment is demonstrative only and does not involve actual charges or banking integration. The project integrated object-oriented programming, software engineering and database concepts in an academic application, while retaining limitations related to security, integrated test coverage and production readiness.
+<p align="justify">This article presents the development of KODA, an academic platform for the simulated distribution of digital games, created as an integrated project for the Programming II, Software Engineering I and Database II courses of the Computer Science program at the University of Western Santa Catarina (UNOESC), São Miguel do Oeste campus. The system was built with a React and TypeScript web interface, a Java and Spring Boot API, and a PostgreSQL database. Its features include a game catalog, search and filters, user registration and authentication, a shopping cart, orders, fictitious payment confirmation and a digital library. The platform also provides administrative functions for registering, editing and logically deactivating games. The database layer includes a relational model, integrity constraints, indexes, views, stored procedures, triggers, auditing and access profiles. The project documentation contains five UML diagrams and backup and restore procedures. The recorded results include 24 automated Java tests executed locally, with no failures or errors; a local check of a schema containing nine tables and 48 columns; access-control and auditing checks; management queries; and restoration of a backup to a separate database. The historical validation tests performed when the schema had 47 columns are distinguished from the later check of the 48-column version. Payment is demonstrative only and does not involve actual charges or banking integration. The project integrated object-oriented programming, software engineering and database concepts in an academic application, while retaining limitations related to security, integrated test coverage and production readiness.</p>
 
 **Keywords:** software development; Java; React; PostgreSQL; digital games.
 
 ## 1 INTRODUÇÃO
 
-A distribuição digital de jogos envolve diferentes operações, como apresentação de produtos, consulta de informações, gerenciamento de contas, registro de compras e disponibilização dos itens adquiridos. Mesmo em uma aplicação de finalidade acadêmica, essas operações exigem integração entre interface, regras de negócio e armazenamento persistente, além de mecanismos para controlar o acesso e preservar a consistência das informações.
+<p align="justify">A distribuição digital de jogos envolve diferentes operações, como apresentação de produtos, consulta de informações, gerenciamento de contas, registro de compras e disponibilização dos itens adquiridos. Mesmo em uma aplicação de finalidade acadêmica, essas operações exigem integração entre interface, regras de negócio e armazenamento persistente, além de mecanismos para controlar o acesso e preservar a consistência das informações.</p>
 
-Nesse contexto, foi desenvolvido o KODA, uma plataforma acadêmica de distribuição simulada de jogos digitais. A proposta consiste em reunir, em uma única aplicação, um catálogo de jogos, funcionalidades de conta de usuário, carrinho, pedidos, confirmação fictícia de pagamento e biblioteca digital. O projeto também contempla uma área administrativa para gerenciamento do catálogo e uma estrutura de banco de dados voltada ao registro das operações e à geração de relatórios.
+<p align="justify">Nesse contexto, foi desenvolvido o KODA, uma plataforma acadêmica de distribuição simulada de jogos digitais. A proposta consiste em reunir, em uma única aplicação, um catálogo de jogos, funcionalidades de conta de usuário, carrinho, pedidos, confirmação fictícia de pagamento e biblioteca digital. O projeto também contempla uma área administrativa para gerenciamento do catálogo e uma estrutura de banco de dados voltada ao registro das operações e à geração de relatórios.</p>
 
-O problema que orientou o desenvolvimento foi a necessidade de construir uma aplicação integrada que demonstrasse, na prática, os conteúdos trabalhados em três disciplinas do curso de Ciência da Computação: Programação II, Engenharia de Software I e Banco de Dados II. Para isso, não bastava criar somente telas de navegação. Era necessário estabelecer comunicação entre o frontend e uma API, persistir os dados em um banco relacional e implementar regras para pedidos, pagamentos simulados, permissões e auditoria.
+<p align="justify">O problema que orientou o desenvolvimento foi a necessidade de construir uma aplicação integrada que demonstrasse, na prática, os conteúdos trabalhados em três disciplinas do curso de Ciência da Computação: Programação II, Engenharia de Software I e Banco de Dados II. Para isso, não bastava criar somente telas de navegação. Era necessário estabelecer comunicação entre o frontend e uma API, persistir os dados em um banco relacional e implementar regras para pedidos, pagamentos simulados, permissões e auditoria.</p>
 
-A justificativa do projeto está na possibilidade de aplicar os conteúdos das disciplinas em um sistema com diferentes camadas e responsabilidades. A implementação permite exercitar programação orientada a objetos, organização em camadas, autenticação, modelagem relacional, consultas SQL, transações, procedimentos armazenados, gatilhos e documentação por diagramas UML.
+<p align="justify">A justificativa do projeto está na possibilidade de aplicar os conteúdos das disciplinas em um sistema com diferentes camadas e responsabilidades. A implementação permite exercitar programação orientada a objetos, organização em camadas, autenticação, modelagem relacional, consultas SQL, transações, procedimentos armazenados, gatilhos e documentação por diagramas UML.</p>
 
-O objetivo geral é desenvolver e documentar uma plataforma acadêmica para distribuição simulada de jogos digitais, integrando interface web, API Java e banco de dados PostgreSQL. Como objetivos específicos, definiram-se: (a) implementar catálogo, cadastro e autenticação de usuários; (b) permitir criação, consulta e cancelamento de pedidos dentro das regras estabelecidas; (c) simular a confirmação de pagamento e liberar os jogos na biblioteca; (d) oferecer operações administrativas de gerenciamento do catálogo; (e) modelar e implementar a estrutura relacional; (f) criar relatórios, rotinas de integridade e auditoria; (g) definir perfis e privilégios de acesso; e (h) documentar a arquitetura, os fluxos e os testes realizados.
+<p align="justify">O objetivo geral é desenvolver e documentar uma plataforma acadêmica para distribuição simulada de jogos digitais, integrando interface web, API Java e banco de dados PostgreSQL. Como objetivos específicos, definiram-se: (a) implementar catálogo, cadastro e autenticação de usuários; (b) permitir criação, consulta e cancelamento de pedidos dentro das regras estabelecidas; (c) simular a confirmação de pagamento e liberar os jogos na biblioteca; (d) oferecer operações administrativas de gerenciamento do catálogo; (e) modelar e implementar a estrutura relacional; (f) criar relatórios, rotinas de integridade e auditoria; (g) definir perfis e privilégios de acesso; e (h) documentar a arquitetura, os fluxos e os testes realizados.</p>
 
-O escopo é acadêmico. Os jogos, as compras e os pagamentos são fictícios. O sistema não realiza cobranças reais, não coleta dados de cartão e não possui integração com bancos ou instituições de pagamento. Portanto, a aplicação não deve ser considerada pronta para uso em produção.
+<p align="justify">O escopo é acadêmico. Os jogos, as compras e os pagamentos são fictícios. O sistema não realiza cobranças reais, não coleta dados de cartão e não possui integração com bancos ou instituições de pagamento. Portanto, a aplicação não deve ser considerada pronta para uso em produção.</p>
 
 ### 1.1 Procedimentos metodológicos
 
-O desenvolvimento foi organizado em etapas: definição do escopo e dos requisitos; modelagem dos casos de uso, dos diagramas UML e do banco relacional; implementação da API Java/Spring Boot, da interface React/TypeScript e das rotinas PostgreSQL; integração entre as camadas; e registro dos testes e da documentação. As frentes de trabalho foram distribuídas entre os integrantes conforme as responsabilidades documentadas no [planejamento do projeto](../planejamento.md). A comunicação e o alinhamento ocorreram em grupo de WhatsApp, enquanto o GitHub foi utilizado para versionar o código e os documentos. O acompanhamento das tarefas está sintetizado em um Kanban documental, sem atribuir ao projeto sprints ou cerimônias que não foram registradas. A verificação reuniu testes Maven/JUnit, consultas e verificações PostgreSQL, cenários locais de integração e capturas, distinguindo resultados executados de evidências ainda não publicadas.
+<p align="justify">O desenvolvimento foi organizado em etapas: definição do escopo e dos requisitos; modelagem dos casos de uso, dos diagramas UML e do banco relacional; implementação da API Java/Spring Boot, da interface React/TypeScript e das rotinas PostgreSQL; integração entre as camadas; e registro dos testes e da documentação. As frentes de trabalho foram distribuídas entre os integrantes conforme as responsabilidades documentadas no <a href="../planejamento.md">planejamento do projeto</a>. A comunicação e o alinhamento ocorreram em grupo de WhatsApp, enquanto o GitHub foi utilizado para versionar o código e os documentos. O acompanhamento das tarefas está sintetizado em um Kanban documental, sem atribuir ao projeto sprints ou cerimônias que não foram registradas. A verificação reuniu testes Maven/JUnit, consultas e verificações PostgreSQL, cenários locais de integração e capturas, distinguindo resultados executados de evidências ainda não publicadas.</p>
 
 ## 2 MODELO DE NEGÓCIO E REQUISITOS DO SISTEMA
 
 ### 2.1 Proposta e atores
 
-O KODA funciona como uma plataforma de catálogo e aquisição simulada de jogos digitais. O visitante pode consultar o catálogo e criar uma conta. Após autenticação, o cliente pode selecionar jogos, criar pedidos, visualizar as opções demonstrativas de pagamento, confirmar uma simulação, consultar o histórico e acessar sua biblioteca. O administrador pode verificar sua autorização e gerenciar os jogos disponíveis.
+<p align="justify">O KODA funciona como uma plataforma de catálogo e aquisição simulada de jogos digitais. O visitante pode consultar o catálogo e criar uma conta. Após autenticação, o cliente pode selecionar jogos, criar pedidos, visualizar as opções demonstrativas de pagamento, confirmar uma simulação, consultar o histórico e acessar sua biblioteca. O administrador pode verificar sua autorização e gerenciar os jogos disponíveis.</p>
 
 Foram definidos cinco atores na documentação de casos de uso:
 
@@ -52,11 +52,11 @@ Foram definidos cinco atores na documentação de casos de uso:
 - **Auditor técnico:** consulta os registros de auditoria e os relatórios autorizados no PostgreSQL.
 - **Operador técnico:** realiza atividades de configuração de acesso, backup e restauração do banco de dados.
 
-O modelo não representa uma operação comercial real. Não há processamento financeiro, emissão de boleto bancário ou liquidação de PIX. A interface apresenta um boleto de demonstração e um QR Code ornamental de PIX, que não é escaneável. A confirmação é feita por um botão que chama a API de pagamento fictício.
+<p align="justify">O modelo não representa uma operação comercial real. Não há processamento financeiro, emissão de boleto bancário ou liquidação de PIX. A interface apresenta um boleto de demonstração e um QR Code ornamental de PIX, que não é escaneável. A confirmação é feita por um botão que chama a API de pagamento fictício.</p>
 
 ### 2.2 Requisitos funcionais
 
-O projeto documenta 14 requisitos funcionais. Os requisitos RF01 a RF12 compõem o escopo inicial, enquanto RF13 e RF14 ampliam as operações de cancelamento de pedidos e gerenciamento administrativo de jogos.
+<p align="justify">O projeto documenta 14 requisitos funcionais. Os requisitos RF01 a RF12 compõem o escopo inicial, enquanto RF13 e RF14 ampliam as operações de cancelamento de pedidos e gerenciamento administrativo de jogos.</p>
 
 | Requisito | Descrição implementada/documentada |
 |---|---|
@@ -75,17 +75,17 @@ O projeto documenta 14 requisitos funcionais. Os requisitos RF01 a RF12 compõem
 | RF13 | Cancelamento, pelo titular autenticado, de pedido que esteja no estado `ABERTO`. |
 | RF14 | Cadastro, consulta, edição e desativação lógica de jogos por usuário ADMIN. |
 
-É importante distinguir RF09 e RF10: a verificação de acesso administrativo ocorre por endpoint da API; os relatórios gerenciais não possuem tela web nem endpoint REST. Eles são consultas SQL executadas diretamente no banco.
+<p align="justify">É importante distinguir RF09 e RF10: a verificação de acesso administrativo ocorre por endpoint da API; os relatórios gerenciais não possuem tela web nem endpoint REST. Eles são consultas SQL executadas diretamente no banco.</p>
 
-No RF14, o administrador pode alterar título, descrição, preço, imagem e categoria existente. A desativação é lógica, por meio do campo `jogo.ativo`, preservando registros históricos de pedidos e biblioteca. A edição atualiza os dados do jogo e seus vínculos de categoria, sem reescrever os preços históricos registrados nos itens de pedidos.
+<p align="justify">No RF14, o administrador pode alterar título, descrição, preço, imagem e categoria existente. A desativação é lógica, por meio do campo <code>jogo.ativo</code>, preservando registros históricos de pedidos e biblioteca. A edição atualiza os dados do jogo e seus vínculos de categoria, sem reescrever os preços históricos registrados nos itens de pedidos.</p>
 
 ### 2.3 Requisitos não funcionais e regras de negócio
 
-Entre os requisitos não funcionais estão o uso de Java 17 ou superior, organização do backend em camadas, documentação JavaDoc, PostgreSQL com restrições e índices, uso de transações e rotinas SQL, proteção de senhas, autenticação JWT, controle de acesso, interface React e versionamento do código no GitHub.
+<p align="justify">Entre os requisitos não funcionais estão o uso de Java 17 ou superior, organização do backend em camadas, documentação JavaDoc, PostgreSQL com restrições e índices, uso de transações e rotinas SQL, proteção de senhas, autenticação JWT, controle de acesso, interface React e versionamento do código no GitHub.</p>
 
-As principais regras de negócio determinam que cada usuário tenha e-mail único; apenas jogos ativos possam ser incluídos em pedidos; um pedido contenha ao menos um item e não repita o mesmo jogo; o valor total corresponda aos preços registrados nos itens; o pagamento só seja aprovado quando estiver pendente e o pedido aberto; a aprovação libere os jogos na biblioteca sem duplicidade; e o cancelamento seja permitido somente para pedidos abertos pertencentes ao cliente autenticado.
+<p align="justify">As principais regras de negócio determinam que cada usuário tenha e-mail único; apenas jogos ativos possam ser incluídos em pedidos; um pedido contenha ao menos um item e não repita o mesmo jogo; o valor total corresponda aos preços registrados nos itens; o pagamento só seja aprovado quando estiver pendente e o pedido aberto; a aprovação libere os jogos na biblioteca sem duplicidade; e o cancelamento seja permitido somente para pedidos abertos pertencentes ao cliente autenticado.</p>
 
-O cadastro público cria contas com perfil CLIENTE. A atribuição do perfil ADMIN depende de operação autorizada no PostgreSQL e de novo login para emissão de token com o perfil atualizado. Essa decisão evita que a própria tela pública permita a criação livre de administradores.
+<p align="justify">O cadastro público cria contas com perfil CLIENTE. A atribuição do perfil ADMIN depende de operação autorizada no PostgreSQL e de novo login para emissão de token com o perfil atualizado. Essa decisão evita que a própria tela pública permita a criação livre de administradores.</p>
 
 ## 3 TECNOLOGIAS E ARQUITETURA
 
@@ -105,11 +105,11 @@ A versão documentada do projeto utiliza as seguintes tecnologias:
 | Administração do banco | DBeaver e `psql` | Execução de scripts, consultas e verificações. |
 | Versionamento | Git e GitHub | Histórico de código e documentação. |
 
-O projeto foi desenvolvido no contexto das ferramentas utilizadas pela equipe, com Eclipse IDE no backend e Visual Studio Code no frontend. A documentação registra Java 17 como versão mínima configurada e execução local também com Java 21. Como fontes técnicas de consulta, foram verificadas as documentações oficiais do React, do Java 17 (Oracle), do Spring Boot 3.5, do PostgreSQL e do Vite, indicadas nas referências. As versões efetivamente utilizadas pelo KODA são definidas nos arquivos de configuração do próprio repositório.
+<p align="justify">O projeto foi desenvolvido no contexto das ferramentas utilizadas pela equipe, com Eclipse IDE no backend e Visual Studio Code no frontend. A documentação registra Java 17 como versão mínima configurada e execução local também com Java 21. Como fontes técnicas de consulta, foram verificadas as documentações oficiais do React, do Java 17 (Oracle), do Spring Boot 3.5, do PostgreSQL e do Vite, indicadas nas referências. As versões efetivamente utilizadas pelo KODA são definidas nos arquivos de configuração do próprio repositório.</p>
 
 ### 3.2 Organização em camadas
 
-A arquitetura separa a interface, a API e a persistência. O navegador executa o frontend React, que envia requisições HTTP com dados JSON para a API Java. Os controllers recebem as requisições e encaminham as operações para os services, responsáveis pelas regras de negócio. Os repositories executam as operações de persistência por Spring JDBC. O PostgreSQL armazena os dados e executa rotinas próprias, como procedures e triggers.
+<p align="justify">A arquitetura separa a interface, a API e a persistência. O navegador executa o frontend React, que envia requisições HTTP com dados JSON para a API Java. Os controllers recebem as requisições e encaminham as operações para os services, responsáveis pelas regras de negócio. Os repositories executam as operações de persistência por Spring JDBC. O PostgreSQL armazena os dados e executa rotinas próprias, como procedures e triggers.</p>
 
 ```mermaid
 flowchart LR
@@ -118,23 +118,23 @@ flowchart LR
     C --> D[(PostgreSQL)]
 ```
 
-Essa divisão evita concentrar toda a lógica na interface. A interface apresenta os dados e inicia as operações, enquanto as validações essenciais de autorização, titularidade, estado dos pedidos e confirmação do pagamento são realizadas no backend e no banco.
+<p align="justify">Essa divisão evita concentrar toda a lógica na interface. A interface apresenta os dados e inicia as operações, enquanto as validações essenciais de autorização, titularidade, estado dos pedidos e confirmação do pagamento são realizadas no backend e no banco.</p>
 
 ### 3.3 Interface atual
 
-A interface React possui catálogo com capas, pesquisa, filtros por categoria e detalhes dos jogos. Também apresenta cadastro e login, edição do nome e nickname, carrinho, criação e acompanhamento de pedidos, boleto demonstrativo, PIX com QR Code não escaneável, confirmação fictícia de pagamento, histórico, biblioteca e área administrativa.
+<p align="justify">A interface React possui catálogo com capas, pesquisa, filtros por categoria e detalhes dos jogos. Também apresenta cadastro e login, edição do nome e nickname, carrinho, criação e acompanhamento de pedidos, boleto demonstrativo, PIX com QR Code não escaneável, confirmação fictícia de pagamento, histórico, biblioteca e área administrativa.</p>
 
-As funcionalidades de aplicação consomem a API Java/Spring Boot, que utiliza o PostgreSQL. A edição de perfil é feita pelo endpoint autenticado `PATCH /api/usuarios/me`, identificando o usuário pelo JWT. O cliente pode alterar somente seu próprio nome e apelido; essa operação não altera e-mail, senha ou perfil.
+<p align="justify">As funcionalidades de aplicação consomem a API Java/Spring Boot, que utiliza o PostgreSQL. A edição de perfil é feita pelo endpoint autenticado <code>PATCH /api/usuarios/me</code>, identificando o usuário pelo JWT. O cliente pode alterar somente seu próprio nome e apelido; essa operação não altera e-mail, senha ou perfil.</p>
 
-O boleto demonstrativo apresenta informações ilustrativas do pedido e pode ser impresso, mas não contém linha digitável ou código de barras bancário. A visualização não altera o estado do pedido. Da mesma forma, o QR Code do PIX é decorativo e não pode ser utilizado para pagamento. As duas opções acionam a mesma operação genérica de pagamento simulado somente após a confirmação pelo botão da interface.
+<p align="justify">O boleto demonstrativo apresenta informações ilustrativas do pedido e pode ser impresso, mas não contém linha digitável ou código de barras bancário. A visualização não altera o estado do pedido. Da mesma forma, o QR Code do PIX é decorativo e não pode ser utilizado para pagamento. As duas opções acionam a mesma operação genérica de pagamento simulado somente após a confirmação pelo botão da interface.</p>
 
 ## 4 MODELAGEM E DIAGRAMAS UML
 
-A documentação do KODA apresenta cinco diagramas UML: casos de uso, sequência, atividades, estados e classes. Os arquivos SVG são acompanhados de fontes PlantUML editáveis no repositório.
+<p align="justify">A documentação do KODA apresenta cinco diagramas UML: casos de uso, sequência, atividades, estados e classes. Os arquivos SVG são acompanhados de fontes PlantUML editáveis no repositório.</p>
 
 ### 4.1 Diagrama de casos de uso
 
-O diagrama de casos de uso representa os cinco atores e os 14 casos de uso associados aos requisitos RF01 a RF14. Ele mostra as interações do visitante, cliente, administrador, auditor técnico e operador técnico com as funções da plataforma e com as operações técnicas do banco. Os relatórios, a auditoria e o backup são representados como atividades técnicas, não como telas públicas da aplicação.
+<p align="justify">O diagrama de casos de uso representa os cinco atores e os 14 casos de uso associados aos requisitos RF01 a RF14. Ele mostra as interações do visitante, cliente, administrador, auditor técnico e operador técnico com as funções da plataforma e com as operações técnicas do banco. Os relatórios, a auditoria e o backup são representados como atividades técnicas, não como telas públicas da aplicação.</p>
 
 ![Diagrama de casos de uso do KODA](../imagens/casos-de-uso-koda.svg)
 
@@ -142,9 +142,9 @@ O diagrama de casos de uso representa os cinco atores e os 14 casos de uso assoc
 
 ### 4.2 Diagrama de sequência
 
-O diagrama de sequência representa especificamente a criação de um pedido e a confirmação posterior do pagamento simulado. O cliente envia `POST /api/pedidos` com o token JWT e os identificadores dos jogos. O backend valida os dados e registra o pedido e seus itens. Em uma segunda requisição HTTP, realizada separadamente, o cliente aciona a confirmação simulada por `POST /api/pedidos/{pedidoId}/pagamento`.
+<p align="justify">O diagrama de sequência representa especificamente a criação de um pedido e a confirmação posterior do pagamento simulado. O cliente envia <code>POST /api/pedidos</code> com o token JWT e os identificadores dos jogos. O backend valida os dados e registra o pedido e seus itens. Em uma segunda requisição HTTP, realizada separadamente, o cliente aciona a confirmação simulada por <code>POST /api/pedidos/{pedidoId}/pagamento</code>.</p>
 
-O fluxo envolve `PedidoController`, `PedidoService`, `PedidoRepository`, `PagamentoController`, `PagamentoService`, `PagamentoRepository` e PostgreSQL. Na confirmação, a procedure verifica os estados e os valores. As triggers registram a auditoria e liberam os jogos na biblioteca quando o pedido passa para `PAGO`. A visualização do boleto ou PIX não corresponde a uma requisição bancária nem a um estado próprio do pedido.
+<p align="justify">O fluxo envolve <code>PedidoController</code>, <code>PedidoService</code>, <code>PedidoRepository</code>, <code>PagamentoController</code>, <code>PagamentoService</code>, <code>PagamentoRepository</code> e PostgreSQL. Na confirmação, a procedure verifica os estados e os valores. As triggers registram a auditoria e liberam os jogos na biblioteca quando o pedido passa para <code>PAGO</code>. A visualização do boleto ou PIX não corresponde a uma requisição bancária nem a um estado próprio do pedido.</p>
 
 ![Diagrama de sequência do KODA](../imagens/koda-diagrama-de-sequencia.svg)
 
@@ -152,7 +152,7 @@ O fluxo envolve `PedidoController`, `PedidoService`, `PedidoRepository`, `Pagame
 
 ### 4.3 Diagrama de atividades
 
-O diagrama de atividades apresenta o mesmo cenário de compra, organizado por raias de responsabilidade do cliente, backend Java e PostgreSQL. São representadas as validações de autenticação, jogos e dados, a criação do pedido, a requisição posterior de pagamento e as decisões de aprovação ou rejeição. Quando os estados, itens e valores são válidos, o pedido passa para `PAGO`; em caso de falha, a API retorna erro e a transação do pagamento é revertida.
+<p align="justify">O diagrama de atividades apresenta o mesmo cenário de compra, organizado por raias de responsabilidade do cliente, backend Java e PostgreSQL. São representadas as validações de autenticação, jogos e dados, a criação do pedido, a requisição posterior de pagamento e as decisões de aprovação ou rejeição. Quando os estados, itens e valores são válidos, o pedido passa para <code>PAGO</code>; em caso de falha, a API retorna erro e a transação do pagamento é revertida.</p>
 
 ![Diagrama de atividades do KODA](../imagens/koda-diagrama-de-atividades.svg)
 
@@ -160,7 +160,7 @@ O diagrama de atividades apresenta o mesmo cenário de compra, organizado por ra
 
 ### 4.4 Diagrama de estados
 
-O diagrama de estados descreve o ciclo de vida do pedido. O estado inicial após a criação é `ABERTO`. A partir dele, o pedido pode passar para `PAGO`, após confirmação válida, ou para `CANCELADO`, quando o titular solicita o cancelamento permitido. Os estados finais não representam exclusão dos registros. Pedidos pagos não são cancelados nem estornados pelo fluxo implementado.
+<p align="justify">O diagrama de estados descreve o ciclo de vida do pedido. O estado inicial após a criação é <code>ABERTO</code>. A partir dele, o pedido pode passar para <code>PAGO</code>, após confirmação válida, ou para <code>CANCELADO</code>, quando o titular solicita o cancelamento permitido. Os estados finais não representam exclusão dos registros. Pedidos pagos não são cancelados nem estornados pelo fluxo implementado.</p>
 
 ![Diagrama de estados do KODA](../imagens/koda-diagrama-de-estados.svg)
 
@@ -168,27 +168,27 @@ O diagrama de estados descreve o ciclo de vida do pedido. O estado inicial após
 
 ### 4.5 Diagrama de classes
 
-O diagrama de classes apresenta modelos de domínio e componentes principais do backend. A classe abstrata `Usuario` contém os atributos comuns e o método abstrato `getPerfil()`. `Cliente` e `Administrador` herdam de `Usuario` e sobrescrevem esse método, demonstrando herança e polimorfismo. Também aparecem as classes `Jogo`, `Pedido`, `ItemPedido` e `Pagamento`, além dos controllers, services e repositories envolvidos nas operações de catálogo, pedidos, cancelamento, pagamento e biblioteca.
+<p align="justify">O diagrama de classes apresenta modelos de domínio e componentes principais do backend. A classe abstrata <code>Usuario</code> contém os atributos comuns e o método abstrato <code>getPerfil()</code>. <code>Cliente</code> e <code>Administrador</code> herdam de <code>Usuario</code> e sobrescrevem esse método, demonstrando herança e polimorfismo. Também aparecem as classes <code>Jogo</code>, <code>Pedido</code>, <code>ItemPedido</code> e <code>Pagamento</code>, além dos controllers, services e repositories envolvidos nas operações de catálogo, pedidos, cancelamento, pagamento e biblioteca.</p>
 
-A biblioteca é representada no PostgreSQL e acessada por service e repository; não existe uma classe de modelo Java denominada `Biblioteca`. As relações entre pedido, itens, jogos e pagamentos são representadas por identificadores e relações do banco, não por referências diretas obrigatórias entre objetos Java.
+<p align="justify">A biblioteca é representada no PostgreSQL e acessada por service e repository; não existe uma classe de modelo Java denominada <code>Biblioteca</code>. As relações entre pedido, itens, jogos e pagamentos são representadas por identificadores e relações do banco, não por referências diretas obrigatórias entre objetos Java.</p>
 
 ![Diagrama de classes do KODA](../imagens/koda-diagrama-de-classes.svg)
 
 **Figura 5 — Diagrama de classes do KODA.** Fonte: elaborado pela equipe (2026).
 
-A edição de perfil é um complemento funcional e não integra o cenário específico de criação e pagamento apresentado nos diagramas de sequência e atividades. O mesmo vale para cancelamento de pedidos e gerenciamento administrativo de jogos: são fluxos independentes.
+<p align="justify">A edição de perfil é um complemento funcional e não integra o cenário específico de criação e pagamento apresentado nos diagramas de sequência e atividades. O mesmo vale para cancelamento de pedidos e gerenciamento administrativo de jogos: são fluxos independentes.</p>
 
 ## 5 MODELAGEM DO BANCO DE DADOS
 
 ### 5.1 Modelo lógico relacional
 
-O banco de dados foi estruturado em nove tabelas: `usuario`, `jogo`, `categoria`, `jogo_categoria`, `pedido`, `item_pedido`, `pagamento`, `biblioteca` e `auditoria_pagamento`. O modelo utiliza chaves primárias, chaves estrangeiras, restrições de unicidade e verificações de domínio.
+<p align="justify">O banco de dados foi estruturado em nove tabelas: <code>usuario</code>, <code>jogo</code>, <code>categoria</code>, <code>jogo_categoria</code>, <code>pedido</code>, <code>item_pedido</code>, <code>pagamento</code>, <code>biblioteca</code> e <code>auditoria_pagamento</code>. O modelo utiliza chaves primárias, chaves estrangeiras, restrições de unicidade e verificações de domínio.</p>
 
-As principais relações são: um usuário pode realizar vários pedidos; um pedido possui itens; cada item referencia um jogo; jogos podem pertencer a categorias por meio da tabela associativa `jogo_categoria`; pagamentos estão associados a pedidos; a biblioteca relaciona usuários e jogos adquiridos; e a auditoria registra eventos referentes aos pagamentos.
+<p align="justify">As principais relações são: um usuário pode realizar vários pedidos; um pedido possui itens; cada item referencia um jogo; jogos podem pertencer a categorias por meio da tabela associativa <code>jogo_categoria</code>; pagamentos estão associados a pedidos; a biblioteca relaciona usuários e jogos adquiridos; e a auditoria registra eventos referentes aos pagamentos.</p>
 
-A tabela `jogo_categoria` resolve o relacionamento muitos-para-muitos entre jogos e categorias. Sua chave primária é composta por `jogo_id` e `categoria_id`. A tabela `item_pedido` registra o preço unitário praticado na compra, preservando o valor histórico mesmo que o preço atual do jogo seja alterado posteriormente.
+<p align="justify">A tabela <code>jogo_categoria</code> resolve o relacionamento muitos-para-muitos entre jogos e categorias. Sua chave primária é composta por <code>jogo_id</code> e <code>categoria_id</code>. A tabela <code>item_pedido</code> registra o preço unitário praticado na compra, preservando o valor histórico mesmo que o preço atual do jogo seja alterado posteriormente.</p>
 
-O diagrama da Figura 6 sintetiza as nove tabelas, seus atributos e relacionamentos, incluindo a coluna `usuario.apelido` incorporada à versão atual do esquema. A representação foi reproduzida do [modelo lógico relacional documentado](../modelo-relacional.md), que também apresenta a justificativa de normalização.
+<p align="justify">O diagrama da Figura 6 sintetiza as nove tabelas, seus atributos e relacionamentos, incluindo a coluna <code>usuario.apelido</code> incorporada à versão atual do esquema. A representação foi reproduzida do <a href="../modelo-relacional.md">modelo lógico relacional documentado</a>, que também apresenta a justificativa de normalização.</p>
 
 ```mermaid
 erDiagram
@@ -274,19 +274,19 @@ erDiagram
 
 ### 5.2 Normalização e integridade
 
-A documentação do modelo justifica a organização em Primeira, Segunda e Terceira Formas Normais. Os atributos de cada entidade ficam em suas respectivas tabelas; a associação entre jogos e categorias é separada; e os itens de pedido registram os jogos comprados sem repetir seus dados descritivos. As informações de usuário, jogo e categoria não são copiadas para as tabelas de transação.
+<p align="justify">A documentação do modelo justifica a organização em Primeira, Segunda e Terceira Formas Normais. Os atributos de cada entidade ficam em suas respectivas tabelas; a associação entre jogos e categorias é separada; e os itens de pedido registram os jogos comprados sem repetir seus dados descritivos. As informações de usuário, jogo e categoria não são copiadas para as tabelas de transação.</p>
 
-Há valores consolidados, como `pedido.valor_total` e `pagamento.valor`, armazenados por conveniência operacional e auditoria. A procedure de confirmação compara esses valores com a soma dos preços dos itens antes de aprovar o pagamento. Essa redundância é documentada e validada no fluxo de confirmação. A biblioteca materializa os direitos de acesso aos jogos adquiridos.
+<p align="justify">Há valores consolidados, como <code>pedido.valor_total</code> e <code>pagamento.valor</code>, armazenados por conveniência operacional e auditoria. A procedure de confirmação compara esses valores com a soma dos preços dos itens antes de aprovar o pagamento. Essa redundância é documentada e validada no fluxo de confirmação. A biblioteca materializa os direitos de acesso aos jogos adquiridos.</p>
 
-As restrições incluem PKs, FKs, `UNIQUE` e `CHECK`. Entre as regras estão e-mail único, perfil limitado a CLIENTE ou ADMIN, estados válidos de pedido e pagamento, preço não negativo, unicidade de jogo por pedido e unicidade de jogo na biblioteca por usuário. As FKs utilizam `ON DELETE RESTRICT`, evitando a remoção de registros ainda referenciados.
+<p align="justify">As restrições incluem PKs, FKs, <code>UNIQUE</code> e <code>CHECK</code>. Entre as regras estão e-mail único, perfil limitado a CLIENTE ou ADMIN, estados válidos de pedido e pagamento, preço não negativo, unicidade de jogo por pedido e unicidade de jogo na biblioteca por usuário. As FKs utilizam <code>ON DELETE RESTRICT</code>, evitando a remoção de registros ainda referenciados.</p>
 
 ### 5.3 Evolução do esquema: 47 para 48 colunas
 
-A evolução do esquema ocorreu com a inclusão da coluna opcional `usuario.apelido VARCHAR(32)` para o nickname, elevando o banco a nove tabelas e **48 colunas**. Em **20/11/2026**, os nove testes de `sql/10_validar_modelo.sql` foram reexecutados no DBeaver sobre essa estrutura atual. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou `OK` para 9 PK, 9 FK, 7 UNIQUE e 10 CHECK; e o teste 9 listou as dez expressões CHECK esperadas, conferidas com `sql/01_tabelas.sql`.
+<p align="justify">A evolução do esquema ocorreu com a inclusão da coluna opcional <code>usuario.apelido VARCHAR(32)</code> para o nickname, elevando o banco a nove tabelas e <strong>48 colunas</strong>. Em <strong>20/11/2026</strong>, os nove testes de <code>sql/10_validar_modelo.sql</code> foram reexecutados no DBeaver sobre essa estrutura atual. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou <code>OK</code> para 9 PK, 9 FK, 7 UNIQUE e 10 CHECK; e o teste 9 listou as dez expressões CHECK esperadas, conferidas com <code>sql/01_tabelas.sql</code>.</p>
 
 ### 5.4 Dicionário de dados
 
-O dicionário de dados descreve os 48 campos, seus tipos, nulidade, chaves, valores padrão e regras. Entre os principais elementos estão:
+<p align="justify">O dicionário de dados descreve os 48 campos, seus tipos, nulidade, chaves, valores padrão e regras. Entre os principais elementos estão:</p>
 
 | Tabela | Finalidade |
 |---|---|
@@ -300,17 +300,17 @@ O dicionário de dados descreve os 48 campos, seus tipos, nulidade, chaves, valo
 | `biblioteca` | Jogos disponibilizados ao usuário após compra aprovada. |
 | `auditoria_pagamento` | Eventos de inserção e alteração dos pagamentos. |
 
-O detalhamento completo dos **48 campos**, com seus tipos, nulidade, chaves, padrões e regras de integridade, está apresentado no **Apêndice D** deste artigo. A versão de referência permanece disponível no [dicionário de dados](../dicionario-de-dados.md) do repositório.
+<p align="justify">O detalhamento completo dos <strong>48 campos</strong>, com seus tipos, nulidade, chaves, padrões e regras de integridade, está apresentado no <strong>Apêndice D</strong> deste artigo. A versão de referência permanece disponível no <a href="../dicionario-de-dados.md">dicionário de dados</a> do repositório.</p>
 
 ## 6 IMPLEMENTAÇÃO DO BANCO DE DADOS
 
 ### 6.1 Criação, índices e restrições
 
-A criação do banco está organizada em scripts SQL numerados. O script `00_criar_banco.sql` prepara a base; `01_tabelas.sql` cria as nove tabelas; `02_indices.sql` cria índices para apoiar consultas; e `03_dados_exemplo.sql` insere dados fictícios para demonstração.
+<p align="justify">A criação do banco está organizada em scripts SQL numerados. O script <code>00_criar_banco.sql</code> prepara a base; <code>01_tabelas.sql</code> cria as nove tabelas; <code>02_indices.sql</code> cria índices para apoiar consultas; e <code>03_dados_exemplo.sql</code> insere dados fictícios para demonstração.</p>
 
-Os índices contemplam, entre outros, jogos ativos por título, pedidos por usuário e data, pedidos por estado e data, itens por jogo, categorias associadas e registros de auditoria por data. As restrições de integridade são definidas junto às tabelas, incluindo chaves primárias e estrangeiras, unicidade e verificações de valores permitidos.
+<p align="justify">Os índices contemplam, entre outros, jogos ativos por título, pedidos por usuário e data, pedidos por estado e data, itens por jogo, categorias associadas e registros de auditoria por data. As restrições de integridade são definidas junto às tabelas, incluindo chaves primárias e estrangeiras, unicidade e verificações de valores permitidos.</p>
 
-Os **scripts completos de criação da base, das nove tabelas e dos índices complementares** estão reproduzidos no **Apêndice B**, conforme os arquivos versionados `00_criar_banco.sql`, `01_tabelas.sql` e `02_indices.sql`. O comando de criação da base deve ser executado conectado ao banco `postgres`; as tabelas e os índices são criados no banco `koda`. Em instalações existentes, as migrações necessárias permanecem disponíveis na pasta `sql/`.
+<p align="justify">Os <strong>scripts completos de criação da base, das nove tabelas e dos índices complementares</strong> estão reproduzidos no <strong>Apêndice B</strong>, conforme os arquivos versionados <code>00_criar_banco.sql</code>, <code>01_tabelas.sql</code> e <code>02_indices.sql</code>. O comando de criação da base deve ser executado conectado ao banco <code>postgres</code>; as tabelas e os índices são criados no banco <code>koda</code>. Em instalações existentes, as migrações necessárias permanecem disponíveis na pasta <code>sql/</code>.</p>
 
 ### 6.2 Views e relatórios SQL (RF10)
 
@@ -320,11 +320,11 @@ O script `04_views.sql` cria três visões gerenciais:
 - `vw_vendas_detalhadas`: apresenta informações detalhadas de vendas e clientes;
 - `vw_faturamento_mensal`: consolida pedidos pagos por período e o faturamento correspondente.
 
-O script `08_relatorios.sql` contém consultas SQL com JOINs e utilização das views. Os relatórios documentados são vendas por cliente, faturamento mensal, jogos mais vendidos e jogos existentes na biblioteca por usuário. Essas consultas são executadas diretamente no PostgreSQL, por DBeaver ou `psql`, e não por uma tela do React.
+<p align="justify">O script <code>08_relatorios.sql</code> contém consultas SQL com JOINs e utilização das views. Os relatórios documentados são vendas por cliente, faturamento mensal, jogos mais vendidos e jogos existentes na biblioteca por usuário. Essas consultas são executadas diretamente no PostgreSQL, por DBeaver ou <code>psql</code>, e não por uma tela do React.</p>
 
-As definições completas das **três VIEWs** e os **seis comandos SELECT dos relatórios** estão transcritos no **Apêndice C**, a partir de `04_views.sql` e `08_relatorios.sql`. Os exemplos representam o código SQL versionado e não constituem nova execução de testes.
+<p align="justify">As definições completas das <strong>três VIEWs</strong> e os <strong>seis comandos SELECT dos relatórios</strong> estão transcritos no <strong>Apêndice C</strong>, a partir de <code>04_views.sql</code> e <code>08_relatorios.sql</code>. Os exemplos representam o código SQL versionado e não constituem nova execução de testes.</p>
 
-No cenário de testes locais com um pedido pago e outro cancelado, a view `vw_faturamento_mensal` apresentou **um pedido pago** e **R$ 79,90 de faturamento**. O usuário `koda_auditor` consultou a mesma view e obteve os mesmos dados. Trata-se de uma amostra de testes, não de vendas reais.
+<p align="justify">No cenário de testes locais com um pedido pago e outro cancelado, a view <code>vw_faturamento_mensal</code> apresentou <strong>um pedido pago</strong> e <strong>R$ 79,90 de faturamento</strong>. O usuário <code>koda_auditor</code> consultou a mesma view e obteve os mesmos dados. Trata-se de uma amostra de testes, não de vendas reais.</p>
 
 ### 6.3 Procedures e transações
 
@@ -333,39 +333,39 @@ O script `06_procedures.sql` define duas procedures principais:
 1. **`sp_confirmar_pagamento(p_pagamento_id)`:** localiza o pagamento e o pedido, bloqueia os registros para atualização, verifica se o pagamento está `PENDENTE` e o pedido `ABERTO`, exige ao menos um item e compara o valor do pagamento e do pedido com a soma dos preços dos itens. Se as condições forem atendidas, altera o pagamento para `APROVADO` e o pedido para `PAGO`.
 2. **`sp_cancelar_pedido(p_pedido_id)`:** localiza e bloqueia o pedido, verifica sua existência e exige o estado `ABERTO`. Em seguida, altera o pedido para `CANCELADO` e cancela eventual pagamento que ainda esteja `PENDENTE`.
 
-As procedures são utilizadas para centralizar transições de estado e impedir confirmações ou cancelamentos fora das condições definidas. O backend também verifica a titularidade do pedido pelo usuário autenticado antes de executar as operações correspondentes.
+<p align="justify">As procedures são utilizadas para centralizar transições de estado e impedir confirmações ou cancelamentos fora das condições definidas. O backend também verifica a titularidade do pedido pelo usuário autenticado antes de executar as operações correspondentes.</p>
 
 ### 6.4 Triggers e auditoria (RF11)
 
-O script `05_triggers.sql` define funções e triggers para registrar operações de pagamento e liberar jogos na biblioteca. A trigger `tg_auditar_pagamento` registra inserções e alterações de status na tabela `auditoria_pagamento`, incluindo operação, estado anterior, estado novo, usuário do banco e data. A trigger `tg_liberar_biblioteca` atua quando o pedido passa para `PAGO`, inserindo os jogos adquiridos na biblioteca sem duplicidade.
+<p align="justify">O script <code>05_triggers.sql</code> define funções e triggers para registrar operações de pagamento e liberar jogos na biblioteca. A trigger <code>tg_auditar_pagamento</code> registra inserções e alterações de status na tabela <code>auditoria_pagamento</code>, incluindo operação, estado anterior, estado novo, usuário do banco e data. A trigger <code>tg_liberar_biblioteca</code> atua quando o pedido passa para <code>PAGO</code>, inserindo os jogos adquiridos na biblioteca sem duplicidade.</p>
 
-A função de auditoria utiliza `SECURITY DEFINER`, proprietário confiável e `search_path` restrito, sem permitir INSERT direto pela conta da API. A verificação local documentada confirmou proprietário `postgres`, `security_definer` ativo, trigger habilitada e auditoria do pagamento de teste 15 sob `koda_api`.
+<p align="justify">A função de auditoria utiliza <code>SECURITY DEFINER</code>, proprietário confiável e <code>search_path</code> restrito, sem permitir INSERT direto pela conta da API. A verificação local documentada confirmou proprietário <code>postgres</code>, <code>security_definer</code> ativo, trigger habilitada e auditoria do pagamento de teste 15 sob <code>koda_api</code>.</p>
 
 ### 6.5 Perfis e privilégios
 
-O script `07_permissoes.sql` cria grupos e usuários para separar operações de consulta, operação da aplicação e auditoria. A política documentada utiliza:
+<p align="justify">O script <code>07_permissoes.sql</code> cria grupos e usuários para separar operações de consulta, operação da aplicação e auditoria. A política documentada utiliza:</p>
 
 - `koda_consulta` e `koda_leitor`, para consultas autorizadas ao catálogo;
 - `koda_operacao` e `koda_api`, para operações necessárias à API;
 - `koda_auditoria` e `koda_auditor`, para leitura de views gerenciais e auditoria.
 
-As permissões da API não incluem atualização direta dos estados de pedidos e pagamentos. O usuário `koda_api` também não recebe INSERT direto em `auditoria_pagamento`, pois esse registro é responsabilidade da trigger. Os scripts 13, 14, 15 e 16 complementam permissões de catálogo, auditoria, criação de pedidos e edição de jogos.
+<p align="justify">As permissões da API não incluem atualização direta dos estados de pedidos e pagamentos. O usuário <code>koda_api</code> também não recebe INSERT direto em <code>auditoria_pagamento</code>, pois esse registro é responsabilidade da trigger. Os scripts 13, 14, 15 e 16 complementam permissões de catálogo, auditoria, criação de pedidos e edição de jogos.</p>
 
-Os testes de login real no `psql` documentam que `koda_leitor` conseguiu consultar jogos e teve a leitura de pedidos negada; `koda_api` consultou pedidos e teve atualização direta de status negada; `koda_auditor` acessou auditoria e faturamento sem receber leitura direta de pedidos. As senhas foram configuradas localmente e não foram versionadas.
+<p align="justify">Os testes de login real no <code>psql</code> documentam que <code>koda_leitor</code> conseguiu consultar jogos e teve a leitura de pedidos negada; <code>koda_api</code> consultou pedidos e teve atualização direta de status negada; <code>koda_auditor</code> acessou auditoria e faturamento sem receber leitura direta de pedidos. As senhas foram configuradas localmente e não foram versionadas.</p>
 
 ### 6.6 Edição administrativa de jogos e script 16 (RF14)
 
-A ampliação de RF14 adicionou a edição de jogos à área administrativa. A API disponibiliza `PUT /api/admin/jogos/{id}` para alterar título, descrição, preço, imagem e categoria existente. O service executa a atualização do jogo e dos vínculos de categoria de forma transacional. O preço deve ser positivo, com até duas casas decimais, e a categoria precisa existir.
+<p align="justify">A ampliação de RF14 adicionou a edição de jogos à área administrativa. A API disponibiliza <code>PUT /api/admin/jogos/{id}</code> para alterar título, descrição, preço, imagem e categoria existente. O service executa a atualização do jogo e dos vínculos de categoria de forma transacional. O preço deve ser positivo, com até duas casas decimais, e a categoria precisa existir.</p>
 
-A migração `sql/16_edicao_jogos.sql` concede ao grupo `koda_operacao` permissão de `UPDATE` somente para os campos `titulo`, `descricao`, `preco` e `imagem_url` de `jogo`, além de `DELETE` em `jogo_categoria`. A permissão de `INSERT` nessa tabela já havia sido concedida pelo script 13, permitindo substituir os vínculos de categoria durante a edição. A operação de desativação continua lógica, sem exclusão física do jogo e sem apagar compras anteriores.
+<p align="justify">A migração <code>sql/16_edicao_jogos.sql</code> concede ao grupo <code>koda_operacao</code> permissão de <code>UPDATE</code> somente para os campos <code>titulo</code>, <code>descricao</code>, <code>preco</code> e <code>imagem_url</code> de <code>jogo</code>, além de <code>DELETE</code> em <code>jogo_categoria</code>. A permissão de <code>INSERT</code> nessa tabela já havia sido concedida pelo script 13, permitindo substituir os vínculos de categoria durante a edição. A operação de desativação continua lógica, sem exclusão física do jogo e sem apagar compras anteriores.</p>
 
-O script 16 foi aplicado no PostgreSQL local e as seis verificações de privilégios retornaram `true`. Em 20/11/2026, a edição do preço de Noite no Farol (ID 4), pelo endpoint `PUT /api/admin/jogos/4`, retornou HTTP 200. O payload enviou R$ 40,90 e a resposta da API retornou o mesmo preço. A consulta SQL confirmou `jogo.preco = 40.90`, enquanto os itens históricos 8, 26 e 62 permaneceram em R$ 39,90. Após o teste, o preço do catálogo foi restaurado a R$ 39,90 e a consulta final confirmou a preservação dos valores históricos. O [registro detalhado da evidência](../evidencias/edicao-admin-preco.md) apresenta os resultados. O cenário comprova uma edição positiva de preço, mas não todas as combinações de campos nem os cenários negativos. As seis capturas HTTP e SQL estão anexadas ao repositório e relacionadas no registro detalhado.
+<p align="justify">O script 16 foi aplicado no PostgreSQL local e as seis verificações de privilégios retornaram <code>true</code>. Em 20/11/2026, a edição do preço de Noite no Farol (ID 4), pelo endpoint <code>PUT /api/admin/jogos/4</code>, retornou HTTP 200. O payload enviou R$ 40,90 e a resposta da API retornou o mesmo preço. A consulta SQL confirmou <code>jogo.preco = 40.90</code>, enquanto os itens históricos 8, 26 e 62 permaneceram em R$ 39,90. Após o teste, o preço do catálogo foi restaurado a R$ 39,90 e a consulta final confirmou a preservação dos valores históricos. O <a href="../evidencias/edicao-admin-preco.md">registro detalhado da evidência</a> apresenta os resultados. O cenário comprova uma edição positiva de preço, mas não todas as combinações de campos nem os cenários negativos. As seis capturas HTTP e SQL estão anexadas ao repositório e relacionadas no registro detalhado.</p>
 
 ## 7 TESTES E EVIDÊNCIAS
 
 ### 7.1 Testes automatizados Java
 
-A suíte Java foi executada pelo Maven a partir do Eclipse. A execução ampliada, incluindo os quatro testes da edição administrativa de jogos, registrou:
+<p align="justify">A suíte Java foi executada pelo Maven a partir do Eclipse. A execução ampliada, incluindo os quatro testes da edição administrativa de jogos, registrou:</p>
 
 | Classe de teste | Quantidade |
 |---|---:|
@@ -376,29 +376,29 @@ A suíte Java foi executada pelo Maven a partir do Eclipse. A execução ampliad
 | `UsuarioServiceApelidoTest` | 7 |
 | **Total** | **24** |
 
-Após a substituição textual do nickname de exemplo em `UsuarioServiceApelidoTest`, a suíte Maven foi reexecutada no Eclipse em **20/11/2026**: **24 testes executados, zero falhas, zero erros e zero testes ignorados**, com `BUILD SUCCESS`. Os quatro casos da edição de jogos permanecem incluídos na suíte. A captura da saída foi apresentada na revisão do projeto; o log integral ainda não está anexado ao repositório.
+<p align="justify">Após a substituição textual do nickname de exemplo em <code>UsuarioServiceApelidoTest</code>, a suíte Maven foi reexecutada no Eclipse em <strong>20/11/2026</strong>: <strong>24 testes executados, zero falhas, zero erros e zero testes ignorados</strong>, com <code>BUILD SUCCESS</code>. Os quatro casos da edição de jogos permanecem incluídos na suíte. A captura da saída foi apresentada na revisão do projeto; o log integral ainda não está anexado ao repositório.</p>
 
-Na mesma data, a geração do JavaDoc pelo Maven também retornou `BUILD SUCCESS`. Os arquivos HTML foram posteriormente copiados para `backend/docs/javadoc/` e publicados no GitHub no commit [`f851e97`](https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21). A documentação publicada inclui o método `editarJogo` do serviço e as operações administrativas correspondentes.
+<p align="justify">Na mesma data, a geração do JavaDoc pelo Maven também retornou <code>BUILD SUCCESS</code>. Os arquivos HTML foram posteriormente copiados para <code>backend/docs/javadoc/</code> e publicados no GitHub no commit <a href="https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21"><code>f851e97</code></a>. A documentação publicada inclui o método <code>editarJogo</code> do serviço e as operações administrativas correspondentes.</p>
 
 ### 7.2 Testes do banco de dados
 
-Os nove testes somente de leitura do script `10_validar_modelo.sql` foram reexecutados no DBeaver em **20/11/2026** sobre o esquema atual de 48 colunas. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou `OK` para as restrições; e o teste 9 listou dez expressões CHECK, conferidas com o SQL de criação.
+<p align="justify">Os nove testes somente de leitura do script <code>10_validar_modelo.sql</code> foram reexecutados no DBeaver em <strong>20/11/2026</strong> sobre o esquema atual de 48 colunas. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou <code>OK</code> para as restrições; e o teste 9 listou dez expressões CHECK, conferidas com o SQL de criação.</p>
 
-A verificação confirmou nove tabelas, 48 colunas, nove PKs, nove FKs, sete UNIQUE e dez CHECKs. Os resultados registrados correspondem à estrutura atual, incluindo a coluna opcional `usuario.apelido`.
+<p align="justify">A verificação confirmou nove tabelas, 48 colunas, nove PKs, nove FKs, sete UNIQUE e dez CHECKs. Os resultados registrados correspondem à estrutura atual, incluindo a coluna opcional <code>usuario.apelido</code>.</p>
 
-Também foram documentados testes de procedures, permissões, relatórios e auditoria. Entre os cenários registrados estão a rejeição de identificadores inexistentes pelas procedures, a restrição de cancelamento a pedidos abertos, a consulta de views por usuário auditor e a negação de operações não autorizadas. Os resultados detalhados e as capturas correspondentes estão no [plano de testes](../plano-testes.md) e nas [evidências de Banco de Dados II](../evidencias/BDII/README.md).
+<p align="justify">Também foram documentados testes de procedures, permissões, relatórios e auditoria. Entre os cenários registrados estão a rejeição de identificadores inexistentes pelas procedures, a restrição de cancelamento a pedidos abertos, a consulta de views por usuário auditor e a negação de operações não autorizadas. Os resultados detalhados e as capturas correspondentes estão no <a href="../plano-testes.md">plano de testes</a> e nas <a href="../evidencias/BDII/README.md">evidências de Banco de Dados II</a>.</p>
 
 ### 7.3 Backup e restauração
 
-O backup lógico do banco `koda` foi realizado pelo DBeaver em formato Custom do `pg_dump` e restaurado em um banco separado `koda_restauracao` com `pg_restore`. O registro da interface indica a conclusão do procedimento.
+<p align="justify">O backup lógico do banco <code>koda</code> foi realizado pelo DBeaver em formato Custom do <code>pg_dump</code> e restaurado em um banco separado <code>koda_restauracao</code> com <code>pg_restore</code>. O registro da interface indica a conclusão do procedimento.</p>
 
-No banco restaurado foram consultados seis jogos, dois pedidos, dois pagamentos, três views, duas triggers e duas stored procedures. As capturas apresentam os objetos e as propriedades do backup de 36,0 KB. O log integral do `pg_restore` não foi anexado. Os scripts `backup.sh` e `restore.sh` são alternativas documentadas, mas o teste demonstrado foi realizado pelo DBeaver, sem execução local confirmada dos scripts.
+<p align="justify">No banco restaurado foram consultados seis jogos, dois pedidos, dois pagamentos, três views, duas triggers e duas stored procedures. As capturas apresentam os objetos e as propriedades do backup de 36,0 KB. O log integral do <code>pg_restore</code> não foi anexado. Os scripts <code>backup.sh</code> e <code>restore.sh</code> são alternativas documentadas, mas o teste demonstrado foi realizado pelo DBeaver, sem execução local confirmada dos scripts.</p>
 
-O backup de um único banco não inclui usuários e grupos globais do cluster PostgreSQL. Por esse motivo, as roles e permissões precisam ser tratadas separadamente. O arquivo de backup não foi incluído no repositório.
+<p align="justify">O backup de um único banco não inclui usuários e grupos globais do cluster PostgreSQL. Por esse motivo, as roles e permissões precisam ser tratadas separadamente. O arquivo de backup não foi incluído no repositório.</p>
 
 ### 7.4 Capturas da interface
 
-As oito capturas reais da [interface KODA](../evidencias/koda-interface-2026-11-11/README.md) apresentam estados visuais da aplicação no ambiente local; não substituem evidências de respostas HTTP ou consultas SQL.
+<p align="justify">As oito capturas reais da <a href="../evidencias/koda-interface-2026-11-11/README.md">interface KODA</a> apresentam estados visuais da aplicação no ambiente local; não substituem evidências de respostas HTTP ou consultas SQL.</p>
 
 | Figura | Tela | Conteúdo registrado |
 |---|---|---|
@@ -443,25 +443,25 @@ As oito capturas reais da [interface KODA](../evidencias/koda-interface-2026-11-
 
 **Figura 14 — Área administrativa.** Fonte: acervo de evidências do projeto KODA.
 
-As capturas registram telas e estados visuais do frontend. A comprovação de autorização, persistência, auditoria e comportamento do banco depende dos testes e consultas descritos separadamente. A documentação também registra testes locais dos fluxos atuais de compra e biblioteca, sem afirmar que todas as rotas e cenários negativos foram novamente executados em uma única sessão.
+<p align="justify">As capturas registram telas e estados visuais do frontend. A comprovação de autorização, persistência, auditoria e comportamento do banco depende dos testes e consultas descritos separadamente. A documentação também registra testes locais dos fluxos atuais de compra e biblioteca, sem afirmar que todas as rotas e cenários negativos foram novamente executados em uma única sessão.</p>
 
 ## 8 RESULTADOS E DISCUSSÃO
 
-O resultado do trabalho foi uma aplicação integrada com interface React, API Java/Spring Boot e banco de dados PostgreSQL. A interface oferece os principais fluxos de navegação, conta, catálogo, carrinho, pedidos, pagamentos demonstrativos e biblioteca. A API concentra as operações de aplicação e o banco mantém os registros, as restrições e as rotinas de integridade.
+<p align="justify">O resultado do trabalho foi uma aplicação integrada com interface React, API Java/Spring Boot e banco de dados PostgreSQL. A interface oferece os principais fluxos de navegação, conta, catálogo, carrinho, pedidos, pagamentos demonstrativos e biblioteca. A API concentra as operações de aplicação e o banco mantém os registros, as restrições e as rotinas de integridade.</p>
 
-Na disciplina de Programação II, o backend demonstra organização em camadas e orientação a objetos. A hierarquia `Usuario`, `Cliente` e `Administrador` apresenta herança e polimorfismo; serviços e repositórios separam regras e persistência. A execução Maven documentada registrou **24 testes aprovados**.
+<p align="justify">Na disciplina de Programação II, o backend demonstra organização em camadas e orientação a objetos. A hierarquia <code>Usuario</code>, <code>Cliente</code> e <code>Administrador</code> apresenta herança e polimorfismo; serviços e repositórios separam regras e persistência. A execução Maven documentada registrou <strong>24 testes aprovados</strong>.</p>
 
-Na disciplina de Engenharia de Software I, foram documentados os requisitos funcionais e não funcionais, atores, casos de uso e cinco diagramas UML. Os diagramas foram atualizados para refletir a implementação atual, incluindo cancelamento de pedidos e gerenciamento administrativo de jogos. Os diagramas de sequência e atividades mantêm seu escopo específico no cenário de criação de pedido e pagamento simulado, sem misturar operações independentes como edição de perfil.
+<p align="justify">Na disciplina de Engenharia de Software I, foram documentados os requisitos funcionais e não funcionais, atores, casos de uso e cinco diagramas UML. Os diagramas foram atualizados para refletir a implementação atual, incluindo cancelamento de pedidos e gerenciamento administrativo de jogos. Os diagramas de sequência e atividades mantêm seu escopo específico no cenário de criação de pedido e pagamento simulado, sem misturar operações independentes como edição de perfil.</p>
 
-Na disciplina de Banco de Dados II, foram implementadas nove tabelas e 48 colunas, índices, restrições, três views, duas procedures, duas triggers e perfis de acesso. Os testes registrados contemplam consultas gerenciais, validação estrutural, privilégios, auditoria e restauração. Os nove testes de validação estrutural foram reexecutados no esquema atual de 48 colunas, sem divergências nos resultados conferidos.
+<p align="justify">Na disciplina de Banco de Dados II, foram implementadas nove tabelas e 48 colunas, índices, restrições, três views, duas procedures, duas triggers e perfis de acesso. Os testes registrados contemplam consultas gerenciais, validação estrutural, privilégios, auditoria e restauração. Os nove testes de validação estrutural foram reexecutados no esquema atual de 48 colunas, sem divergências nos resultados conferidos.</p>
 
-Os resultados demonstram a integração dos conteúdos acadêmicos em um sistema funcional no ambiente local da equipe. Entretanto, devem ser interpretados dentro dos limites dos registros disponíveis. As capturas da interface comprovam o que foi exibido, enquanto os testes de banco e API possuem seus próprios registros. Nem todas as verificações foram repetidas após cada atualização, e alguns cenários integrados negativos permanecem sem evidência individualizada.
+<p align="justify">Os resultados demonstram a integração dos conteúdos acadêmicos em um sistema funcional no ambiente local da equipe. Entretanto, devem ser interpretados dentro dos limites dos registros disponíveis. As capturas da interface comprovam o que foi exibido, enquanto os testes de banco e API possuem seus próprios registros. Nem todas as verificações foram repetidas após cada atualização, e alguns cenários integrados negativos permanecem sem evidência individualizada.</p>
 
 ## 9 DIFICULDADES E LIMITAÇÕES
 
-Durante a integração, foram identificadas questões de permissões do usuário da API, principalmente na criação de pedidos e no registro de auditoria. A documentação registra as migrações SQL 14 e 15 para corrigir a função de auditoria e conceder a permissão específica de atualização do total do pedido, sem liberar atualização direta de seu estado. Na extensão administrativa, uma tentativa inicial de edição retornou HTTP 500; após a execução e correção das permissões do script 16, o teste posterior de 20/11/2026 confirmou uma edição de preço com HTTP 200 e persistência no PostgreSQL, mantendo os preços históricos dos pedidos. O preço do catálogo foi restaurado ao valor original ao final do teste.
+<p align="justify">Durante a integração, foram identificadas questões de permissões do usuário da API, principalmente na criação de pedidos e no registro de auditoria. A documentação registra as migrações SQL 14 e 15 para corrigir a função de auditoria e conceder a permissão específica de atualização do total do pedido, sem liberar atualização direta de seu estado. Na extensão administrativa, uma tentativa inicial de edição retornou HTTP 500; após a execução e correção das permissões do script 16, o teste posterior de 20/11/2026 confirmou uma edição de preço com HTTP 200 e persistência no PostgreSQL, mantendo os preços históricos dos pedidos. O preço do catálogo foi restaurado ao valor original ao final do teste.</p>
 
-Outra dificuldade foi manter a documentação sincronizada com a evolução do sistema. A inclusão de nickname e a ampliação do painel ADMIN alteraram o esquema e os fluxos descritos. Por isso, foi necessário atualizar requisitos, diagrama de classes, dicionário de dados, scripts de migração e plano de testes.
+<p align="justify">Outra dificuldade foi manter a documentação sincronizada com a evolução do sistema. A inclusão de nickname e a ampliação do painel ADMIN alteraram o esquema e os fluxos descritos. Por isso, foi necessário atualizar requisitos, diagrama de classes, dicionário de dados, scripts de migração e plano de testes.</p>
 
 Como limitações, destacam-se:
 
@@ -474,19 +474,19 @@ Como limitações, destacam-se:
 
 - a edição manual confirmada no painel administrativo corresponde à alteração de preço, não à execução manual de todas as combinações de campos e cenários de erro.
 
-Essas limitações não anulam os resultados registrados, mas delimitam o que pode ser afirmado sobre a implementação e os testes realizados.
+<p align="justify">Essas limitações não anulam os resultados registrados, mas delimitam o que pode ser afirmado sobre a implementação e os testes realizados.</p>
 
 ## 10 CONCLUSÃO
 
-O desenvolvimento do KODA permitiu integrar conteúdos de Programação II, Engenharia de Software I e Banco de Dados II em uma plataforma acadêmica de distribuição simulada de jogos digitais. A aplicação reúne interface React, API Java/Spring Boot e banco PostgreSQL, com operações de cadastro, autenticação, catálogo, pedidos, pagamento fictício, biblioteca e gerenciamento administrativo de jogos.
+<p align="justify">O desenvolvimento do KODA permitiu integrar conteúdos de Programação II, Engenharia de Software I e Banco de Dados II em uma plataforma acadêmica de distribuição simulada de jogos digitais. A aplicação reúne interface React, API Java/Spring Boot e banco PostgreSQL, com operações de cadastro, autenticação, catálogo, pedidos, pagamento fictício, biblioteca e gerenciamento administrativo de jogos.</p>
 
-Os objetivos propostos foram atendidos no escopo acadêmico documentado: foram definidos requisitos, implementados os principais fluxos da aplicação, elaborados cinco diagramas UML, estruturado um modelo relacional com nove tabelas e 48 colunas, criados scripts SQL para índices, views, procedures, triggers e permissões, além de documentados testes e procedimentos de recuperação. A execução local de 24 testes Java sem falhas ou erros e os testes registrados no PostgreSQL demonstram resultados concretos do desenvolvimento.
+<p align="justify">Os objetivos propostos foram atendidos no escopo acadêmico documentado: foram definidos requisitos, implementados os principais fluxos da aplicação, elaborados cinco diagramas UML, estruturado um modelo relacional com nove tabelas e 48 colunas, criados scripts SQL para índices, views, procedures, triggers e permissões, além de documentados testes e procedimentos de recuperação. A execução local de 24 testes Java sem falhas ou erros e os testes registrados no PostgreSQL demonstram resultados concretos do desenvolvimento.</p>
 
-O desenvolvimento reforça a necessidade de manter permissões e documentação alinhadas ao código. A inclusão do nickname e da edição administrativa de jogos exigiu alterações coordenadas na API, interface, banco e documentação. A evolução de **47 para 48 colunas** foi seguida pela reexecução das nove verificações estruturais no esquema atual, com resultados sem divergências em 20/11/2026.
+<p align="justify">O desenvolvimento reforça a necessidade de manter permissões e documentação alinhadas ao código. A inclusão do nickname e da edição administrativa de jogos exigiu alterações coordenadas na API, interface, banco e documentação. A evolução de <strong>47 para 48 colunas</strong> foi seguida pela reexecução das nove verificações estruturais no esquema atual, com resultados sem divergências em 20/11/2026.</p>
 
-Como continuidade, recomenda-se ampliar os testes integrados de autorização e edição administrativa, anexar logs das execuções mais recentes, manter o JavaDoc publicado sincronizado com futuras alterações e revisar a segurança antes de qualquer exposição externa. A aplicação de eventual modelo institucional de submissão depende das orientações oficiais da disciplina.
+<p align="justify">Como continuidade, recomenda-se ampliar os testes integrados de autorização e edição administrativa, anexar logs das execuções mais recentes, manter o JavaDoc publicado sincronizado com futuras alterações e revisar a segurança antes de qualquer exposição externa. A aplicação de eventual modelo institucional de submissão depende das orientações oficiais da disciplina.</p>
 
-Conclui-se que o KODA atingiu seu propósito como projeto acadêmico integrado, permitindo aplicar conceitos de desenvolvimento web, orientação a objetos, modelagem relacional, SQL e documentação de software. Seus resultados devem ser compreendidos como os de um protótipo funcional em ambiente local, com pagamentos simulados e limitações conhecidas, e não como um sistema comercial finalizado.
+<p align="justify">Conclui-se que o KODA atingiu seu propósito como projeto acadêmico integrado, permitindo aplicar conceitos de desenvolvimento web, orientação a objetos, modelagem relacional, SQL e documentação de software. Seus resultados devem ser compreendidos como os de um protótipo funcional em ambiente local, com pagamentos simulados e limitações conhecidas, e não como um sistema comercial finalizado.</p>
 
 ## REFERÊNCIAS
 
@@ -521,7 +521,7 @@ VITE. **Getting started — Vite**. Disponível em: <https://vite.dev/guide/>. A
 
 ## APÊNDICE B — SCRIPTS SQL DE CRIAÇÃO DA BASE DE DADOS
 
-Os comandos a seguir foram extraídos dos scripts versionados do KODA. São apresentados para documentar o esquema, não como instrução para reaplicá-los sobre um banco que já contém dados. A criação do banco é uma operação distinta da criação das tabelas.
+<p align="justify">Os comandos a seguir foram extraídos dos scripts versionados do KODA. São apresentados para documentar o esquema, não como instrução para reaplicá-los sobre um banco que já contém dados. A criação do banco é uma operação distinta da criação das tabelas.</p>
 
 ### B.1 Criação do banco `koda`
 
@@ -640,7 +640,7 @@ CREATE INDEX IF NOT EXISTS idx_auditoria_pagamento_data
 
 ## APÊNDICE C — CONSULTAS SQL UTILIZADAS NOS RELATÓRIOS
 
-Os relatórios de Banco de Dados II utilizam VIEWs e SELECTs executados diretamente no PostgreSQL. Os blocos abaixo reproduzem os comandos versionados, preservando junções, agrupamentos, condições e ordenação.
+<p align="justify">Os relatórios de Banco de Dados II utilizam VIEWs e SELECTs executados diretamente no PostgreSQL. Os blocos abaixo reproduzem os comandos versionados, preservando junções, agrupamentos, condições e ordenação.</p>
 
 ### C.1 Criação das VIEWs gerenciais
 
@@ -740,7 +740,7 @@ ORDER BY data_pedido DESC;
 
 ## APÊNDICE D — DICIONÁRIO DE DADOS COMPLETO
 
-Este apêndice incorpora as **nove tabelas e as 48 colunas** do modelo relacional do KODA. Os campos são apresentados com seus tipos, possibilidade de `NULL`, restrições e valores padrão, conforme [`docs/dicionario-de-dados.md`](../dicionario-de-dados.md) e [`sql/01_tabelas.sql`](../../sql/01_tabelas.sql). A coluna *Nulo?* indica se o campo aceita `NULL`. As regras de validação da API são identificadas separadamente das restrições SQL.
+<p align="justify">Este apêndice incorpora as <strong>nove tabelas e as 48 colunas</strong> do modelo relacional do KODA. Os campos são apresentados com seus tipos, possibilidade de <code>NULL</code>, restrições e valores padrão, conforme <a href="../dicionario-de-dados.md"><code>docs/dicionario-de-dados.md</code></a> e <a href="../../sql/01_tabelas.sql"><code>sql/01_tabelas.sql</code></a>. A coluna <em>Nulo?</em> indica se o campo aceita <code>NULL</code>. As regras de validação da API são identificadas separadamente das restrições SQL.</p>
 
 ### D.1 `usuario`
 
