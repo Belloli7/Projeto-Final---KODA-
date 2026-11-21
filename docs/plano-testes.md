@@ -30,7 +30,7 @@ Para cada caso anotar: identificação, responsável, pré-condições, dados fi
 | T09 | Backup e restauração | Dump criado e restaurado numa base separada | BDII-07 | ✅ Validação acadêmica do cenário: backup Custom restaurado em `koda_restauracao`; 6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 procedures confirmados por consultas; revisar log completo antes de declarar ausência de avisos |
 | T10 | Testes Java e JavaDoc | Maven e JavaDoc | PII-02/03/04 | ✅ Reexecução em 20/11/2026: 24 testes, 0 falhas, 0 erros, 0 ignorados; `BUILD SUCCESS`; JavaDoc publicado |
 | T11 | Verificação complementar de responsividade e acessibilidade | Navegação por teclado e adaptação a desktop/mobile | Melhoria complementar; não corresponde ao RNF07 tal como definido em `requisitos.md` | — Não executada nesta revisão; não tratada como critério oficial nem como impedimento da entrega sem previsão expressa no enunciado |
-| T12 | Coerência documental | RF, UML, banco, artigo e README | ESI-01–07, BDII-08 | 🟡 README e `ARTIGO-KODA.md` foram conferidos e estão alinhados ao estado funcional, ao esquema de 48 colunas, aos 24 testes e à evidência da edição ADMIN; permanece a confirmação com o docente do modelo UNOESC/ABNT e da aceitação do README como relatório principal |
+| T12 | Coerência documental | RF, UML, banco, artigo e README | ESI-01–07, BDII-08 | ✅ Documentação versionada e alinhada ao estado funcional, às 48 colunas, aos 24 testes e à edição ADMIN. A validação do formato institucional e a aceitação pelo docente não são alegadas como concluídas |
 | T13 | Edição ADMIN e preservação do preço histórico | PUT altera o preço do catálogo; valores de `item_pedido` permanecem inalterados | PII-05, BDII-03 | ✅ `PUT /api/admin/jogos/4` retornou HTTP 200; preço R$ 39,90 → R$ 40,90 confirmado no PostgreSQL; itens 8, 26 e 62 permaneceram em R$ 39,90; preço do catálogo restaurado a R$ 39,90. [Registro](evidencias/edicao-admin-preco.md), com seis capturas HTTP e SQL anexadas |
 
 Comandos sugeridos, **não executados nem validados aqui**:
@@ -129,11 +129,9 @@ ORDER BY unidades_vendidas DESC;
 - O requisito de demonstração do fluxo de **backup e restore** tem evidência de recuperação dos dados e principais objetos. Ainda convém inspecionar o log completo de `pg_restore` para eventuais avisos e guardar os prints para a apresentação; as permissões de login globais não fazem parte do backup do banco.
 - O `pg_dump` de um banco não faz backup dos usuários/grupos globais do cluster PostgreSQL. Os comandos de criação de roles estão documentados separadamente em `sql/07_permissoes.sql`.
 
-**Próximas ações de entrega:** preservar o arquivo `.backup` fora do GitHub; revisar, se recuperável, o log integral da restauração e complementar os dez prints já publicados com outras evidências que o professor solicitar. O banco original `koda` permanece como ambiente de trabalho. Casos negativos adicionais das procedures são recomendáveis para ampliar cobertura, mas não foram exigidos para considerar o cenário acadêmico testado.
+**Conservação das evidências:** o arquivo `.backup` permanece fora do GitHub e o banco original `koda` continua como ambiente de trabalho. O log integral da restauração não foi localizado; as capturas BD08–BD10 e as consultas de conferência já estão registradas. Casos negativos adicionais podem ampliar a cobertura, mas não foram registrados como executados nesta validação.
 
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
-
-Antes da entrega, registrar resultados observados e incluir evidências verificáveis.
 
 ## Validação física do modelo
 
@@ -178,13 +176,12 @@ Antes da entrega, registrar resultados observados e incluir evidências verific�
 
 ## Perfil de usuário — apelido
 
-**Apelido:** `UsuarioServiceApelidoTest` integra a suíte Maven e a coluna `usuario.apelido` está presente no esquema de 48 colunas. Verificações manuais de apelido, novo login e rejeição de valores inválidos permanecem como roteiro complementar, não como testes executados nesta revisão.
+**Apelido:** `UsuarioServiceApelidoTest` integra a suíte Maven e a coluna `usuario.apelido` está presente no esquema de 48 colunas. Não há registro independente de execução manual dos cenários de perfil; a comprovação disponível é a cobertura unitária documentada.
 
 
-## Complemento — nome e nickname de qualquer conta
+## Cobertura adicional de perfil não executada
 
-**Roteiro complementar sem registro de execução manual específico:** criar duas contas fictícias com nomes diferentes, fazer login em cada uma e usar **Meu perfil → Nome de cadastro e Apelido → Salvar alterações**. O endpoint `PATCH /api/usuarios/me` deve atualizar somente a conta identificada pelo JWT, sem aceitar um ID fornecido pelo cliente. Conferir após logout/login que nome e nickname persistem. Testar apelido vazio, nome com menos de 2 caracteres, nome acima de 120 caracteres, apelido com espaços, apelido acima de 32 caracteres e tentativa sem token. Confirmar que e-mail, senha e perfil permanecem inalterados. O script `sql/11_apelido_usuario.sql` deve ser reexecutado de forma segura para conceder privilégios de atualização quando aplicável. A implementação está disponível, mas este cenário **não possui registro específico de execução manual**.
-
+A implementação de alteração do próprio nome e apelido está disponível no endpoint `PATCH /api/usuarios/me`, vinculado à identidade do JWT. Não há evidência específica de teste manual com duas contas, persistência após novo login ou entradas inválidas. Esses cenários são complementares e **não devem ser contados como testes executados**. Consulte [requisitos](requisitos.md) e [código do frontend](../frontend%20koda/src/App.tsx) para o comportamento previsto.
 
 ## PIX, cancelamento e gestão ADMIN
 
@@ -206,7 +203,7 @@ Antes da entrega, registrar resultados observados e incluir evidências verific�
 | N12 | Cadastro normal de novo usuário e tentativa de acessar funções ADMIN | Novo cadastro permanece CLIENTE; API recusa requisições administrativas sem JWT ADMIN |
 | N13 | ADMIN edita o preço de um jogo que já possui itens em pedidos | `PUT /api/admin/jogos/4` responde HTTP 200; o preço atual muda de R$ 39,90 para R$ 40,90, os itens históricos 8, 26 e 62 permanecem em R$ 39,90 e o preço do catálogo é restaurado ao valor original. **Cenário positivo executado e conferido por HTTP e SQL em 20/11/2026; seis capturas anexadas.** [Registro](evidencias/edicao-admin-preco.md) |
 
-Executar `./mvnw test` caso haja wrapper Maven; em instalações Eclipse com Maven instalado, usar `mvn test` na pasta `backend`. Também é possível executar os testes JUnit em `backend/src/test/java/br/edu/unoesc/koda/service/` pelo Eclipse.
+**Reprodução dos testes:** na pasta `backend`, utilizar `mvn test` com Maven instalado ou executar as classes JUnit no Eclipse. A suíte de 24 testes foi documentada na execução de 20/11/2026; estas instruções não representam nova execução.
 
 **Testes de preço mínimo:** `JogoServiceAdminTest` inclui casos unitários para aceitar R$ 0,01 e rejeitar R$ 0,00, R$ -0,01 e R$ 0,001; pertencem à suíte Maven de 24 testes. Testes unitários não modificam o banco.
 

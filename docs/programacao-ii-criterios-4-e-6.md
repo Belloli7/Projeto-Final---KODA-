@@ -34,7 +34,7 @@ Essas observações tratam de **manutenibilidade**, não de falhas comprovadas d
 | Compra e pagamento simulados | [`PedidoService`](../backend/src/main/java/br/edu/unoesc/koda/service/PedidoService.java), [`PagamentoService`](../backend/src/main/java/br/edu/unoesc/koda/service/PagamentoService.java), [`PagamentoController`](../backend/src/main/java/br/edu/unoesc/koda/controller/PagamentoController.java) | Criar pedido, pagar por `POST /api/pedidos/{pedidoId}/pagamento` e verificar impedimento de pagamento duplicado |
 | Biblioteca digital vinculada a compras | [`BibliotecaService`](../backend/src/main/java/br/edu/unoesc/koda/service/BibliotecaService.java), [`BibliotecaController`](../backend/src/main/java/br/edu/unoesc/koda/controller/BibliotecaController.java) | Após pagamento aprovado, listar os jogos adquiridos por `GET /api/biblioteca` com perfil CLIENTE |
 
-### Roteiro curto de demonstração
+### Sequência de demonstração para apresentação oral
 
 1. Cadastrar ou autenticar um CLIENTE e obter o token JWT.
 2. Mostrar que `/api/usuarios/me` identifica o usuário e que uma requisição protegida sem token não é autorizada.
@@ -45,7 +45,7 @@ Essas observações tratam de **manutenibilidade**, não de falhas comprovadas d
 
 **Evidências disponíveis:** as [10 capturas do critério 6](evidencias/evidencias%20-%20funcionalidades%20extras/README.md) registram HTTP 401/403, autorização ADMIN, pagamento simulado, recusa de duplicidade, pedido pago, persistência e biblioteca no PostgreSQL. As capturas têm credenciais de teste ocultadas e permanecem sujeitas à avaliação docente; não representam nova execução ponta a ponta.
 
-## Limites e próximos passos
+## Escopo e limites da comprovação
 
 - A revisão estática do critério 4 concentra-se no backend. O frontend React integra catálogo, contas, pedidos e demais fluxos à API. RF09 verifica autorização ADMIN; RF14 inclui cadastro, edição e desativação lógica de jogos, sem exclusão física. RF10 permanece implementado por relatórios SQL, sem endpoints web. Consulte os [requisitos](requisitos.md).
 - A revisão do critério 4 é **estática**, baseada nas classes publicadas; organização adequada não equivale a nota garantida.

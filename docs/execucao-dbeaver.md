@@ -124,7 +124,7 @@ As seguintes verificações estão documentadas em [07_permissoes.sql](../sql/07
 
 - A consulta SQL de catálogo com `JOIN` entre `jogo`, `jogo_categoria` e `categoria` retornou **7 linhas** no cenário de teste, incluindo um jogo associado a duas categorias. Consulte [08_relatorios.sql](../sql/08_relatorios.sql).
 - No cenário de compra de Nebula Drift, as três views apresentaram faturamento mensal (1 pedido/R$ 79,90), jogos mais vendidos (1 unidade/R$ 79,90) e vendas detalhadas (cliente e jogo). Após o cancelamento do pedido 2 de Pixel Valley, o faturamento **permaneceu em 1 pedido e R$ 79,90**.
-- Consulta à biblioteca confirmou que Pixel Valley não foi liberado após cancelamento. Na sequência do desenvolvimento, também concluímos os testes de constraints, controles de acesso e backup/restore, documentados nas seções seguintes.
+- Consulta à biblioteca confirmou que Pixel Valley não foi liberado após cancelamento. Os testes de constraints, controles de acesso e backup/restore também foram documentados nas seções seguintes.
 
 ## Cenário de compra fictícia documentado
 
@@ -152,9 +152,9 @@ A exportação foi realizada pelo assistente **Dump do PostgreSQL** do DBeaver, 
 
 **Restauração segura:** criar base diferente, por exemplo `koda_restauracao`, e executar a restauração do formato Custom **somente nela**. Conferir tabelas, dados, views, triggers e procedures após concluir. O backup de um banco não inclui automaticamente os roles globais; o script `07_permissoes.sql` documenta sua criação.
 
-## Próximas verificações do professor
+## Abrangência das verificações de Banco de Dados II
 
-Para Banco de Dados II será necessário testar **JOINs e VIEWs**, **índices e constraints**, **usuários/grupos e privilégios**, **pelo menos 2 triggers**, **2 stored procedures**, **backup e restore**. Consulte o [plano de testes](plano-testes.md) para os resultados registrados.
+As evidências registradas abrangem **JOINs e VIEWs**, **índices e constraints**, **usuários/grupos e privilégios**, **duas triggers**, **duas stored procedures** e **backup com restauração em banco separado**. Os resultados e limites de cada comprovação estão no [plano de testes](plano-testes.md); a avaliação acadêmica compete aos professores.
 
 ## Separação dos scripts 08 e 09
 

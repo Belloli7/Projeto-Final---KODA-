@@ -10,7 +10,7 @@ O canal também é utilizado para esclarecer dúvidas, discutir decisões e alin
 
 O GitHub armazena código e documentação, enquanto o [histórico de commits](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/) permite verificar o versionamento dos artefatos.
 
-O [quadro Kanban](kanban.md) apresenta as colunas **A fazer → Em andamento → Concluído**, reunindo entregas e tarefas pendentes; não representa uma cronologia completa das movimentações.
+O [quadro Kanban](kanban.md) registra o fechamento documental desta versão nas colunas **A fazer → Em andamento → Concluído**; não representa uma cronologia completa de todas as movimentações.
 
 ## Fases
 | Fase | Entregas | Critério de pronto |
@@ -21,20 +21,20 @@ O [quadro Kanban](kanban.md) apresenta as colunas **A fazer → Em andamento →
 | 4. Backend | Consultas de jogos, cadastro, JWT, pedidos, pagamento, biblioteca e JavaDoc | Endpoints implementados e testes registrados; **inclui cadastro, consulta, edição e desativação lógica de jogos por ADMIN, sem exclusão física** |
 | 5. Interface | React com catálogo, capas, cadastro/login, carrinho, pedidos, boleto/PIX demonstrativos, cancelamento, biblioteca, perfil e gestão ADMIN | Fluxos integrados à API Java/PostgreSQL; resultados no [plano de testes](plano-testes.md) |
 | 6. ES I | 5 tipos de diagramas e planejamento | Diagramas correspondem à implementação |
-| 7. Entrega | README, versão complementar, evidências e ensaio | Relatório principal e versão complementar revisados; formato institucional a confirmar e apresentação oral em preparação |
+| 7. Entrega documental | README, versão complementar e evidências | Documentos e links revisados para entrega. Eventual formato institucional e realização da apresentação oral dependem de orientações e atividades externas a este registro |
 
 ## Divisão de responsabilidades
 
 A divisão identifica as frentes de trabalho, sem atribuir autoria exclusiva de arquivos ou commits. O versionamento está disponível no [GitHub](https://github.com/Belloli7/Projeto-Final---KODA-/commits/main/).
 
-| Integrante | Responsabilidades no projeto | Próxima atividade planejada |
+| Integrante | Responsabilidades no projeto | Material documentado / foco de apresentação |
 |---|---|---|
-| **Gabriel Klein** | [Frontend React](../frontend%20koda/) e backend Java | Apoiar a apresentação oral e esclarecer a integração entre interface e API |
-| **Pedro Belloli** | [Banco de dados PostgreSQL](../sql/) e backend Java | Apoiar a apresentação oral com explicações sobre banco, scripts, persistência e integração |
-| **Alex De Bortoli** | Artigo acadêmico UNOESC/ABNT, diagramas UML e [README](../README.md) | Conferir o modelo institucional e revisar o texto acadêmico, os diagramas e o README com Guilherme |
-| **Guilherme Bertol** | Artigo acadêmico UNOESC/ABNT, diagramas UML e [README](../README.md) | Conferir a versão complementar, o modelo institucional e a consistência dos diagramas com Alex |
+| **Gabriel Klein** | [Frontend React](../frontend%20koda/) e backend Java | Interface React e integração com a API |
+| **Pedro Belloli** | [Banco de dados PostgreSQL](../sql/) e backend Java | Banco, scripts, persistência e backend |
+| **Alex De Bortoli** | Artigo acadêmico, diagramas UML e [README](../README.md) | Relatório, requisitos e modelos UML |
+| **Guilherme Bertol** | Artigo acadêmico, diagramas UML e [README](../README.md) | Relatório complementar e diagramas |
 
-**Responsabilidades comuns:** revisar o sistema integrado, validar a entrega acadêmica, conferir as evidências e preparar a apresentação individual. As atividades futuras ficam sujeitas à disponibilidade, ao conhecimento técnico e aos ajustes combinados pela equipe. Não foram atribuídos prazos fictícios.
+**Responsabilidades comuns:** revisão do sistema integrado, conferência das evidências e preparação individual para a apresentação. As tarefas e datas foram registradas conforme as informações disponíveis, sem reconstruir prazos ou reuniões não documentados.
 
 ## Como trabalhar em equipe
 
@@ -45,9 +45,9 @@ A divisão identifica as frentes de trabalho, sem atribuir autoria exclusiva de 
 - Marcar entregas como concluídas somente após a conferência.
 
 
-## Tarefas para organizar no quadro
+## Atividades planejadas e critérios de aceite
 
-Esta tabela registra atividades previstas e critérios de aceite. O [quadro Kanban](kanban.md) apresenta as tarefas, os responsáveis, seus estados atuais e as evidências disponíveis. As datas e movimentações anteriores à criação do quadro não foram reconstruídas artificialmente.
+Esta tabela preserva o planejamento e os critérios de aceite utilizados como referência. O [quadro Kanban](kanban.md) mostra o fechamento documental desta versão, sem reconstruir datas ou movimentações anteriores à criação dos registros.
 
 | Atividade prevista | Frente responsável | Critério de aceite |
 |---|---|---|

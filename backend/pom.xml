@@ -13,7 +13,7 @@
     <artifactId>koda</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <name>KODA</name>
-    <description>API inicial de catalogo de jogos digitais</description>
+    <description>API acadêmica de jogos digitais com autenticação, catálogo, pedidos, pagamento simulado, biblioteca e administração</description>
     <properties>
         <java.version>17</java.version>
     </properties>

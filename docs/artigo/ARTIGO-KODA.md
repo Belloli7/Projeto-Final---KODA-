@@ -484,7 +484,7 @@ Os objetivos propostos foram atendidos no escopo acadêmico documentado: foram d
 
 O desenvolvimento reforça a necessidade de manter permissões e documentação alinhadas ao código. A inclusão do nickname e da edição administrativa de jogos exigiu alterações coordenadas na API, interface, banco e documentação. A evolução de **47 para 48 colunas** foi seguida pela reexecução das nove verificações estruturais no esquema atual, com resultados sem divergências em 20/11/2026.
 
-Como continuidade, recomenda-se ampliar os testes integrados de autorização e edição administrativa, anexar logs das execuções mais recentes, manter o JavaDoc publicado sincronizado com futuras alterações e revisar a segurança antes de qualquer exposição externa. Também é necessário aplicar o modelo oficial da UNOESC e conferir as exigências metodológicas e de apresentação indicadas pelos professores.
+Como continuidade, recomenda-se ampliar os testes integrados de autorização e edição administrativa, anexar logs das execuções mais recentes, manter o JavaDoc publicado sincronizado com futuras alterações e revisar a segurança antes de qualquer exposição externa. A aplicação de eventual modelo institucional de submissão depende das orientações oficiais da disciplina.
 
 Conclui-se que o KODA atingiu seu propósito como projeto acadêmico integrado, permitindo aplicar conceitos de desenvolvimento web, orientação a objetos, modelagem relacional, SQL e documentação de software. Seus resultados devem ser compreendidos como os de um protótipo funcional em ambiente local, com pagamentos simulados e limitações conhecidas, e não como um sistema comercial finalizado.
 
@@ -503,8 +503,6 @@ REACT. **React documentation**. Disponível em: <https://react.dev/learn>. Acess
 SPRING. **Spring Boot 3.5 — Reference documentation**. Disponível em: <https://docs.spring.io/spring-boot/3.5/reference/>. Acesso em: 16 nov. 2026.
 
 VITE. **Getting started — Vite**. Disponível em: <https://vite.dev/guide/>. Acesso em: 16 nov. 2026.
-
-> **Conferência final das referências:** as referências técnicas acima identificam a documentação oficial das tecnologias utilizadas. Se o professor exigir fundamentação teórica específica sobre engenharia de software, UML, normalização relacional ou metodologia científica, acrescentar somente obras efetivamente consultadas pela equipe, com os dados bibliográficos completos. Não inserir referências que não tenham sido utilizadas.
 
 ---
 
