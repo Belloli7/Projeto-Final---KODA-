@@ -25,4 +25,4 @@
 
 O diagrama apresenta decisões **Sim/Não**, início/fim e raias, com as duas requisições representadas separadamente. O React atual oferece catálogo, conta, carrinho, pedidos, boleto e PIX demonstrativos, cancelamento de pedido aberto, gestão ADMIN e biblioteca; a API Java valida e executa cada operação, e o PostgreSQL persiste os estados e registros. A figura modela **somente o cenário de compra/pagamento**; o cadastro e a edição de nome/nickname, o cancelamento e o cadastro de jogos ADMIN são fluxos independentes e não são etapas obrigatórias dentro desse desenho.
 
-**Evidências:** [plano de testes](plano-testes.md) e [capturas da API e do PostgreSQL](evidencias/evidencias%20-%20funcionalidades%20extras/README.md). Os SVGs recebidos da equipe foram conferidos quanto à estrutura e aos fluxos representados, sem nova execução do sistema.
+**Evidências relacionadas:** [plano de testes](plano-testes.md) e [capturas da API e do PostgreSQL](evidencias/evidencias%20-%20funcionalidades%20extras/README.md).

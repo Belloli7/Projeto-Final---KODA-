@@ -142,13 +142,11 @@ Todas as FKs acima são `NOT NULL` e utilizam `ON DELETE RESTRICT`, conforme `sq
 
 A tabela `usuario` inclui a coluna opcional `apelido VARCHAR(32)`, totalizando **48 colunas em 9 tabelas**. `usuario.nome` permanece independente. A validação de tamanho e caracteres é feita no Java; a coluna não acrescenta PK, FK, UNIQUE nem CHECK. Em bancos existentes, utilize [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql). O [script de validação do modelo](../sql/10_validar_modelo.sql) contempla as 48 colunas e foi reexecutado integralmente em 20/11/2026 no esquema atual.
 
-## Resultado da conferência
+## Resultado da validação estrutural
 
 A comparação entre [01_tabelas.sql](../sql/01_tabelas.sql), o diagrama e o [dicionário de dados](dicionario-de-dados.md) registra conformidade estrutural. Na reexecução de 20/11/2026, o esquema atual apresentou **9 tabelas, 48 colunas, 9 FKs, 9 PKs, 7 UNIQUE e 10 CHECKs**.
 
 **Resultados da verificação física detalhada (esquema atual de 48 colunas):** as nove consultas de leitura de [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql) foram reexecutadas no banco `koda`, no DBeaver, em **20/11/2026**. Os testes 1–3 e 5–8 retornaram zero divergências, o teste 4 retornou **OK** para os quatro tipos de restrições e o teste 9 listou **10 CHECKs**, conferidos com o SQL de criação.
-
-**Registro atualizado:** os nove testes físicos detalhados foram reexecutados no esquema atual de **48 colunas**, incluindo `usuario.apelido`. Os resultados informados não apontaram divergências. As consultas são somente de leitura e não alteraram dados.
 
 **Conclusão:** os resultados apresentados são compatíveis com os artefatos e a versão do banco em que cada verificação foi realizada. As consultas de validação são de leitura. A normalização permanece sujeita à avaliação docente. Consulte o [plano de testes](plano-testes.md) para o detalhamento e as limitações das evidências.
 

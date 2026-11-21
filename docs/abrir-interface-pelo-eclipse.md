@@ -28,8 +28,8 @@ Se mudar qualquer coisa em `frontend koda` (inclusive as capas), execute `PREPAR
 
 A forma de desenvolvimento continua disponivel, sem alteracoes: **React/Vite** em `http://localhost:5500` e **API** em `http://localhost:8080`, se executar os dois servidores separadamente.
 
-## O que foi modificado
+## Acesso à interface e segurança
 
-Apenas uma liberacao publica restrita a **GET da raiz e arquivos estaticos** em `SecurityConfig.java`, necessaria porque a politica atual nega todas as demais rotas. **Autenticacao JWT, permissoes CLIENTE/ADMIN, pagamentos, biblioteca e demais endpoints da API nao foram alterados.** O script de preparo e este documento tambem foram adicionados.
+A configuração de `SecurityConfig.java` permite requisições GET à página inicial e aos arquivos estáticos necessários para servir o React pelo Spring Boot. As operações protegidas da API continuam sujeitas à autenticação JWT e às permissões de CLIENTE e ADMIN. O script de preparo copia apenas o build da interface para os recursos estáticos locais.
 
 Após atualizar o código, gere novamente o build com `PREPARAR-KODA-PARA-ECLIPSE.cmd` e confira as telas na porta 8080. Para bancos existentes, verifique também as migrações [`sql/11_apelido_usuario.sql`](../sql/11_apelido_usuario.sql) e [`sql/12_capas_descricoes_jogos.sql`](../sql/12_capas_descricoes_jogos.sql). Os resultados de testes ficam no [plano de testes](plano-testes.md).

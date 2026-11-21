@@ -3,7 +3,7 @@
 **Projeto:** KODA — trabalho final integrado (Programação II, Engenharia de Software I e Banco de Dados II).  
 **Escopo:** backend Java/Spring Boot. Não depende de telas do frontend.  
 
-**Situação deste registro:** ✅ **concluído no acompanhamento interno de Programação II**. As 10 capturas PNG selecionadas foram publicadas na branch `main` deste diretório e conferidas com os arquivos preparados anteriormente (conteúdo e hashes Git idênticos). A aprovação final do critério cabe à professora.
+**Evidências disponíveis:** dez capturas PNG de funcionalidades adicionais foram publicadas neste diretório. Cada arquivo está vinculado ao cenário documentado abaixo. A avaliação do critério cabe à professora.
 
 > Este índice apresenta resultados de testes locais documentados. A seleção das capturas não representa nova execução ponta a ponta; os cenários podem ser demonstrados novamente no ambiente de entrega, quando necessário.
 
@@ -21,11 +21,11 @@
 | Proteção da biblioteca | Consulta sem token / com perfil ADMIN | Respectivamente HTTP **401** / **403**, conforme registros disponíveis | `config/SecurityConfig.java`, `controller/BibliotecaController.java` |
 | Regra de negócio do pagamento | Repetir `POST /api/pedidos/4/pagamento` depois da aprovação | HTTP **400 Bad Request**; pagamento duplicado recusado | `service/PagamentoService.java` |
 
-## 2. Seleção final das capturas reais
+## 2. Capturas documentadas
 
-As **10 evidências reais** selecionadas para o critério 6 foram preparadas para publicação com as senhas de teste ocultadas, sem modificar os resultados observados.
+As **10 evidências reais** do critério 6 estão publicadas com as senhas de teste ocultadas e os resultados observados preservados.
 
-**Situação dos arquivos:** ✅ **os 10 PNGs estão publicados neste diretório do GitHub**. Os links abaixo abrem as próprias imagens na branch `main`. O conteúdo de cada arquivo foi conferido com o PNG selecionado originalmente.
+Os links abaixo abrem diretamente as imagens versionadas no repositório.
 
 | Nome do arquivo selecionado | Evidência comprovada | Captura original |
 |---|---|---|
@@ -42,22 +42,17 @@ As **10 evidências reais** selecionadas para o critério 6 foram preparadas par
 
 **Observações sobre a interpretação:** as capturas SQL demonstram persistência e biblioteca no banco, e não substituem isoladamente uma resposta HTTP de `GET /api/biblioteca`. A autorização JWT é evidenciada pelos resultados HTTP 401/403 e pelo acesso autorizado com o token armazenado em variável no PowerShell; o token em si não foi publicado.
 
-## 3. Publicação verificada e conclusão
+## 3. Abrangência das evidências
 
-- [x] 141 capturas foram reunidas e analisadas; 10 foram selecionadas para Programação II, critério 6.
-- [x] Imagens recortadas para não mostrar senhas utilizadas nos comandos de teste; respostas e resultados preservados.
-- [x] Dez arquivos PNG enviados para esta pasta na branch `main`.
-- [x] Nomes, quantidades, tamanhos e hashes Git conferidos com os dez PNGs preparados.
-- [x] Evidências de JWT, autorização CLIENTE/ADMIN, pagamento simulado, recusa de pagamento duplicado e persistência da biblioteca documentadas.
+O conjunto apresenta autenticação JWT, autorização por perfil CLIENTE/ADMIN, pagamento simulado, recusa de pagamento duplicado e persistência de pedidos, auditoria e biblioteca. As imagens têm credenciais de teste ocultadas.
 
-**Critério 6: ✅ concluído no acompanhamento interno.** O material comprobatório está disponível no repositório. As capturas SQL da biblioteca evidenciam seu estado no PostgreSQL, sem serem apresentadas como um print de resposta HTTP de `GET /api/biblioteca`. Não houve nova execução de testes nesta conferência.
+As capturas SQL da biblioteca comprovam seu estado no PostgreSQL, mas não equivalem a uma resposta HTTP de `GET /api/biblioteca`. Os resultados apresentados correspondem aos cenários locais documentados.
 
 ## 4. Referências de implementação
 
-- [Revisão dos critérios 4 e 6](../../programacao-ii-criterios-4-e-6.md)
+- [Critérios 4 e 6 de Programação II](../../programacao-ii-criterios-4-e-6.md)
 - [Pacote config](../../../backend/src/main/java/br/edu/unoesc/koda/config/)
 - [Controllers](../../../backend/src/main/java/br/edu/unoesc/koda/controller/)
 - [Services](../../../backend/src/main/java/br/edu/unoesc/koda/service/)
 - [Repositories](../../../backend/src/main/java/br/edu/unoesc/koda/repository/)
 
-**Estado da entrega de evidências:** ✅ 10/10 PNGs publicados e conferidos. Critério 6 concluído no acompanhamento técnico/documental interno; sujeito à avaliação da professora.

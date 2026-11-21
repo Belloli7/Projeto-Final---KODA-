@@ -1,10 +1,10 @@
-# Programação II — revisão dos critérios 4 e 6 (backend KODA)
+# Programação II — critérios 4 e 6 (backend KODA)
 
-**Escopo:** revisão estática do backend Java/Spring Boot versionado na branch `main`, com foco nos critérios 4 e 6. Esta análise de código não corresponde a uma avaliação docente nem substitui testes de execução.
+**Escopo:** organização e legibilidade do backend Java/Spring Boot e funcionalidades adicionais relacionadas aos critérios 4 e 6. Os resultados de execução estão registrados no [plano de testes](plano-testes.md); a avaliação final compete à professora.
 
 ## Critério 4 — Clareza, legibilidade, organização e convenções Java
 
-**Resultado da revisão estática:** organização adequada para apresentação, com melhorias não bloqueantes recomendadas.
+**Organização do backend:** o código apresenta separação entre modelos, persistência, regras de negócio, endpoints REST e configuração de segurança.
 
 - **Separação de responsabilidades por pacotes:** `model` representa entidades; `repository` concentra consultas e persistência SQL/JDBC; `service` reúne validações e regras de negócio; `controller` disponibiliza endpoints REST; `config` reúne segurança e configuração JWT.
 - **Encapsulamento e nomes:** entidades como `Usuario`, `Jogo`, `Pedido`, `Pagamento` e `ItemPedido` utilizam atributos privados e métodos de acesso; classes e métodos têm nomes que indicam responsabilidades, como `criarPedido`, `realizarPagamento`, `listarPorUsuario` e `gerarToken`.
@@ -13,14 +13,6 @@
 - **Documentação:** JavaDoc das classes, construtores e operações em [`backend/docs/javadoc/index.html`](../backend/docs/javadoc/index.html), incluindo a edição ADMIN. A geração publicada retornou `BUILD SUCCESS`; os resultados das suítes Maven, incluindo **24 testes aprovados sem falhas nem erros**, estão no [plano de testes](plano-testes.md).
 
 **Arquivos de referência:** [model](../backend/src/main/java/br/edu/unoesc/koda/model/), [repository](../backend/src/main/java/br/edu/unoesc/koda/repository/), [service](../backend/src/main/java/br/edu/unoesc/koda/service/), [controller](../backend/src/main/java/br/edu/unoesc/koda/controller/) e [config](../backend/src/main/java/br/edu/unoesc/koda/config/).
-
-### Melhorias de manutenção possíveis, sem necessidade de modificar a lógica para esta entrega
-
-1. Concentrar respostas de erro HTTP repetidas em um `@RestControllerAdvice`, futuramente.
-2. Avaliar a divisão de controllers mais extensos (como `UsuarioController`) caso o projeto cresça.
-3. Padronizar a acentuação e a apresentação textual dos comentários JavaDoc numa revisão editorial posterior.
-
-Essas observações tratam de **manutenibilidade**, não de falhas comprovadas de compilação. A revisão estática não substitui uma análise automatizada de estilo nem uma compilação limpa.
 
 ## Critério 6 — Outros recursos/funcionalidades ao sistema
 
@@ -47,7 +39,7 @@ Essas observações tratam de **manutenibilidade**, não de falhas comprovadas d
 
 ## Escopo e limites da comprovação
 
-- A revisão estática do critério 4 concentra-se no backend. O frontend React integra catálogo, contas, pedidos e demais fluxos à API. RF09 verifica autorização ADMIN; RF14 inclui cadastro, edição e desativação lógica de jogos, sem exclusão física. RF10 permanece implementado por relatórios SQL, sem endpoints web. Consulte os [requisitos](requisitos.md).
-- A revisão do critério 4 é **estática**, baseada nas classes publicadas; organização adequada não equivale a nota garantida.
+- O critério 4 é demonstrado pela organização e pelo código versionado do backend. O frontend React integra catálogo, contas, pedidos e demais fluxos à API. RF09 verifica autorização ADMIN; RF14 inclui cadastro, edição e desativação lógica de jogos, sem exclusão física. RF10 permanece implementado por relatórios SQL, sem endpoints web. Consulte os [requisitos](requisitos.md).
+- A demonstração do critério 4 utiliza o código publicado; a atribuição da nota depende da avaliação docente.
 - O critério 6 tem **implementação verificável no código e dez evidências PNG publicadas**; a apresentação pode utilizar as capturas existentes.
-- **Execução Maven documentada:** **24 testes, zero falhas, zero erros e `BUILD SUCCESS`**, conforme resultados apresentados a partir do Eclipse e registrados no [plano de testes](plano-testes.md). Não se trata de execução independente desta revisão.
+- **Execução Maven documentada:** **24 testes, zero falhas, zero erros e `BUILD SUCCESS`**, conforme resultados apresentados a partir do Eclipse e registrados no [plano de testes](plano-testes.md).

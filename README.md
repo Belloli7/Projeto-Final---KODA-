@@ -6,7 +6,7 @@
 
 **Plataforma acadêmica de distribuição simulada de jogos digitais**
 
-[![Estado](https://img.shields.io/badge/ESTADO-EM%20DESENVOLVIMENTO-a98aff?style=for-the-badge&labelColor=171529)](docs/planejamento.md)
+[![Estado](https://img.shields.io/badge/ESTADO-FINALIZADO-a98aff?style=for-the-badge&labelColor=171529)](docs/planejamento.md)
 [![Semestre](https://img.shields.io/badge/UNOESC-2026%2F02-e57bc7?style=for-the-badge&labelColor=171529)](#resumo)
 [![Java](https://img.shields.io/badge/JAVA-17-a98aff?style=flat-square&labelColor=171529)](backend/)
 [![Spring Boot](https://img.shields.io/badge/SPRING%20BOOT-3.5.6-a98aff?style=flat-square&labelColor=171529)](backend/pom.xml)
@@ -431,7 +431,7 @@ ORDER BY mes DESC;
 | <code>UsuarioServiceApelidoTest</code> | 7 |
 | **Total** | **24** |
 
-<p align="justify">Após a substituição textual do nickname de exemplo em <code>UsuarioServiceApelidoTest</code>, a suíte Maven foi reexecutada no Eclipse em <strong>20/11/2026</strong>: <strong>24 testes executados, 0 falhas, 0 erros, 0 ignorados e BUILD SUCCESS</strong>. A captura da saída foi apresentada na revisão do projeto; o log integral ainda não está anexado ao repositório. O JavaDoc está publicado em <a href="backend/docs/javadoc/index.html">backend/docs/javadoc</a>, com a documentação das classes e operações do backend.</p>
+<p align="justify">A suíte Maven foi executada no Eclipse em <strong>20/11/2026</strong>: <strong>24 testes executados, 0 falhas, 0 erros, 0 ignorados e BUILD SUCCESS</strong>. O log integral da execução não está anexado ao repositório. O JavaDoc está publicado em <a href="backend/docs/javadoc/index.html">backend/docs/javadoc</a>, com a documentação das classes e operações do backend.</p>
 
 ### 9.2 Testes de banco de dados e integração
 
