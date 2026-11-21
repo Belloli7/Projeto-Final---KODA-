@@ -6,7 +6,7 @@ Curso de Ciência da Computação
 Trabalho Final Integrado — Programação II, Engenharia de Software I e Banco de Dados II  
 São Miguel do Oeste — SC, 2026
 
-> **Versão complementar:** o relatório acadêmico principal está no [README](../../README.md). Este arquivo é mantido como versão complementar de consulta e deve permanecer sincronizado com o relatório principal. Antes da entrega, aplicar o arquivo-modelo oficial disponibilizado na trilha da UNOESC, conferir as regras ABNT exigidas pelos professores e completar eventuais dados de identificação acadêmica que o modelo solicitar. As imagens e os diagramas referenciados abaixo estão no próprio repositório.
+> **Documento complementar:** o relatório acadêmico principal do KODA está disponível no [README](../../README.md). Este artigo reúne a apresentação acadêmica do projeto e apêndices técnicos; os diagramas, as imagens e os arquivos de apoio citados encontram-se no próprio repositório.
 
 ## RESUMO
 
