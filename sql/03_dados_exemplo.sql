@@ -1,11 +1,10 @@
 -- KODA | 03_dados_exemplo.sql
 -- Execute no PostgreSQL pelo DBeaver, conectado ao banco "koda".
 -- Ctrl+Enter executa o comando do cursor; Alt+X executa o script inteiro.
--- Cada comando termina com ponto e virgula (;).
 -- ON CONFLICT evita inserir registros duplicados.
 -- Jogos e categorias sao ficticios; nao contem dados pessoais ou senhas.
 
--- PASSO 1: jogo inicial, inserido separadamente e confirmado pela equipe.
+-- 1. Inserir o primeiro jogo ficticio.
 INSERT INTO jogo (titulo, slug, descricao, preco)
 VALUES (
     'Nebula Drift', 'nebula-drift',
@@ -13,7 +12,7 @@ VALUES (
 )
 ON CONFLICT (slug) DO NOTHING;
 
--- PASSO 2: os outros cinco jogos (comando confirmado pela equipe).
+-- 2. Inserir os outros cinco jogos ficticios.
 INSERT INTO jogo (titulo, slug, descricao, preco)
 VALUES
     ('Forja do Norte', 'forja-do-norte',
@@ -28,7 +27,7 @@ VALUES
      'Quando um eclipse ancestral mergulha o reino em uma escuridão misteriosa, antigas forças despertam e ameaçam destruir o equilíbrio do mundo. Explore terras esquecidas, enfrente criaturas lendárias e descubra o poder de uma magia perdida. O destino do reino está em suas mãos.', 99.90)
 ON CONFLICT (slug) DO NOTHING;
 
--- PASSO 3: as seis categorias (confirmadas pela equipe).
+-- 3. Inserir seis categorias.
 INSERT INTO categoria (nome, slug)
 VALUES
     ('Aventura', 'aventura'),
@@ -41,7 +40,7 @@ ON CONFLICT (slug) DO NOTHING;
 
 SELECT * FROM categoria ORDER BY id;
 
--- PASSO 4: sete relacionamentos entre jogos e categorias (confirmados).
+-- 4. Associar jogos e categorias (sete vinculos).
 INSERT INTO jogo_categoria (jogo_id, categoria_id)
 SELECT j.id, c.id
 FROM (VALUES
@@ -57,7 +56,7 @@ JOIN jogo j ON j.slug = rel.jogo_slug
 JOIN categoria c ON c.slug = rel.categoria_slug
 ON CONFLICT DO NOTHING;
 
--- PASSO 5: conferir os jogos e as categorias associadas (JOIN).
+-- 5. Consultar jogos e categorias por JOIN.
 SELECT j.titulo AS jogo, c.nome AS categoria
 FROM jogo_categoria jc
 JOIN jogo j ON j.id = jc.jogo_id

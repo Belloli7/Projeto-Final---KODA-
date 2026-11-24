@@ -1,5 +1,5 @@
 -- KODA | Modelo logico relacional inicial | PostgreSQL 14+
--- Executar no banco koda. As migracoes para bases ja existentes estao nos scripts 11 a 15.
+-- Executar no banco koda. Para bases existentes, consultar as migracoes 11 a 16.
 -- Para instalacoes novas, este esquema ja inclui usuario.apelido; confira a ordem no README.
 BEGIN;
 

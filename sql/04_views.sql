@@ -1,5 +1,4 @@
 -- Views dos relatorios exigidos por BDII (com JOINs).
--- Versao confirmada pela equipe no DBeaver.
 -- Executar os CREATE OR REPLACE VIEW individualmente com Ctrl+Enter,
 -- ou o arquivo inteiro com Alt+X.
 

@@ -1,5 +1,5 @@
 -- KODA | 07_permissoes.sql
--- Grupos, usuarios e grants; comandos confirmados pela equipe no DBeaver.
+-- Grupos, usuarios e concessoes de privilegios para a aplicacao.
 -- Executar como administrador do PostgreSQL no banco koda.
 -- Nenhuma senha e armazenada no GitHub.
 -- As consultas SELECT entre os comandos permitem conferir cada etapa.

@@ -74,4 +74,3 @@ WHERE t.tgrelid = 'public.pagamento'::regclass
   AND t.tgname = 'tg_auditar_pagamento'
   AND NOT t.tgisinternal;
 
--- O teste de pagamento real com DB_USER=koda_api fica a cargo da equipe.

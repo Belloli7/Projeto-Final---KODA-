@@ -1,8 +1,8 @@
 -- KODA | 13_admin_catalogo.sql
 -- Habilita insercao e desativacao logica de jogos pela API quando ela
 -- conecta como koda_api (membro do grupo koda_operacao).
--- Executar UMA VEZ no banco koda, pelo DBeaver, com conta administradora.
--- Seguro para repetir. Nao altera jogos nem pedidos ja cadastrados.
+-- Executar no banco koda com conta administradora.
+-- Idempotente: nao altera jogos nem pedidos ja cadastrados.
 --
 -- A API usa categoria EXISTENTE no cadastro. Excluir jogo significa
 -- UPDATE jogo.ativo = FALSE, preservando pedidos e bibliotecas.

@@ -1,7 +1,7 @@
 -- KODA | 11_apelido_usuario.sql
 -- Execute uma unica vez (ou repita com seguranca) no banco existente "koda".
 -- Execute como usuario administrador; preserva os usuarios e os pedidos.
--- Necessario antes de iniciar o backend atualizado.
+-- A coluna apelido deve existir antes de iniciar o backend.
 BEGIN;
 
 ALTER TABLE usuario
