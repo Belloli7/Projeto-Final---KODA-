@@ -725,6 +725,18 @@ npm.cmd run dev -- --port 5500 --strictPort
 | **Engenharia de Software I** | [Requisitos](docs/requisitos.md) · [Casos de uso](docs/casos-de-uso.md) · [Fontes UML](docs/uml/) · [Planejamento](docs/planejamento.md) · [Artigo complementar](docs/artigo/ARTIGO-KODA.md) |
 | **Banco de Dados II** | [Modelo relacional](docs/modelo-relacional.md) · [Dicionário de dados](docs/dicionario-de-dados.md) · [Scripts SQL](sql/) · [Backup e restauração](docs/backup-restore.md) · [Evidências](docs/evidencias/BDII/README.md) |
 
+## Documentação complementar
+
+Os documentos abaixo auxiliam na compreensão, execução, manutenção e apresentação acadêmica do sistema KODA.
+
+| Documento | Finalidade |
+|---|---|
+| [Glossário de termos técnicos](docs/glossario.md) | Compreensão dos principais termos utilizados no projeto. |
+| [Guia de demonstração](docs/guia-demonstracao.md) | Orientação para a demonstração das funcionalidades. |
+| [Solução de problemas](docs/solucao-de-problemas.md) | Identificação e resolução de possíveis problemas de execução. |
+| [Melhorias futuras](docs/melhorias-futuras.md) | Propostas de evolução do sistema. |
+| [Checklist de apresentação](docs/checklist-apresentacao.md) | Apoio à preparação da entrega e apresentação final. |
+
 ## Segurança e cuidados de execução
 
 <p align="justify">O KODA é um projeto acadêmico com autenticação JWT, proteção de senhas por BCrypt e controle de acesso por perfis CLIENTE/ADMIN. As políticas de privilégios do PostgreSQL, os testes de autorização e a organização das credenciais estão documentados nos materiais técnicos. A aplicação deve ser submetida a verificações adicionais de segurança antes de qualquer utilização em produção.</p>
