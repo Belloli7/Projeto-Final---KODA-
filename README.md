@@ -17,7 +17,9 @@ Programação II · Engenharia de Software I · Banco de Dados II
 Ciência da Computação — Universidade do Oeste de Santa Catarina (UNOESC)  
 Campus São Miguel do Oeste · 2026/02
 
-[Resumo](#resumo) · [Introdução](#1-introdução) · [Modelo de negócio](#2-modelo-de-negócio-e-requisitos) · [Diagramas UML](#4-modelagem-e-diagramas-uml) · [Banco de dados](#5-modelagem-do-banco-de-dados) · [Telas](#8-telas-do-sistema) · [Instalação](#instalação-e-execução) · [Equipe](#equipe)
+[Resumo](#resumo) · [Introdução](#1-introdução) · [Modelo de negócio](#2-modelo-de-negócio-e-requisitos) · [Tecnologias](#3-tecnologias-e-arquitetura) · [Diagramas UML](#4-modelagem-e-diagramas-uml) · [Banco de dados](#5-modelagem-do-banco-de-dados) · [Telas](#8-telas-do-sistema) · [Testes](#9-testes-e-evidências) · [Conclusão](#12-conclusão)
+
+[Instalação](#instalação-e-execução) · [Documentação](#documentação-e-entregas) · [Segurança](#segurança-e-cuidados-de-execução) · [Equipe](#equipe)
 
 </div>
 
