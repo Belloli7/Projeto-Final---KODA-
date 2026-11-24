@@ -192,7 +192,7 @@ Fonte editável: [casos-de-uso.puml](docs/uml/casos-de-uso.puml) · [descrição
 
 ![Diagrama de sequência da criação de pedidos e confirmação de pagamentos simulados](docs/imagens/koda-diagrama-de-sequencia.svg)
 
-**Figura 2 — Diagrama de sequência da criação do pedido e pagamento simulado.**
+**Figura 2 — Diagrama de sequência da criação do pedido e pagamento simulado.** Fonte: elaborado pela equipe.
 
 Fonte editável: [sequencia.puml](docs/uml/sequencia.puml) · [descrição do diagrama](docs/diagrama-sequencia.md).
 
@@ -202,7 +202,7 @@ Fonte editável: [sequencia.puml](docs/uml/sequencia.puml) · [descrição do di
 
 ![Diagrama de atividades do fluxo de compra, validação e pagamento simulado](docs/imagens/koda-diagrama-de-atividades.svg)
 
-**Figura 3 — Diagrama de atividades da compra e do pagamento simulado.**
+**Figura 3 — Diagrama de atividades da compra e do pagamento simulado.** Fonte: elaborado pela equipe.
 
 Fonte editável: [atividades.puml](docs/uml/atividades.puml) · [descrição do diagrama](docs/diagrama-atividades.md).
 
@@ -212,11 +212,11 @@ Fonte editável: [atividades.puml](docs/uml/atividades.puml) · [descrição do 
 
 ![Diagrama de estados do pedido: aberto, pago e cancelado](docs/imagens/koda-diagrama-de-estados.svg)
 
-**Figura 4 — Diagrama de estados do pedido.**
+**Figura 4 — Diagrama de estados do pedido.** Fonte: elaborado pela equipe.
 
 Fonte editável: [estados.puml](docs/uml/estados.puml) · [descrição do diagrama](docs/diagrama-estados.md).
 
-### 4.5 Diagrama de classes
+**Figura 5 — Diagrama de classes.** Fonte: elaborado pela equipe.
 
 <p align="justify">Apresenta os modelos de domínio e componentes principais do backend. A classe abstrata <code>Usuario</code> contém atributos comuns e o método abstrato <code>getPerfil()</code>. <code>Cliente</code> e <code>Administrador</code> herdam de <code>Usuario</code> e sobrescrevem esse método, demonstrando herança e polimorfismo. O diagrama também apresenta <code>Jogo</code>, <code>Pedido</code>, <code>ItemPedido</code>, <code>Pagamento</code> e os componentes de controller, service e repository.</p>
 
