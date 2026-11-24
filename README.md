@@ -180,7 +180,7 @@ flowchart LR
 
 <p align="justify">Representa os cinco atores e os 14 casos de uso associados aos requisitos RF01 a RF14. Relatórios, auditoria e backup aparecem como atividades técnicas, não como telas públicas da aplicação.</p>
 
-![Diagrama de casos de uso do KODA](docs/imagens/casos-de-uso-koda.svg)
+![Diagrama de casos de uso com os atores e funcionalidades do KODA](docs/imagens/casos-de-uso-koda.svg)
 
 **Figura 1 — Diagrama de casos de uso.** Fonte: elaborado pela equipe.
 
@@ -190,7 +190,7 @@ Fonte editável: [casos-de-uso.puml](docs/uml/casos-de-uso.puml) · [descrição
 
 <p align="justify">Representa a criação de um pedido e a confirmação posterior do pagamento simulado. O cliente envia <code>POST /api/pedidos</code>; em uma segunda requisição, aciona <code>POST /api/pedidos/{pedidoId}/pagamento</code>. O fluxo envolve controllers, services, repositories e PostgreSQL. A confirmação verifica os estados e valores; triggers registram a auditoria e liberam os jogos na biblioteca quando o pedido passa para <code>PAGO</code>.</p>
 
-![Diagrama de sequência do KODA](docs/imagens/koda-diagrama-de-sequencia.svg)
+![Diagrama de sequência da criação de pedidos e confirmação de pagamentos simulados](docs/imagens/koda-diagrama-de-sequencia.svg)
 
 **Figura 2 — Diagrama de sequência da criação do pedido e pagamento simulado.**
 
@@ -200,7 +200,7 @@ Fonte editável: [sequencia.puml](docs/uml/sequencia.puml) · [descrição do di
 
 <p align="justify">Apresenta o fluxo de compra em raias de responsabilidade do cliente, backend Java e PostgreSQL, incluindo validações, criação do pedido e confirmação posterior do pagamento.</p>
 
-![Diagrama de atividades do KODA](docs/imagens/koda-diagrama-de-atividades.svg)
+![Diagrama de atividades do fluxo de compra, validação e pagamento simulado](docs/imagens/koda-diagrama-de-atividades.svg)
 
 **Figura 3 — Diagrama de atividades da compra e do pagamento simulado.**
 
@@ -210,7 +210,7 @@ Fonte editável: [atividades.puml](docs/uml/atividades.puml) · [descrição do 
 
 <p align="justify">Descreve o ciclo de vida do pedido. O estado inicial é <code>ABERTO</code>; após confirmação válida, o pedido pode passar para <code>PAGO</code>; quando o titular solicita o cancelamento permitido, pode passar para <code>CANCELADO</code>. Os estados finais não representam exclusão dos registros.</p>
 
-![Diagrama de estados do KODA](docs/imagens/koda-diagrama-de-estados.svg)
+![Diagrama de estados do pedido: aberto, pago e cancelado](docs/imagens/koda-diagrama-de-estados.svg)
 
 **Figura 4 — Diagrama de estados do pedido.**
 
@@ -220,7 +220,7 @@ Fonte editável: [estados.puml](docs/uml/estados.puml) · [descrição do diagra
 
 <p align="justify">Apresenta os modelos de domínio e componentes principais do backend. A classe abstrata <code>Usuario</code> contém atributos comuns e o método abstrato <code>getPerfil()</code>. <code>Cliente</code> e <code>Administrador</code> herdam de <code>Usuario</code> e sobrescrevem esse método, demonstrando herança e polimorfismo. O diagrama também apresenta <code>Jogo</code>, <code>Pedido</code>, <code>ItemPedido</code>, <code>Pagamento</code> e os componentes de controller, service e repository.</p>
 
-![Diagrama de classes do KODA](docs/imagens/koda-diagrama-de-classes.svg)
+![Diagrama de classes com entidades, relacionamentos e componentes do backend KODA](docs/imagens/koda-diagrama-de-classes.svg)
 
 **Figura 5 — Diagrama de classes.**
 
