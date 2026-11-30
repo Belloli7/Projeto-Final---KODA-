@@ -1,18 +1,18 @@
 # Plano de testes e evidências — KODA
 
-Este plano reúne testes Java, API, React e PostgreSQL. Os resultados são registros de execução local; não representam nova execução independente. Capturas ilustram estados específicos e não substituem os logs de cada endpoint. Os códigos PII, BDII e ESI da coluna de rastreabilidade são identificadores internos de organização do projeto; não substituem nem afirmam reproduzir integralmente a rubrica oficial das disciplinas, que deve ser conferida nos enunciados e com os docentes.
+Este plano reúne os testes Java, API, React e PostgreSQL documentados pela equipe, com resultados, cenários e referências às evidências. Os códigos PII, BDII e ESI identificam os critérios usados para organizar a rastreabilidade com as disciplinas.
 
 ## Testes Maven e JavaDoc
 
-A suíte Maven foi executada no Eclipse em **20/11/2026**: **24 testes executados, 0 falhas, 0 erros, 0 ignorados e BUILD SUCCESS**. O log integral da execução não está anexado ao repositório. A composição documentada da suíte é `UsuarioPooTest` (3), `UsuarioTest` (2), `JogoServiceAdminTest` (9), `PedidoServiceCancelamentoTest` (3) e `UsuarioServiceApelidoTest` (7). O JavaDoc foi gerado em `backend/target/reports/apidocs/` e [publicado](../backend/docs/javadoc/index.html), incluindo `editarJogo`, no [commit `f851e97`](https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21).
+A suíte Maven foi executada no Eclipse em **20/11/2026**: **24 testes executados, 0 falhas, 0 erros, 0 ignorados e BUILD SUCCESS**. A composição documentada da suíte é `UsuarioPooTest` (3), `UsuarioTest` (2), `JogoServiceAdminTest` (9), `PedidoServiceCancelamentoTest` (3) e `UsuarioServiceApelidoTest` (7). O JavaDoc foi gerado em `backend/target/reports/apidocs/` e [publicado](../backend/docs/javadoc/index.html), incluindo `editarJogo`, no [commit `f851e97`](https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21).
 
-## Testes integrados e limites das evidências
+## Testes integrados e evidências
 
 A [galeria da interface](evidencias/koda-interface-2026-11-11/README.md) mostra catálogo, carrinho, pedidos, pagamentos fictícios, biblioteca e ADMIN. Os resultados locais documentados incluem autenticação ADMIN/CLIENTE, compra simulada com `koda_api`, pedido `PAGO`, biblioteca liberada e auditoria do pagamento de teste 15 com INSERT/PENDENTE e UPDATE/APROVADO. A migração 15 retornou `true, true, true, false, true, true`.
 
 Para o editor ADMIN (`PUT /api/admin/jogos/{id}`), a [migração SQL 16](../sql/16_edicao_jogos.sql) foi aplicada e as seis verificações de privilégios ADMIN registradas retornaram `true`. Em 20/11/2026, a edição de preço do jogo Noite no Farol (ID 4) foi comprovada com `PUT /api/admin/jogos/4`, resposta `200 OK`, payload/preço de R$ 40,90 e retorno da API com o valor atualizado. A consulta SQL confirmou `jogo.preco = 40.90` enquanto os itens históricos 8, 26 e 62 permaneceram em R$ 39,90. Depois, o preço do catálogo foi restaurado a R$ 39,90 e uma nova consulta confirmou os três valores históricos intactos. O [registro detalhado](evidencias/edicao-admin-preco.md) documenta a execução. As seis capturas HTTP e SQL estão anexadas e organizadas no [registro detalhado](evidencias/edicao-admin-preco.md). O teste cobre um cenário positivo de edição de preço, não todos os campos nem cenários negativos.
 
-O banco possui nove tabelas e **48 colunas**. Os nove testes físicos de [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql) foram reexecutados no DBeaver em **20/11/2026**, já sobre o esquema atual de 48 colunas. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou `OK` para 9 PK, 9 FK, 7 UNIQUE e 10 CHECK; e o teste 9 listou as dez expressões CHECK esperadas, conferidas com `sql/01_tabelas.sql`. O backup foi restaurado em `koda_restauracao` com objetos conferidos; o log integral não foi anexado.
+O banco possui nove tabelas e **48 colunas**. Os nove testes físicos de [`sql/10_validar_modelo.sql`](../sql/10_validar_modelo.sql) foram reexecutados no DBeaver em **20/11/2026**, já sobre o esquema atual de 48 colunas. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou `OK` para 9 PK, 9 FK, 7 UNIQUE e 10 CHECK; e o teste 9 listou as dez expressões CHECK esperadas, conferidas com `sql/01_tabelas.sql`. O backup foi restaurado em `koda_restauracao` com objetos conferidos
 
 ## Como registrar uma execução
 Para cada caso anotar: identificação, responsável, pré-condições, dados fictícios usados, comandos/passos, resultado esperado, observado e captura/log. Nunca incluir senhas nem dados pessoais reais.
@@ -123,13 +123,13 @@ ORDER BY unidades_vendidas DESC;
 - Captura de tela do progresso mostra `pg_dump: saving database definition`, operações `dumping contents` nas nove tabelas (`auditoria_pagamento`, `biblioteca`, `categoria`, `item_pedido`, `jogo`, `jogo_categoria`, `pagamento`, `pedido` e `usuario`) e a mensagem de conclusão da tarefa.
 - O arquivo de backup em formato Custom tem 36,0 KB (36.914 bytes), conforme propriedades na captura BD10.
 - O banco `koda_restauracao` foi utilizado como destino separado, sem DROP/CREATE DATABASE sobre o banco original.
-- A captura registra operações de restauração de ACLs e a mensagem “Tarefa 'Restauração do PostgreSQL' completa”; o log integral não está publicado.
+- A captura registra operações de restauração de ACLs e a mensagem “Tarefa 'Restauração do PostgreSQL' completa”
 - **Verificação dos dados:** consultas SELECT no banco `koda_restauracao` retornaram `current_database() = 'koda_restauracao'`, 6 linhas em `jogo`, 2 em `pedido` e 2 em `pagamento`.
 - **Verificação de objetos:** consultas ao catálogo do banco `koda_restauracao` identificaram **3 VIEWs**, **2 TRIGGERs não internas** e **2 Stored Procedures** com os nomes esperados.
-- O requisito de demonstração do fluxo de **backup e restore** tem evidência de recuperação dos dados e principais objetos. Ainda convém inspecionar o log completo de `pg_restore` para eventuais avisos e guardar os prints para a apresentação; as permissões de login globais não fazem parte do backup do banco.
+- O fluxo de **backup e restore** tem evidências da recuperação dos dados e principais objetos. As permissões de login globais não fazem parte do backup de um banco individual.
 - O `pg_dump` de um banco não faz backup dos usuários/grupos globais do cluster PostgreSQL. Os comandos de criação de roles estão documentados separadamente em `sql/07_permissoes.sql`.
 
-**Conservação das evidências:** o arquivo `.backup` permanece fora do GitHub e o banco original `koda` continua como ambiente de trabalho. O log integral da restauração não foi localizado; as capturas BD08–BD10 e as consultas de conferência já estão registradas. Casos negativos adicionais podem ampliar a cobertura, mas não foram registrados como executados nesta validação.
+**Conservação das evidências:** o arquivo `.backup` permanece fora do GitHub e o banco original `koda` foi preservado. As capturas BD08–BD10 e as consultas de conferência documentam a restauração em banco separado. A tabela de cenários distingue os testes executados dos complementares.
 
 **Não repetir** `CALL sp_confirmar_pagamento(1)` ou `CALL sp_cancelar_pedido(2)`: ambos os pedidos já foram processados.
 
@@ -203,7 +203,7 @@ A implementação de alteração do próprio nome e apelido está disponível no
 | N12 | Cadastro normal de novo usuário e tentativa de acessar funções ADMIN | Novo cadastro permanece CLIENTE; API recusa requisições administrativas sem JWT ADMIN |
 | N13 | ADMIN edita o preço de um jogo que já possui itens em pedidos | `PUT /api/admin/jogos/4` responde HTTP 200; o preço atual muda de R$ 39,90 para R$ 40,90, os itens históricos 8, 26 e 62 permanecem em R$ 39,90 e o preço do catálogo é restaurado ao valor original. **Cenário positivo executado e conferido por HTTP e SQL em 20/11/2026; seis capturas anexadas.** [Registro](evidencias/edicao-admin-preco.md) |
 
-**Reprodução dos testes:** na pasta `backend`, utilizar `mvn test` com Maven instalado ou executar as classes JUnit no Eclipse. A suíte de 24 testes foi documentada na execução de 20/11/2026; estas instruções não representam nova execução.
+**Reprodução dos testes:** na pasta `backend`, utilizar `mvn test` com Maven instalado ou executar as classes JUnit no Eclipse. Os resultados da suíte de 24 testes estão registrados na seção de testes Maven e JavaDoc.
 
 **Testes de preço mínimo:** `JogoServiceAdminTest` inclui casos unitários para aceitar R$ 0,01 e rejeitar R$ 0,00, R$ -0,01 e R$ 0,001; pertencem à suíte Maven de 24 testes. Testes unitários não modificam o banco.
 

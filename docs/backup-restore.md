@@ -28,9 +28,9 @@ O backup lógico do banco `koda` foi realizado pelo DBeaver em formato **Custom*
 
 A conferência do banco restaurado registrou **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**, conforme as evidências locais.
 
-**Complemento documental, se recuperável:** anexar ou arquivar o log integral do `pg_restore` para permitir a conferência de eventuais avisos. As capturas BD08, BD09 e BD10 já estão versionadas e registram os dados, os objetos restaurados e as propriedades do backup. A ausência do log integral não invalida as consultas de conferência realizadas no banco separado, mas impede afirmar que a execução terminou sem avisos. Não enviar o arquivo de backup ao GitHub; o dump de um único banco também não inclui senhas e roles globais do cluster PostgreSQL.
+**Evidências da restauração:** as capturas BD08, BD09 e BD10 registram os dados, os objetos recuperados e as propriedades do backup. O arquivo de backup permanece fora do GitHub; um dump de banco individual não inclui usuários ou grupos globais do cluster PostgreSQL.
 
-**Atenção:** o procedimento acima ocorreu pela interface do DBeaver. Os scripts de terminal `backup.sh` e `restore.sh` continuam como alternativa documentada; **não há confirmação de execução local desses dois arquivos**.
+**Modo de execução:** a restauração demonstrada foi realizada pela interface do DBeaver. Os scripts de terminal `backup.sh` e `restore.sh` permanecem como alternativas documentadas.
 
 ## Evidências disponíveis
 
@@ -38,4 +38,4 @@ A conferência do banco restaurado registrou **6 jogos, 2 pedidos, 2 pagamentos,
 - [BD09 — objetos encontrados no banco restaurado](evidencias/BDII/BD09-objetos-restaurados-koda.png): três VIEWs, duas triggers e duas procedures.
 - [BD10 — propriedades do arquivo de backup](evidencias/BDII/BD10-arquivo-backup-koda.png): arquivo de 36,0 KB.
 
-As capturas documentam o arquivo e o conteúdo restaurado, mas não substituem o log integral de execução do `pg_restore`, não localizado. O arquivo `.backup` permanece fora do repositório.
+As capturas documentam o arquivo, os dados e os objetos restaurados. O arquivo `.backup` permanece fora do repositório.

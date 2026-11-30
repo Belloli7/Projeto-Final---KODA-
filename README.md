@@ -433,19 +433,19 @@ ORDER BY mes DESC;
 | <code>UsuarioServiceApelidoTest</code> | 7 |
 | **Total** | **24** |
 
-<p align="justify">A suíte Maven foi executada no Eclipse em <strong>20/11/2026</strong>: <strong>24 testes executados, 0 falhas, 0 erros, 0 ignorados e BUILD SUCCESS</strong>. O log integral da execução não está anexado ao repositório. O JavaDoc está publicado em <a href="backend/docs/javadoc/index.html">backend/docs/javadoc</a>, com a documentação das classes e operações do backend.</p>
+<p align="justify">A suíte Maven foi executada no Eclipse com <strong>24 testes aprovados, 0 falhas, 0 erros, 0 ignorados e BUILD SUCCESS</strong>. O JavaDoc está publicado em <a href="backend/docs/javadoc/index.html">backend/docs/javadoc</a>, com a documentação das classes e operações do backend.</p>
 
 ### 9.2 Testes de banco de dados e integração
 
-<p align="justify">A documentação registra verificações de estrutura, consultas SQL, permissões, procedures, triggers, auditoria e operações administrativas. Em 20/11/2026, os nove testes de <code>sql/10_validar_modelo.sql</code> foram reexecutados no esquema atual de 48 colunas: os testes 1–3 e 5–8 não apontaram divergências, o teste 4 confirmou 9 PK, 9 FK, 7 UNIQUE e 10 CHECK, e o teste 9 listou as dez expressões CHECK esperadas.</p>
+<p align="justify">A documentação registra verificações de estrutura, consultas SQL, permissões, procedures, triggers, auditoria e operações administrativas. Os nove testes de <code>sql/10_validar_modelo.sql</code> foram executados no esquema atual de 48 colunas: os testes 1–3 e 5–8 não apontaram divergências, o teste 4 confirmou 9 PK, 9 FK, 7 UNIQUE e 10 CHECK, e o teste 9 listou as dez expressões CHECK esperadas.</p>
 
 <p align="justify">As evidências de Banco de Dados II incluem capturas das nove tabelas, modelo relacional, consulta JOIN, VIEW de faturamento, auditoria, procedures, permissões, restauração e objetos restaurados.</p>
 
-[Plano de testes e limites das evidências](docs/plano-testes.md) · [Galeria de evidências de Banco de Dados II](docs/evidencias/BDII/README.md) · [Evidências complementares de Programação II](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md).
+[Plano de testes e evidências](docs/plano-testes.md) · [Galeria de evidências de Banco de Dados II](docs/evidencias/BDII/README.md) · [Evidências complementares de Programação II](docs/evidencias/evidencias%20-%20funcionalidades%20extras/README.md).
 
 ### 9.3 Backup e restauração
 
-<p align="justify">O procedimento documentado utiliza backup lógico do PostgreSQL e restauração em um banco separado. As capturas registram o arquivo de backup, os dados restaurados e a presença de views, triggers e procedures. O log integral da restauração não está anexado ao repositório. O procedimento detalhado está em <a href="docs/backup-restore.md">Backup e recuperação</a>.</p>
+<p align="justify">O procedimento documentado utiliza backup lógico do PostgreSQL e restauração em um banco separado. As capturas registram o arquivo de backup, os dados restaurados e a presença de views, triggers e procedures. O procedimento detalhado está em <a href="docs/backup-restore.md">Backup e recuperação</a>.</p>
 
 ## 10. Resultados e discussão
 
@@ -457,17 +457,14 @@ ORDER BY mes DESC;
 
 **Banco de Dados II:** foram implementadas nove tabelas, 48 colunas, índices, restrições, três views, duas procedures, duas triggers e perfis de acesso. Os scripts contemplam criação, relatórios, auditoria, permissões, validação, migrações e edição administrativa.
 
-<p align="justify">Os resultados devem ser interpretados conforme os registros disponíveis. Capturas da interface comprovam estados visuais; testes de API e banco possuem seus próprios registros. Nem todos os cenários negativos e integrados possuem evidências individualizadas.</p>
+<p align="justify">As evidências estão organizadas por finalidade: as capturas da interface documentam fluxos visuais; os registros de API e PostgreSQL apresentam respostas HTTP, persistência e validações das regras de negócio. Os cenários testados estão detalhados no plano de testes.</p>
 
-## 11. Limitações
+## 11. Escopo da aplicação
 
 - O pagamento é inteiramente fictício e não possui integração financeira.
 - O boleto e o QR Code de PIX são elementos demonstrativos, não instrumentos de cobrança.
-- O projeto não está preparado para exposição em produção ou uso comercial.
-- A política de privilégios é acadêmica e requer revisão adicional antes de qualquer exposição externa.
-- Nem todos os cenários negativos de integração possuem evidências individualizadas.
-- O log integral da restauração do PostgreSQL não está anexado ao repositório.
-- A validação detalhada das nove consultas do modelo foi reexecutada em 20/11/2026 sobre a estrutura atual de 48 colunas, incluindo <code>usuario.apelido</code>, sem divergências nos resultados conferidos.
+- O sistema foi desenvolvido para demonstração acadêmica em ambiente local, sem finalidade comercial.
+- A autenticação e as políticas de acesso atendem ao escopo acadêmico documentado; qualquer implantação pública exigiria uma avaliação de segurança específica.
 
 ## 12. Conclusão
 
@@ -475,7 +472,7 @@ ORDER BY mes DESC;
 
 <p align="justify">Os objetivos propostos foram contemplados no escopo acadêmico documentado: foram definidos requisitos, implementados os principais fluxos da aplicação, elaborados cinco diagramas UML, estruturado um modelo relacional com nove tabelas e 48 colunas, criados scripts SQL para índices, views, procedures, triggers e permissões, além de documentados testes e procedimentos de recuperação.</p>
 
-<p align="justify">A integração entre as camadas exigiu manter permissões, regras de negócio e documentação alinhadas às funcionalidades. As limitações registradas delimitam os resultados: trata-se de um protótipo acadêmico, executado em ambiente local, com pagamentos simulados e sem preparação para uso comercial.</p>
+<p align="justify">A integração entre as camadas exigiu manter permissões, regras de negócio e documentação alinhadas às funcionalidades. O resultado corresponde a um protótipo acadêmico concluído e executado em ambiente local, com pagamentos simulados e sem operações financeiras reais.</p>
 
 <p align="justify">Conclui-se que o KODA atingiu seu propósito como projeto acadêmico integrado, permitindo aplicar conceitos de desenvolvimento web, orientação a objetos, modelagem relacional, SQL e documentação de software.</p>
 

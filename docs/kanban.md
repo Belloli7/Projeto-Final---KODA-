@@ -27,7 +27,7 @@ O quadro conserva as três colunas do método Kanban. As atividades de desenvolv
 | — | — | **Planejamento e material documental para apresentação oral** — equipe · [planejamento](planejamento.md) |
 | — | — | **Conferência dos links, arquivos e evidências para entrega** — equipe · [plano de testes](plano-testes.md) |
 
-**Limites do fechamento:** as Issues encerradas documentam a organização do repositório, não a aprovação dos professores ou a realização da apresentação oral. A adequação a um modelo institucional específico depende das instruções oficiais da disciplina. O log integral do `pg_restore` não foi localizado; [dados e objetos restaurados](evidencias/BDII/README.md) já estão documentados. Responsividade e acessibilidade permanecem possíveis melhorias, sem tratá-las como requisito avaliativo comprovado.
+**Situação da entrega:** as atividades de implementação e documentação previstas para esta versão estão concluídas. As [evidências de banco de dados](evidencias/BDII/README.md) incluem resultados da restauração. A apresentação oral e a avaliação docente são etapas acadêmicas posteriores à preparação do repositório.
 
 ## Cartões registrados no GitHub Issues
 

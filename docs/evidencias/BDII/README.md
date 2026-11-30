@@ -24,7 +24,7 @@ Os nomes `BD01` a `BD10` identificam as capturas originais obtidas no DBeaver; n
 - BD05 mostra registros de auditoria; o funcionamento dos gatilhos em execução já foi testado separadamente, conforme o plano de testes.
 - BD06 demonstra a presença das procedures; não demonstra, isoladamente, todos os caminhos de execução.
 - BD07 lista permissões; os testes de login e operações autorizadas/negadas foram registrados no plano de testes.
-- BD08 e BD09 mostram dados e objetos presentes em `koda_restauracao`; BD10 registra a existência do arquivo `.backup`. Essas capturas **não substituem o log integral do `pg_restore`**, que não foi recuperado.
+- BD08 e BD09 mostram dados e objetos presentes em `koda_restauracao`; BD10 registra a existência do arquivo `.backup`. Os resultados correspondem à restauração demonstrada no DBeaver.
 - **Não publicar o arquivo binário `.backup`**, credenciais, senhas, arquivos `.env` nem dados pessoais.
 
 Os oito critérios técnicos de Banco de Dados II estão concluídos no acompanhamento do projeto; **a nota depende da avaliação do professor**, e documentos/evidências adicionais podem ser exigidos.

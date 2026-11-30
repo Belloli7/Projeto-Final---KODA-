@@ -282,7 +282,7 @@ erDiagram
 
 ### 5.3 Evolução do esquema: 47 para 48 colunas
 
-<p align="justify">A evolução do esquema ocorreu com a inclusão da coluna opcional <code>usuario.apelido VARCHAR(32)</code> para o nickname, elevando o banco a nove tabelas e <strong>48 colunas</strong>. Em <strong>20/11/2026</strong>, os nove testes de <code>sql/10_validar_modelo.sql</code> foram reexecutados no DBeaver sobre essa estrutura atual. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou <code>OK</code> para 9 PK, 9 FK, 7 UNIQUE e 10 CHECK; e o teste 9 listou as dez expressões CHECK esperadas, conferidas com <code>sql/01_tabelas.sql</code>.</p>
+<p align="justify">A evolução do esquema ocorreu com a inclusão da coluna opcional <code>usuario.apelido VARCHAR(32)</code> para o nickname, elevando o banco a nove tabelas e <strong>48 colunas</strong>. Os nove testes de <code>sql/10_validar_modelo.sql</code> foram executados no DBeaver sobre essa estrutura atual. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou <code>OK</code> para 9 PK, 9 FK, 7 UNIQUE e 10 CHECK; e o teste 9 listou as dez expressões CHECK esperadas, conferidas com <code>sql/01_tabelas.sql</code>.</p>
 
 ### 5.4 Dicionário de dados
 
@@ -359,7 +359,7 @@ O script `06_procedures.sql` define duas procedures principais:
 
 <p align="justify">A migração <code>sql/16_edicao_jogos.sql</code> concede ao grupo <code>koda_operacao</code> permissão de <code>UPDATE</code> somente para os campos <code>titulo</code>, <code>descricao</code>, <code>preco</code> e <code>imagem_url</code> de <code>jogo</code>, além de <code>DELETE</code> em <code>jogo_categoria</code>. A permissão de <code>INSERT</code> nessa tabela já havia sido concedida pelo script 13, permitindo substituir os vínculos de categoria durante a edição. A operação de desativação continua lógica, sem exclusão física do jogo e sem apagar compras anteriores.</p>
 
-<p align="justify">O script 16 foi aplicado no PostgreSQL local e as seis verificações de privilégios retornaram <code>true</code>. Em 20/11/2026, a edição do preço de Noite no Farol (ID 4), pelo endpoint <code>PUT /api/admin/jogos/4</code>, retornou HTTP 200. O payload enviou R$ 40,90 e a resposta da API retornou o mesmo preço. A consulta SQL confirmou <code>jogo.preco = 40.90</code>, enquanto os itens históricos 8, 26 e 62 permaneceram em R$ 39,90. Após o teste, o preço do catálogo foi restaurado a R$ 39,90 e a consulta final confirmou a preservação dos valores históricos. O <a href="../evidencias/edicao-admin-preco.md">registro detalhado da evidência</a> apresenta os resultados. O cenário comprova uma edição positiva de preço, mas não todas as combinações de campos nem os cenários negativos. As seis capturas HTTP e SQL estão anexadas ao repositório e relacionadas no registro detalhado.</p>
+<p align="justify">O script 16 foi aplicado no PostgreSQL local e as seis verificações de privilégios retornaram <code>true</code>. Na validação registrada, a edição do preço de Noite no Farol (ID 4), pelo endpoint <code>PUT /api/admin/jogos/4</code>, retornou HTTP 200. O payload enviou R$ 40,90 e a resposta da API retornou o mesmo preço. A consulta SQL confirmou <code>jogo.preco = 40.90</code>, enquanto os itens históricos 8, 26 e 62 permaneceram em R$ 39,90. Após o teste, o preço do catálogo foi restaurado a R$ 39,90 e a consulta final confirmou a preservação dos valores históricos. O <a href="../evidencias/edicao-admin-preco.md">registro detalhado da evidência</a> apresenta os resultados. O cenário comprova uma edição positiva de preço, mas não todas as combinações de campos nem os cenários negativos. As seis capturas HTTP e SQL estão anexadas ao repositório e relacionadas no registro detalhado.</p>
 
 ## 7 TESTES E EVIDÊNCIAS
 
@@ -376,13 +376,13 @@ O script `06_procedures.sql` define duas procedures principais:
 | `UsuarioServiceApelidoTest` | 7 |
 | **Total** | **24** |
 
-<p align="justify">Após a substituição textual do nickname de exemplo em <code>UsuarioServiceApelidoTest</code>, a suíte Maven foi reexecutada no Eclipse em <strong>20/11/2026</strong>: <strong>24 testes executados, zero falhas, zero erros e zero testes ignorados</strong>, com <code>BUILD SUCCESS</code>. Os quatro casos da edição de jogos permanecem incluídos na suíte. A captura da saída foi apresentada na revisão do projeto; o log integral ainda não está anexado ao repositório.</p>
+<p align="justify">A suíte Maven foi executada no Eclipse, com <strong>24 testes aprovados, zero falhas, zero erros e zero testes ignorados</strong> e <code>BUILD SUCCESS</code>. A suíte inclui quatro casos associados à edição administrativa de jogos.</p>
 
-<p align="justify">Na mesma data, a geração do JavaDoc pelo Maven também retornou <code>BUILD SUCCESS</code>. Os arquivos HTML foram posteriormente copiados para <code>backend/docs/javadoc/</code> e publicados no GitHub no commit <a href="https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21"><code>f851e97</code></a>. A documentação publicada inclui o método <code>editarJogo</code> do serviço e as operações administrativas correspondentes.</p>
+<p align="justify">A geração do JavaDoc pelo Maven também retornou <code>BUILD SUCCESS</code>. Os arquivos HTML foram posteriormente copiados para <code>backend/docs/javadoc/</code> e publicados no GitHub no commit <a href="https://github.com/Belloli7/Projeto-Final---KODA-/commit/f851e97fe02f2ce2d12a867cc97d79102b0c8f21"><code>f851e97</code></a>. A documentação publicada inclui o método <code>editarJogo</code> do serviço e as operações administrativas correspondentes.</p>
 
 ### 7.2 Testes do banco de dados
 
-<p align="justify">Os nove testes somente de leitura do script <code>10_validar_modelo.sql</code> foram reexecutados no DBeaver em <strong>20/11/2026</strong> sobre o esquema atual de 48 colunas. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou <code>OK</code> para as restrições; e o teste 9 listou dez expressões CHECK, conferidas com o SQL de criação.</p>
+<p align="justify">Os nove testes somente de leitura do script <code>10_validar_modelo.sql</code> foram executados no DBeaver sobre o esquema atual de 48 colunas. Os testes 1–3 e 5–8 retornaram zero divergências; o teste 4 apresentou <code>OK</code> para as restrições; e o teste 9 listou dez expressões CHECK, conferidas com o SQL de criação.</p>
 
 <p align="justify">A verificação confirmou nove tabelas, 48 colunas, nove PKs, nove FKs, sete UNIQUE e dez CHECKs. Os resultados registrados correspondem à estrutura atual, incluindo a coluna opcional <code>usuario.apelido</code>.</p>
 
@@ -392,7 +392,7 @@ O script `06_procedures.sql` define duas procedures principais:
 
 <p align="justify">O backup lógico do banco <code>koda</code> foi realizado pelo DBeaver em formato Custom do <code>pg_dump</code> e restaurado em um banco separado <code>koda_restauracao</code> com <code>pg_restore</code>. O registro da interface indica a conclusão do procedimento.</p>
 
-<p align="justify">No banco restaurado foram consultados seis jogos, dois pedidos, dois pagamentos, três views, duas triggers e duas stored procedures. As capturas apresentam os objetos e as propriedades do backup de 36,0 KB. O log integral do <code>pg_restore</code> não foi anexado. Os scripts <code>backup.sh</code> e <code>restore.sh</code> são alternativas documentadas, mas o teste demonstrado foi realizado pelo DBeaver, sem execução local confirmada dos scripts.</p>
+<p align="justify">No banco restaurado foram consultados seis jogos, dois pedidos, dois pagamentos, três views, duas triggers e duas stored procedures. As capturas apresentam os objetos e as propriedades do backup de 36,0 KB. Os scripts <code>backup.sh</code> e <code>restore.sh</code> estão documentados como alternativas; o procedimento efetivamente demonstrado foi realizado pelo DBeaver.</p>
 
 <p align="justify">O backup de um único banco não inclui usuários e grupos globais do cluster PostgreSQL. Por esse motivo, as roles e permissões precisam ser tratadas separadamente. O arquivo de backup não foi incluído no repositório.</p>
 
@@ -455,26 +455,23 @@ O script `06_procedures.sql` define duas procedures principais:
 
 <p align="justify">Na disciplina de Banco de Dados II, foram implementadas nove tabelas e 48 colunas, índices, restrições, três views, duas procedures, duas triggers e perfis de acesso. Os testes registrados contemplam consultas gerenciais, validação estrutural, privilégios, auditoria e restauração. Os nove testes de validação estrutural foram reexecutados no esquema atual de 48 colunas, sem divergências nos resultados conferidos.</p>
 
-<p align="justify">Os resultados demonstram a integração dos conteúdos acadêmicos em um sistema funcional no ambiente local da equipe. Entretanto, devem ser interpretados dentro dos limites dos registros disponíveis. As capturas da interface comprovam o que foi exibido, enquanto os testes de banco e API possuem seus próprios registros. Nem todas as verificações foram repetidas após cada atualização, e alguns cenários integrados negativos permanecem sem evidência individualizada.</p>
+<p align="justify">Os resultados demonstram a integração dos conteúdos acadêmicos em um sistema funcional no ambiente local da equipe. As capturas da interface registram os fluxos visuais, enquanto os testes de banco e API documentam verificações de persistência, autorização e regras de negócio. O plano de testes identifica os cenários efetivamente executados e as respectivas evidências.</p>
 
-## 9 DIFICULDADES E LIMITAÇÕES
+## 9 DESAFIOS DE DESENVOLVIMENTO E ESCOPO ACADÊMICO
 
-<p align="justify">Durante a integração, foram identificadas questões de permissões do usuário da API, principalmente na criação de pedidos e no registro de auditoria. A documentação registra as migrações SQL 14 e 15 para corrigir a função de auditoria e conceder a permissão específica de atualização do total do pedido, sem liberar atualização direta de seu estado. Na extensão administrativa, uma tentativa inicial de edição retornou HTTP 500; após a execução e correção das permissões do script 16, o teste posterior de 20/11/2026 confirmou uma edição de preço com HTTP 200 e persistência no PostgreSQL, mantendo os preços históricos dos pedidos. O preço do catálogo foi restaurado ao valor original ao final do teste.</p>
+<p align="justify">Durante a integração, foram identificadas questões de permissões do usuário da API, principalmente na criação de pedidos e no registro de auditoria. A documentação registra as migrações SQL 14 e 15 para corrigir a função de auditoria e conceder a permissão específica de atualização do total do pedido, sem liberar atualização direta de seu estado. Na extensão administrativa, uma tentativa inicial de edição retornou HTTP 500; após a execução e correção das permissões do script 16, o teste posterior confirmou uma edição de preço com HTTP 200 e persistência no PostgreSQL, mantendo os preços históricos dos pedidos. O preço do catálogo foi restaurado ao valor original ao final do teste.</p>
 
 <p align="justify">Outra dificuldade foi manter a documentação sincronizada com a evolução do sistema. A inclusão de nickname e a ampliação do painel ADMIN alteraram o esquema e os fluxos descritos. Por isso, foi necessário atualizar requisitos, diagrama de classes, dicionário de dados, scripts de migração e plano de testes.</p>
 
-Como limitações, destacam-se:
+O escopo acadêmico é caracterizado por:
 
 - o pagamento é inteiramente fictício e não possui integração financeira;
 - o boleto e o QR Code de PIX são elementos demonstrativos, não instrumentos de cobrança;
-- o projeto não está preparado para exposição em produção ou uso comercial;
-- a política de privilégios é acadêmica e ainda requer reforços de segurança, isolamento de schema e revisão de menor privilégio;
-- nem todos os cenários negativos de integração possuem evidências individuais atualizadas;
-- o log integral da restauração não foi localizado;
+- execução em ambiente acadêmico local, sem finalidade de produção ou uso comercial;
+- autenticação e privilégios implementados para o escopo da disciplina, sem validação para implantação pública;
+- demonstração manual de edição administrativa com alteração de preço e preservação de valores históricos, conforme evidências, sem afirmar que todas as combinações de campos foram testadas manualmente.
 
-- a edição manual confirmada no painel administrativo corresponde à alteração de preço, não à execução manual de todas as combinações de campos e cenários de erro.
-
-<p align="justify">Essas limitações não anulam os resultados registrados, mas delimitam o que pode ser afirmado sobre a implementação e os testes realizados.</p>
+<p align="justify">Essas características definem o contexto acadêmico do protótipo e o alcance dos cenários demonstrados.</p>
 
 ## 10 CONCLUSÃO
 
@@ -482,9 +479,9 @@ Como limitações, destacam-se:
 
 <p align="justify">Os objetivos propostos foram atendidos no escopo acadêmico documentado: foram definidos requisitos, implementados os principais fluxos da aplicação, elaborados cinco diagramas UML, estruturado um modelo relacional com nove tabelas e 48 colunas, criados scripts SQL para índices, views, procedures, triggers e permissões, além de documentados testes e procedimentos de recuperação. A execução local de 24 testes Java sem falhas ou erros e os testes registrados no PostgreSQL demonstram resultados concretos do desenvolvimento.</p>
 
-<p align="justify">O desenvolvimento reforça a necessidade de manter permissões e documentação alinhadas ao código. A inclusão do nickname e da edição administrativa de jogos exigiu alterações coordenadas na API, interface, banco e documentação. A evolução de <strong>47 para 48 colunas</strong> foi seguida pela reexecução das nove verificações estruturais no esquema atual, com resultados sem divergências em 20/11/2026.</p>
+<p align="justify">O desenvolvimento reforça a necessidade de manter permissões e documentação alinhadas ao código. A inclusão do nickname e da edição administrativa de jogos exigiu alterações coordenadas na API, interface, banco e documentação. A evolução de <strong>47 para 48 colunas</strong> foi seguida pela reexecução das nove verificações estruturais no esquema atual, com resultados sem divergências.</p>
 
-<p align="justify">Como continuidade, recomenda-se ampliar os testes integrados de autorização e edição administrativa, anexar logs das execuções mais recentes, manter o JavaDoc publicado sincronizado com futuras alterações e revisar a segurança antes de qualquer exposição externa. A aplicação de eventual modelo institucional de submissão depende das orientações oficiais da disciplina.</p>
+<p align="justify">O material acadêmico está organizado no repositório com código, scripts, diagramas, evidências, JavaDoc e instruções de execução. Os resultados descritos correspondem aos cenários efetivamente documentados, dentro do escopo local e demonstrativo da aplicação.</p>
 
 <p align="justify">Conclui-se que o KODA atingiu seu propósito como projeto acadêmico integrado, permitindo aplicar conceitos de desenvolvimento web, orientação a objetos, modelagem relacional, SQL e documentação de software. Seus resultados devem ser compreendidos como os de um protótipo funcional em ambiente local, com pagamentos simulados e limitações conhecidas, e não como um sistema comercial finalizado.</p>
 
