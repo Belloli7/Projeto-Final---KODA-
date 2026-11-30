@@ -148,7 +148,7 @@ A exportação foi realizada pelo assistente **Dump do PostgreSQL** do DBeaver, 
 
 **Restauração documentada:** um backup em formato **Custom** foi restaurado no banco separado `koda_restauracao`, sem excluir a base original. O registro do DBeaver mostra conclusão da tarefa de `pg_restore`. As [evidências de Banco de Dados II](evidencias/BDII/README.md) apresentam os objetos e o arquivo de backup.
 
-**Dados e objetos restaurados:** as consultas no `koda_restauracao` verificaram **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**. As consultas comprovam a presença dos objetos, não a execução funcional de todas as procedures no banco restaurado. Os resultados documentados correspondem às consultas efetuadas no banco restaurado.
+**Dados e objetos restaurados:** as consultas no `koda_restauracao` verificaram **6 jogos, 2 pedidos, 2 pagamentos, 3 VIEWs, 2 TRIGGERs e 2 Stored Procedures**. As consultas comprovam a presença dos objetos no banco restaurado, sem equivaler a testes funcionais de todas as procedures nesse ambiente.
 
 **Restauração segura:** criar base diferente, por exemplo `koda_restauracao`, e executar a restauração do formato Custom **somente nela**. Conferir tabelas, dados, views, triggers e procedures após concluir. O backup de um banco não inclui automaticamente os roles globais; o script `07_permissoes.sql` documenta sua criação.
 
