@@ -1,5 +1,5 @@
 -- Views dos relatorios exigidos por BDII (com JOINs).
--- Executar os CREATE OR REPLACE VIEW individualmente com Ctrl+Enter,
+-- Executar os CREATE OR REPLACE VIEW individualmente com Ctrl+Enter
 -- ou o arquivo inteiro com Alt+X.
 
 CREATE OR REPLACE VIEW vw_jogos_mais_vendidos AS
