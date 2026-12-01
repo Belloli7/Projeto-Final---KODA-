@@ -1,4 +1,4 @@
--- KODA | Relatórios com JOINs e VIEWs.
+-- KODA | Relatórios com JOINs e VIEWs
 
 -- Jogos e categorias (JOIN de três tabelas).
 SELECT
